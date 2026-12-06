@@ -6,7 +6,7 @@ import { OXX_PATTERN } from '../oxxPattern';
 // Density (0–1) picks a glyph from a 5-step ladder: · / + then o ◎ (O family)
 // or x ✖ (X family). The active lab system (mode) and a pointer trail shape the
 // field. The OXX wordmark sits in a quiet zone as solid cell-sized blocks; the pointer
-// scatters it (blocks flip to the other letter's glyph or break into / + debris) and it
+// scatters it (blocks turn into their own letter's glyph, O into ◎ and X into ✖, or break into / + debris) and it
 // reassembles into solid blocks as the disturbance fades.
 // A hairline rule can run behind the wordmark. Panels (the entry cards) are hidden at rest;
 // the active one replaces the field cell by cell, sweeping outward from the wordmark, with no
@@ -15,6 +15,7 @@ import { OXX_PATTERN } from '../oxxPattern';
 // Rects in `clear` are kept empty of field glyphs. With `ambient` off there is no resting field
 // and no pointer trail: only the wordmark's own cells react until a panel's pattern is called up.
 // With `reveal` off the wordmark and rule are hidden; turning it on builds them in.
+// `theme` sets ground and ink: 'light' is ink on paper, 'dark' is paper on void.
 
 export type FieldMode = 'field' | 'select' | 'dense' | 'modular' | 'layer';
 const MODES: FieldMode[] = ['field', 'select', 'dense', 'modular', 'layer'];
@@ -87,8 +88,8 @@ const LEVEL_ALPHA = [0, 0.4, 0.55, 0.7, 0.9, 1];
 const TOP = LADDER.length - 1;
 
 // sprites[tone][level][family]
-function buildSprites(size: number) {
-  return [oxx.paper, oxx.accent].map(color => LADDER.map((pair, level) => pair.map(name => {
+function buildSprites(size: number, ink: string) {
+  return [ink, oxx.accent].map(color => LADDER.map((pair, level) => pair.map(name => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = size;
     if (!name) return canvas;
@@ -113,9 +114,11 @@ const PANEL_EASE = 0.3;
 export interface Rule { row: number; col0: number; col1: number }
 const FOCUS_EASE = 0.07; // the panel's pattern spreads over about a second
 
-export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], clear = [], rule, active = -1, ambient = true, reveal = true }: {
+export type FieldTheme = 'light' | 'dark';
+
+export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], clear = [], rule, active = -1, ambient = true, reveal = true, theme = 'dark' }: {
   grid: Grid; logo: LogoPlacement; mode: FieldMode; panels?: Rect[]; panelModes?: FieldMode[];
-  clear?: Rect[]; rule?: Rule; active?: number; ambient?: boolean; reveal?: boolean;
+  clear?: Rect[]; rule?: Rule; active?: number; ambient?: boolean; reveal?: boolean; theme?: FieldTheme;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const modeRef = useRef(mode);
@@ -135,7 +138,9 @@ export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], cle
     const S = Math.round(cell * dpr);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    const sprites = buildSprites(S);
+    const ground = theme === 'dark' ? oxx.void : oxx.paper, ink = theme === 'dark' ? oxx.paper : oxx.ink;
+    const inkRgb = theme === 'dark' ? '255,255,255' : '20,20,20';
+    const sprites = buildSprites(S, ink);
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Wordmark: logoFam marks letter cells (1 = O, 2 = X); logoDist = distance to nearest letter cell.
@@ -243,29 +248,29 @@ export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], cle
         focus[k] = reduceMotion ? target : focus[k] + (target - focus[k]) * focusEase;
       });
 
-      ctx.fillStyle = oxx.void;
+      ctx.fillStyle = ground;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const px = (v: number) => Math.round(v * cell * dpr);
       const hair = Math.max(1, Math.round(dpr));
       if (rule && intro > 0) {
-        // The rule grows out from the centre with the wordmark, and fades to black towards the
+        // The rule grows out from the centre with the wordmark, and fades into the ground towards the
         // centre so the letters stay clear of it.
         const y = px(rule.row + 0.5), x0 = px(rule.col0), x1 = px(rule.col1), cx = (x0 + x1) / 2;
         const grow = fade(intro), half = ((x1 - x0) / 2) * grow;
         const edge = (px(logo.col) - x0) / (x1 - x0); // the wordmark's edge, as a fraction of the rule
         const ramp = (a: number, inner: number) => {
           const g = ctx.createLinearGradient(x0, 0, x1, 0);
-          g.addColorStop(0, `rgba(255,255,255,${a})`);
-          g.addColorStop(edge, `rgba(255,255,255,${a * inner})`);
-          g.addColorStop(0.5, 'rgba(255,255,255,0)');
-          g.addColorStop(1 - edge, `rgba(255,255,255,${a * inner})`);
-          g.addColorStop(1, `rgba(255,255,255,${a})`);
+          g.addColorStop(0, `rgba(${inkRgb},${a})`);
+          g.addColorStop(edge, `rgba(${inkRgb},${a * inner})`);
+          g.addColorStop(0.5, `rgba(${inkRgb},0)`);
+          g.addColorStop(1 - edge, `rgba(${inkRgb},${a * inner})`);
+          g.addColorStop(1, `rgba(${inkRgb},${a})`);
           return g;
         };
         ctx.fillStyle = ramp(0.26, 0.12);
         ctx.fillRect(cx - half, y, 2 * half, hair);
         if (grow > 0.99) {
-          ctx.fillStyle = 'rgba(255,255,255,0.26)';
+          ctx.fillStyle = `rgba(${inkRgb},0.26)`;
           ctx.fillRect(x0, y - px(0.5), hair, px(1)); // drafting ticks at both ends
           ctx.fillRect(x1 - hair, y - px(0.5), hair, px(1));
         }
@@ -278,7 +283,7 @@ export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], cle
           ctx.fillRect(px(a), y, px(b) - px(a), hair);
         });
       }
-      ctx.fillStyle = oxx.paper; // for the wordmark and panel blocks
+      ctx.fillStyle = ink; // for the wordmark and panel blocks
 
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
@@ -298,7 +303,7 @@ export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], cle
             if (lf) {
               const th = 0.25 + 0.4 * hash(col, row, 21);
               if (sc > th + 0.35) level = hash(col, row, tick) < 0.5 ? 2 : 3; // broken into / +
-              else if (sc > th) { level = TOP; fam = 2 - lf; }                  // flipped to the other letter's glyph
+              else if (sc > th) { level = TOP; fam = lf - 1; }                  // turned into its own letter's glyph: O → ◎, X → ✖
               else block = true;                                                // at rest: a solid block
               red = sc > 0.5;
             } else if (ambient && sc > 0.15 && hash(col, row, 24) < 1 - ld / (QUIET + 1)) {
@@ -378,7 +383,7 @@ export function GlyphField({ grid, logo, mode, panels = [], panelModes = [], cle
       window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('pointerout', onLeave);
     };
-  }, [grid, logo, panels, panelModes, clear, rule, ambient]);
+  }, [grid, logo, panels, panelModes, clear, rule, ambient, theme]);
 
   return (
     <canvas

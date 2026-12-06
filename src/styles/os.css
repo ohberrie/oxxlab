@@ -26,7 +26,7 @@
     color-scheme: light;
   }
 
-  /* Follows the device setting. The glyph hero stays dark in both themes. */
+  /* Follows the device setting. The glyph hero has its own White / Black switch (below). */
   @media (prefers-color-scheme: dark) {
     :root {
       --os-paper: #0b0b0b;
@@ -64,19 +64,22 @@
 
   /* ── shell ───────────────────────────────────────── */
   .os-header { height: 88px; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; padding: 0 4%; border-bottom: 1px solid var(--os-line); background: var(--os-paper); }
-  .os-header.over { position: absolute; inset: 0 0 auto; z-index: 10; background: transparent; border-color: rgb(255 255 255 / 0.1); color: #fff; }
+  /* The landing's ground and ink. It starts white; GlyphHero sets data-landing from its White / Black switch. */
+  :root { --hero-bg: 255 255 255; --hero-fg: 20 20 20; }
+  :root[data-landing='dark'] { --hero-bg: 10 10 10; --hero-fg: 255 255 255; }
+  .os-header.over { position: absolute; inset: 0 0 auto; z-index: 10; background: transparent; border-color: rgb(var(--hero-fg) / 0.1); color: rgb(var(--hero-fg)); }
   .brand { font-size: 31px; font-weight: 800; letter-spacing: -0.09em; display: inline-flex; align-items: center; width: max-content; }
   .brand img { display: block; height: 22px; width: auto; }
   .brand span { font: 9px var(--os-mono); letter-spacing: 0; border: 1px solid var(--os-line); padding: 3px 4px; margin: 0 0 0 10px; }
-  /* Over the glyph hero, labels sit on void blocks so field cells never run through the text. */
-  .over :is(.os-nav a, .text-button) { background: var(--color-void); box-shadow: 0 0 0 8px var(--color-void); }
+  /* Over the glyph hero, labels sit on ground-coloured blocks so field cells never run through the text. */
+  .over :is(.os-nav a, .text-button) { background: rgb(var(--hero-bg)); box-shadow: 0 0 0 8px rgb(var(--hero-bg)); }
   .os-nav { display: flex; justify-content: center; gap: 35px; }
   .os-nav a { font-size: 13px; padding: 10px 0; border-bottom: 1px solid transparent; }
   .os-nav a.active { border-color: currentColor; }
   .header-end { justify-self: end; }
   .text-button { font-size: 12px; padding: 8px 0; }
   .text-button span { margin-left: 12px; color: var(--os-muted); }
-  .over .text-button span { color: rgb(255 255 255 / 0.45); }
+  .over .text-button span { color: rgb(var(--hero-fg) / 0.45); }
   .os-main { min-height: calc(100vh - 160px); }
   .os-footer { margin: 0 4%; padding: 25px 0; display: flex; gap: 30px; align-items: center; border-top: 1px solid var(--os-line); font: 10px var(--os-mono); color: var(--os-muted); }
   .os-footer > :first-child { margin-right: auto; }
