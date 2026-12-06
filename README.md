@@ -1,6 +1,6 @@
 # OXX / Formal strategy test ground
 
-Vite + React. The black O/X landing and hover canvas are preserved. Primary navigation is Engine / Cases; MAKE is a supplementary utility.
+Vite + React. The O/X landing starts white, with a White / Black switch (kept under the same key as the portfolio's). Primary navigation is Engine / Cases; MAKE is a supplementary utility.
 
 ## Run locally
 
@@ -13,7 +13,8 @@ Open the Local URL printed by Vite (it chooses the next port if 5173 is occupied
 
 - `/engine/layering?preset=09` — izna schematic study
 - `/engine/enclosure?preset=10` — Yeonjun schematic study
-- `/field` — cases 03–12, grid and atlas
+- `/cases/` — the portfolio map (static files in `public/cases` and `public/type520`). It is written by `tools/publish_cases.py` in the ohfromzero project and is not edited here; "Cases" in the header and on the landing opens it
+- `/field` — cases 03–12, grid and atlas (still there, no longer linked from the header)
 - `/field/09`, `/field/10` — Intent → Formal Choice → Realization / Built → Extraction
 - `/tools` — supplementary MAKE samples
 

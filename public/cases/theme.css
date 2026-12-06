@@ -1,0 +1,64 @@
+/* Shared by the map (index.html) and project pages (project.html). */
+:root {
+  --paper: #ffffff;
+  --ink: #0a0a0a;
+  --soft: #6f6f6f;
+  --ghost: #cfcfcf;
+  --line: #1c1c1c;
+  --line-light: #bdbdbd;
+  --line-off: #e2e2e2;
+  --grid: rgba(0, 0, 0, .05);
+  --box: #b5b5b5;
+  --shadow: 0 2px 5px rgba(0, 0, 0, .24);
+  --shadow-hot: 0 6px 18px rgba(0, 0, 0, .22);
+  --shadow-page: 0 3px 16px rgba(0, 0, 0, .13);
+  --ease: cubic-bezier(.65, 0, .15, 1);
+  --f: "Hanken Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --cell: 12px;
+  --gx: 0px;
+  --gy: 0px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #000000;
+  --ink: #f3f3f3;
+  --soft: #9b9b9b;
+  --ghost: #3b3b3b;
+  --line: #ececec;
+  --line-light: #5c5c5c;
+  --line-off: #262626;
+  --grid: rgba(255, 255, 255, .075);
+  --box: #474747;
+  --shadow: 0 0 0 1px rgba(255, 255, 255, .1);
+  --shadow-hot: 0 0 0 1px rgba(255, 255, 255, .22), 0 8px 26px rgba(0, 0, 0, .8);
+  --shadow-page: 0 0 0 1px rgba(255, 255, 255, .1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--f);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: var(--gx) var(--gy);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s ease, color .4s ease, opacity .28s ease;
+}
+body.leaving { opacity: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+
+/* White / Black toggle — same voice as "Algorithm view / Chronological view" */
+.theme { position: fixed; left: 28px; bottom: 24px; z-index: 25; font-size: 12px; display: flex; gap: 5px; align-items: baseline; }
+.theme button { font-weight: 400; position: relative; }
+.theme button.on { font-weight: 700; }
+.theme button::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -3px; height: 1px; background: var(--ink); transition: right .3s var(--ease); }
+.theme button:hover::after { right: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01s !important; animation-duration: .01s !important; }
+}

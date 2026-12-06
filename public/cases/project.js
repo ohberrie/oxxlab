@@ -1,0 +1,252 @@
+/* Ohfromzero — project page.  project.html?id=<project id from data.js>
+   Content comes from content/<id>.js (window.PAGE); without it the page is the top block only.
+   The page is static on purpose: no scroll effects, no lightbox, nothing to operate —
+   except a `live` block, where a rule that a project runs on can be tried (live/<src>.js).
+
+   PAGE = { kind, caption, meta: [[k, v]], hero: {src, w, h, fit, pos}, links: [[label, url]],
+            sections: [{ title, blocks: [...] }] }      (or a flat `blocks` list with {t:"sec"} markers)
+
+   kind "result" (default) — the outcome is the point: short text, and every image on the same grid of plates.
+        Loose `fig` blocks are gathered into plates automatically, so no image picks its own size.
+   kind "system"           — the logic is the point: text in the column, diagrams uncropped, plus flow / io / scores / table.
+
+   Only two widths exist for anything: the text column, and the full width of the page.
+
+   text blocks (column):  p · lead · quote · h {text} · chain {items: [[label, text]]} · io {items: [[label, text]]}
+                          · table {head, rows, note} · scores {keys, a, b, la, lb} · code {text, cap} · links {items: [[label, url, "here" | "live"?]]}
+                          · live {src, part, cap}                 a diagram drawn by live/<src>.js
+   full width:            live {src, part, cap, wide: true}       the same, across the page (a simulation)
+   media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
+                          row {items, cap}                        drawings, equal height, never cropped
+                          fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
+   in the column:         fig {size: col}   (system pages only) */
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const id = new URLSearchParams(location.search).get("id") || PROJECTS[0].id;
+  const idx = Math.max(0, PROJECTS.findIndex(p => p.id === id));
+  const p = PROJECTS[idx];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  const years = p.children ? "2025–26" : p.year;
+
+  document.title = `${p.title} — Ohfromzero.`;
+  $("#barTitle").textContent = p.title;
+  const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = `project.html?id=${next.id}`;
+
+  if (p.slug) {                                    // only projects with written content have a file
+    const s = document.createElement("script");
+    s.src = `content/${id}.js`;
+    s.onload = () => render(window.PAGE || {});
+    s.onerror = () => render({});
+    document.head.appendChild(s);
+  } else render({});
+
+  const img = (o, big) => {
+    const ar = o.w && o.h ? ` width="${o.w}" height="${o.h}"` : "";
+    const pos = o.pos ? ` style="object-position:${o.pos}"` : "";
+    return `<img src="${big ? o.src : (o.thumb || o.src)}" alt="${esc(o.cap || "")}" loading="lazy" decoding="async"${ar}${pos}>`;
+  };
+  const figcap = o => o.cap ? `<figcaption>${esc(o.cap)}</figcaption>` : "";
+  const figure = (o, cls) => `<figure class="${cls}">${img(o, true)}${figcap(o)}</figure>`;
+
+  /* ----- plates: every photo in a row gets the same cell, so a page reads as one grid -----
+     The cell shape is the row's typical proportion, snapped to a short list and limited by how many
+     share the row. A photo that would lose too much to the crop is shown whole on a quiet ground. */
+  const AR = o => (o.w && o.h ? o.w / o.h : 1.5);
+  const SHAPES = [3 / 4, 1, 4 / 3, 3 / 2, 16 / 9, 2];
+  const LIMIT = { 1: [1.5, 2], 2: [1, 16 / 9], 3: [3 / 4, 3 / 2], 4: [3 / 4, 3 / 2] };
+  function plates(items, opt = {}) {
+    const cols = opt.cols || Math.min(items.length, 3);
+    const [lo, hi] = LIMIT[Math.min(cols, 4)];
+    const sorted = items.map(AR).sort((a, b) => a - b), mid = sorted[Math.floor((sorted.length - 1) / 2)];
+    const ratio = opt.ratio || SHAPES.filter(v => v >= lo - .01 && v <= hi + .01).reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+    return `<div class="plates" style="--cols:${cols};--ratio:${ratio.toFixed(4)}">${items.map(o => {
+      const a = AR(o), kept = Math.min(a, ratio) / Math.max(a, ratio);          // what a crop would leave of the photo
+      const fit = o.fit || opt.fit || (kept < 0.62 ? "contain" : "cover");
+      return `<figure class="plate ${fit}"><div class="ph">${img(o, cols < 3)}</div>${figcap(o)}</figure>`;
+    }).join("")}</div>${opt.cap ? `<div class="cap">${esc(opt.cap)}</div>` : ""}`;
+  }
+  /* loose figures → rows of plates: upright photos three to a row, wide ones in pairs (an odd one leads, full width) */
+  function gather(blocks) {
+    const out = [];
+    let run = [];
+    const flush = () => {
+      if (!run.length) return;
+      const ars = run.map(AR).sort((a, b) => a - b), upright = ars[Math.floor((ars.length - 1) / 2)] < 1.15;
+      let i = 0;
+      const take = n => { out.push({ t: "plates", items: run.slice(i, i + n) }); i += n; };
+      if (!upright && run.length % 2) take(1);
+      while (i < run.length) { const left = run.length - i; take(upright ? (left === 4 ? 2 : Math.min(3, left)) : 2); }
+      run = [];
+    };
+    blocks.forEach(b => {
+      if (b.t === "fig" && !b.solo) run.push(b);
+      else { flush(); out.push(b.t === "fig" ? { t: "plates", items: [b] } : b); }
+    });
+    flush();
+    return out;
+  }
+
+  /* flat list with {t:"sec"} markers → sections */
+  function toSections(page) {
+    if (page.sections) return page.sections;
+    const out = [];
+    let cur = null;
+    (page.blocks || []).forEach(b => {
+      if (b.t === "sec") { cur = { title: b.title, blocks: [] }; out.push(cur); }
+      else { if (!cur) { cur = { title: "", blocks: [] }; out.push(cur); } cur.blocks.push(b); }
+    });
+    // a heading with nothing under it was a one-line statement on the old page: show it as one
+    return out.filter(sec => sec.blocks.length || sec.title)
+      .map(sec => sec.blocks.length ? sec : { title: "", blocks: [{ t: "lead", text: sec.title }] });
+  }
+
+  function render(page) {
+    const system = page.kind === "system";
+    document.body.classList.add(system ? "k-system" : "k-result");
+
+    /* ----- top ----- */
+    const meta = page.meta || [["Year", years], ...(p.meta ? [["Info", p.meta]] : [])];
+    const hero = page.hero || (p.thumb ? { src: T + p.thumb } : null);
+    const caption = page.caption || p.caption;
+    $("#hero").innerHTML = `
+      <div>
+        <div class="h-year">${years}${p.wip ? " — work in progress" : ""}</div>
+        <h1 class="h-title">${esc(p.title)}</h1>
+        ${caption ? `<p class="h-cap">${esc(caption)}</p>` : ""}
+        <dl class="h-meta">${meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      </div>
+      <div class="h-media ${hero && hero.fit === "contain" ? "contain" : ""}">${hero ? `<img src="${hero.src}" alt="${esc(p.title)}"${hero.w ? ` width="${hero.w}" height="${hero.h}"` : ""}${hero.pos ? ` style="object-position:${hero.pos}"` : ""}>` : `<div class="soon">${p.wip ? "WORK IN PROGRESS" : "IMAGES TO COME"}</div>`}</div>`;
+
+    /* ----- sections ----- */
+    let sections = toSections(page).slice();
+    if (p.children) {
+      const grid = { title: "Stages", blocks: [{ t: "plates", cols: 4, ratio: 3 / 2, items: p.children.map(c => ({ src: T + c.thumb, w: 16, h: 10.4, cap: c.title })) }] };
+      sections.splice(sections[0] && !sections[0].title ? 1 : 0, 0, grid);        // after the opening lines, if the page has any
+    }
+    // every loose collection of photos ends up in one flip-through gallery at the bottom
+    const shots = [];
+    sections = sections
+      .map(sec => ({ ...sec, blocks: sec.blocks.filter(b => b.t !== "gallery" || (shots.push(...b.items), false)) }))
+      .filter(sec => sec.blocks.length);
+    if (shots.length) sections.push({ title: "Gallery", blocks: [{ t: "gallery", items: shots }] });
+    if ((page.links || []).length) sections.push({ title: "Further reading", blocks: [{ t: "links", items: page.links }] });
+
+    let n = 0;
+    $("#body").innerHTML = sections.map(sec => {
+      const head = sec.title ? `<h2><small>${pad(++n)}</small>${esc(sec.title)}</h2>` : "";
+      let html = "", run = "", first = true;
+      const flush = () => {                               // a run of text sits in the right-hand column
+        if (run || first) html += `<div class="run">${first ? head : ""}${run}</div>`;
+        run = ""; first = false;
+      };
+      const band = inner => { flush(); html += `<div class="band">${inner}</div>`; };   // media across the full width
+      const blocks = system ? sec.blocks : gather(sec.blocks);
+      blocks.forEach((b, i) => {
+        if (b.t === "p") run += `<p>${b.html}</p>`;
+        else if (b.t === "lead") run += `<p class="lead">${esc(b.text)}</p>`;
+        else if (b.t === "quote") run += `<p class="quote">${esc(b.text)}</p>`;
+        else if (b.t === "h") run += `<h3>${esc(b.text)}</h3>`;
+        else if (b.t === "code") run += `<figure class="code"><pre><code>${esc(b.text)}</code></pre>${figcap(b)}</figure>`;
+        else if (b.t === "live") {
+          const fig = `<figure class="live${b.wide ? "" : " fig"}"><div data-live="${esc(b.src)}:${esc(b.part)}"></div>${figcap(b)}</figure>`;
+          if (b.wide) band(fig); else run += fig;
+        }
+        else if (b.t === "chain" || b.t === "list") run += `<div class="chain">${b.items.map(([k, v], i) => `<div><i>${pad(i + 1)}</i><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div>`;
+        else if (b.t === "io") run += `<div class="io">${b.items.map(([k, v]) => `<div><small>${esc(k)}</small><span>${v}</span></div>`).join("")}</div>`;
+        else if (b.t === "table") run += `<figure class="tbl"><table>${b.head ? `<thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>` : ""}<tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${b.note ? `<figcaption>${esc(b.note)}</figcaption>` : ""}</figure>`;
+        else if (b.t === "scores") run += scores(b);
+        else if (b.t === "links") run += `<div class="links">${b.items.map(([t, u, here]) => here       // a third item marks a page of this site: same tab, →
+          ? here === "live" ? `<a class="live-link" href="${u}"><span>${esc(t)}</span><span>Try it →</span></a>`      // "live": a page with controls, marked by the red button
+          : `<a href="${u}"><span>${esc(t)}</span><span>→</span></a>`
+          : `<a href="${u}" target="_blank" rel="noopener"><span>${esc(t)}</span><span>↗</span></a>`).join("")}</div>`;
+        else if (b.t === "yt") {                          // two films in a row share it
+          if (blocks[i - 1] && blocks[i - 1].t === "yt") return;
+          const films = [b]; if (blocks[i + 1] && blocks[i + 1].t === "yt") films.push(blocks[i + 1]);
+          band(`<div class="films" style="--cols:${films.length}">${films.map(f => `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${f.id}?rel=0" title="${esc(f.cap || p.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>${figcap(f)}</figure>`).join("")}</div>`);
+        }
+        else if (b.t === "fig") { if (b.size === "wide") band(figure(b, "wide")); else run += figure(b, "fig"); }
+        else if (b.t === "plates") band(plates(b.items, b));
+        else if (b.t === "row") band(`<div class="band-in">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
+        else if (b.t === "flow") band(flow(b));
+        else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
+            <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
+            <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
+            <div class="g-thumbs" id="gThumbs">${b.items.map((o, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"><img src="${o.thumb || o.src}" alt="" loading="lazy" decoding="async"${o.w && o.h ? ` width="${o.w}" height="${o.h}"` : ""}></button>`).join("")}</div>
+          </div>`);
+      });
+      flush();
+      return `<section class="sec">${html}</section>`;
+    }).join("");
+
+    $("#foot").innerHTML = `<a class="to-map" href="index.html#map">← Map</a>
+      <a class="next" href="project.html?id=${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>`;
+
+    if (shots.length) gallery(shots);
+
+    /* live blocks: each source script is loaded once, then asked to fill its places */
+    const lives = [...document.querySelectorAll("[data-live]")];
+    [...new Set(lives.map(e => e.dataset.live.split(":")[0]))].forEach(src => {
+      const s = document.createElement("script");
+      s.src = `live/${src}.js`;
+      s.onload = () => lives.forEach(e => { const [from, part] = e.dataset.live.split(":"); if (from === src && window.LIVE[src][part]) window.LIVE[src][part](e); });
+      document.head.appendChild(s);
+    });
+  }
+
+  /* A process, left to right: columns of steps with an arrow between them, and an optional line for what loops back. */
+  function flow(b) {
+    return `<div class="flow" style="--cols:${b.cols.length}">${b.cols.map((c, i) => `<div class="fl-col">
+        <small>${pad(i + 1)} · ${esc(c.label)}</small>
+        ${c.nodes.map(([k, v]) => `<div class="fl-node"><b>${esc(k)}</b>${v ? `<span>${v}</span>` : ""}</div>`).join("")}
+      </div>`).join("")}</div>${b.back ? `<div class="fl-back"><i>↺</i>${esc(b.back)}</div>` : ""}${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`;
+  }
+
+  /* Two sets of the five values on one 1–5 scale: where a site sits (ring) and where the answer goes (dot). */
+  function scores(b) {
+    const at = v => ((v - 1) / 4 * 100).toFixed(1);
+    const rows = b.keys.map(([k, name], i) => {
+      const a = b.a[i], z = b.b ? b.b[i] : null;
+      const line = z == null ? "" : `<u style="left:${at(Math.min(a, z))}%;width:${(Math.abs(z - a) / 4 * 100).toFixed(1)}%"></u>`;
+      return `<div class="sc-row"><b>${esc(k)}</b><span>${esc(name)}</span>
+        <div class="sc-track">${line}<i class="o" style="left:${at(a)}%"></i>${z == null ? "" : `<i class="f" style="left:${at(z)}%"></i>`}</div>
+        <em>${a.toFixed(1)}${z == null ? "" : ` → ${z.toFixed(1)}`}</em></div>`;
+    }).join("");
+    return `<figure class="scores">
+      <div class="sc-key"><span><i class="o"></i>${esc(b.la)}</span>${b.lb ? `<span><i class="f"></i>${esc(b.lb)}</span>` : ""}<span class="sc-ends">1.0 — 5.0</span></div>
+      ${rows}${b.note ? `<figcaption>${esc(b.note)}</figcaption>` : ""}</figure>`;
+  }
+
+  /* The gallery: one photo at a time, a row of small previews underneath.
+     Step with the arrows, by clicking the left / right half of the photo, a preview, or ← → on the keyboard. */
+  function gallery(items) {
+    const box = $("#gallery"), im = $("#gImg"), count = $("#gCount"), cap = $("#gCap"), strip = $("#gThumbs");
+    const thumbs = [...strip.children];
+    let at = 0;
+    const show = (i, smooth) => {
+      at = (i + items.length) % items.length;
+      const o = items[at];
+      im.src = o.src; im.alt = o.cap || "";
+      count.textContent = `${pad(at + 1)} / ${pad(items.length)}`;
+      cap.textContent = o.cap || "";
+      thumbs.forEach((t, k) => t.classList.toggle("on", k === at));
+      const t = thumbs[at];                              // keep the current preview in the middle of the row
+      strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+      new Image().src = items[(at + 1) % items.length].src;      // have the next one ready
+    };
+    box.addEventListener("click", e => {
+      const step = e.target.closest("[data-step]"), th = e.target.closest("[data-i]");
+      if (step) show(at + +step.dataset.step, true);
+      else if (th) show(+th.dataset.i, true);
+    });
+    addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const r = box.getBoundingClientRect();
+      if (r.top > innerHeight * 0.8 || r.bottom < innerHeight * 0.2) return;   // only while the gallery is on screen
+      e.preventDefault();
+      show(at + (e.key === "ArrowRight" ? 1 : -1), true);
+    });
+    show(0, false);
+  }
+})();

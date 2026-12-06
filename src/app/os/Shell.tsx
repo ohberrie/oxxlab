@@ -132,7 +132,8 @@ export function Shell() {
           )}
           <nav className="os-nav" aria-label="Main navigation">
             <Link to="/engine" className={section === 'engine' ? 'active' : ''}>Engine</Link>
-            <Link to="/field" className={section === 'field' ? 'active' : ''}>Cases</Link>
+            {/* Cases opens the portfolio map, a static site of its own under /cases/ (see GlyphHero). */}
+            <a href="/cases/" className={section === 'field' ? 'active' : ''}>Cases</a>
           </nav>
           <div className="header-end">
             <button className="text-button" onClick={() => openDialog('method')}>About ↗</button>

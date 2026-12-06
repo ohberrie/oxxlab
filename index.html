@@ -10,6 +10,8 @@
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300..600&family=JetBrains+Mono:wght@400..800&display=swap" />
+      <!-- The landing's White / Black, before the first paint (see GlyphHero); white unless Black was chosen. -->
+      <script>try { document.documentElement.dataset.landing = localStorage.getItem('ofz-theme') === 'dark' ? 'dark' : 'light'; } catch (e) { document.documentElement.dataset.landing = 'light'; }</script>
       <title>OXX — From practice to possibility</title>
       <meta name="description" content="OXX: formal thinking, extracted from practice and returned as an engine for new design." />
       <meta property="og:title" content="OXX — From practice to possibility" />
