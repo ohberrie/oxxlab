@@ -8,7 +8,7 @@
 <script src="../cases/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../cases/theme.css">
 <link rel="stylesheet" href="type520.css">
 </head>
@@ -16,69 +16,115 @@
 
 <header class="bar">
   <a href="../cases/project.html?id=club520">← CLUB520</a>
-  <span>TYPE 520 — first pass</span>
+  <span>TYPE 520</span>
   <span class="quiet">working page, not on the map</span>
 </header>
 
-<main class="wrap">
-
-  <section class="top">
+<section class="hero">
+  <div class="heroin">
     <div class="specimen" id="hero"></div>
-    <p class="lead">The Club 520 logo is three numerals. This page reads the rules those numerals follow, and draws an alphabet with nothing but those rules.</p>
-  </section>
+    <div class="herorow">
+      <p class="lead">A typeface grown from the three numerals of the Club 520 logo. No letter is drawn. Each one is written as rules, generated as every build the rules allow, and chosen.</p>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
 
   <section class="sec">
     <h2><small>01</small>Read from the logo</h2>
     <div class="col">
       <p>Each numeral sits in a square of side U. Measured in U, the logo uses very few numbers. Below, the grey shapes are drawn from those numbers alone; the red line is the logo’s own outline laid over them.</p>
     </div>
-    <figure class="full"><div id="overlay"></div><figcaption>Grey: rebuilt from the rules. Red: the outline of the logo file. Move a slider under “Variables” and the grey leaves the red.</figcaption></figure>
+    <figure class="full"><div id="overlay"></div><figcaption>Grey: rebuilt from the numbers. Red: the outline of the logo file. Move a slider under “Variables” and the grey leaves the red.</figcaption></figure>
     <div class="col">
       <table class="nums" id="nums"></table>
     </div>
   </section>
 
   <section class="sec">
-    <h2><small>02</small>Rules</h2>
+    <h2><small>02</small>A grammar of four pieces</h2>
     <div class="col">
-      <figure class="buildfig">
-        <div class="build" id="build" role="img" aria-label="How a glyph is built: a disc, squared where needed, a bar added, then cut"></div>
-        <figcaption>Read a row from left to right. Red is what the step adds or takes away; a faded cell is a step that glyph skips. Every glyph on this page is made by these four steps.</figcaption>
-      </figure>
-      <ol class="rules" id="rules"></ol>
+      <p>The square is divided by three lines each way: its centre line and the golden division from either side. They cross at nine points. A letter is four quarters and some bars, with dots and slits taken out. Every piece sits on that grid, so a letter is a short list of numbers.</p>
+    </div>
+    <figure class="full">
+      <div class="plate grammar" id="grammar"></div>
+      <figcaption>Every place a piece can take. The number under a piece says how many of the 62 letters use it; a faint piece is used by none.</figcaption>
+    </figure>
+    <div class="col">
+      <div class="code" id="keyfig"></div>
     </div>
   </section>
 
   <section class="sec">
-    <h2><small>03</small>Variables</h2>
+    <h2><small>03</small>Rules, then every build, then a choice</h2>
     <div class="col">
-      <p>The numbers of section 01, open. Everything on this page is redrawn from them.</p>
-      <div class="vars" id="vars"></div>
-      <p><button class="btn" id="reset">Back to the logo’s values</button></p>
+      <p>First the rules a letter cannot do without are written down, by hand: what its quarters must be, how many dots, which way a slit opens. The rules about quarters and bars give its frame. Dots and slits are then tried on that frame in every combination, each build is checked against every rule, and the ones that pass are set side by side. One is chosen by eye.</p>
+      <p class="pickline">Shown below: <span id="pick"></span></p>
     </div>
+    <div class="full proc" id="proc"></div>
+    <div class="col"><p class="note">The computer draws and checks; it does not choose. A black outline marks the frame and the build that were chosen.</p></div>
   </section>
 
   <section class="sec">
-    <h2><small>04</small>Glyphs</h2>
+    <h2><small>04</small>The set, as data</h2>
     <div class="col">
-      <p>Numerals and capitals. 5, 2, 0 and the full stop are the logo’s; the rest are proposals made with the same rules. <label class="check"><input type="checkbox" id="guides" checked> show the square, the disc and the division</label></p>
+      <p>Capitals, lowercase and numerals, one chosen build each. Under every letter is the line it is stored as. <label class="check"><input type="checkbox" id="guides" checked> show the square and the grid</label></p>
     </div>
     <div class="full sheet" id="sheet"></div>
+    <div class="col"><p class="note" id="setNote"></p>
+      <p>The same set, read the other way: one column per letter, one row per piece. A filled cell means the letter uses that piece.</p></div>
+    <figure class="full">
+      <div class="matrix" id="matrix"></div>
+      <figcaption id="matrixNote"></figcaption>
+    </figure>
   </section>
 
   <section class="sec">
-    <h2><small>05</small>Try it</h2>
+    <h2><small>05</small>Variables</h2>
     <div class="col">
-      <textarea id="text" rows="2" spellcheck="false">ONE DINK ONE JOY
+      <p>The sizes of the pieces are not fixed. Six numbers draw the whole kit, and every letter on this page is redrawn when one of them moves.</p>
+    </div>
+    <div class="full varrow">
+      <div class="varfig" id="varfig"></div>
+      <div>
+        <div class="vars" id="vars"></div>
+        <p><button class="btn" id="reset">Back to the logo’s values</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>06</small>Try it</h2>
+    <div class="col">
+      <textarea id="text" rows="2" spellcheck="false">One dink one joy
 CLUB 520.</textarea>
       <label class="size">size <input type="range" id="size" min="24" max="220" value="96"> <output id="sizeOut"></output></label>
     </div>
     <div class="full tester" id="tester"></div>
+    <div class="col">
+      <h3>Put a letter together yourself</h3>
+      <p>Click a quarter of the square: empty, round, square. Click a red line near the edge: a straight slit along it. Click a crossing: a dot. Bars and slanting slits are below the square.</p>
+    </div>
+    <div class="full bench">
+      <div class="benchsq"><svg class="t520" id="sq" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square a letter is put together in"></svg></div>
+      <div class="benchside">
+        <div class="btns"><span>Start from</span><button data-start="1111">a disc</button><button data-start="2222">a square</button><button data-start="set">the letter</button><select id="from" aria-label="letter to start from"></select></div>
+        <h4>Bars</h4><div class="tiles" id="tb"></div>
+        <h4>Slanting slits</h4><div class="tiles" id="ts"></div>
+        <p class="words" id="words"></p>
+        <div class="btns"><button class="solid" id="use">Use it as the letter</button><select id="as" aria-label="letter to replace"></select><button id="back">back to the set</button></div>
+        <p class="note" id="mineNote"></p>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <script src="type520.js"></script>
+<script src="kit.js"></script>
+<script src="set.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
