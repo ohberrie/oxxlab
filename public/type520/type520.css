@@ -43,26 +43,29 @@ figcaption { font-size: 12px; color: var(--soft); margin-top: 9px; }
 .nums td:first-child { font: 12.5px Consolas, "SF Mono", Menlo, ui-monospace, monospace; width: 44px; }
 .nums td:nth-child(2) { font-variant-numeric: tabular-nums; width: 64px; font-weight: 700; }
 
-/* 02 — the grammar: a grey plate, ink in black, what is taken out in white (the colours of the first sketch of it) */
-.plate { --pi: #0a0a0a; --pc: #ffffff; --pl: rgba(255, 255, 255, .34); background: #8d8d8d; color: #fff; padding: 10px 30px 6px; }
-.grow { display: grid; grid-template-columns: 26px 178px minmax(0, 1fr); gap: 0 18px; align-items: start; padding: 20px 0 18px; border-bottom: 1px solid var(--pl); }
-.grow:last-child { border-bottom: 0; }
-.grow .op { font: 400 26px/34px var(--mono); }
-.gl b { display: block; font-size: 21px; font-weight: 500; letter-spacing: -.01em; line-height: 34px; }
-.gl span { display: block; font-size: 11.5px; line-height: 1.4; color: #0a0a0a; margin: 2px 0 9px; }
-.gl code { display: block; font-size: 11.5px; color: #0a0a0a; }
-.gp { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 10px 8px; }
-.gp p { grid-column: 1 / -1; max-width: 560px; margin: 6px 0 0; font-size: 13px; line-height: 1.5; }
+/* 02 — the grammar: one row per kind of piece. A rule where a rule says it, a list where the places are worth seeing. */
+.grammar { border-top: 1px solid var(--ink); }
+.grow { display: grid; grid-template-columns: 30px 190px minmax(0, 1fr) 190px; gap: 0 20px; align-items: start; padding: 22px 0 20px; border-bottom: 1px solid var(--rule); }
+.grow .op { font: 400 26px/32px var(--mono); }
+.gl b { display: block; font-size: 24px; font-weight: 500; letter-spacing: -.02em; line-height: 32px; }
+.gl span { display: block; font-size: 12px; line-height: 1.4; color: var(--soft); margin-top: 4px; }
+.gf { font-size: 12.5px; line-height: 32px; text-align: right; white-space: nowrap; }
+.gs + .gs, .qrule + .gs { margin-top: 16px; }
+.gs > p { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 7px; font-size: 11px; color: var(--soft); } .gs > p code { font-size: 10.5px; }
+.gp { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px 14px; }
 .pc svg { display: block; width: 100%; height: auto; overflow: hidden; }
-.pc .sq { fill: none; stroke: rgba(10, 10, 10, .32); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.pc .gd { fill: none; stroke: var(--mark); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .8; }
-.pc .ink { fill: var(--pi); } .pc .cut { fill: var(--pc); }
-.pc i, .f81 i { display: block; font: 400 9.5px/1 var(--mono); font-style: normal; margin-top: 5px; color: #0a0a0a; }
-.pc.off svg, .f81 .off .t520 { opacity: .36; } .pc.off i, .f81 .off i { color: rgba(10, 10, 10, .4); }
-.grow.q .gp { display: block; }
-.f81 { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 12px 8px; }
-.f81 .t520 { display: block; height: 30px; width: auto; max-width: 100%; margin-left: -4px; } .plate .t520 .ink { fill: var(--pi); }
-.grow.sum .gl code { font-size: 12.5px; line-height: 1.5; margin-top: 2px; white-space: nowrap; } .grow.sum .gp { display: block; padding-left: 190px; }
+.pc .sq { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, var(--paper)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pc .hf { fill: none; stroke: color-mix(in srgb, var(--ink) 16%, var(--paper)); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pc .gd { fill: none; stroke: var(--mark); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .9; }
+.pc .sh { fill: var(--ink); }
+.pc.neg .sq { fill: var(--ink); stroke: var(--ink); } .pc.neg .sh { fill: var(--paper); }
+.pc i { display: block; font: 400 10px/1 var(--mono); font-style: normal; margin-top: 5px; }
+.pc.off svg { opacity: .2; } .pc.off i { color: var(--soft); }
+.qrule { display: flex; align-items: center; gap: 0 12px; } .qrule .pc, .qrule .slot { width: 62px; flex: none; }
+.qrule .slot svg { display: block; width: 100%; height: auto; } .qrule .slot .sq, .qrule .slot .hf { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; } .qrule .slot .q1 { fill: var(--mark); opacity: .85; }
+.qrule b { font: 400 22px var(--mono); } .qrule b.br { font-size: 44px; font-weight: 400; line-height: 1; color: var(--soft); margin: -6px -4px 0; }
+.grow.sum { border-bottom: 0; } .grow.sum .gb p { margin: 0; font-size: 13px; line-height: 1.5; max-width: 560px; } .grow.sum .gb .eq { margin-bottom: 8px; font-size: 14px; line-height: 32px; }
+.grow.sum .gf { font-size: 15px; font-weight: 700; }
 .code { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 28px; align-items: start; border-top: 1px solid var(--ink); padding-top: 16px; margin-top: 8px; }
 .code .t520 { display: block; width: 100%; height: auto; }
 .kline { font: 500 24px/1.1 var(--mono); letter-spacing: -.02em; margin: 2px 0 12px; } .kline b { font-weight: 500; } .kline span { color: var(--mark); margin: 0 3px; }
@@ -149,8 +152,8 @@ textarea { width: 100%; font: inherit; color: inherit; background: var(--plate);
 
 @media (max-width: 900px) {
   .heroin { padding: 44px 16px 28px; } .herorow { display: block; margin-top: 28px; } .stats { grid-template-columns: repeat(3, auto); gap: 14px 18px; margin-top: 24px; }
-  .plate { padding: 4px 14px; } .grow { grid-template-columns: 22px minmax(0, 1fr); } .grow .gp { grid-column: 1 / -1; grid-template-columns: repeat(8, minmax(0, 1fr)); margin-top: 12px; }
-  .f81 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .grow.sum .gp { padding-left: 0; } .grow.sum .gl code { white-space: normal; }
+  .grow { grid-template-columns: 22px minmax(0, 1fr) auto; } .grow .gb { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; } .grow .gf { grid-column: 3; grid-row: 1; font-size: 11px; } .gp { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .qrule { flex-wrap: wrap; gap: 8px; } .qrule .pc, .qrule .slot { width: 44px; }
   .code { grid-template-columns: 90px minmax(0, 1fr); gap: 0 16px; } .kline { font-size: 17px; }
   .pl header { grid-template-columns: 50px minmax(0, 1fr); } .funnel { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; gap: 8px 10px; margin-top: 12px; } .funnel b { font-size: 16px; }
   .pb { grid-template-columns: 1fr 1fr; gap: 18px 16px; } .pb .res { grid-column: 1 / -1; max-width: 220px; }

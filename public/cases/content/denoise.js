@@ -11,7 +11,7 @@
   const s = (n, cap = "") => ({ ...F[n], cap });
   const a = (name, w, h, cap = "") => ({ src: A + name + ".webp", w, h, cap });
   const fig = (o, size = "col") => ({ t: "fig", size, ...o });
-  const KEYS = [["F", "Flexibility"], ["M", "Mass"], ["D", "Density"], ["V", "Variety"], ["Ma", "Materiality"]];
+  const KEYS = [["F", "Flexibility"], ["M", "Mass"], ["D", "Density"], ["V", "Variation"], ["Ma", "Materiality"]];
 
   window.PAGE = {
     kind: "system",

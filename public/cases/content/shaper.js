@@ -28,7 +28,7 @@
   const s = (n, cap = "") => ({ src: SITE + FILES[n][0] + ".webp", thumb: SITE + FILES[n][0] + "-s.webp", w: FILES[n][1], h: FILES[n][2], cap });
   const m = (name, w, h, cap = "") => ({ src: M + name, thumb: M + name, w, h, cap });
   const fig = (o, size = "col") => ({ t: "fig", size, ...o });
-  const KEYS = [["F", "Flexibility"], ["M", "Massiveness"], ["D", "Density"], ["V", "Variety"], ["Ma", "Materiality"]];
+  const KEYS = [["F", "Flexibility"], ["M", "Massiveness"], ["D", "Density"], ["V", "Variation"], ["Ma", "Materiality"]];
 
   window.PAGE = {
     kind: "system",
@@ -112,7 +112,7 @@
           ["Flexibility", "freedom or regularity of the structure — strict geometry against organic flow"],
           ["Massiveness", "visual weight; how prominently the form stands in its surroundings"],
           ["Density", "how filled or how empty the space reads"],
-          ["Variety", "variation in modules and patterns — repetitive or constantly changing"],
+          ["Variation", "how much modules and patterns differ — repetitive or constantly changing"],
           ["Materiality", "the sensory impact of the surface: texture, weight, tactility"],
         ] },
         { t: "p", html: "The numbers are the point. A model cannot share my eye, but it can share a scale: a higher score means a stronger, more dominant trait. Each macro parameter gathers many micro variables underneath it, which is what lets a formal quality become a computational input — and once every reference had five scores, sorting them showed which formal moves produce a high or a low value. That sorting is the bridge to the next step." },
@@ -140,7 +140,7 @@
         ] },
         fig(m("shaper_forms.webp", 1280, 720), "wide"),
         { t: "p", html: "To check that the five values really steer this space, I laid the forms out against them. The actual form-finding happens between the first four parameters; the fifth, Materiality, accentuates or lessens a morphological aspect that is already there." },
-        fig(m("pf_board.webp", 2400, 1667, "Morphological evaluation board for one site. Top rows: Massiveness dominant, with strong simplicity. Downwards: Density rising through repetition and aggregation. Bottom rows: Flexibility and Variety at their highest — irregular, free-form structures."), "wide"),
+        fig(m("pf_board.webp", 2400, 1667, "Morphological evaluation board for one site. Top rows: Massiveness dominant, with strong simplicity. Downwards: Density rising through repetition and aggregation. Bottom rows: Flexibility and Variation at their highest — irregular, free-form structures."), "wide"),
       ] },
 
       { title: "Step 3 — GPT chooses, and says why", blocks: [
@@ -172,7 +172,7 @@
         ] },
         { t: "scores", keys: KEYS, a: [2.5, 4.0, 2.5, 1.8, 2.5], b: [3.5, 2.0, 3.5, 4.2, 3.5],
           la: "the site, as read", lb: "the form, as asked for",
-          note: "The answer moves away from the site where the goal asks for contrast: less mass, far more variety." },
+          note: "The answer moves away from the site where the goal asks for contrast: less mass, far more variation." },
         { t: "row", items: [
           m("pf_s3_input.webp", 846, 561, "Input: the site."),
           m("pf_s3_base.webp", 1050, 702, "The form returned by the definition, and the viewports captured from it."),

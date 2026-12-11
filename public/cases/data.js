@@ -67,23 +67,18 @@ const PROJECTS = [
     caption: "the relationships that stay when the design changes",
     meta: "Work in progress" },
 
-  { id: "lighting", title: "OXX : Lighting", year: 2026, x: 1940, y: 560,
-    caption: "", meta: "" },
-
   { id: "idol", title: "아이돌스테이블", year: 2026, x: 1220, y: 1030,
-    caption: "a modular table, grown from the traditional Korean dining table",
+    thumb: "idol-s.webp", slug: "idol",
+    caption: "a rule that wraps the room, and a table that comes apart",
     meta: "Idol’s Table (Mnet Plus) — set design" },
 
   { id: "hwanseung", title: "환승연애", year: 2026, x: 860, y: 1030,
     caption: "a sculpture room and twelve X-rooms, built around the programme’s concept",
     meta: "EXchange (TVING) — set design" },
 
-  { id: "korean", title: "Korean Alphabet", year: 2026, x: 1220, y: 1260,
-    caption: "", meta: "" },
-
   { id: "mama2026", title: "MAMA2026", year: 2026, x: 1580, y: 820,
-    thumb: "17_MAMA_2026_ZEROBASEONE_VCR_set-s.webp", slug: "mamazb1",
-    caption: "VCR set, MAMA 2026", meta: "CJ ENM — VCR set design" },
+    thumb: "mama2026_opening-s.webp", slug: "mamazb1",
+    caption: "VCR sets for the 2026 MAMA Awards", meta: "CJ ENM — VCR set design" },
 ];
 
 /* The trunk is a chain of questions, read top to bottom: each row is what the
@@ -99,13 +94,12 @@ const BRANCHES = [
 
 /* Lines. pts = orthogonal polyline, for = which projects this piece leads to
    (used to trace the path on hover and to fade it with a group filter).
-   Two lines cross rows on purpose: the stage feeds back up into the LAB,
-   and making feeds down into Lighting. */
-const HAND = ["aa", "workingstones", "lighting"];
-const RULE = ["shaper", "denoise", "lab", "lighting"];
-const SCALE = ["mama", "stage", "mama2026", "lab", "lighting"];
+   One line crosses rows on purpose: the stage feeds back up into the LAB. */
+const HAND = ["aa", "workingstones"];
+const RULE = ["shaper", "denoise", "lab"];
+const SCALE = ["mama", "stage", "mama2026", "lab"];
 const SETS = ["hwanseung", "idol", "club520"];
-const LIVE = ["saeng", "korean"];
+const LIVE = ["saeng"];
 
 const SEGMENTS = [
   { pts: [[305, 690], [430, 690]], for: [...HAND, ...RULE, ...SCALE, ...SETS, ...LIVE] },
@@ -116,40 +110,36 @@ const SEGMENTS = [
 
   // 01 — the hand
   { pts: [[430, 300], [860, 300]], for: HAND },
-  { pts: [[860, 300], [1220, 300]], for: ["workingstones", "lighting"] },
-  { pts: [[1220, 300], [1760, 300], [1760, 560]], for: ["lighting"], light: true },   // making → Lighting
+  { pts: [[860, 300], [1220, 300]], for: ["workingstones"] },
 
   // 02 — rules
   { pts: [[430, 560], [860, 560]], for: RULE },
-  { pts: [[860, 560], [1220, 560]], for: ["denoise", "lab", "lighting"] },
-  { pts: [[1220, 560], [1400, 560]], for: ["lab", "lighting"] },
-  { pts: [[1400, 560], [1580, 560]], for: ["lab", "lighting"] },
-  { pts: [[1580, 560], [1760, 560]], for: ["lighting"] },
-  { pts: [[1760, 560], [1940, 560]], for: ["lighting"] },
+  { pts: [[860, 560], [1220, 560]], for: ["denoise", "lab"] },
+  { pts: [[1220, 560], [1400, 560]], for: ["lab"] },
+  { pts: [[1400, 560], [1580, 560]], for: ["lab"] },
 
   // 03 — scale
   { pts: [[430, 820], [640, 820]], for: [...SCALE, ...SETS] },
   { pts: [[640, 820], [860, 820]], for: SCALE },
-  { pts: [[860, 820], [1220, 820]], for: ["stage", "mama2026", "lab", "lighting"] },
-  { pts: [[1220, 820], [1400, 820]], for: ["mama2026", "lab", "lighting"] },
+  { pts: [[860, 820], [1220, 820]], for: ["stage", "mama2026", "lab"] },
+  { pts: [[1220, 820], [1400, 820]], for: ["mama2026", "lab"] },
   { pts: [[1400, 820], [1580, 820]], for: ["mama2026"] },
-  { pts: [[1400, 820], [1400, 560]], for: ["lab", "lighting"] },                       // stage → back into the LAB
+  { pts: [[1400, 820], [1400, 560]], for: ["lab"] },                       // stage → back into the LAB
   { pts: [[640, 820], [640, 1030], [860, 1030]], for: SETS, light: true },
   { pts: [[860, 1030], [1220, 1030]], for: ["idol", "club520"], light: true },
   { pts: [[1220, 1030], [1580, 1030]], for: ["club520"], light: true },
 
   // 04 — living with it
   { pts: [[430, 1260], [860, 1260]], for: LIVE },
-  { pts: [[860, 1260], [1220, 1260]], for: ["korean"], light: true },
 ];
 
 /* Media Lab groups → which projects stay lit, and one line on why (shown under the logos).
    logo = the group's own mark, taken from its page on media.mit.edu (mono/lines only draw a stand-in tile when logo is missing). */
 const GROUPS = [
   { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "Rules as a sketching medium — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
-    members: ["shaper", "mama", "denoise", "stage", "lab", "saeng", "lighting"] },
+    members: ["shaper", "mama", "denoise", "stage", "lab", "saeng"] },
   { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Material that answers back — stone, timber, light, and the body among them.", mono: "CM", lines: ["critical", "matter"],
-    members: ["aa", "workingstones", "saeng", "denoise", "lighting", "korean"] },
+    members: ["aa", "workingstones", "saeng", "denoise"] },
   { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Design made to be broadcast — stages and sets built for millions of screens.", mono: "VC", lines: ["viral", "communications"],
     members: ["mama", "mama2026", "stage", "club520", "idol", "hwanseung"] },
 ];
