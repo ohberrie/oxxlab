@@ -130,16 +130,27 @@
     const thumb = (f, k, shape) => `<button data-${f}="${k}" class="${st[f].includes(k) ? "on" : ""}" title="${KIT.NAMES[f](k)}"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/><path d="${pathOf(shape)}"/></svg></button>`;
     $("#tb").innerHTML = Array.from({ length: 8 }, (_, k) => thumb("b", k, KIT.bar(k, 0, P.t))).join("") + Array.from({ length: 4 }, (_, k) => thumb("x", k, KIT.axis(k, P.t))).join("");
     $("#ts").innerHTML = Array.from({ length: 20 }, (_, i) => thumb("s", i + 12, KIT.slit(i + 12, P))).join("");
-    $("#words").textContent = st.q.some(Boolean) || st.b.length || st.x.length ? KIT.words(st) : "Nothing yet: click a quarter.";
+    $("#words").innerHTML = esc(st.q.some(Boolean) || st.b.length || st.x.length ? KIT.words(st) : "Nothing yet: click a quarter.") + (refused ? `<br><span class="refused">${esc(refused)}</span>` : "");
     const n = Object.keys(mine).length; $("#back").style.display = n ? "" : "none";
     $("#mineNote").textContent = n ? `Yours, on this page only: ${Object.keys(mine).join(" ")}. The set itself is not changed.` : "";
   }
-  const toggle = t => { const d = t.dataset; if (d.q) { const q = st.q.slice(); q[+d.q] = (q[+d.q] + 1) % 3; st = { ...st, q }; } else if (d.s) st = { ...st, s: flip(st.s, +d.s) }; else if (d.d) st = { ...st, d: flip(st.d, +d.d) };
-    else if (d.b) st = { ...st, b: flip(st.b, +d.b) }; else if (d.x) st = { ...st, x: flip(st.x, +d.x) }; else return false; bench(); return true; };
+  /* never, in any build (checks.js): two slits overlapping, or a slit running along an edge of the ink. A slit that would do
+     either is not added; a slit left doing so by a change to the frame is taken out with it. */
+  const faults = c => { const g = KIT.glyph(c, P); return CHECK520.faults(g.body, g.cut.slice(c.d.length), P.w); };
+  let refused = "";
+  const toggle = t => { const d = t.dataset; let next; if (d.q) { const q = st.q.slice(); q[+d.q] = (q[+d.q] + 1) % 3; next = { ...st, q }; } else if (d.s) next = { ...st, s: flip(st.s, +d.s) }; else if (d.d) next = { ...st, d: flip(st.d, +d.d) };
+    else if (d.b) next = { ...st, b: flip(st.b, +d.b) }; else if (d.x) next = { ...st, x: flip(st.x, +d.x) }; else return false;
+    refused = ""; const f = faults(next);
+    if (CHECK520.any(f)) {
+      if (d.s && next.s.length > st.s.length) { refused = `Not added: ${f.overlap.length ? "it would overlap another slit" : "it would run along an edge of the ink and leave a step"}.`; next = st; }
+      else { const out = new Set([...f.step, ...f.overlap.map(([, j]) => j)]), gone = next.s.filter((_, i) => out.has(i)); next = { ...next, s: next.s.filter((_, i) => !out.has(i)) };
+        refused = `Taken out with it: ${gone.map(KIT.NAMES.s).join(", ")}. It would have run along an edge of the ink.`; }
+    }
+    st = next; bench(); return true; };
   $("#sq").addEventListener("click", e => toggle(e.target));
   document.querySelector(".benchside").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.start) { st = b.dataset.start === "set" ? copy(mine[$("#from").value] || BUILD[$("#from").value]) : KIT.parse(b.dataset.start + "||||"); return bench(); }
+    refused = ""; if (b.dataset.start) { st = b.dataset.start === "set" ? copy(mine[$("#from").value] || BUILD[$("#from").value]) : KIT.parse(b.dataset.start + "||||"); return bench(); }
     if (b.id === "use") { mine[$("#as").value] = copy(st); T = KIT.table({ ...BUILD, ...mine }); return draw(); }
     if (b.id === "back") { mine = {}; T = KIT.table(BUILD); return draw(); }
     toggle(b);
