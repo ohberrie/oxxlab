@@ -55,21 +55,30 @@
   /* ----- 02: the grammar: every place a piece can take, and how many letters use it ----- */
   const pathOf = shape => layout(ONE, P, { [ONE]: () => ({ adv: 1, body: [shape], cut: [] }) }).body[0];
   const gridD = () => KIT.lines(P).map(v => `M${v * K} 0V${K}M0 ${v * K}H${K}`).join("");
-  const piece = (shape, cls, n, grid) => `<div class="pc${n ? "" : " off"}"><svg viewBox="-12 -12 ${K + 24} ${K + 24}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/>` +
-    (grid ? `<path class="gd" d="${gridD()}"/>` : "") + `<path class="${cls}" d="${pathOf(shape)}"/></svg><i>${n || "·"}</i></div>`;
+  const SQ = `viewBox="-12 -12 ${K + 24} ${K + 24}" aria-hidden="true"`;
+  /* a piece in its square. Ink is drawn on an empty square; what is taken out is drawn out of a full one. */
+  const piece = (shape, cut, n, grid) => `<div class="pc${cut ? " neg" : ""}${n ? "" : " off"}"><svg ${SQ}><rect class="sq" width="${K}" height="${K}"/>` +
+    (grid ? `<path class="gd" d="${gridD()}"/>` : "") + `<path class="sh" d="${pathOf(shape)}"/></svg><i>${n || "·"}</i></div>`;
+  const frameOf = key => layout(ONE, P, { [ONE]: p => ({ ...KIT.glyph(KIT.parse(key + "||||"), p), adv: 1, cut: [] }) }).body.map(d => `<path class="sh" d="${d}"/>`).join("");
+  const quarters = (key, n) => `<div class="pc${n === 0 ? " off" : ""}"><svg ${SQ}><rect class="sq" width="${K}" height="${K}"/><path class="hf" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/>${frameOf(key)}</svg>${n === undefined ? "" : `<i>${n}</i>`}</div>`;
   function grammar() {
-    const frames = []; for (let i = 1; i < 81; i++) frames.push([i / 27 | 0, (i / 9 | 0) % 3, (i / 3 | 0) % 3, i % 3].join(""));
-    const usedQ = new Set(LETTERS.map(c => BUILD[c].q.join(""))), nq = key => LETTERS.filter(c => BUILD[c].q.join("") === key).length;
-    const row = (op, name, how, count, body, cls = "") => `<div class="grow ${cls}"><div class="op">${op}</div><div class="gl"><b>${name}</b><span>${how}</span><code>${count}</code></div><div class="gp">${body}</div></div>`;
-    const bars = Array.from({ length: 8 }, (_, k) => piece(KIT.bar(k, 0, P.t), "ink", uses("b", k))).join("") + Array.from({ length: 4 }, (_, k) => piece(KIT.axis(k, P.t), "ink", uses("x", k))).join("");
-    const dots = Array.from({ length: 9 }, (_, k) => piece(KIT.dot(k, P), "cut", uses("d", k), true)).join("");
-    const slits = Array.from({ length: 32 }, (_, k) => piece(KIT.slit(k, P), "cut", uses("s", k), k < 12)).join("");
+    const count = {}; LETTERS.forEach(c => { const k = BUILD[c].q.join(""); count[k] = (count[k] || 0) + 1; });
+    const usedQ = Object.keys(count).sort((a, b) => count[b] - count[a] || (a < b ? 1 : -1));
+    const row = (op, name, how, formula, body, cls = "") => `<div class="grow ${cls}"><div class="op">${op}</div><div class="gl"><b>${name}</b><span>${how}</span></div><div class="gb">${body}</div><code class="gf">${formula}</code></div>`;
+    const sub = (title, formula, body) => `<div class="gs"><p><span>${title}</span><code>${formula}</code></p><div class="gp">${body}</div></div>`;
+    const seq = (f, from, n, shape, cut, grid) => Array.from({ length: n }, (_, i) => piece(shape(from + i), cut, uses(f, from + i), grid)).join("");
     $("#grammar").innerHTML =
-      row("", "quarter", "4 quarters, each empty, round or square", `3${sup(4)} = 81`, `<div class="f81">${frames.map(k => `<div class="${usedQ.has(k) ? "" : "off"}">${one(KIT.parse(k + "||||"))}<i>${nq(k) || "·"}</i></div>`).join("")}</div>`, "q") +
-      row("+", "bar", "8 on the outer edges, 4 on the centre lines; t thick", `2${sup(12)} = 4,096`, bars) +
-      row("−", "dot", "on one of the 9 crossings; radius d", `2${sup(9)} = 512`, dots) +
-      row("−", "slit", "12 straight, in from a side; 20 slanting at 45°; w wide", `2${sup(32)} = 4,294,967,296`, slits, "s") +
-      `<div class="grow sum"><div class="op">=</div><div class="gl"><b>build</b><span>one of</span><code>81 × 4,096 × 512 × 2${sup(32)} ≈ 7.3 × 10${sup(17)}</code></div><div class="gp"><p>Most of these are not letters. The rules in the next section are what cuts this number down: for one letter, to a few hundred or a few thousand builds worth drawing, and from those to the handful that pass.</p></div></div>`;
+      row("", "quarter", "The square in four. Each quarter is empty, round or square.", `3${sup(4)} = 81`,
+        `<div class="qrule"><div class="slot"><svg ${SQ}><rect class="q1" width="${K / 2}" height="${K / 2}"/><rect class="sq" width="${K}" height="${K}"/><path class="hf" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/></svg></div><b>∈</b><b class="br">{</b>${quarters("0000")}${quarters("1000")}${quarters("2000")}<b class="br">}</b><b>× 4</b></div>` +
+        sub(`the ${usedQ.length} of 81 the set stands on, by number of letters`, "", usedQ.map(k => quarters(k, count[k])).join("")), "q") +
+      row("+", "bar", "A block t thick, on an edge of a quarter or on a centre line.", `2${sup(12)} = 4,096`,
+        sub("on an outer edge, lying or standing", "4 × 2 = 8", seq("b", 0, 8, k => KIT.bar(k, 0, P.t))) + sub("on a centre line, from a side to the centre", "4", seq("x", 0, 4, k => KIT.axis(k, P.t)))) +
+      row("−", "dot", "A hole of radius d on a crossing of the grid.", `2${sup(9)} = 512`, sub("three lines each way", "3 × 3 = 9", seq("d", 0, 9, k => KIT.dot(k, P), true, true))) +
+      row("−", "slit", "A cut w wide, out through a side.", `2${sup(32)} = 4,294,967,296`,
+        sub("straight, along a line, in from a side, l long", "3 × 4 = 12", seq("s", 0, 12, k => KIT.slit(k, P), true, true)) +
+        sub("at 45° from a golden crossing: to its corner, or across", "4 + 8 = 12", seq("s", 12, 12, k => KIT.slit(k, P), true)) +
+        sub("at 45° from a centre-line crossing, either way", "4 × 2 = 8", seq("s", 24, 8, k => KIT.slit(k, P), true)), "s") +
+      row("=", "build", "One choice in each row.", `≈ 7.3 × 10${sup(17)}`, `<p class="eq"><code>81 × 4,096 × 512 × 4,294,967,296</code></p><p>Most of these are not letters. The rules in the next section are what cuts this number down: for one letter, to a few hundred or a few thousand builds worth drawing, and from those to the handful that pass.</p>`, "sum");
     const c = "B", st = BUILD[c] || BUILD[LETTERS[0]], parts = SET[c].st.split("|"), what = ["quarters: top left, top right, bottom right, bottom left (0 empty, 1 round, 2 square)", "bars on the outer edges", "bars on the centre lines", "dots, by crossing", "slits"];
     $("#keyfig").innerHTML = `<div class="kg">${one(st, { guides: "grid" })}</div><div><p class="kline">${c} = <b>${parts.map(p => p || "∅").join("</b><span>|</span><b>")}</b></p>` +
       `<ol>${parts.map((p, i) => `<li><code>${p || "∅"}</code>${what[i]}</li>`).join("")}</ol></div>`;
