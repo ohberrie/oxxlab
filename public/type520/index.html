@@ -17,7 +17,7 @@
 <header class="bar">
   <a href="../cases/project.html?id=club520">← CLUB520</a>
   <span>TYPE 520</span>
-  <span class="quiet">working page, not on the map</span>
+  <span class="quiet">2026</span>
 </header>
 
 <section class="hero">
@@ -37,7 +37,7 @@
     <div class="col">
       <p>Each numeral sits in a square of side U. Measured in U, the logo uses very few numbers. Below, the grey shapes are drawn from those numbers alone; the red line is the logo’s own outline laid over them.</p>
     </div>
-    <figure class="full"><div id="overlay"></div><figcaption>Grey: rebuilt from the numbers. Red: the outline of the logo file. Move a slider under “Variables” and the grey leaves the red.</figcaption></figure>
+    <figure class="full"><div id="overlay"></div><figcaption>Grey: rebuilt from the numbers. Red: the outline of the logo file.</figcaption></figure>
     <div class="col">
       <table class="nums" id="nums"></table>
     </div>
@@ -46,16 +46,50 @@
   <section class="sec">
     <h2><small>02</small>A grammar of four pieces</h2>
     <div class="col">
-      <p>The square is divided by three lines each way: its centre line and the golden division from either side. They cross at nine points. A letter is four quarters and some bars, with dots and slits taken out. Every piece sits on that grid, so a letter is a short list of numbers.</p>
+      <p>Three lines each way divide the square: its centre line and the golden division from either side. On that grid a letter is four quarters and some bars, with dots and slits taken out.</p>
     </div>
-    <figure class="full">
-      <div class="grammar" id="grammar"></div>
-      <figcaption>Ink is drawn on an empty square; what is taken out is drawn out of a full one. The number under a piece says how many of the 62 letters use it; a faint piece is used by none.</figcaption>
-    </figure>
+    <div class="full formula" id="grammar"></div>
     <div class="col">
       <div class="code" id="keyfig"></div>
     </div>
   </section>
+
+</main>
+
+<section class="stage" id="sim">
+  <div class="stagein">
+    <p class="stagehead">Put a letter together on the square. What it reads as is listed beside it: click a line to make it a rule, then generate every build the rules allow.</p>
+    <div class="win" id="win">
+      <header class="winbar" id="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><label>rules of <select id="from" aria-label="letter whose rules to load"></select></label></header>
+      <div class="winbody">
+        <div class="pane">
+          <h4>Rules <button id="clear">clear</button></h4>
+          <ul class="rules" id="rules"></ul>
+          <h4>This build reads as <small>click to make it a rule</small></h4>
+          <div class="facts" id="facts"></div>
+        </div>
+        <div class="pane mid">
+          <svg class="t520" id="sq" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square a letter is put together in"></svg>
+          <p class="words" id="words"></p>
+          <div class="btns"><span>Start from</span><button data-start="1111">a disc</button><button data-start="2222">a square</button><button data-start="0000">nothing</button></div>
+        </div>
+        <div class="pane benchside">
+          <h4>Bars</h4><div class="tiles" id="tb"></div>
+          <h4>Slanting slits</h4><div class="tiles" id="ts"></div>
+          <h4>Sizes <button id="reset">back to the logo’s values</button></h4>
+          <div class="varfig" id="varfig"></div>
+          <div class="vars" id="vars"></div>
+        </div>
+      </div>
+      <div class="genbar"><button class="solid" id="gen">Generate</button><p id="genNote"></p><button id="genMore"></button></div>
+      <div class="wall" id="wall"></div>
+      <footer class="winfoot btns"><button class="solid" id="use">Use the build on the square as the letter</button><select id="as" aria-label="letter to replace"></select><button id="back">back to the set</button><span id="mineNote"></span></footer>
+    </div>
+    <p class="stagenote">Click a quarter: empty, round, square. A red line near the edge: a straight slit. A crossing: a dot. Two things no build may have, here or in the set: two slits that overlap, and a slit that lies along an edge of the ink. Drag the window by its bar.</p>
+  </div>
+</section>
+
+<div class="wrap">
 
   <section class="sec">
     <h2><small>03</small>Rules, then every build, then a choice</h2>
@@ -82,49 +116,23 @@
   </section>
 
   <section class="sec">
-    <h2><small>05</small>Variables</h2>
-    <div class="col">
-      <p>The sizes of the pieces are not fixed. Six numbers draw the whole kit, and every letter on this page is redrawn when one of them moves.</p>
-    </div>
-    <div class="full varrow">
-      <div class="varfig" id="varfig"></div>
-      <div>
-        <div class="vars" id="vars"></div>
-        <p><button class="btn" id="reset">Back to the logo’s values</button></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <h2><small>06</small>Try it</h2>
+    <h2><small>05</small>Type with it</h2>
     <div class="col">
       <textarea id="text" rows="2" spellcheck="false">One dink one joy
 CLUB 520.</textarea>
       <label class="size">size <input type="range" id="size" min="24" max="220" value="96"> <output id="sizeOut"></output></label>
     </div>
     <div class="full tester" id="tester"></div>
-    <div class="col">
-      <h3>Put a letter together yourself</h3>
-      <p>Click a quarter of the square: empty, round, square. Click a red line near the edge: a straight slit along it. Click a crossing: a dot. Bars and slanting slits are below the square.</p>
-    </div>
-    <div class="full bench">
-      <div class="benchsq"><svg class="t520" id="sq" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square a letter is put together in"></svg></div>
-      <div class="benchside">
-        <div class="btns"><span>Start from</span><button data-start="1111">a disc</button><button data-start="2222">a square</button><button data-start="set">the letter</button><select id="from" aria-label="letter to start from"></select></div>
-        <h4>Bars</h4><div class="tiles" id="tb"></div>
-        <h4>Slanting slits</h4><div class="tiles" id="ts"></div>
-        <p class="words" id="words"></p>
-        <div class="btns"><button class="solid" id="use">Use it as the letter</button><select id="as" aria-label="letter to replace"></select><button id="back">back to the set</button></div>
-        <p class="note" id="mineNote"></p>
-      </div>
-    </div>
   </section>
 
-</main>
+</div>
 
 <script src="type520.js"></script>
 <script src="kit.js"></script>
+<script src="checks.js"></script>
+<script src="engine.js"></script>
 <script src="set.js"></script>
+<script src="generate.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

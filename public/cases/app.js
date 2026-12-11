@@ -68,7 +68,7 @@
 
   /* ---------- projects ---------- */
   const parts = {};
-  const openProject = id => OFZ.go(`project.html?id=${id}`);
+  const openProject = id => { const p = PROJECTS.find(x => x.id === id); OFZ.go(p && p.href ? p.href : `project.html?id=${id}`); };
   let dragged = false;                       // swallow the click that ends a drag
 
   PROJECTS.forEach(p => {
