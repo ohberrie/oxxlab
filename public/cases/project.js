@@ -32,7 +32,7 @@
 
   document.title = `${p.title} — Ohfromzero.`;
   $("#barTitle").textContent = p.title;
-  const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = `project.html?id=${next.id}`;
+  const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = next.href || `project.html?id=${next.id}`;
 
   if (p.slug) {                                    // only projects with written content have a file
     const s = document.createElement("script");
@@ -181,7 +181,7 @@
     }).join("");
 
     $("#foot").innerHTML = `<a class="to-map" href="index.html#map">← Map</a>
-      <a class="next" href="project.html?id=${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>`;
+      <a class="next" href="${next.href || `project.html?id=${next.id}`}"><small>Next</small><b>${esc(next.title)}</b></a>`;
 
     if (shots.length) gallery(shots);
 
