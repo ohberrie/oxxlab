@@ -12,13 +12,15 @@
      h   0.328   where the hole of the 0 sits on the other diagonal
      a   36.3    angle of the 5's slit, in degrees (the 2's is 45)
      gap 0.085   space between two squares (10.5 and 10.8 in the logo)
+     l   0.382   length of a straight slit of the kit (kit.js), in from the side: to the golden line
 
    A glyph is { adv, body: [shape], cut: [shape] }: the body is filled, the cuts are taken out of it.
    Shapes: rect, disc, polygon, and slit — a band w wide that starts square at a point and runs out of the glyph. */
 (() => {
-  const DEFAULTS = { t: 0.267, o: 0.029, w: 0.118, d: 0.066, g: 0.382, h: 0.328, a: 36.3, gap: 0.085 };
+  const DEFAULTS = { t: 0.267, o: 0.029, w: 0.118, l: 0.382, d: 0.066, g: 0.382, h: 0.328, a: 36.3, gap: 0.085 };
   const RANGE = {                                   // for the sliders: [min, max, step, label]
     t: [0.12, 0.4, 0.001, "bar thickness"], o: [0, 0.12, 0.001, "bar overshoot"], w: [0.03, 0.24, 0.001, "slit width"],
+    l: [0.1, 0.5, 0.001, "slit length (a straight slit, in from the side)"],
     d: [0.02, 0.16, 0.001, "dot radius"], g: [0.25, 0.5, 0.001, "division (golden = 0.382)"],
     h: [0.2, 0.5, 0.001, "hole position"], a: [0, 60, 0.1, "slit angle of the 5"], gap: [0, 0.3, 0.001, "letter gap"],
   };
@@ -43,12 +45,12 @@
 
     /* --- the other numerals --- */
     "1": p => ({ adv: 0.5, body: [R(0.5 - p.g, 0, 0.5, 1), R(-p.o, 0, 0.5, p.t)], cut: [] }),
-    "3": p => ({ body: [D()], cut: [S(1 - p.g, 0.5, 180)] }),
+    "3": p => ({ body: [D()], cut: [S(0.5, p.t + p.w / 2, 180), S(0.5, 1 - p.t - p.w / 2, 180), S(1 - p.w, 0.5, 0)] }),   // two slits from the left, a notch at the waist
     "4": p => ({ body: [Pg([0.5, 0], [1, 0], [1, 1], [0.5, 1], [0.5, 0.5 + p.t], [-p.o, 0.5 + p.t], [-p.o, 0.5])], cut: [D(0.37, 0.37, p.d)] }),
-    "6": p => ({ body: [D()], cut: [S(1 - p.g, p.g, -45), D(p.g + 0.02, 1 - p.g, p.d)] }),
+    "6": p => ({ body: [D(), R(0.5, 0, 1 + p.o, p.t)], cut: [S(1 - p.t, p.t + p.w / 2, 0), D(0.5, 0.5, p.d)] }),             // the O with a flag, a slit under the flag
     "7": p => ({ body: [R(-p.o, 0, 1, p.t), Pg([0.5, p.t], [1, p.t], [0.6, 1], [0.1, 1])], cut: [] }),
     "8": p => ({ body: [D()], cut: [S(0.3, 0.5, 180), S(0.7, 0.5, 0), D(0.5, 0.28, p.d), D(0.5, 0.72, p.d)] }),
-    "9": p => ({ body: [D()], cut: [S(p.g, 1 - p.g, 135), D(1 - p.g - 0.02, p.g, p.d)] }),
+    "9": p => ({ body: [D(), R(0.5, 1 - p.t, 1 + p.o, 1)], cut: [S(1 - p.t, 1 - p.t - p.w / 2, 0), D(0.5, 0.5, p.d)] }),     // the 6 turned round: a foot, a slit over the foot
 
     /* --- capitals --- */
     A: p => ({ body: [D(), R(0, 0.5, 1, 1)], cut: [S(0.5, 1 - p.g, 90), D(0.5, p.h, p.d)] }),
@@ -106,17 +108,18 @@
     const pts = shape.k === "s" ? slitPoly(shape, adv, p) : shape.pts;
     return "M" + pts.map(([x, y]) => `${X(x)} ${n(y)}`).join("L") + "Z";
   }
-  const glyph = (ch, p) => {
-    const f = GLYPHS[ch] || GLYPHS[ch.toUpperCase()];
+  /* table: another set of glyphs than the first pass above (the set made with the kit: kit.js, set.js) */
+  const glyph = (ch, p, table = GLYPHS) => {
+    const f = table[ch] || table[ch.toUpperCase()];
     const g = f ? f(p) : { adv: 0.6, body: [R(0.04, 0.04, 0.56, 0.96)], cut: [R(0.1, 0.1, 0.5, 0.9)], missing: true };
     return { adv: 1, ...g };
   };
 
   /* one line of text → { width, body, cut, glyphs, boxes } with path data, x already laid out */
-  function layout(text, p) {
+  function layout(text, p, table) {
     let x = 0; const body = [], cut = [], boxes = [], glyphs = [];
     [...text].forEach((ch, i) => {
-      const g = glyph(ch, p), one = { body: g.body.map(s => d(s, x, g.adv, p)), cut: g.cut.map(s => d(s, x, g.adv, p)) };
+      const g = glyph(ch, p, table), one = { body: g.body.map(s => d(s, x, g.adv, p)), cut: g.cut.map(s => d(s, x, g.adv, p)) };
       glyphs.push(one); body.push(...one.body); cut.push(...one.cut);
       if (g.adv > 0) boxes.push({ x, adv: g.adv, ch });
       x += g.adv + (i < text.length - 1 ? p.gap : 0);
@@ -137,11 +140,12 @@
   }
   /* SVG for a line.  opt: { guides } draws the square, the divisions and the disc behind each glyph */
   function svg(text, p, opt = {}) {
-    const L = layout(text, p), padX = 0.13, padY = 0.05;
+    const L = layout(text, p, opt.table), padX = 0.13, padY = 0.05;
     const vb = [n(-padX), n(-padY), n(L.width + 2 * padX), n(1 + 2 * padY)];
     let guides = "";
     if (opt.guides) guides = L.boxes.map(b => {
       const x0 = n(b.x), x1 = n(b.x + b.adv), gx = n(b.x + p.g * b.adv), gy = n(1 - p.g);
+      if (opt.guides === "grid") return `<rect x="${x0}" y="0" width="${x1 - x0}" height="${K}"/><path d="${[p.g, 0.5, 1 - p.g].map(v => (v < b.adv ? `M${n(b.x + v)} 0V${K}` : "") + `M${x0} ${n(v)}H${x1}`).join("")}"/>`;
       return `<rect x="${x0}" y="0" width="${x1 - x0}" height="${K}"/>` + (b.adv > 0.9 ? `<circle cx="${n(b.x + 0.5)}" cy="${K / 2}" r="${K / 2}"/><path d="M${gx} 0V${K}M${x0} ${gy}H${x1}"/>` : "");
     }).join("");
     return `<svg class="t520" viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${text.replace(/[&<>"]/g, "")}">` +
