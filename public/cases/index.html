@@ -186,11 +186,11 @@
   // three lanes: Berrie's own first branches (see three-branches.data.js)
   const LANES = [{ id: "comp", label: "Computation", y: 373 }, { id: "inter", label: "Interaction", y: 513 }, { id: "make", label: "Making", y: 653 }];
   const LANE = { shaper: "comp", denoise: "comp", mama: "comp", mama2026: "comp", stage: "comp",
-                 saeng: "inter", club520: "inter", type520: "comp", hwanseung: "inter", aa: "make", workingstones: "make", idol: "make" };
+                 saeng: "inter", club520: "comp", hwanseung: "inter", aa: "make", workingstones: "make", idol: "make" };
   OTHER.forEach(p => { LANE[p.id] = p.lane; });          // the other works carry their lane in archive.data.js
   // the reading order for each reader — DRAFT orders, to be set by Berrie
   const RUNS = {
-    future:   ["shaper", "mama", "type520", "denoise", "stage", "idol", "saeng"],
+    future:   ["shaper", "mama", "club520", "denoise", "stage", "idol", "saeng"],
     critical: ["workingstones", "aa", "saeng", "denoise"],
     viral:    ["stage", "mama", "mama2026", "hwanseung", "idol", "club520"],
   };
@@ -217,7 +217,7 @@
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.title}${p.wip ? `<span class="wip">WIP</span>` : ""}</span>
       ${p.caption ? `<span class="cap">${p.caption}</span>` : ""}`);
-    if (p.slug || p.big) w.href = `project.html?id=${p.id}`;
+    if (p.href) w.href = p.href; else if (p.slug || p.big) w.href = `project.html?id=${p.id}`;
     w.addEventListener("mouseenter", () => hover(p.id));
     w.addEventListener("mouseleave", () => hover(null));
     board.appendChild(w); W[p.id] = w;
