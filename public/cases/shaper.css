@@ -37,8 +37,8 @@ body.shaper {
 .sp .mt-112 { margin-top: 112px; } .sp .mt-224 { margin-top: 224px; }
 
 /* ---------- top: the form family, then the name, one sentence and the facts ---------- */
-.sp-hero { position: relative; height: min(680px, 47.2vw); background: #0a0a0a; overflow: hidden; }      /* the black of the image itself */
-.sp-hero img { position: absolute; left: 6.25%; top: 3.8%; width: 92.4%; height: 92.4%; object-fit: cover; }
+.sp-hero { background: #fff; overflow: hidden; }      /* the white of the image itself: the family of forms, exported from the Figma frame */
+.sp-hero img { display: block; width: 100%; height: auto; }
 
 .sp-title { display: grid; grid-template-columns: 500px minmax(0, 700px); align-items: end; padding-top: 104px; }
 .sp-eyebrow { font: 800 18px/24px var(--ft); margin: 0 0 6px; }
@@ -71,8 +71,12 @@ body.shaper {
 .sp .fig.frame img { box-shadow: 0 0 0 1px var(--rule); }
 .sp figcaption, .sp .cap { font-size: 13px; line-height: 20px; letter-spacing: .01em; color: var(--soft); margin-top: 14px; max-width: 700px; }
 .fig.c figcaption { text-align: center; margin-left: auto; margin-right: auto; }
+.sp-ma img { max-width: 599px; margin: 0 auto; }
+.sp-ma figcaption { font-size: 11px; line-height: 13px; letter-spacing: 0; color: var(--ink); margin-top: 0; }
+.sp-ma figcaption b { display: block; font: 900 11px/13px var(--ft); }
 @media (min-width: 1440px) {                             /* wider than the page: only where the window has the room */
   .fig.over { margin-left: calc(-1 * var(--l, 0px)); margin-right: calc(-1 * var(--r, 0px)); }
+  .fig.c figcaption { position: relative; left: var(--shift, 0px); }      /* a figure that sits off-centre keeps its caption on the page's centre */
 }
 
 /* the whole Grasshopper definition: across the window, scrolls sideways */
@@ -153,7 +157,6 @@ body.shaper {
 @media (max-width: 900px) {
   body.shaper { font-size: 17px; line-height: 28px; --in: calc(100vw - 40px); }
   .sp .mt-56 { margin-top: 40px; } .sp .mt-72 { margin-top: 48px; } .sp .mt-96, .sp .mt-112 { margin-top: 64px; } .sp .mt-224 { margin-top: 96px; }
-  .sp-hero { height: 62vw; }
   .sp-title { grid-template-columns: 1fr; row-gap: 22px; padding-top: 48px; }
   .sp-title h1 { font-size: 52px; line-height: 52px; }
   .sp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-top: 40px; padding-bottom: 40px; }

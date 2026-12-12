@@ -27,7 +27,7 @@
 <main class="sp">
 
   <!-- 00 — the family of forms, then the name -->
-  <figure class="sp-hero"><img src="site/assets/img/shaper/004_8cb6d58656ae0.webp" width="1280" height="720" alt="The forms the algorithm can make, growing from a point to curves, surfaces and solids"></figure>
+  <figure class="sp-hero"><img src="assets/shaper/fg_hero.webp" width="2880" height="1502" alt="The forms the algorithm can make, growing from a point to curves, surfaces and solids"></figure>
 
   <div class="in">
     <header class="sp-title">
@@ -189,12 +189,12 @@
         <p class="mt-28">One definition rather than a library of shapes. The algorithm starts from a single point and grows through curves, surfaces and solids. Every form it can produce is a position in the same space, so moving a value moves the form continuously, from static and orderly to organic and deconstructed.</p>
       </div>
 
-      <figure class="fig over c mt-48" style="--l:20px;--r:108px">
+      <figure class="fig over c mt-48" style="--l:20px;--r:108px;--shift:-44px">
         <img src="assets/shaper/pf_algo_tree.webp" width="2400" height="1230" alt="The algorithm as a tree: a point, curves, surfaces, then solids and their variations">
         <figcaption>Point → curve → surface → solid and variation. Each branch is a family of form.</figcaption>
       </figure>
 
-      <figure class="fig narrow c mt-96">
+      <figure class="fig over c mt-40" style="--l:-142px;--r:18px;--shift:-80px">
         <img src="assets/shaper/fg_gh_marked.webp" width="2152" height="689" alt="The Grasshopper definition, with the parts for GPT, the common structure, and the styles and their parameters marked">
         <figcaption>Base shape, style selection and the variables each style opens (top), and where they sit in the Grasshopper definition (bottom). A shared base shape is set first. A style selection then opens the variables that belong to one family of form.</figcaption>
       </figure>
@@ -211,6 +211,11 @@
         <p>Asked for the most striking form, it uses what the site lacks: where the surroundings read straight, massive and static, it proposes something curved, thin and dynamic.</p>
         <p>To check that the values really steer this space, I laid the forms for one site out against their scores. The form-finding happens between the first four parameters; the fifth, Materiality, accentuates or lessens what is already there.</p>
       </div>
+
+      <figure class="fig c sp-ma mt-48">
+        <img src="assets/shaper/fg_ma_score.webp" width="1799" height="590" alt="Three plots of the five values: the Materiality axis alone, then the surface the other four span, in grey and in red" loading="lazy">
+        <figcaption><b>Ma score</b>The actual form finding lies in between other 4 macro parameters.<br>Ma(Materiality) score accentuates or lessens a certain morphological aspects of a design.</figcaption>
+      </figure>
 
       <figure class="fig c mt-48">
         <img src="assets/shaper/pf_board.webp" width="2400" height="1667" alt="Morphological evaluation board for Site 3: fifty-six forms, each with its five values">
@@ -281,36 +286,24 @@
     </div>
   </section>
 
-  <!-- 05 — exhibition, credits, gallery -->
+  <!-- 05 — one gallery: the graduation show first, then models, notebooks and working files; credits after it -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>05 · Exhibition</small><h2>Graduation show</h2></div>
+      <div class="sp-head"><small>05 · Exhibition</small><h2>Gallery</h2></div>
       <div class="col mt-56">
         <p>The form space as 3D prints on a pegboard, and the six pavilions on a site model of foam board, acrylic plates and metal rods.</p>
       </div>
-      <div class="sp-photos two mt-72">
-        <div><img src="assets/shaper/pf_show.webp" width="1416" height="960" alt="The show: pegboard of 3D prints, screen and site model" loading="lazy"></div>
-        <div><img src="site/assets/img/shaper/046_a6f5376d6dba8.webp" width="1919" height="1214" alt="A card for each pavilion" loading="lazy"></div>
-      </div>
-      <div class="sp-photos three mt-40">
-        <div><img src="assets/shaper/pf_models.webp" width="1785" height="2085" alt="3D prints on the pegboard" loading="lazy"></div>
-        <div><img src="assets/shaper/pf_model.webp" width="1785" height="2334" alt="Pavilions on the site model" loading="lazy"></div>
-        <div><img src="site/assets/img/shaper/049_5699855eaf506.webp" width="1346" height="1795" alt="Prints after spraying" loading="lazy"></div>
+      <div class="gallery mt-72" id="gallery">
+        <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
+        <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
+        <div class="g-thumbs" id="gThumbs"></div>
       </div>
 
-      <div class="sp-credits mt-56">
+      <div class="sp-credits mt-96">
         <h4 class="sp-sub">Credits</h4>
         <div><small>Concept</small>Prof. Tzung Kuan Hsu<br>Prof. Ickseo Choi<br>Dir. Hyunjin Kwon</div>
         <div><small>Graphics / Videos</small>Lee Yunsun<br>Kim Nayeon</div>
         <div><small>Makings</small><div class="names"><span>Prof. Kug Weon Kim<br>Kim Jusung<br>Lee Jaewoong<br>Jang Hanbom<br>Yang SeongJi</span><span>Kim HyunJee<br>Oh comet<br>Kim Subong<br>Jeong Jinyoung<br>Jin Jeongwon</span></div></div>
-      </div>
-
-      <h4 class="sp-sub mt-96">Gallery</h4>
-      <p class="cap" style="margin-top:8px">Models, notebooks and working files that are not part of the argument above.</p>
-      <div class="gallery mt-20" id="gallery">
-        <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
-        <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
-        <div class="g-thumbs" id="gThumbs"></div>
       </div>
 
       <div class="col mt-96">
