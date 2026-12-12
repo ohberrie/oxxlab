@@ -183,7 +183,7 @@
       return `<section class="sec">${html}</section>`;
     }).join("");
 
-    $("#foot").innerHTML = `<a class="to-map" href="index.html#map">← Map</a>
+    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
       <a class="next" href="${next.href || `project.html?id=${next.id}`}"><small>Next</small><b>${esc(next.title)}</b></a>`;
 
     if (shots.length) gallery(shots);
