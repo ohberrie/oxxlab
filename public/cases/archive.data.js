@@ -1,0 +1,92 @@
+/* ------------------------------------------------------------------
+   Ohfromzero — the other works.  Everything that was on the old ohfromzero.com and is not one of the
+   works on the map: earlier projects, and the weekly stages one by one (on the map they are OXX : Stage).
+
+   They are NOT on the map (data.js PROJECTS stays the curated set, with its positions and lines).
+   They are on the landing proposal's list (list.html, each with a mark from marks.js)
+   and each has a page: project.html?id=<id>, content in content/<id>.js.
+
+   year    as the old site gave it ("Flow" had no page and no year there: 2021 is a guess, see `unsure`)
+   lane    Computation / Interaction / Making on the landing proposal — DRAFT, to be set by Berrie
+   slug    the old page (site/projects/<slug>, pictures in site/assets/img/<slug>); none = only the list card survived
+   Captions say what the work is and no more; nothing was written for these that the old site did not say.
+------------------------------------------------------------------- */
+const ARCHIVE = [
+  { id: "flow", title: "Flow", year: 2021, unsure: "year", lane: "inter",
+    thumb: "32_Flow-s.webp", big: "32_Flow.webp",
+    caption: "an interior under one continuous ceiling", meta: "Early work" },
+  { id: "postcovid", title: "Post-COVID Showroom", year: 2021, lane: "inter", slug: "postcovid-showroom",
+    thumb: "30_Post-COVID_Lifestyle_Showroom-s.webp",
+    caption: "a lifestyle showroom for after the pandemic", meta: "Academic — interior, showroom" },
+  { id: "youtube", title: "YOUTUBE : find yourself", year: 2022, lane: "inter", slug: "42",
+    thumb: "28_YOUTUBE_Find_yourself-s.webp",
+    caption: "a brand exhibition: finding yourself through the algorithm", meta: "Academic — exhibition, UX" },
+  { id: "hub", title: "The HUB", year: 2022, lane: "inter", slug: "54",
+    thumb: "31_The_HUB-s.webp",
+    caption: "a VR concept: one hub that other spaces connect to", meta: "Academic — VR concept, UX / UI" },
+  { id: "herbology", title: "Elemental Herbology", year: 2022, lane: "make", slug: "elemental_herbology",
+    thumb: "25_Elemental_Herbology-s.webp",
+    caption: "a showroom, built", meta: "Professional — commercial interior, Seoul" },
+  { id: "artbasel", title: "Art Basel", year: 2023, lane: "comp", slug: "artbasel",
+    thumb: "26_ART_BASEL_materiality_of_artfairs-s.webp",
+    caption: "the materiality of art fairs, read with AI", meta: "AA Visiting School — Basel" },
+  { id: "broadgate", title: "Broadgate Circle", year: 2023, lane: "make", slug: "55",
+    thumb: "27_Broadgate_Circle_London-s.webp",
+    caption: "a study of Broadgate Circle, London", meta: "AA Visiting School — London" },
+  { id: "coquimbo", title: "Coquimbo : Ironbelt", year: 2023, lane: "make", slug: "coquimbo",
+    thumb: "29_Coquimbo_Ironbelt-s.webp",
+    caption: "an intervention along the old iron belt of Coquimbo", meta: "AA Visiting School — architecture, urban research" },
+  { id: "wave", title: "The Wave", year: 2024, lane: "make", slug: "53",
+    thumb: "22_The_Wave-s.webp",
+    caption: "an automata pavilion mock-up in cut plywood", meta: "Side project — Seoul" },
+  { id: "iland2", title: "I-LAND2", year: 2024, lane: "inter", slug: "43",
+    thumb: "24_I-LAND2_set_design-s.webp",
+    caption: "set renovation for I-LAND 2", meta: "Professional — broadcast set, Seoul" },
+
+  { id: "e904", title: "E.904", year: 2025, lane: "comp", slug: "MCountdown904", stage: true,
+    thumb: "14_MCountdown_E_904_stage-s.webp",
+    caption: "M Countdown stage, E.904", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e909", title: "E.909", year: 2025, lane: "comp", slug: "mcd909", stage: true,
+    thumb: "15_MCountdown_E_909_stage-s.webp",
+    caption: "M Countdown stage, E.909", meta: "CJ ENM / Mnet — stage design" },
+  { id: "ald1", title: "ALD1 Showcase", year: 2025, lane: "comp", slug: "ald1showcase", stage: true,
+    thumb: "16_M2_ALD1_showcase_stage-s.webp",
+    caption: "M2 showcase stage for ALD1", meta: "CJ ENM / M2 — stage design" },
+  { id: "jungdong", title: "Jungdong High School", year: 2025, lane: "make", slug: "jungdongentrance",
+    thumb: "23_Jungdong-Highschool_Entrance-s.webp",
+    caption: "a gate and fence for Jungdong High School", meta: "Professional — Seoul" },
+
+  { id: "e912", title: "E.912", year: 2026, lane: "comp", slug: "mcd912", stage: true,
+    thumb: "11_MCountdown_E_912_stage-s.webp",
+    caption: "M Countdown stage, E.912", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e917", title: "E.917 Blackhole", year: 2026, lane: "comp", slug: "mcd917", stage: true,
+    thumb: "08_Blackhole_-_IVE-s.webp",
+    caption: "M Countdown stage for IVE", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e920", title: "E.920", year: 2026, lane: "comp", slug: "mcd920", stage: true,
+    thumb: "e920-s.webp",
+    caption: "M Countdown stage, E.920", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e923", title: "E.923 Lovely Court", year: 2026, lane: "comp", slug: "70", stage: true,
+    thumb: "13_Lovely_Court-_KickFlip-s.webp",
+    caption: "M Countdown stage for KickFlip", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e926", title: "E.926 Circular Clock", year: 2026, lane: "comp", slug: "71", stage: true,
+    thumb: "04_Circular_Clock_-_Park_Ji_hoon-s.webp",
+    caption: "M Countdown stage for Park Ji-hoon", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e929", title: "E.929 Snake", year: 2026, lane: "comp", slug: "mcd929", stage: true,
+    thumb: "09_Snake_-_NCT_Taeyong-s.webp",
+    caption: "M Countdown stage for Taeyong", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e932", title: "E.932 Triangular Metronome", year: 2026, lane: "comp", slug: "mcd932", stage: true,
+    thumb: "02_Triangular_Metronome_-_IZNA-s.webp",
+    caption: "M Countdown stage for IZNA", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e938", title: "E.938 Rectangular Room", year: 2026, lane: "comp", slug: "75", stage: true,
+    thumb: "03_Rectangular_room_-Yeonjoon-s.webp",
+    caption: "M Countdown stage for Yeonjun", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e944", title: "E.944 Main Stage", year: 2026, lane: "comp", stage: true,
+    thumb: "10_E_944_Main_stage-s.webp", big: "10_E_944_Main_stage.webp",
+    caption: "M Countdown main stage, E.944", meta: "CJ ENM / Mnet — stage design" },
+  { id: "e949", title: "E.949 Collapsed Club", year: 2026, lane: "comp", slug: "74", stage: true,
+    thumb: "01_Collapsed_Club_-_MEOVV-s.webp",
+    caption: "M Countdown stage for MEOVV", meta: "CJ ENM / Mnet — stage design" },
+  { id: "soda", title: "Soda", year: 2026, lane: "comp", stage: true,
+    thumb: "12_Soda_-TWS-s.webp", big: "12_Soda_-TWS.webp",
+    caption: "M Countdown stage for TWS", meta: "CJ ENM / Mnet — stage design" },
+];
