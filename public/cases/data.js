@@ -19,8 +19,9 @@ const PROJECTS = [
     caption: "a bus shelter carved from Purbeck stone",
     meta: "AA Visiting School — Swanage, UK" },
 
+  /* SHAPER has a page of its own too (shaper.html, built from Berrie's Figma frame); content/shaper.js is the older page. */
   { id: "shaper", title: "SHAPER", year: 2024, x: 860, y: 560,
-    thumb: "06_SHAPER_Algorithmic_Intuition-s.webp", slug: "shaper",
+    thumb: "06_SHAPER_Algorithmic_Intuition-s.webp", slug: "shaper", href: "shaper.html",
     caption: "an experiment in reverse-engineering my own creative intuition",
     meta: "Thesis — AI design agent, site-specific morphology" },
 

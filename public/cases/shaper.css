@@ -1,0 +1,174 @@
+/* SHAPER — a page of its own (shaper.html), built from Berrie's Figma frame
+   "Project — SHAPER (tidy, from Group 995464491)" as she adjusted it on 2026-12-12.
+   Loaded after theme.css and project.css: the bar, the foot, the gallery and the link list come from project.css.
+
+   One measure: the page is 1200 px wide (.in). Text sits in a 700 px column in the middle of it (.col).
+   Figures have three widths: the column (700), medium (960, centred) and the whole page (1200).
+   Two figures run past the page on purpose (.over), the logic map and the analysis strip scroll sideways. */
+
+/* Avenir for titles, Helvetica Neue for text (Berrie's choice). Neither is a web font here: a reader who has them
+   installed sees them, everyone else gets the stand-ins used in the Figma frame (Nunito Sans, Arimo). */
+@font-face { font-family: "SP Title"; font-weight: 900; src: local("Avenir LT Std 95 Black"), local("AvenirLTStd-Black"), local("Avenir Black"), local("Avenir-Black"); }
+@font-face { font-family: "SP Title"; font-weight: 800; src: local("Avenir LT Std 85 Heavy"), local("AvenirLTStd-Heavy"), local("Avenir Heavy"), local("Avenir-Heavy"); }
+@font-face { font-family: "SP Title"; font-weight: 600; src: local("Avenir LT Std 65 Medium"), local("AvenirLTStd-Medium"), local("Avenir Medium"), local("Avenir-Medium"); }
+
+body.shaper {
+  --ft: "SP Title", "Nunito Sans", system-ui, sans-serif;
+  --fb: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
+  --rule: color-mix(in srgb, var(--ink) 15%, transparent);
+  --in: min(1200px, calc(100vw - 48px));                 /* the page measure */
+  --edge: calc((100vw - var(--in)) / 2);                 /* from the measure to the edge of the window */
+  --colx: max(0px, calc((var(--in) - 700px) / 2));       /* where the text column starts inside the measure */
+  font-family: var(--fb); font-size: 18px; line-height: 30px;
+}
+.shaper .bar, .shaper .foot { font-family: var(--f); }   /* shared with every other page */
+
+.sp { padding-top: 50px; overflow-x: clip; }
+.sp .in { width: var(--in); margin: 0 auto; }
+.sp .col { max-width: 700px; margin-left: auto; margin-right: auto; }
+.sp img { background: none; }
+.sp p { margin: 0; }
+.sp .col p + p { margin-top: 20px; }
+.sp em { font-style: italic; }
+
+/* space above a block, in the steps the frame uses */
+.sp .mt-14 { margin-top: 14px; } .sp .mt-20 { margin-top: 20px; } .sp .mt-28 { margin-top: 28px; } .sp .mt-40 { margin-top: 40px; }
+.sp .mt-48 { margin-top: 48px; } .sp .mt-56 { margin-top: 56px; } .sp .mt-72 { margin-top: 72px; } .sp .mt-96 { margin-top: 96px; }
+.sp .mt-112 { margin-top: 112px; } .sp .mt-224 { margin-top: 224px; }
+
+/* ---------- top: the form family, then the name, one sentence and the facts ---------- */
+.sp-hero { position: relative; height: min(680px, 47.2vw); background: #0a0a0a; overflow: hidden; }      /* the black of the image itself */
+.sp-hero img { position: absolute; left: 6.25%; top: 3.8%; width: 92.4%; height: 92.4%; object-fit: cover; }
+
+.sp-title { display: grid; grid-template-columns: 500px minmax(0, 700px); align-items: end; padding-top: 104px; }
+.sp-eyebrow { font: 800 18px/24px var(--ft); margin: 0 0 6px; }
+.sp-title h1 { font: 900 72px/72px var(--ft); letter-spacing: -.015em; margin: 0; }
+.sp-lead { font-size: 20px; line-height: 30px; padding-bottom: 8px; }
+.sp-facts { display: grid; grid-template-columns: 180px 320px 260px minmax(0, 1fr); margin-top: 64px; padding-bottom: 56px; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 22px; }
+.sp-facts small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .02em; color: var(--soft); margin-bottom: 6px; }
+
+/* ---------- sections ---------- */
+.sp-sec { padding-bottom: 120px; }
+.sp-sec > .in:first-child { border-top: 1px solid var(--rule); padding-top: 96px; }             /* the line is as wide as the page, not the window */
+.sp-sec.open { padding-bottom: 0; }
+.sp-sec.open > .in:first-child { border-top: 0; padding-top: 104px; }                            /* Overview: straight after the facts */
+.sp-sec.plain > .in:first-child { border-top: 0; padding-top: 120px; }                           /* 01: no line above it */
+.sp-head small, .sp-step small { display: block; font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 10px; }
+.sp-head h2 { font: 800 36px/42px var(--ft); letter-spacing: -.01em; margin: 0; }
+.sp-note { margin-top: 10px; font-size: 13px; line-height: 20px; letter-spacing: .01em; color: var(--soft); }
+.sp-note::before { content: ""; display: block; width: 24px; height: 1px; background: var(--ink); margin: 8px 0 10px; }
+.sp-step h3 { font: 800 26px/32px var(--ft); letter-spacing: -.005em; margin: 0; }
+.sp-sub { font: 800 20px/26px var(--ft); margin: 0; }
+.sp-sub.c, .sp .c { text-align: center; }
+.sp-statement { font: 600 28px/38px var(--ft); letter-spacing: -.005em; }
+
+/* ---------- figures ---------- */
+.sp figure { margin-left: 0; margin-right: 0; margin-bottom: 0; }
+.sp .fig img { display: block; width: 100%; height: auto; box-shadow: none; }
+.fig.mid { max-width: 960px; margin-left: auto; margin-right: auto; }
+.fig.colw { max-width: 700px; margin-left: auto; margin-right: auto; }
+.fig.narrow { max-width: 1076px; margin-left: auto; margin-right: auto; }
+.sp .fig.frame img { box-shadow: 0 0 0 1px var(--rule); }
+.sp figcaption, .sp .cap { font-size: 13px; line-height: 20px; letter-spacing: .01em; color: var(--soft); margin-top: 14px; max-width: 700px; }
+.fig.c figcaption { text-align: center; margin-left: auto; margin-right: auto; }
+@media (min-width: 1440px) {                             /* wider than the page: only where the window has the room */
+  .fig.over { margin-left: calc(-1 * var(--l, 0px)); margin-right: calc(-1 * var(--r, 0px)); }
+}
+
+/* the whole Grasshopper definition: across the window, scrolls sideways */
+.sp-map { overflow-x: auto; scrollbar-width: none; cursor: grab; }
+.sp-map::-webkit-scrollbar { display: none; }
+.sp-map img { display: block; height: clamp(300px, 43.4vw, 625px); width: auto; max-width: none; margin: 0 auto; }
+.sp-map.dragging, .sp-strip.dragging { cursor: grabbing; }
+.sp a.more { color: var(--ink); text-underline-offset: 3px; }
+
+/* a window, as in the TYPE 520 simulator: the diagram and the table sit in one. Always light, like a drawing. */
+.sp-win { --paper: #fff; --ink: #0a0a0a; --soft: #6f6f6f; color: var(--ink); background: #fff; border-radius: 10px;
+  border: 1px solid rgba(10, 10, 10, .16); box-shadow: 0 33px 68px -21px rgba(0, 0, 0, .38), 0 9px 21px -8px rgba(0, 0, 0, .18); }
+.sp-winbar { display: grid; grid-template-columns: 9px 9px 9px minmax(0, 1fr) 39px; align-items: center; gap: 0 6px; height: 32px; padding: 0 12px;
+  border-bottom: 1px solid rgba(10, 10, 10, .14); border-radius: 10px 10px 0 0; background: #f7f7f7; }
+.sp-winbar i { width: 9px; height: 9px; border-radius: 50%; background: #d3d3d3; }
+.sp-winbar i:first-child { background: #e5484d; }
+.sp-winbar b { text-align: center; font: 500 9.5px/1 var(--ft); }
+.sp-win .body { padding: 3.2% 3.5% 4.1% 3.75%; }
+.sp-win .body img { display: block; width: 100%; height: auto; }
+
+/* the five parameters: the table of shaper-parameters.html, drawn at 1200 and shown at three quarters */
+.sp-pm { overflow-x: auto; }
+.pm { --pm-rule: rgba(10, 10, 10, .16); width: 1200px; zoom: .75; padding: 40px 40px 48px; box-sizing: content-box; font-family: var(--ft); }
+.pm-row { display: grid; grid-template-columns: 64px 356px 80px 220px 20px 220px 20px 220px; align-items: start; }
+.pm-row > .a { grid-column: 1; } .pm-row > .b { grid-column: 2; }
+.pm-row > .s1 { grid-column: 4; } .pm-row > .s3 { grid-column: 6; } .pm-row > .s5 { grid-column: 8; }
+.pm-head { padding-bottom: 14px; font-size: 13px; line-height: 18px; color: var(--soft); align-items: end; }
+.pm-head .v { display: block; font-size: 15px; line-height: 22px; font-weight: 800; color: var(--ink); padding-top: 9px; border-top: 1px solid var(--ink); }
+.pm-body .pm-row { padding: 24px 0 26px; border-top: 1px solid var(--pm-rule); }
+.pm-body .pm-row:first-child { border-top-color: var(--ink); }
+.pm-body .pm-row:last-child { border-bottom: 1px solid var(--pm-rule); }
+.pm .a { font-size: 30px; line-height: 30px; font-weight: 900; letter-spacing: -.02em; }
+.pm .b b { display: block; font-size: 18px; line-height: 30px; font-weight: 800; }
+.pm .b p { font-size: 15px; line-height: 22px; margin: 2px 0 0; max-width: 340px; }
+.pm .s svg { display: block; width: 52px; height: 52px; }
+.pm .s span { display: block; font-size: 14px; line-height: 20px; margin-top: 12px; max-width: 216px; }
+
+/* the analysis images: one row that starts on the text column and runs off the right edge */
+.sp-strip { position: relative; display: flex; gap: 10px; height: 360px; margin-left: var(--colx); margin-right: calc(-1 * var(--edge));
+  overflow-x: auto; scrollbar-width: none; cursor: grab; }
+.sp-strip::-webkit-scrollbar { display: none; }
+.sp-strip img { flex: none; height: 100%; width: auto; max-width: none; user-select: none; -webkit-user-drag: none; background: rgba(128,128,128,.12); }
+.sp-strip::after { content: ""; flex: none; width: var(--tail, 0px); margin-left: -10px; }   /* lets the last image reach the left edge */
+.sp-bar { display: flex; align-items: baseline; gap: 14px; margin-left: var(--colx); font-size: 14px; line-height: 22px; }
+.sp-bar button { font-weight: 700; padding: 0 2px; }
+.sp-bar .n { font-variant-numeric: tabular-nums; min-width: 3.6em; text-align: center; }
+.sp-bar .cap { margin: 0; }
+
+/* Site 3 in three pictures, in the order things happened */
+.sp-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.sp-three .ph { aspect-ratio: 391 / 260; overflow: hidden; }
+.sp-three .ph img { width: 100%; height: 100%; object-fit: cover; }
+.sp-three .more { display: block; width: 100%; height: auto; }
+.sp-three figcaption { font-size: 14px; line-height: 22px; letter-spacing: 0; color: var(--ink); margin-top: 12px; padding-right: 20px; max-width: none; }
+.sp-three figcaption b { display: block; font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 4px; }
+
+/* the graphic still to be drawn for "Next": Berrie's sketch on a quiet ground */
+.sp-sketch { background: #d9d9d9; aspect-ratio: 700 / 443; display: grid; place-items: center; }
+.sp-sketch img { width: 68.4%; height: auto; }
+
+/* exhibition photos: equal cells */
+.sp-photos { display: grid; gap: 14px; }
+.sp-photos.two { grid-template-columns: repeat(2, minmax(0, 1fr)); --r: 593 / 445; }
+.sp-photos.three { grid-template-columns: repeat(3, minmax(0, 1fr)); --r: 391 / 488; }
+.sp-photos div { aspect-ratio: var(--r); overflow: hidden; }
+.sp-photos img { width: 100%; height: 100%; object-fit: cover; }
+
+.sp-credits { display: grid; grid-template-columns: 250px 220px 200px minmax(0, 1fr); font-size: 14px; line-height: 22px; }
+.sp-credits small { display: block; font-size: 12px; line-height: 16px; letter-spacing: .02em; color: var(--soft); margin-bottom: 8px; }
+.sp-credits .names { display: flex; gap: 40px; }
+
+/* gallery and links: the ones every project page has (project.css), on this page's type */
+.shaper .g-bar { font-size: 14px; line-height: 22px; }
+.shaper .g-cap { font-size: 13px; letter-spacing: .01em; }
+.shaper .links a { font-size: 14px; line-height: 22px; font-weight: 400; padding: 13px 0; }
+.shaper .foot { margin-top: 160px; }
+
+@media (max-width: 900px) {
+  body.shaper { font-size: 17px; line-height: 28px; --in: calc(100vw - 40px); }
+  .sp .mt-56 { margin-top: 40px; } .sp .mt-72 { margin-top: 48px; } .sp .mt-96, .sp .mt-112 { margin-top: 64px; } .sp .mt-224 { margin-top: 96px; }
+  .sp-hero { height: 62vw; }
+  .sp-title { grid-template-columns: 1fr; row-gap: 22px; padding-top: 48px; }
+  .sp-title h1 { font-size: 52px; line-height: 52px; }
+  .sp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; margin-top: 40px; padding-bottom: 40px; }
+  .sp-sec { padding-bottom: 72px; }
+  .sp-sec > .in:first-child, .sp-sec.open > .in:first-child { padding-top: 56px; }
+  .sp-sec.plain > .in:first-child { padding-top: 72px; }
+  .sp-head h2 { font-size: 28px; line-height: 34px; }
+  .sp-step h3 { font-size: 22px; line-height: 28px; }
+  .sp-statement { font-size: 23px; line-height: 31px; }
+  .sp-strip { height: 240px; }
+  .sp-bar .cap { display: none; }
+  .sp-three, .sp-photos.three { grid-template-columns: 1fr; }
+  .sp-photos.three { --r: 4 / 3; }
+  .sp-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .sp-credits > .sp-sub, .sp-credits > div:last-child { grid-column: 1 / -1; }
+  .sp-credits .names { gap: 16px; }
+  .sp-credits .names span { flex: 1; }
+}

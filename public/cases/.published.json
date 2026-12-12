@@ -1,4 +1,6 @@
 [
+"cases/about.css",
+"cases/about.js",
 "cases/app.js",
 "cases/archive.data.js",
 "cases/assets/club520/candidates.webp",
@@ -1733,7 +1735,9 @@
 "cases/site/assets/img/shaper/001_d98a37e9188d0.webp",
 "cases/site/assets/img/shaper/003_a926f82eacac2-s.webp",
 "cases/site/assets/img/shaper/003_a926f82eacac2.webp",
-"cases/site/assets/img/shaper/003_a926f82eacac2.webp",
+"cases/site/assets/img/shaper/004_8cb6d58656ae0-s.webp",
+"cases/site/assets/img/shaper/004_8cb6d58656ae0.webp",
+"cases/site/assets/img/shaper/004_8cb6d58656ae0.webp",
 "cases/site/assets/img/shaper/005_06334469e3ffb-s.webp",
 "cases/site/assets/img/shaper/005_06334469e3ffb.webp",
 "cases/site/assets/img/shaper/006_bf18f4eb07982-s.webp",
