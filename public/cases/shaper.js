@@ -56,7 +56,7 @@
     const i = Math.max(0, PROJECTS.findIndex(p => p.id === "shaper"));
     const next = PROJECTS[(i + 1) % PROJECTS.length], href = next.href || `project.html?id=${next.id}`;
     const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = href;
-    $("#foot").innerHTML = `<a class="to-map" href="index.html#map">← Map</a>
+    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
       <a class="next" href="${href}"><small>Next</small><b>${esc(next.title)}</b></a>`;
   }
 
