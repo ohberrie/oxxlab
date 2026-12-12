@@ -5,10 +5,14 @@
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLUB520 — Ohfromzero.</title>
+<!-- CLUB520: the club's identity (2025) and TYPE 520, the typeface grown from it (2026), on one page.
+     The simulator opens the page. The large layout is the SHAPER page's (mockup/shaper.html, shaper.css): one measure of
+     1200, text in a 700 column in the middle, figures at 700 / 960 / 1200, a title with facts, numbered sections.
+     Styles: type520.css. Everything with an id is filled in by page.js. -->
 <script src="../cases/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:wght@600;800;900&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../cases/theme.css">
 <link rel="stylesheet" href="type520.css">
 </head>
@@ -17,12 +21,15 @@
 <header class="bar">
   <a href="../cases/">← All works</a>
   <span>CLUB520</span>
-  <span class="quiet">2025–2026</span>
+  <a id="barNext"></a>
 </header>
 
-<section class="stage top" id="sim">
-  <div class="stagein">
-    <p class="stagehead">A typeface grown from the three numerals of the Club 520 logo. No letter is drawn. Put one together on the square: what it reads as is listed beside it. Click a line to make it a rule, then generate every build the rules allow.</p>
+<main class="sp">
+
+  <!-- 00 — the simulator, then the name -->
+  <section class="stage" id="sim">
+    <div class="stagein">
+      <p class="stagehead">Put a letter together on the square. What it reads as is listed beside it: click a line to make it a rule, then generate every build the rules allow.</p>
     <div class="win" id="win">
       <header class="winbar" id="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><label>rules of <select id="from" aria-label="letter whose rules to load"></select></label></header>
       <div class="winbody">
@@ -49,160 +56,194 @@
       <div class="wall" id="wall"></div>
       <footer class="winfoot btns"><button class="solid" id="use">Use the build on the square as the letter</button><select id="as" aria-label="letter to replace"></select><button id="back">back to the set</button><span id="mineNote"></span></footer>
     </div>
-    <p class="stagenote">Click a quarter: empty, round, square. A red line near the edge: a straight slit. A crossing: a dot. Two things no build may have, here or in the set: two slits that overlap, and a slit that lies along an edge of the ink.</p>
+      <p class="stagenote">Click a quarter: empty, round, square. A red line near the edge: a straight slit. A crossing: a dot. Two things no build may have, here or in the set: two slits that overlap, and a slit that lies along an edge of the ink.</p>
+    </div>
+  </section>
+
+  <div class="in">
+    <header class="sp-title">
+      <div>
+        <p class="sp-eyebrow">Brand identity · typeface</p>
+        <h1>CLUB520</h1>
+      </div>
+      <p class="sp-lead">A mark for a pickleball club, and the typeface grown from its three numerals. No letter is drawn.</p>
+    </header>
+    <div class="sp-facts">
+      <div><small>Type</small>Professional — brand identity</div>
+      <div><small>Client</small>Club 520, Inc.</div>
+      <div><small>Year</small>2025 (June) · TYPE 520, 2026</div>
+      <div><small>Delivered</small>Logo system · guidelines · business card · signage</div>
+      <div><small>Typeface</small>Noto Sans KR · TYPE 520</div>
+    </div>
   </div>
-</section>
 
-<section class="hero">
-  <div class="heroin">
-    <div class="specimen" id="hero"></div>
-    <div class="herorow">
-      <p class="lead">Club 520 is a pickleball club. Its mark, from 2025, is three numerals and the path of one ball through them. TYPE 520, from 2026, is the alphabet those numerals imply: each letter written as rules, generated as every build the rules allow, and chosen.</p>
-      <dl class="stats" id="stats"></dl>
+  <!-- Overview — one paragraph, then the typeface writing its own name -->
+  <section class="sp-sec open">
+    <div class="in">
+      <div class="sp-head"><h2>Overview</h2></div>
+      <div class="col mt-48">
+        <p>Club 520 is a pickleball club. Its mark, from 2025, is three numerals and the path of one ball through them. TYPE 520, from 2026, is the alphabet those numerals imply: each letter written as rules, generated as every build the rules allow, and chosen.</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<main class="wrap">
-
-  <section class="sec">
-    <h2><small>01</small>Read from the logo</h2>
-    <div class="col">
-      <p>Each numeral sits in a square of side U. Measured in U, the logo uses very few numbers. Below, the grey shapes are drawn from those numbers alone; the red line is the logo’s own outline laid over them.</p>
-    </div>
-    <figure class="full"><div id="overlay"></div><figcaption>Grey: rebuilt from the numbers. Red: the outline of the logo file.</figcaption></figure>
-    <div class="col">
-      <table class="nums" id="nums"></table>
+    <div class="band mt-96">
+      <div class="in">
+        <div class="specimen" id="hero"></div>
+        <dl class="stats" id="stats"></dl>
+      </div>
     </div>
   </section>
 
-  <section class="sec">
-    <h2><small>02</small>A grammar of four pieces</h2>
-    <div class="col">
-      <p>Three lines each way divide the square: its centre line and the golden division from either side. On that grid a letter is four quarters and some bars, with dots and slits taken out.</p>
-    </div>
-    <div class="full formula" id="grammar"></div>
-    <div class="col">
-      <div class="code" id="keyfig"></div>
+  <!-- 01 — the source: the logo, measured -->
+  <section class="sp-sec plain">
+    <div class="in">
+      <div class="sp-head"><small>01 · Source</small><h2>Read from the logo</h2></div>
+      <div class="col mt-56">
+        <p>Each numeral sits in a square of side U. Measured in U, the logo uses very few numbers. Below, the grey shapes are drawn from those numbers alone; the red line is the logo’s own outline laid over them.</p>
+      </div>
+      <figure class="fig mt-48"><div id="overlay"></div><figcaption>Grey: rebuilt from the numbers. Red: the outline of the logo file.</figcaption></figure>
+      <div class="col mt-48">
+        <table class="nums" id="nums"></table>
+      </div>
     </div>
   </section>
 
+  <!-- 02 — the logic: a grammar, then rules, builds and a choice -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>02 · Logic</small><h2>How a letter is made</h2></div>
 
-  <section class="sec">
-    <h2><small>03</small>Rules, then every build, then a choice</h2>
-    <div class="col">
-      <p>First the rules a letter cannot do without are written down, by hand: what its quarters must be, how many dots, which way a slit opens. The rules about quarters and bars give its frame. Dots and slits are then tried on that frame in every combination, each build is checked against every rule, and the ones that pass are set side by side. One is chosen by eye.</p>
-      <p class="pickline">Shown below: <span id="pick"></span></p>
+      <div class="col mt-56">
+        <div class="sp-step"><small>Step 1 of 2</small><h3>1. A grammar of four pieces</h3></div>
+        <p class="mt-28">Three lines each way divide the square: its centre line and the golden division from either side. On that grid a letter is four quarters and some bars, with dots and slits taken out.</p>
+      </div>
+      <div class="formula mt-48" id="grammar"></div>
+      <div class="col mt-72">
+        <div class="code" id="keyfig"></div>
+      </div>
+
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 2 of 2</small><h3>2. Rules, then every build, then a choice</h3></div>
+        <p class="mt-28">First the rules a letter cannot do without are written down, by hand: what its quarters must be, how many dots, which way a slit opens. The rules about quarters and bars give its frame. Dots and slits are then tried on that frame in every combination, each build is checked against every rule, and the ones that pass are set side by side. One is chosen by eye.</p>
+        <p class="pickline">Shown below: <span id="pick"></span></p>
+      </div>
+      <div class="proc mt-48" id="proc"></div>
+      <div class="col"><p class="cap">The computer draws and checks; it does not choose. A black outline marks the frame and the build that were chosen.</p></div>
     </div>
-    <div class="full proc" id="proc"></div>
-    <div class="col"><p class="note">The computer draws and checks; it does not choose. A black outline marks the frame and the build that were chosen.</p></div>
   </section>
 
-  <section class="sec">
-    <h2><small>04</small>The set, as data</h2>
-    <div class="col">
-      <p>Capitals, lowercase and numerals, one chosen build each. Under every letter is the line it is stored as. <label class="check"><input type="checkbox" id="guides" checked> show the square and the grid</label></p>
-    </div>
-    <div class="full sheet" id="sheet"></div>
-    <div class="col"><p class="note" id="setNote"></p>
-      <p>The same set, read the other way: one column per letter, one row per piece. A filled cell means the letter uses that piece.</p></div>
-    <figure class="full">
-      <div class="matrix" id="matrix"></div>
-      <figcaption id="matrixNote"></figcaption>
-    </figure>
-  </section>
+  <!-- 03 — the outcome: the set, and typing with it -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>03 · Outcome</small><h2>The set, as data</h2></div>
+      <div class="col mt-56">
+        <p>Capitals, lowercase and numerals, one chosen build each. Under every letter is the line it is stored as. <label class="check"><input type="checkbox" id="guides" checked> show the square and the grid</label></p>
+      </div>
+      <div class="sheet mt-48" id="sheet"></div>
+      <div class="col"><p class="cap" id="setNote"></p></div>
 
-  <section class="sec">
-    <h2><small>05</small>Type with it</h2>
-    <div class="col">
-      <textarea id="text" rows="2" spellcheck="false">One dink one joy
+      <div class="col mt-72">
+        <p>The same set, read the other way: one column per letter, one row per piece. A filled cell means the letter uses that piece.</p>
+      </div>
+      <figure class="fig mt-48">
+        <div class="matrix" id="matrix"></div>
+        <figcaption id="matrixNote"></figcaption>
+      </figure>
+
+      <div class="col mt-112">
+        <div class="sp-step"><h3>Type with it</h3></div>
+        <textarea class="mt-28" id="text" rows="2" spellcheck="false">One dink one joy
 CLUB 520.</textarea>
-      <label class="size">size <input type="range" id="size" min="24" max="220" value="96"> <output id="sizeOut"></output></label>
-    </div>
-    <div class="full tester" id="tester"></div>
-  </section>
-
-  <section class="sec" id="identity">
-    <h2><small>06</small>The identity</h2>
-    <div class="col">
-      <p class="lead">A mark for Club 520, a pickleball community: three numerals, and the path of one ball through them.</p>
-      <p>Club 520 wants pickleball to grow past a sports club into a culture of its own: fun before skill, belonging before ranking. Its slogan is <em>One Dink, One Joy</em>. The mark had to carry that by shape alone, so that it would still be itself in any colour, on a paddle, a card or a sign.</p>
-      <dl class="meta">
-        <dt>Type</dt><dd>Professional — brand identity</dd>
-        <dt>Client</dt><dd>Club 520, Inc.</dd>
-        <dt>Year</dt><dd>2025 (June)</dd>
-        <dt>Delivered</dt><dd>Logo system · guidelines · business card · signage</dd>
-        <dt>Typeface</dt><dd>Noto Sans KR</dd>
-      </dl>
-    </div>
-    <div class="full shots one"><figure><img src="../cases/assets/club520/signage.webp" width="2400" height="1905" alt="" loading="lazy"><figcaption>Signage: a sample shot from the brand identity guidelines.</figcaption></figure></div>
-  </section>
-
-  <section class="sec">
-    <h2><small>07</small>The mark</h2>
-    <div class="col">
-      <p>It began with the ping-pong rhythm of a rally. Each numeral is built inside its own square. One line runs through all three: down through the 5, up through the 2, down again past the 0, where it lands as the full stop. The cuts in the 5 and the 2 are that line; nothing else is added.</p>
-    </div>
-    <div class="full shots">
-      <figure><img src="../cases/assets/club520/concept.webp" width="1887" height="796" alt="" loading="lazy"><figcaption>The path of the ball, and the squares. Each square is divided at the golden ratio, 1 : 1.618.</figcaption></figure>
-      <figure><img src="../cases/assets/club520/grid.webp" width="2016" height="867" alt="" loading="lazy"><figcaption>The same lines as a construction grid.</figcaption></figure>
+        <label class="size">size <input type="range" id="size" min="24" max="220" value="96"> <output id="sizeOut"></output></label>
+      </div>
+      <div class="tester mt-48" id="tester"></div>
     </div>
   </section>
 
-  <section class="sec">
-    <h2><small>08</small>Studies</h2>
-    <div class="col">
-      <p>Earlier versions drew the game more literally: a trajectory curling into each numeral, the ball with its holes as the zero, the numerals as three paddles, three plain discs.</p>
-    </div>
-    <div class="full shots">
-      <figure><img src="../cases/assets/club520/studies_1.webp" width="1589" height="760" alt="" loading="lazy"><figcaption>Stacked numerals with the ball’s trajectory.</figcaption></figure>
-      <figure><img src="../cases/assets/club520/studies_2.webp" width="1558" height="760" alt="" loading="lazy"><figcaption>Three discs.</figcaption></figure>
-    </div>
-    <div class="col"><figure><img src="../cases/assets/club520/candidates.webp" width="734" height="163" alt="" loading="lazy"><figcaption>Two candidates from the proposal: plain geometry, and three paddles.</figcaption></figure></div>
-    <div class="full shots">
-      <figure><img src="../cases/assets/club520/rounded.webp" width="947" height="324" alt="" loading="lazy"><figcaption>The chosen one, first with rounded ends.</figcaption></figure>
-      <figure><img src="../cases/assets/club520/squared.webp" width="932" height="321" alt="" loading="lazy"><figcaption>Final: every end cut square.</figcaption></figure>
+  <!-- 04 — the identity the numerals come from -->
+  <section class="sp-sec" id="identity">
+    <div class="in">
+      <div class="sp-head"><small>04 · Identity</small><h2>The identity</h2></div>
+      <div class="col mt-56">
+        <p class="sp-statement">A mark for Club 520, a pickleball community: three numerals, and the path of one ball through them.</p>
+        <p class="mt-40">Club 520 wants pickleball to grow past a sports club into a culture of its own: fun before skill, belonging before ranking. Its slogan is <em>One Dink, One Joy</em>. The mark had to carry that by shape alone, so that it would still be itself in any colour, on a paddle, a card or a sign.</p>
+      </div>
+      <figure class="fig mid mt-72"><img src="../cases/assets/club520/signage.webp" width="2400" height="1905" alt="" loading="lazy"><figcaption>Signage: a sample shot from the brand identity guidelines.</figcaption></figure>
+
+      <div class="col mt-112">
+        <div class="sp-step"><h3>The mark</h3></div>
+        <p class="mt-28">It began with the ping-pong rhythm of a rally. Each numeral is built inside its own square. One line runs through all three: down through the 5, up through the 2, down again past the 0, where it lands as the full stop. The cuts in the 5 and the 2 are that line; nothing else is added.</p>
+      </div>
+      <div class="sp-pair mt-48">
+        <figure class="fig"><img src="../cases/assets/club520/concept.webp" width="1887" height="796" alt="" loading="lazy"><figcaption>The path of the ball, and the squares. Each square is divided at the golden ratio, 1 : 1.618.</figcaption></figure>
+        <figure class="fig"><img src="../cases/assets/club520/grid.webp" width="2016" height="867" alt="" loading="lazy"><figcaption>The same lines as a construction grid.</figcaption></figure>
+      </div>
+
+      <div class="col mt-112">
+        <div class="sp-step"><h3>Studies</h3></div>
+        <p class="mt-28">Earlier versions drew the game more literally: a trajectory curling into each numeral, the ball with its holes as the zero, the numerals as three paddles, three plain discs.</p>
+      </div>
+      <div class="sp-pair mt-48">
+        <figure class="fig"><img src="../cases/assets/club520/studies_1.webp" width="1589" height="760" alt="" loading="lazy"><figcaption>Stacked numerals with the ball’s trajectory.</figcaption></figure>
+        <figure class="fig"><img src="../cases/assets/club520/studies_2.webp" width="1558" height="760" alt="" loading="lazy"><figcaption>Three discs.</figcaption></figure>
+      </div>
+      <figure class="fig colw mt-72"><img src="../cases/assets/club520/candidates.webp" width="734" height="163" alt="" loading="lazy"><figcaption>Two candidates from the proposal: plain geometry, and three paddles.</figcaption></figure>
+      <div class="sp-pair mt-72">
+        <figure class="fig"><img src="../cases/assets/club520/rounded.webp" width="947" height="324" alt="" loading="lazy"><figcaption>The chosen one, first with rounded ends.</figcaption></figure>
+        <figure class="fig"><img src="../cases/assets/club520/squared.webp" width="932" height="321" alt="" loading="lazy"><figcaption>Final: every end cut square.</figcaption></figure>
+      </div>
+
+      <div class="col mt-112">
+        <div class="sp-step"><h3>System</h3></div>
+        <p class="mt-28">Three lockups. The horizontal one is the default; the vertical and the square are for formats that ask for them. A fixed clear space keeps the mark apart from whatever is next to it, and it is not used narrower than 1.5 cm, a size settled by test prints.</p>
+      </div>
+      <div class="sp-pair top mt-48">
+        <figure class="fig"><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="" loading="lazy"><figcaption>01 horizontal · 02 vertical · 03 square.</figcaption></figure>
+        <figure class="fig"><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="" loading="lazy"><figcaption>Clear space.</figcaption></figure>
+      </div>
+      <div class="col mt-72">
+        <p>No colour is fixed. Because the shape is the identity, the logo may take any colour; only contrast is regulated. On a ground up to 30 % black the logo is black, beyond that it is white, and a light-coloured logo gets a dark ground.</p>
+      </div>
+      <figure class="fig mt-48"><img src="../cases/assets/club520/colours.webp" width="1539" height="386" alt="" loading="lazy"></figure>
     </div>
   </section>
 
-  <section class="sec">
-    <h2><small>09</small>System</h2>
-    <div class="col">
-      <p>Three lockups. The horizontal one is the default; the vertical and the square are for formats that ask for them. A fixed clear space keeps the mark apart from whatever is next to it, and it is not used narrower than 1.5 cm, a size settled by test prints.</p>
-    </div>
-    <div class="full shots">
-      <figure><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="" loading="lazy"><figcaption>01 horizontal · 02 vertical · 03 square.</figcaption></figure>
-      <figure><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="" loading="lazy"><figcaption>Clear space.</figcaption></figure>
-    </div>
-    <div class="col">
-      <p>No colour is fixed. Because the shape is the identity, the logo may take any colour; only contrast is regulated. On a ground up to 30 % black the logo is black, beyond that it is white, and a light-coloured logo gets a dark ground.</p>
-    </div>
-    <div class="full shots one"><figure><img src="../cases/assets/club520/colours.webp" width="1539" height="386" alt="" loading="lazy"></figure></div>
-  </section>
+  <!-- 05 — in use: the card, the courts -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>05 · In use</small><h2>Applications</h2></div>
+      <div class="col mt-56">
+        <p>The back of the business card is the ball’s holes as a pattern, with the slogan set around one of them.</p>
+      </div>
+      <figure class="fig mid mt-48"><img src="../cases/assets/club520/cards.webp" width="2034" height="1468" alt="" loading="lazy"><figcaption>Business card, 85 × 55 mm, front and back. Contact details removed here.</figcaption></figure>
 
-  <section class="sec">
-    <h2><small>10</small>Applications</h2>
-    <div class="col">
-      <p>The back of the business card is the ball’s holes as a pattern, with the slogan set around one of them.</p>
-    </div>
-    <div class="full shots one"><figure><img src="../cases/assets/club520/cards.webp" width="2034" height="1468" alt="" loading="lazy"><figcaption>Business card, 85 × 55 mm, front and back. Contact details removed here.</figcaption></figure></div>
-  </section>
+      <div class="col mt-112">
+        <div class="sp-step"><h3>On court</h3></div>
+        <p class="mt-28">The mark in use, on the barrier nets between the courts: white on black, as the contrast rule asks.</p>
+      </div>
+      <div class="sp-pair tall mt-48">
+        <figure class="fig"><img src="../cases/assets/club520/court_wide.webp" width="1600" height="2133" alt="" loading="lazy"><figcaption>Barrier nets between the courts.</figcaption></figure>
+        <figure class="fig"><img src="../cases/assets/club520/court_close.webp" width="721" height="960" alt="" loading="lazy"><figcaption>The mark on a net sleeve.</figcaption></figure>
+      </div>
 
-  <section class="sec">
-    <h2><small>11</small>On court</h2>
-    <div class="col">
-      <p>The mark in use, on the barrier nets between the courts: white on black, as the contrast rule asks.</p>
-    </div>
-    <div class="full shots tall">
-      <figure><img src="../cases/assets/club520/court_wide.webp" width="1600" height="2133" alt="" loading="lazy"><figcaption>Barrier nets between the courts.</figcaption></figure>
-      <figure><img src="../cases/assets/club520/court_close.webp" width="721" height="960" alt="" loading="lazy"><figcaption>The mark on a net sleeve.</figcaption></figure>
+      <footer class="foot" id="foot"></footer>
     </div>
   </section>
-
-  <footer class="end"><a href="../cases/">← All works</a></footer>
-
 </main>
 
+<script src="../cases/data.js"></script>
+<script>
+/* "Next" in the bar and the foot, from the map's data, as on every project page */
+(() => {
+  if (typeof PROJECTS === "undefined") return;
+  const i = Math.max(0, PROJECTS.findIndex(p => p.id === "club520")), next = PROJECTS[(i + 1) % PROJECTS.length];
+  const href = "../cases/" + (next.href || "project.html?id=" + next.id);
+  const bn = document.querySelector("#barNext"); bn.textContent = "Next: " + next.title + " →"; bn.href = href;
+  const foot = document.querySelector("#foot"), a = document.createElement("a"), b = document.createElement("a");
+  a.className = "to-map"; a.href = "../cases/"; a.textContent = "← All works";
+  b.className = "next"; b.href = href; b.innerHTML = "<small>Next</small><b></b>"; b.querySelector("b").textContent = next.title;
+  foot.append(a, b);
+})();
+</script>
 <script src="type520.js"></script>
 <script src="kit.js"></script>
 <script src="checks.js"></script>
