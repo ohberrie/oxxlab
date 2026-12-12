@@ -1,14 +1,42 @@
-/* TYPE 520 page: draws every section from the variables (type520.js), the kit (kit.js) and the set (set.js), and redraws
-   when a variable moves. The set is written by the study (type520/_study/rules.html); nothing about a letter is decided here. */
+/* TYPE 520 page: draws every part from the variables (type520.js), the kit (kit.js) and the set (set.js), and redraws
+   when a variable moves. The set is written by the study (type520/_study/rules.html); nothing about a letter is decided here.
+   Parts, in page order: hero · origin · discovery · grammar · rules (the simulator) · selection · typeface · playground. */
 (() => {
-  const { DEFAULTS, RANGE, layout, svg, inked, K } = TYPE520, KIT = KIT520, SET = (window.SET520 || { letters: {} }).letters;
-  const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const { DEFAULTS, RANGE, layout, svg, inked, K } = TYPE520, KIT = KIT520, SET = (window.SET520 || { letters: {} }).letters, GEN = window.GEN520;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const STILL = /[?&]still=1/.test(location.search), CALM = STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;   // still: every part in its end state
   const P = { ...DEFAULTS };
   const LETTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"].filter(c => SET[c]);
   const BUILD = Object.fromEntries(LETTERS.map(c => [c, KIT.parse(SET[c].st)]));
-  let mine = {}, T = KIT.table(BUILD);                              // a visitor's own builds, by letter; the glyph table in use
+  /* Set as text, a character whose ink is no wider than half a square takes half a square, wherever in its square it was built:
+     I stands in the right half of its square, and at a whole square's advance it left a gap after it. */
+  const mv = (sh, dx) => !dx ? sh : sh.k === "r" ? { ...sh, x0: sh.x0 - dx, x1: sh.x1 - dx } : sh.k === "d" ? { ...sh, cx: sh.cx - dx } : sh.k === "s" ? { ...sh, x: sh.x - dx } : { ...sh, pts: sh.pts.map(([x, y]) => [x - dx, y]) };
+  const slim = g => { if (g.adv < 1) return null; let a = 9, b = -9;
+    g.body.forEach(sh => { const [x0, x1] = sh.k === "r" ? [sh.x0, sh.x1] : sh.k === "d" ? [sh.cx - sh.r, sh.cx + sh.r] : [Math.min(...sh.pts.map(p => p[0])), Math.max(...sh.pts.map(p => p[0]))]; a = Math.min(a, x0); b = Math.max(b, x1); });
+    a = Math.max(a, 0); b = Math.min(b, 1); return b - a > 0.53 || b < a ? null : a > 0.47 ? 0.5 : a < 0.03 ? 0 : a; };
+  const typed = st => p => { const g = KIT.glyph(st, p), dx = slim(g); return dx === null ? g : { adv: 0.5, body: g.body.map(sh => mv(sh, dx)), cut: g.cut.map(sh => mv(sh, dx)) }; };
+  /* The one exception (TYPE520.IDOT): the i with its dot in ink. Whether the set has it on is the designer's choice in the study;
+     a visitor can switch it either way under the tester. A visitor's own i, built in the simulator, comes before it. */
+  let iDot = !!(SET.i && SET.i.dot);
+  const tableFor = builds => { const t = { ...TYPE520.GLYPHS }; Object.entries(builds).forEach(([ch, st]) => { t[ch] = typed(st); }); if (iDot && t.i && !mine.i) t.i = TYPE520.IDOT; return t; };
+  let mine = {}, T = tableFor(BUILD);                               // a visitor's own builds, by letter; the glyph table in use
   const ONE = "\u0001", tableOf = st => ({ [ONE]: p => KIT.glyph(st, p) });
-  const one = (st, opt = {}) => svg(ONE, P, { ...opt, table: tableOf(st) }).replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"');
+  const num = n => n.toLocaleString("en"), sleep = ms => new Promise(r => setTimeout(r, ms));
+  const copy = s => ({ q: s.q.slice(), b: s.b.slice(), x: s.x.slice(), d: s.d.slice(), s: s.s.slice() });
+  const fmt = (k, v) => k === "a" ? v.toFixed(1) + "°" : v.toFixed(3);
+  const B0 = SET.B ? "B" : LETTERS[0];
+
+  /* ----- drawing: one build in a square that never changes size, so builds can be compared and swapped in place ----- */
+  const BIG = [-K, -K, 3 * K, 3 * K];                                // a mask area that covers a glyph wherever it sits in its square
+  const SQV = `viewBox="${-0.13 * K} ${-0.06 * K} ${1.26 * K} ${1.12 * K}"`;
+  const gridD = () => KIT.lines(P).map(v => `M${v * K} 0V${K}M0 ${v * K}H${K}`).join("");
+  const gridOf = () => `<g class="guides"><rect width="${K}" height="${K}"/><path d="${gridD()}"/></g>`;
+  const inkOf = st => `<g transform="translate(${(KIT.narrow(st) ? 0.25 : 0) * K} 0)">${inked(layout(ONE, P, tableOf(st)), BIG)}</g>`;
+  const dotI = () => `<svg class="t520" ${SQV} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(${0.25 * K} 0)">${inked(layout(ONE, P, { [ONE]: TYPE520.IDOT }), BIG)}</g></svg>`;
+  const fixed = (st, opt = {}) => `<svg class="t520" ${SQV} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inkOf(st)}${opt.grid ? gridOf() : ""}${opt.over || ""}</svg>`;
+  const pathOf = shape => layout(ONE, P, { [ONE]: () => ({ adv: 1, body: [shape], cut: [] }) }).body[0];
+  const frameOf = key => layout(ONE, P, { [ONE]: p => ({ ...KIT.glyph(KIT.parse(key + "||||"), p), adv: 1, cut: [] }) }).body.map(d => `<path class="sh" d="${d}"/>`).join("");
 
   /* the logo's own outline (가로형.svg), in its file units: the 5's square starts at (34.89, 33.21), U = 124.22 */
   const LOGO = { x: 34.89, y: 33.21, u: 124.22, paths: [
@@ -16,6 +44,7 @@
     "M297.42,124.24v33.17h-65.73c-14.46,0-27.74-4.93-38.33-13.25l30.66-30.67-10.36-10.36-30.7,30.7c-8.35-10.63-13.36-23.99-13.36-38.56,0-34.31,27.82-62.09,62.09-62.09s62.13,27.78,62.13,62.09c0,10.47-2.62,20.3-7.17,28.96h10.78Z",
     "M366.77,33.19c-34.31,0-62.13,27.78-62.13,62.09s27.82,62.13,62.13,62.13,62.09-27.82,62.09-62.13-27.82-62.09-62.09-62.09ZM345.49,81.95c-4.55,0-8.21-3.7-8.21-8.21s3.66-8.25,8.21-8.25,8.21,3.7,8.21,8.25-3.66,8.21-8.21,8.21Z",
   ], dot: [428.91, 148.52, 8.02] };
+  const logoShapes = () => LOGO.paths.map(d => `<path d="${d}"/>`).join("") + `<circle cx="${LOGO.dot[0]}" cy="${LOGO.dot[1]}" r="${LOGO.dot[2]}"/>`;
   const NUMS = [
     ["t", "bar thickness", "the flag of the 5 and the foot of the 2: 33.1 of 124.2"],
     ["o", "bar overshoot", "a bar runs 3.6 past the square at its free end"],
@@ -26,98 +55,219 @@
     ["a", "slit angle of the 5", "36.3°; the slit of the 2 runs along the square’s diagonal, 45°"],
     ["gap", "letter gap", "10.5 and 10.8 between the squares"],
   ];
-  /* the variables, in two groups: those every letter of the set is drawn from, and those only the logo's numerals use */
-  const VARS = [["The kit: every letter is drawn from these", ["g", "t", "w", "l", "d", "gap"]]];
-  /* the side a slit leaves the square through (a slit to a corner opens to both of its sides) */
-  const OPEN = k => k < 12 ? "NESW"[k / 3 | 0] : k < 16 ? ["NW", "NE", "ES", "SW"][k - 12] : k < 24 ? "NWNEESWS"[k - 16] : "NNEESSWW"[k - 24];
-  const num = n => n.toLocaleString("en"), sup = n => String(n).replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
-  const uses = (f, k) => LETTERS.filter(c => BUILD[c][f].includes(k)).length;
-  const fmt = (k, v) => k === "a" ? v.toFixed(1) + "°" : v.toFixed(3);
+  const WHY = Object.fromEntries(NUMS.map(([k, , why]) => [k, why]));
 
-  /* ----- static parts ----- */
-  $("#nums").innerHTML = NUMS.map(([k, name, note]) => `<tr><td>${k}</td><td data-num="${k}"></td><td><b>${name}</b> — ${note}</td></tr>`).join("");
-  $("#vars").innerHTML = VARS.map(([, keys]) => keys.map(k => { const [min, max, step, label] = RANGE[k];
-    return `<div class="var"><code>${k}</code><small>${label}</small><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${P[k]}" aria-label="${label}"><output data-out="${k}"></output></div>`; }).join("")).join("");
-  const options = LETTERS.map(c => `<option>${c}</option>`).join(""); $("#from").innerHTML = options; $("#as").innerHTML = options;
+  /* ================= 00 — hero: the three numerals, turning into letters piece by piece ================= */
+  const HERO = { slots: [null, null, null], run: [0, 0, 0], busy: 0, next: 0, intro: !CALM };
+  const hero = $("#hero"), stage = $("#heroStage");
+  const stOf = ch => copy(mine[ch] || BUILD[ch]);
+  /* from one build to another, one piece at a time: cuts out, bars out, quarters turned, then bars and cuts in */
+  function steps(a, b) {
+    const out = [], c = copy(a), push = () => out.push(copy(c)), put = (f, k) => { c[f] = [...c[f], k].sort((u, v) => u - v); push(); };
+    ["s", "d", "b", "x"].forEach(f => a[f].forEach(k => { if (!b[f].includes(k)) { c[f] = c[f].filter(v => v !== k); push(); } }));
+    for (let i = 0; i < 4; i++) if (c.q[i] !== b.q[i]) { c.q[i] = b.q[i]; push(); }
+    ["b", "x", "d", "s"].forEach(f => b[f].forEach(k => { if (!c[f].includes(k)) put(f, k); }));
+    return out;
+  }
+  function heroDraw() {
+    const x = i => i * (1 + DEFAULTS.gap) * K, W = 3 + 2 * DEFAULTS.gap;
+    stage.innerHTML = `<svg class="t520" viewBox="${-0.13 * K} ${-0.06 * K} ${(W + 0.26) * K} ${1.12 * K}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three squares. The numerals 5, 2 and 0 turn into letters of the set.">` +
+      [0, 1, 2].map(i => `<g class="slot" data-i="${i}" transform="translate(${x(i)} 0)"><g class="gl"></g>${gridOf()}<rect class="hit" width="${K}" height="${K}"><title>another character</title></rect></g>`).join("") +
+      `<circle class="ink stop" cx="${x(2) + K}" cy="${(1 - DEFAULTS.d) * K}" r="${DEFAULTS.d * K}"/></svg>`;
+    HERO.slots.forEach((s, i) => s && slotSet(i, s));
+  }
+  function slotSet(i, s) {
+    HERO.slots[i] = s; const g = stage.querySelector(`.slot[data-i="${i}"] .gl`);
+    if (g) g.innerHTML = s.logo ? inked(layout(s.logo, P), BIG) : inkOf(s.st);
+    const word = HERO.slots.map(v => v ? v.logo || v.ch : "").join("");
+    stage.firstChild.classList.toggle("is520", word === "520");
+    $$("#heroCtl button").forEach(b => b.classList.toggle("on", b.dataset.show === word));
+    $$("#heroSet button").forEach(b => b.classList.toggle("on", HERO.slots.some(v => v && v.ch === b.dataset.c)));
+  }
+  async function morph(i, ch) {
+    const run = ++HERO.run[i], from = HERO.slots[i], to = stOf(ch), a = from && from.st ? from.st : stOf(from && from.logo || "0");   // the logo's numeral and the set's are the same shape
+    HERO.busy++; stage.classList.add("busy");
+    for (const s of CALM ? [] : steps(a, to)) { if (run !== HERO.run[i]) break; slotSet(i, { st: s, ch: "" }); await sleep(74); }
+    if (run === HERO.run[i]) slotSet(i, { st: to, ch });
+    if (!--HERO.busy) stage.classList.remove("busy");
+  }
+  const show = word => Promise.all([...word].slice(0, 3).map((ch, i) => sleep(CALM ? 0 : i * 150).then(() => morph(i, ch))));
+  const any3 = () => { const pool = LETTERS.slice(), out = []; while (out.length < 3) out.push(pool.splice(Math.random() * pool.length | 0, 1)[0]); return out.join(""); };
+  const take = () => { if (HERO.intro) { HERO.intro = false; hero.classList.add("done"); hero.classList.remove("grid"); } };   // a visitor's click ends the opening sequence
+  function heroSet() {
+    $("#heroSet").innerHTML = LETTERS.map((c, i) => `<button data-c="${c}" style="--i:${i}" aria-label="${c}">${c === "i" && iDot && !mine.i ? dotI() : fixed(mine[c] || BUILD[c])}</button>`).join("");
+  }
+  async function intro() {
+    ["5", "2", "0"].forEach((c, i) => { HERO.slots[i] = { logo: c }; }); heroDraw(); heroSet();          // the logo's own numerals, as measured
+    if (CALM) { hero.classList.add("done"); return; }
+    const on = () => HERO.intro;
+    await sleep(1500); if (!on()) return; hero.classList.add("grid");                                     // the squares and their divisions appear
+    await sleep(1000); if (!on()) return;
+    for (const w of ["ABC", "JOY", "xyz"].filter(w => [...w].every(c => SET[c]))) { await show(w); if (!on()) return; await sleep(520); if (!on()) return; }
+    hero.classList.add("done");                                                                           // the whole set, under them
+    await show("520"); if (!on()) return; await sleep(900); if (!on()) return;
+    hero.classList.remove("grid"); HERO.intro = false;
+  }
+  $("#heroCtl").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; take(); show(b.dataset.show === "?" ? any3() : b.dataset.show); });
+  $("#heroSet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; take(); const i = HERO.next; HERO.next = (i + 1) % 3; morph(i, b.dataset.c); });
+  stage.addEventListener("click", e => { const g = e.target.closest(".slot"); if (!g) return; take(); const now = HERO.slots.map(s => s && s.ch), pool = LETTERS.filter(c => !now.includes(c)); morph(+g.dataset.i, pool[Math.random() * pool.length | 0]); });
 
-  /* ----- 01: the logo over the numbers ----- */
-  function overlay() {
-    const L = layout("520.", P), pad = 0.16, vb = [-pad * K, -0.1 * K, (L.width + 2 * pad) * K, 1.2 * K], s = K / LOGO.u;
-    return `<svg viewBox="${vb.join(" ")}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The logo outline over the rebuilt numerals">` + inked(L, vb) +
-      `<g class="logo" transform="scale(${s}) translate(${-LOGO.x} ${-LOGO.y})">${LOGO.paths.map(d => `<path d="${d}"/>`).join("")}<circle cx="${LOGO.dot[0]}" cy="${LOGO.dot[1]}" r="${LOGO.dot[2]}"/></g></svg>`;
+  /* ================= 01 — origin: the mark as it was drawn ================= */
+  $("#logoMark").innerHTML = `<svg viewBox="31 30 410 131" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Club 520 mark">${logoShapes()}</svg>`;
+
+  /* ================= 02 — discovery: the logo in its squares, measured, and drawn again from the numbers ================= */
+  $("#nums").innerHTML = NUMS.map(([k, name, note]) => `<tr><td>${k}</td><td>${fmt(k, DEFAULTS[k])}</td><td><b>${name}</b> — ${note}</td></tr>`).join("");
+  function logoFig() {
+    const D = DEFAULTS, L = layout("520.", D), s = K / LOGO.u, VB = [-0.2 * K, -0.3 * K, (L.width + 0.4) * K, 1.6 * K], k = v => (v * K).toFixed(1), x = i => i * (1 + D.gap);
+    const labels = [], lab = (u, v, name, key) => labels.push(`<span class="dl" tabindex="0" style="left:${((u * K - VB[0]) / VB[2] * 100).toFixed(2)}%;top:${((v * K - VB[1]) / VB[3] * 100).toFixed(2)}%">${name} <b>${fmt(key, D[key])}</b><i>${esc(WHY[key])}</i></span>`);
+    const e = 0.02, dim = (x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, n = Math.hypot(dx, dy), nx = -dy / n * e, ny = dx / n * e;                // a measured length, with a tick at each end
+      return `M${k(x0)} ${k(y0)}L${k(x1)} ${k(y1)}M${k(x0 - nx)} ${k(y0 - ny)}L${k(x0 + nx)} ${k(y0 + ny)}M${k(x1 - nx)} ${k(y1 - ny)}L${k(x1 + nx)} ${k(y1 + ny)}`; };
+    const top = -0.17, low = 1.2, x2 = x(1), x0 = x(2), c = [x2 + D.g - 0.7071 * 0.36, 1 - D.g + 0.7071 * 0.36], hw = D.w / 2 * 0.7071;
+    let dims = dim(-0.07, 0, -0.07, D.t), ext = "";                                                        // the flag of the 5
+    lab(-0.08, top, "Bar thickness", "t");
+    dims += dim(0, 1.09, D.g, 1.09); ext += `M${k(D.g)} ${k(1 - D.g)}V${k(1.09)}`;                         // the point both slits end on
+    lab(0, low, "Division", "g");
+    dims += dim(c[0] - hw, c[1] - hw, c[0] + hw, c[1] + hw); ext += `M${k(c[0])} ${k(c[1] + 0.03)}V${k(1.09)}`;   // across the slit of the 2
+    lab(x2, low, "Slit width", "w");
+    ext += `M${k(x0 + D.h)} ${k(D.h - D.d - 0.02)}V${k(top + 0.06)}`;                                      // the hole of the 0
+    lab(x0 + D.h - 0.01, top, "Dot radius", "d");
+    return `<svg viewBox="${VB.join(" ")}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The logo in three squares, measured, and drawn again from its numbers">` +
+      `<g class="l-re">${inked(L, VB)}</g>` +
+      `<g class="l-logo" transform="scale(${s}) translate(${-LOGO.x} ${-LOGO.y})">${logoShapes()}</g>` +
+      `<g class="l-sq">${[0, 1, 2].map(i => `<rect x="${k(x(i))}" y="0" width="${K}" height="${K}"/>`).join("")}</g>` +
+      `<g class="l-dim"><path d="${dims}"/><path class="ext" d="${ext}"/><circle class="pt" cx="${k(D.g)}" cy="${k(1 - D.g)}" r="9"/><circle cx="${k(x0 + D.h)}" cy="${k(D.h)}" r="${k(D.d + 0.02)}"/></g></svg>` + labels.join("");
   }
-  /* ----- hero: what the set is, in numbers ----- */
-  function stats() {
-    const rules = LETTERS.reduce((n, c) => n + SET[c].rules.length, 0), tried = LETTERS.reduce((n, c) => n + SET[c].tried, 0);
-    $("#stats").innerHTML = [[LETTERS.length, "letters and numerals"], [57, "places for a piece"], [6, "variables"], [num(rules), "rules the letters keep"], [num(tried), "builds drawn and checked"]]
-      .map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join("");
+  /* the whole process in one row: what each of the next four parts does, and what it hands to the next */
+  function process() {
+    const L = SET[B0], mini = k => fixed(KIT.parse(k)), rs = rulesOf(B0), D = DEFAULTS, x = i => i * (1 + D.gap) * K;
+    const logo = `<svg viewBox="${-0.06 * K} ${-0.2 * K} ${(3 + 2 * D.gap + 0.12) * K} ${1.4 * K}" aria-hidden="true"><g class="p-sq">${[0, 1, 2].map(i => `<rect x="${x(i)}" width="${K}" height="${K}"/>`).join("")}</g><g transform="scale(${K / LOGO.u}) translate(${-LOGO.x} ${-LOGO.y})">${logoShapes()}</g></svg>`;
+    const four = `<div class="p-four">${[frameOf("1020"), `<path class="sh" d="${pathOf(KIT.bar(4, 0, P.t))}"/>`, `<path class="sh" d="${pathOf(KIT.dot(1, P))}"/>`, `<path class="sh" d="${pathOf(KIT.slit(23, P))}"/>`].map((inner, i) => `<svg ${SQ}><clipPath id="pf${i}"><rect width="${K}" height="${K}"/></clipPath><g clip-path="url(#pf${i})">${inner}</g><rect class="sq" width="${K}" height="${K}"/></svg>`).join("")}</div>`;
+    const rule = `<div class="p-rule">${mini(L.st)}<ul>${rs.slice(0, 4).map(r => `<li>${r.want ? "" : "never: "}${esc(r.text)}</li>`).join("")}<li class="more">+ ${rs.length - 4} more</li></ul></div>`;
+    const pool = [...new Set([...(L.alts || []).filter(k => k !== L.st).slice(0, 11), L.st])].sort(), space = `<div class="p-wall">${pool.map(k => `<span class="${k === L.st ? "on" : ""}">${mini(k)}</span>`).join("")}</div>`;
+    const steps = [
+      ["discovery", "02", "Measure", "Read the logo backwards: three numerals in three squares, and the few numbers they are drawn with.", logo, `${NUMS.length} numbers`],
+      ["grammar", "03", "Grammar", "Turn the numbers into pieces that can be put together again: quarters and bars add, dots and slits take away.", four, "4 pieces"],
+      ["rules", "04", "Rule set", `For each character, the fewest rules under which every build still reads as that character.`, rule, `${num(LETTERS.reduce((t, c) => t + SET[c].rules.length, 0))} rules, ${LETTERS.length} characters`],
+      ["selection", "05", "Choose", "Draw every build the rules allow, reject what breaks them, and choose one by eye.", space, `${num(L.nAlts)} valid forms of ${B0}, 1 chosen`],
+    ];
+    $("#proc").innerHTML = steps.map(([to, n, name, text, vis, fact]) => `<li><a href="#${to}"><div class="p-vis">${vis}</div><small>${n}</small><h3>${name}</h3><p>${text}</p><code>${fact}</code></a></li>`).join("");
   }
-  /* ----- 02: the grammar: every place a piece can take, and how many letters use it ----- */
-  const pathOf = shape => layout(ONE, P, { [ONE]: () => ({ adv: 1, body: [shape], cut: [] }) }).body[0];
-  const gridD = () => KIT.lines(P).map(v => `M${v * K} 0V${K}M0 ${v * K}H${K}`).join("");
+  /* the study's window: stills of the tool in use, one after another */
+  function film() {
+    const f = $("#film"); if (!f) return; const im = [...f.querySelectorAll("img")]; if (!im.length) return;
+    if (CALM) { im.forEach((x, i) => { if (i !== +f.dataset.still) x.remove(); else x.classList.add("on"); }); return; }
+    let at = 0; im[0].classList.add("on");
+    const cap = $("#filmCap"), say = () => { if (cap) cap.textContent = im[at].alt; }; say();
+    setInterval(() => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return; im[at].classList.remove("on"); at = (at + 1) % im.length; im[at].classList.add("on"); say(); }, 1700);
+  }
+  function discovery() {
+    const html = logoFig(), root = $("#disc"); root.querySelectorAll(".logofig").forEach(f => { f.innerHTML = html; });
+    if (CALM || innerWidth < 900) return;                                         // otherwise: one figure per step, one under the other
+    /* the drawing and its three steps stay in place while the page scrolls on, and the scroll moves from step to step */
+    const pin = root.querySelector(".sc-pin"), lis = [...root.querySelectorAll(".sc-steps li")], main = $("#logoFig"), TOP = 47;
+    root.classList.add("on");
+    if (innerHeight < pin.offsetHeight + TOP + 24) return root.classList.remove("on");    // it has to fit in the window to stay in place
+    const upd = () => { root.style.setProperty("--pin", pin.offsetHeight + "px");
+      const r = root.getBoundingClientRect(), p = Math.max(0, Math.min(0.999, (TOP - r.top) / Math.max(1, r.height - pin.offsetHeight))), on = p * lis.length | 0;
+      main.dataset.step = on + 1; lis.forEach((li, i) => li.classList.toggle("on", i === on)); };
+    addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  }
+
+  /* ================= 03 — grammar: the four pieces, each moving through the places it can take; then glyphs as sums ================= */
   const SQ = `viewBox="-12 -12 ${K + 24} ${K + 24}" aria-hidden="true"`;
-  /* a piece in its square. Ink is drawn on an empty square; what is taken out is drawn out of a full one. */
-  const piece = (shape, cut, n, grid) => `<div class="pc${cut ? " neg" : ""}${n ? "" : " off"}"><svg ${SQ}><rect class="sq" width="${K}" height="${K}"/>` +
-    (grid ? `<path class="gd" d="${gridD()}"/>` : "") + `<path class="sh" d="${pathOf(shape)}"/></svg><i>${n || "·"}</i></div>`;
-  const frameOf = key => layout(ONE, P, { [ONE]: p => ({ ...KIT.glyph(KIT.parse(key + "||||"), p), adv: 1, cut: [] }) }).body.map(d => `<path class="sh" d="${d}"/>`).join("");
-  const quarters = (key, n) => `<div class="pc${n === 0 ? " off" : ""}"><svg ${SQ}><rect class="sq" width="${K}" height="${K}"/><path class="hf" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/>${frameOf(key)}</svg>${n === undefined ? "" : `<i>${n}</i>`}</div>`;
-  function grammar() {
-    const most = f => Math.max(1, ...Array.from({ length: 32 }, (_, k) => uses(f, k))), tone = (f, k, m) => (0.03 + 0.42 * uses(f, k) / m).toFixed(2);
-    const all = (f, n, shape) => { const m = most(f); return Array.from({ length: n }, (_, k) => `<path class="pl" style="fill-opacity:${tone(f, k, m)}" d="${pathOf(shape(k))}"/>`).join(""); };
-    /* the 32 slits as their centre lines, from the crossing each starts on out to the side it leaves through */
-    const lines = () => { const m = most("s"); return Array.from({ length: 32 }, (_, k) => { const b = CHECK520.band(KIT.slit(k, P), P.w), u = uses("s", k);
-      return `<path class="sl" style="stroke-opacity:${(0.22 + 0.78 * u / m).toFixed(2)};stroke-width:${u ? 2.4 : 1}" d="M${b.x * K} ${b.y * K}L${(b.x + b.ux * b.len) * K} ${(b.y + b.uy * b.len) * K}"/>`; }).join("") +
-      KIT.lines(P).flatMap(x => KIT.lines(P).map(y => `<circle class="cr" cx="${x * K}" cy="${y * K}" r="16"/>`)).join(""); };
-    const fig = inner => `<svg ${SQ}><clipPath id="gsq"><rect width="${K}" height="${K}"/></clipPath><g clip-path="url(#gsq)">${inner}</g><rect class="sq" width="${K}" height="${K}"/></svg>`;
-    const half = `<path class="hf" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/>`, grid = `<path class="gd" d="${gridD()}"/>`;
-    const term = (op, f, name, how, n) => `<i class="op">${op}</i><div class="term"><div class="fig">${f}</div><b>${name}</b><span>${how}</span><code>${n}</code></div>`;
-    $("#grammar").innerHTML =
-      term("", fig(frameOf("1201") + half), "quarter", "each of four: empty, round or square", `3${sup(4)}`) +
-      term("+", fig(half + all("b", 8, k => KIT.bar(k, 0, P.t)) + all("x", 4, k => KIT.axis(k, P.t))), "bar", "on an edge of a quarter, or on a centre line", `2${sup(12)}`) +
-      term("−", fig(grid + all("d", 9, k => KIT.dot(k, P))), "dot", "on a crossing of the grid", `2${sup(9)}`) +
-      term("−", fig(grid + lines()), "slit", "from a crossing out through a side, straight or at 45°", `2${sup(32)}`) +
-      `<i class="op">=</i><div class="term res"><div class="fig">${one(BUILD.B || BUILD[LETTERS[0]])}</div><b>letter</b><span>one choice in each</span><code>≈ 7.3 × 10${sup(17)}</code></div>` +
-      `<p class="fnote">Each square shows every place its piece can take. The darker a place, the more of the ${LETTERS.length} letters use it.</p>`;
-    const c = "B", st = BUILD[c] || BUILD[LETTERS[0]], parts = SET[c].st.split("|"), what = ["quarters: top left, top right, bottom right, bottom left (0 empty, 1 round, 2 square)", "bars on the outer edges", "bars on the centre lines", "dots, by crossing", "slits"];
-    $("#keyfig").innerHTML = `<div class="kg">${one(st, { guides: "grid" })}</div><div><p class="kline">${c} = <b>${parts.map(p => p || "∅").join("</b><span>|</span><b>")}</b></p>` +
-      `<ol>${parts.map((p, i) => `<li><code>${p || "∅"}</code>${what[i]}</li>`).join("")}</ol></div>`;
+  /* what each piece shows at step n: the shape, and the words under it */
+  const QSEQ = ["1020", "1120", "1122", "2122", "2112", "2110", "0110", "0120", "1121", "1111", "2222", "2002"];
+  const PIECES = [
+    { name: "Quarter", role: "Base", how: "Empty, round or square", n: QSEQ.length, unit: "of 12 shown · 81 frames", at: k => frameOf(QSEQ[k]), pick: () => 0 },
+    { name: "Bar", role: "Addition", how: "Extend an edge", n: 12, unit: "of 12 positions", at: k => `<path class="sh" d="${pathOf(k < 8 ? KIT.bar(k, 0, P.t) : KIT.axis(k - 8, P.t))}"/>`, pick: R => R.b.length ? R.b[0] : R.x.length ? 8 + R.x[0] : 4 },
+    { name: "Dot", role: "Subtraction", how: "Remove a circle", n: 9, unit: "of 9 positions", at: k => `<path class="sh" d="${pathOf(KIT.dot(k, P))}"/>`, pick: R => R.d.length ? R.d[0] : 1 },
+    { name: "Slit", role: "Subtraction", how: "Cut through an edge", n: 32, unit: "of 32 positions", at: k => `<path class="sh" d="${pathOf(KIT.slit(k, P))}"/>`, pick: R => R.s.length ? R.s[0] : 23 },
+  ];
+  let pieceAt = null, pieceTimer = 0;
+  function pieces() {
+    const R = BUILD.R || BUILD[LETTERS[0]];
+    if (!pieceAt) pieceAt = PIECES.map(pc => pc.pick(R));
+    const ghost = (n, shape) => Array.from({ length: n }, (_, k) => `<path class="gh" d="${pathOf(shape(k))}"/>`).join("");
+    const lines = () => Array.from({ length: 32 }, (_, k) => { const b = CHECK520.band(KIT.slit(k, P), P.w); return `<path class="sl" d="M${b.x * K} ${b.y * K}L${(b.x + b.ux * b.len) * K} ${(b.y + b.uy * b.len) * K}"/>`; }).join("");
+    const half = `<path class="hf" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/>`;
+    const under = [half, ghost(8, k => KIT.bar(k, 0, P.t)) + ghost(4, k => KIT.axis(k, P.t)), ghost(9, k => KIT.dot(k, P)), lines()];
+    $("#pieces").innerHTML = PIECES.map((pc, i) => `<div class="piece" data-i="${i}"><svg ${SQ}><clipPath id="psq${i}"><rect width="${K}" height="${K}"/></clipPath><g clip-path="url(#psq${i})">${under[i]}<g class="now">${pc.at(pieceAt[i])}</g></g><rect class="sq" width="${K}" height="${K}"/></svg>` +
+      `<b>${pc.name}</b><small>${pc.role}</small><span>${pc.how}</span><code><i>${pieceAt[i] + 1}</i> ${pc.unit}</code></div>`).join("");
+    if (CALM || pieceTimer) return;
+    /* one piece moves at a time, in turn, while the part is on screen */
+    let turn = 0; pieceTimer = setInterval(() => { const box = $("#pieces"), r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return;
+      const i = turn++ % PIECES.length, pc = PIECES[i], el = box.querySelector(`.piece[data-i="${i}"]`); if (!el) return;
+      pieceAt[i] = (pieceAt[i] + 1) % pc.n; el.querySelector(".now").innerHTML = pc.at(pieceAt[i]); el.querySelector("code i").textContent = pieceAt[i] + 1; }, 260);
+  }
+  /* a glyph as a sum: quarters + bars − cuts = glyph. Red is what the step adds or takes away; a faded cell is a step the glyph skips. */
+  const EQV = `viewBox="${-0.06 * K} ${-0.06 * K} ${1.12 * K} ${1.12 * K}" aria-hidden="true"`;
+  let eqN = 0;
+  const whole = st => layout(ONE, P, { [ONE]: p => ({ ...KIT.glyph(st, p), adv: 1 }) });               // in its own square, whatever its width
+  const QCOUNT = q => { const n = [0, 1, 2].map(v => q.filter(x => x === v).length); return n[1] === 4 ? "a disc" : n[2] === 4 ? "a square" : [n[1] && `${n[1]} round`, n[2] && `${n[2]} square`, n[0] && `${n[0]} empty`].filter(Boolean).join(", "); };
+  const short = t => t.replace(/^a /, "").replace("slanting slit", "slit, slanting,").replace(/ on the centre line,/, ",").replace(/ along the (\w+) line/, ", $1 line");
+  function eqRow(st, label, cls = "") {
+    const id = "eqm" + (eqN++), frame = { ...st, d: [], s: [] }, F = whole(frame), Q = whole({ ...frame, b: [], x: [] }), G = whole(st), ink = L => `<g class="inkg">${L.body.map(d => `<path class="ink" d="${d}"/>`).join("")}</g>`;
+    const bars = [...st.b.map(k => KIT.bar(k, 0, P.t)), ...st.x.map(k => KIT.axis(k, P.t))], nq = st.q.some(Boolean), nb = bars.length, nc = st.d.length + st.s.length;
+    const cell = (inner, cap, off) => `<figure class="${off ? "off" : ""}"><svg class="t520" ${EQV}><rect class="sq" width="${K}" height="${K}"/>${inner}</svg><figcaption>${cap}</figcaption></figure>`;
+    return `<div class="eq ${cls}">` +
+      cell(ink(Q), nq ? QCOUNT(st.q) : "—", !nq) + `<i>+</i>` +
+      cell(ink(nb ? F : Q) + bars.map(sh => `<path class="add" d="${pathOf(sh)}"/>`).join(""), nb ? esc([...st.b.map(KIT.NAMES.b), ...st.x.map(KIT.NAMES.x)].map(short).join(" · ")) : "—", !nb) + `<i>−</i>` +
+      cell(`<clipPath id="${id}">${F.body.map(d => `<path d="${d}"/>`).join("")}</clipPath>` + ink(F) + `<g clip-path="url(#${id})">${G.cut.map(d => `<path class="cut" d="${d}"/>`).join("")}</g>`,
+        nc ? esc([...st.d.map(KIT.NAMES.d), ...st.s.map(KIT.NAMES.s)].map(short).join(" · ")) : "—", !nc) + `<i>=</i>` +
+      cell(inked(G, BIG), label) + `</div>`;
+  }
+  let liveAt = 0, liveTimer = 0;
+  function build() {
+    eqN = 0;
+    const rows = [["5", "logo"], ["2", "logo"], ["0", "logo"], ["R", "found with the same pieces"]].filter(([c]) => BUILD[c]);
+    const pool = LETTERS.filter(c => !rows.some(r => r[0] === c)), live = () => { const c = pool[liveAt % pool.length]; return eqRow(BUILD[c], `<b>${c}</b><span>and the other ${LETTERS.length - 1}, one after another</span>`, "live"); };
+    if (!liveAt) liveAt = Math.max(0, pool.indexOf("K"));
+    $("#eqs").innerHTML = `<div class="eq head"><b>Quarters</b><i></i><b>Bars</b><i></i><b>Dots and slits</b><i></i><b>Glyph</b></div>` +
+      rows.map(([c, note]) => eqRow(BUILD[c], `<b>${c}</b><span>${note}</span>`)).join("") + `<div id="eqLive">${live()}</div>`;
+    $("#buildNote").innerHTML = `Read a row from left to right. Red is what the step adds or takes away; a faded cell is a step that glyph skips. Every glyph on this page is made by these steps, and stored as one line: R is <code>${esc(SET.R ? SET.R.st : "")}</code>.`;
+    if (CALM || liveTimer) return;
+    liveTimer = setInterval(() => { const box = $("#eqLive"); if (!box) return; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return; liveAt++; eqN = 1000 + liveAt; box.innerHTML = live(); }, 1100);
   }
 
-  /* ----- 03: the process, one block per letter: rules → frames → builds tried → builds that pass → chosen ----- */
-  let shown = ["B", "E", "R"].filter(c => SET[c]);
-  if (shown.length < 3) shown = [...new Set([...shown, ...LETTERS.filter(c => SET[c].alts.length > 2), ...LETTERS])].slice(0, 3);
-  function proc() {
-    const rule = ([want, text, kind, , id]) => `<li class="${want ? "must" : "never"}${kind === "own" ? " own" : ""}"><i>${want ? "must" : "never"}</i><span>${esc(text)}</span><code>${esc(id || "by eye")}</code></li>`;
-    const listOf = rs => rs.length ? `<ul>${rs.map(rule).join("")}</ul>` : `<p class="none">none written</p>`;
-    const tiles = (keys, on, cls) => `<div class="tiles ${cls}">${keys.map(k => `<div class="tile${k === on ? " on" : ""}" title="${esc(KIT.words(KIT.parse(k)))}">${one(KIT.parse(k))}</div>`).join("")}</div>`;
-    const more = (n, shownN, word) => n > shownN ? `<p class="count">+ ${num(n - shownN)} more ${word}</p>` : "";
-    return shown.map(c => {
-      const L = SET[c], st = BUILD[c], fk = KIT.key(KIT.frame(st)), fr = L.rules.filter(r => r[2] === "frame"), cr = L.rules.filter(r => r[2] !== "frame"), out = Math.max(L.tried - L.nAlts, 0);
-      const step = (n, w, cls = "") => `<div class="${cls}"><b>${num(n)}</b><span>${w}</span></div>`;
-      return `<article class="pl"><header><div class="name">${c}</div><code class="key">${esc(L.st)}</code>` +
-        `<div class="funnel">${step(L.rules.length, "rules")}<i>→</i>${step(L.nFrames, L.nFrames === 1 ? "frame fits" : "frames fit")}<i>→</i>${step(L.tried, "builds drawn")}<i>→</i>${step(out, "rejected", "out")}<i>→</i>${step(L.nAlts, L.nAlts === 1 ? "passes" : "pass")}<i>→</i>${step(1, "chosen", "last")}</div></header>` +
-        `<div class="pb"><div><h4>1 · Rules for the frame</h4>${listOf(fr)}</div>` +
-        `<div><h4>2 · Frames that fit</h4>${tiles(L.frames, fk, "f")}${more(L.nFrames, L.frames.length, "frames")}</div>` +
-        `<div><h4>3 · Rules for the cuts</h4>${listOf(cr)}</div>` +
-        `<div><h4>4 · Builds that pass every rule</h4>${tiles(L.alts, L.st, "a")}${more(L.nAlts, L.alts.length, "builds")}</div>` +
-        `<div class="res"><h4>5 · Chosen</h4>${one(st, { guides: "grid" })}</div></div></article>`; }).join("");
-  }
-  const picker = () => { $("#pick").innerHTML = LETTERS.map(c => `<button data-c="${c}"${shown.includes(c) ? ' class="on"' : ""}>${c}</button>`).join(""); };
-  $("#pick").addEventListener("click", e => { const c = e.target.dataset.c; if (!c) return; shown = shown.includes(c) ? (shown.length > 1 ? shown.filter(x => x !== c) : shown) : [...shown, c].slice(-3); picker(); $("#proc").innerHTML = proc(); });
-
-  /* ----- 06: the tester and the bench ----- */
-  function tester() {
-    const size = +$("#size").value, lines = $("#text").value.split("\n");
-    const mx = -0.13 * size, sp = (0.42 + 2 * P.gap) * size;                 // undo each word's side padding; a space between words
-    $("#sizeOut").textContent = size + " px";
-    $("#tester").innerHTML = lines.map(line => `<div class="line" style="gap:${0.14 * size}px ${sp + 2 * -mx}px;margin:0 0 ${0.14 * size}px;padding:0 ${0.03 * size}px">` +
-      line.split(/\s+/).filter(Boolean).map(word => svg(word, P, { table: T }).replace("<svg ",                 // a word never breaks: one too long for the line is scaled down to fit
-        `<svg style="width:${(layout(word, P, T).width + 0.26) * size}px;max-width:calc(100% + ${-2 * mx}px);height:auto;margin:0 ${mx}px" `)).join("") + `</div>`).join("");
-  }
-  let st = KIT.parse("1111||||"), refused = "";
+  /* ================= 04 — rules: the simulator. Constraints · construction · possibilities ================= */
+  let st = KIT.parse("1111||||"), refused = "", rules = [], letter = B0, openAll = false;
   const SLANT = [[16, 24, 13], [17, 25, 12], [20, 27, 13], [19, 26, 14], [21, 28, 15], [22, 29, 14], [18, 31, 15], [23, 30, 12]];   // side × lean → along the side, ending in the corner
-  const copy = s => ({ q: s.q.slice(), b: s.b.slice(), x: s.x.slice(), d: s.d.slice(), s: s.s.slice() });
   const flip = (list, k) => list.includes(k) ? list.filter(v => v !== k) : [...list, k].sort((a, b) => a - b);
+  const some = s => s.q.some(Boolean) || s.b.length > 0 || s.x.length > 0;
+  const rulesOf = c => SET[c].rules.filter(r => r[4]).map(r => ({ id: r[4], want: !!r[0], text: r[1], off: false }));
+  /* the rules handed to the generator. A count that is switched off ("dots: 2") stops being a fixed number, but the search still
+     goes no further than that number: without it the generator would try one piece of the kind at most, and show less, not more. */
+  const live = () => rules.flatMap(r => { if (!r.off) return [r]; const m = r.want && r.id && r.id.match(/^(n[bxds])=(\d+)$/); return m && +m[2] > 1 ? [{ id: `${m[1]}<=${m[2]}`, want: true }] : []; });
+  /* the rules in three groups: what the frame is, what the drawn shape reads as, and how many pieces of each kind */
+  const GROUPS = [["Structure", /^(q\d=|adv=)/], ["Topology", /^(parts=|holes=|hole:|bays=|open:|c\d=)/], ["Detail", /./]];
+  const groupOf = id => GROUPS.findIndex(([, re]) => re.test(id));
+  const NW = ["no", "one", "two", "three", "four", "five", "six"], count = (n, w) => `${NW[n] || n} ${w}${n === 1 ? "" : "s"}`;
+  function summary(gi, rs) {
+    const on = rs.filter(r => !r.off && r.want), val = p => { const r = on.find(r => r.id.startsWith(p + "=")); return r ? r.id.slice(p.length + 1) : null; }, out = [], w = v => KIT.QW[v];
+    if (rs.length && rs.every(r => r.off)) return "Off.";
+    if (gi === 0) { const q = [0, 1, 2, 3].map(i => val("q" + i));
+      if (q.every(v => v !== null)) out.push(q.every(v => v === q[0]) ? `all four quarters ${w(q[0])}` : q[0] === q[3] && q[1] === q[2] ? `left ${w(q[0])}, right ${w(q[1])}` : q[0] === q[1] && q[2] === q[3] ? `top ${w(q[0])}, bottom ${w(q[2])}` : q.map((v, i) => `${KIT.QN[i]} ${w(v)}`).join(", "));
+      else q.forEach((v, i) => { if (v !== null) out.push(`${KIT.QN[i]} ${w(v)}`); });
+      if (val("adv") === "0.5") out.push("half a square wide"); if (!out.length) out.push(rs.length ? "a whole square wide" : "any quarters"); }
+    if (gi === 1) { const p = val("parts"); out.push(p && p !== "1" ? `${NW[+p] || p} separate pieces` : "one connected body");
+      if (val("holes") !== null) out.push(count(+val("holes"), "enclosed counter")); if (val("bays") !== null) out.push(count(+val("bays"), "opening")); }
+    if (gi === 2) { if (val("nd") !== null) out.push(count(+val("nd"), "dot")); const nb = val("nb"), nx = val("nx"); if (nb !== null || nx !== null) out.push(count(+nb + +nx, "bar")); if (val("ns") !== null) out.push(count(+val("ns"), "slit"));
+      if (!out.length) out.push(rs.filter(r => !r.off).slice(0, 2).map(r => (r.want ? "" : "never ") + r.text).join("; ") || "any pieces"); }
+    const t = out.join(", "); return t[0].toUpperCase() + t.slice(1) + ".";
+  }
+  function rulesUI() {
+    if (!GEN) return;
+    const row = (r, i) => { const ok = some(st) && GEN.holds(r, st);
+      return `<li class="${r.off ? "off" : ok ? "ok" : "no"}"><label><input type="checkbox" data-r="${i}"${r.off ? "" : " checked"}><span>${r.want ? "" : "never: "}${esc(r.text)}</span></label>${r.added ? `<button data-rx="${i}" aria-label="take this rule out">×</button>` : `<i>${r.off ? "" : ok ? "✓" : "✗"}</i>`}</li>`; };
+    $("#groups").innerHTML = GROUPS.map(([name], gi) => { const rs = rules.map((r, i) => [r, i]).filter(([r]) => groupOf(r.id) === gi), all = rs.map(([r]) => r), nOn = all.filter(r => !r.off).length, bad = all.some(r => !r.off && some(st) && !GEN.holds(r, st));
+      return `<li class="grp${all.length && !nOn ? " off" : ""}${bad ? " no" : ""}"><label class="gh"><input type="checkbox" data-g="${gi}"${nOn ? " checked" : ""}${all.length ? "" : " disabled"}${nOn && nOn < all.length ? ' data-some="1"' : ""}><small>0${gi + 1}</small><b>${name}</b><em>${all.length ? nOn + " / " + all.length : ""}</em></label>` +
+        `<p class="gs">${esc(summary(gi, all))}</p><ul class="rules">${rs.map(([r, i]) => row(r, i)).join("")}</ul></li>`; }).join("");
+    $$("#groups [data-some]").forEach(b => { b.indeterminate = true; });
+    $("#groups").classList.toggle("all", openAll);
+    const b = $("#allRules"); b.textContent = openAll ? "Show less −" : `View all ${rules.length} constraints +`; b.setAttribute("aria-expanded", openAll); b.style.display = rules.length ? "" : "none";
+    const have = new Set(rules.map(r => r.id)); $("#factsWrap").hidden = !openAll && rules.length > 0;
+    $("#facts").innerHTML = some(st) ? GEN.facts(st).filter(f => !have.has(f.id) && !/^(hole|open):/.test(f.id) && !/^so:[NESW]=0$/.test(f.id)).map(f => `<button data-fact="${esc(f.id)}">${esc(f.text)}</button>`).join("") : "";
+  }
   function bench() {
     const m = 60, vb = [-m, -m, K + 2 * m, K + 2 * m], L = layout(ONE, P, { [ONE]: p => ({ ...KIT.glyph(st, p), adv: 1 }) }), G = KIT.lines(P).map(v => v * K), l = P.l * K;
     const seg = k => { const c = G[k % 3]; return [[c, 0, c, l], [K, c, K - l, c], [c, K, c, K - l], [0, c, l, c]][k / 3 | 0]; };
@@ -132,83 +282,90 @@
     $("#ts").innerHTML = ["", "top", "right", "bottom", "left"].map(w => `<span>${w}</span>`).join("") + [0, 1].map(a => `<span>${"/\\"[a]}</span>` + [0, 1, 2, 3].map(sd => { const g = sd * 2 + a, ids = SLANT[g], on = ids.findIndex(k => st.s.includes(k));
       return `<button data-g="${g}" class="${on < 0 ? "" : "on"}" title="slanting slits from the ${KIT.NAMES.side[sd]}: click to move along the side"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/>` +
         ids.map((k, i) => `<path class="${i === on ? "" : "ghost"}" d="${pathOf(KIT.slit(k, P))}"/>`).join("") + `</svg><i>${ids.map((_, i) => `<b class="${i === on ? "on" : ""}"></b>`).join("")}</i></button>`; }).join("")).join("");
-    $("#words").innerHTML = esc(st.q.some(Boolean) || st.b.length || st.x.length ? KIT.words(st) : "Nothing yet: click a quarter.") + (refused ? `<br><span class="refused">${esc(refused)}</span>` : "");
+    $("#words").innerHTML = esc(some(st) ? KIT.words(st) : "Nothing yet: click a quarter.") + (refused ? `<br><span class="refused">${esc(refused)}</span>` : "");
     const n = Object.keys(mine).length; $("#back").style.display = n ? "" : "none";
     $("#mineNote").textContent = n ? `Yours, on this page only: ${Object.keys(mine).join(" ")}. The set itself is not changed.` : "";
+    const key = KIT.key(st); $$("#wall .tile").forEach(t => t.classList.toggle("on", t.dataset.k === key));
     rulesUI();
   }
-  /* ----- the simulator's rules and what they generate (generate.js) ----- */
-  const GEN = window.GEN520, some = s => s.q.some(Boolean) || s.b.length > 0 || s.x.length > 0;
-  let rules = [], job = null, limit = 0, shownN = 0, timer = 0;
-  const rulesOf = c => SET[c].rules.filter(r => r[4]).map(r => ({ id: r[4], want: !!r[0], text: r[1] }));
-  function rulesUI() {
-    if (!GEN) return;
-    $("#rules").innerHTML = rules.length ? rules.map((r, i) => { const ok = some(st) && GEN.holds(r, st);
-      return `<li class="${ok ? "ok" : "no"}"><i>${ok ? "✓" : "✗"}</i><button data-rw="${i}" class="${r.want ? "" : "never"}" title="switch between must and never">${r.want ? "must" : "never"}</button><span>${esc(r.text)}</span><button data-rx="${i}" aria-label="take this rule out">×</button></li>`; }).join("")
-      : `<li class="none">No rules. Click a line below to make one.</li>`;
-    const have = new Set(rules.map(r => r.id));
-    $("#facts").innerHTML = some(st) ? GEN.facts(st).filter(f => !have.has(f.id) && !/^(hole|open):/.test(f.id) && !/^so:[NESW]=0$/.test(f.id)).map(f => `<button data-fact="${esc(f.id)}">${esc(f.text)}</button>`).join("") : "";
-  }
-  const WHY = { fault: "have slits overlapping or along an edge", near: "have cuts too close", rule: "go against a rule", loose: "are not one piece of ink", idle: "have a cut that takes nothing away", thin: "leave ink too thin", same: "repeat a shape" };
+  /* what the rules that are switched on generate (generate.js): drawn and checked a little at a time */
+  let job = null, limit = 0, shownN = 0, timer = 0, wait = 0, seen = false;
   function tell(busy) {
-    if (!job) return $("#genNote").innerHTML = rules.length ? `<b>${rules.length}</b> rules are ready.` : "No rules: everything the kit can make will be tried.";
-    const o = job.info, gone = Object.keys(WHY).filter(k => o.out[k]).map(k => `<b>${num(o.out[k])}</b> ${WHY[k]}`).join(", ");
-    $("#genNote").innerHTML = `<b>${num(o.total)}</b> builds fit the rules about pieces. ${o.done ? "All" : `<b>${num(o.i)}</b>`} checked${gone ? `; left out: ${gone}` : ""} → <b>${num(shownN)}</b> different shapes${busy ? " …" : ""}`;
-    const more = !busy && !o.done; $("#genMore").style.display = more ? "" : "none"; if (more) $("#genMore").textContent = `generate more (${num(o.total - o.i)} not checked yet)`;
+    if (!job) return $("#genNote").innerHTML = "";
+    const o = job.info, out = o.i - o.found.length;
+    $("#genNote").innerHTML = `<b>${num(shownN)}</b><span>${o.done ? `forms pass. All ${num(o.total)} builds drawn and checked, ${num(out)} rejected.` : `forms so far${busy ? " …" : ""}. ${num(o.i)} of ${num(o.total)} builds drawn and checked.`}</span>`;
+    const more = !busy && !o.done; $("#genMore").style.display = more ? "" : "none"; if (more) $("#genMore").textContent = `Generate more (${num(o.total - o.i)} builds not checked yet) +`;
   }
-  const wallTile = (c, i) => `<button class="tile" data-w="${i}" title="${esc(KIT.words(c))}">${one(c)}</button>`;
+  const wallTile = c => { const k = KIT.key(c); return `<button class="tile${k === SET[letter].st ? " pick" : ""}${k === KIT.key(st) ? " on" : ""}" data-k="${esc(k)}" title="${esc(KIT.words(c))}">${fixed(c)}</button>`; };
   const wall = () => { if (job) $("#wall").innerHTML = job.info.found.slice(0, shownN).map(wallTile).join(""); };
   function generate(more) {
-    if (!GEN) return; clearTimeout(timer);
-    if (!more || !job) { job = GEN.start(rules); limit = 0; shownN = 0; $("#wall").innerHTML = ""; }
-    limit += 72; $("#wall").classList.remove("old");
+    if (!GEN) return; clearTimeout(timer); clearTimeout(wait);
+    if (!more || !job) { job = GEN.start(live()); limit = 0; shownN = 0; $("#wall").innerHTML = ""; }
+    limit += 48; $("#wall").classList.remove("old");
     const tick = () => { const t0 = performance.now(), f = job.info.found;
-      while (performance.now() - t0 < 28 && !job.info.done && f.length < limit) job.more(30);
-      if (f.length > shownN) { $("#wall").insertAdjacentHTML("beforeend", f.slice(shownN).map((c, i) => wallTile(c, shownN + i)).join("")); shownN = f.length; }
+      while (performance.now() - t0 < (STILL ? 400 : 24) && !job.info.done && f.length < limit) job.more(30);
+      if (f.length > shownN) { $("#wall").insertAdjacentHTML("beforeend", f.slice(shownN).map(wallTile).join("")); shownN = f.length; }
       const busy = !job.info.done && f.length < limit; tell(busy); if (busy) timer = setTimeout(tick, 0); };
     tick();
   }
-  const changed = () => { clearTimeout(timer); if (job) { $("#wall").classList.add("old"); $("#genNote").innerHTML = "The rules changed since this was generated. Press Generate again."; $("#genMore").style.display = "none"; } else tell(); rulesUI(); };
-  const loadLetter = c => { st = copy(mine[c] || BUILD[c]); rules = rulesOf(c); refused = ""; $("#from").value = c; $("#as").value = c; job = null; shownN = 0; clearTimeout(timer); $("#wall").innerHTML = ""; bench(); tell(); };
-  /* never, in any build (checks.js): two slits overlapping, or a slit running along an edge of the ink. A slit that would do
-     either is not added; a slit left doing so by a change to the frame is taken out with it. */
+  /* a rule switched: the forms on show no longer follow from the rules, so they are drawn again (once the part has been seen) */
+  const changed = () => { rulesUI(); clearTimeout(timer); clearTimeout(wait); if (!seen) return; $("#wall").classList.add("old"); wait = setTimeout(() => generate(false), 280); };
+  const loadLetter = c => { letter = c; st = copy(mine[c] || BUILD[c]); rules = rulesOf(c); refused = ""; $("#from").value = c; $("#as").value = c; job = null; shownN = 0; $("#wall").innerHTML = ""; bench(); tell(); if (seen) generate(false); };
+  /* never, in any build (checks.js): two slits overlapping, a slit running along an edge of the ink, a slit that does not run
+     through ink. A slit that would do any of these is not added; a slit left doing so by a change to the frame is taken out with it. */
   const faults = c => { const g = KIT.glyph(c, P); return CHECK520.faults(g.body, g.cut.slice(c.d.length), P.w); };
   const toggle = t => { const d = t.dataset; let next; if (d.q) { const q = st.q.slice(); q[+d.q] = (q[+d.q] + 1) % 3; next = { ...st, q }; } else if (d.s) next = { ...st, s: flip(st.s, +d.s) }; else if (d.d) next = { ...st, d: flip(st.d, +d.d) };
     else if (d.b) next = { ...st, b: flip(st.b, +d.b) }; else if (d.x) next = { ...st, x: flip(st.x, +d.x) }; else return false;
     refused = ""; const f = faults(next);
     if (CHECK520.any(f)) {
-      if (d.s && next.s.length > st.s.length) { refused = `Not added: ${f.overlap.length ? "it would overlap another slit" : "it would run along an edge of the ink and leave a step"}.`; next = st; }
-      else { const out = new Set([...f.step, ...f.overlap.map(([, j]) => j)]), gone = next.s.filter((_, i) => out.has(i)); next = { ...next, s: next.s.filter((_, i) => !out.has(i)) };
-        refused = `Taken out with it: ${gone.map(KIT.NAMES.s).join(", ")}. It would have run along an edge of the ink.`; }
+      if (d.s && next.s.length > st.s.length) { refused = `Not added: ${f.overlap.length ? "it would overlap another slit" : f.step.length ? "it would run along an edge of the ink and leave a step" : "it would not run through ink"}.`; next = st; }
+      else { const out = new Set([...f.step, ...f.air, ...f.overlap.map(([, j]) => j)]), gone = next.s.filter((_, i) => out.has(i)); next = { ...next, s: next.s.filter((_, i) => !out.has(i)) };
+        refused = `Taken out with it: ${gone.map(KIT.NAMES.s).join(", ")}. It would have ${f.air.length && !f.step.length ? "been left with no ink to cut" : "run along an edge of the ink"}.`; }
     }
     st = next; bench(); return true; };
   /* the twenty slanting slits, by the side they leave through and the way they lean: two on the side, then the corner.
      Slits of one group lie side by side and overlap, so a group holds one at most; a click moves it to the next place that is free. */
   const cycle = g => { const ids = SLANT[g], i = ids.findIndex(k => st.s.includes(k)), base = st.s.filter(k => !ids.includes(k)); refused = "";
     for (let j = i + 1; j < ids.length; j++) { const next = { ...st, s: [...base, ids[j]].sort((a, b) => a - b) }; if (!CHECK520.any(faults(next))) { st = next; return bench(); } }
-    if (i < 0) refused = "Not added: every place on that side would overlap another slit, or run along an edge of the ink."; else st = { ...st, s: base };
+    if (i < 0) refused = "Not added: every place on that side would overlap another slit, run along an edge of the ink, or miss the ink."; else st = { ...st, s: base };
     bench(); };
   $("#sq").addEventListener("click", e => toggle(e.target));
+  $("#win").addEventListener("change", e => { const d = e.target.dataset;
+    if (d.r) { rules[+d.r].off = !e.target.checked; return changed(); }
+    if (d.g) { rules.forEach(r => { if (groupOf(r.id) === +d.g) r.off = !e.target.checked; }); return changed(); } });
   $("#win").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.rw) { rules[+d.rw].want = !rules[+d.rw].want; return changed(); }
     if (d.rx) { rules.splice(+d.rx, 1); return changed(); }
-    if (d.fact) { const f = GEN.facts(st).find(x => x.id === d.fact); if (f) rules.push({ id: f.id, want: true, text: f.text }); return changed(); }
-    if (d.w) { st = copy(job.info.found[+d.w]); refused = ""; return bench(); }
+    if (d.fact) { const f = GEN.facts(st).find(x => x.id === d.fact); if (f) rules.push({ id: f.id, want: true, text: f.text, off: false, added: true }); return changed(); }
+    if (d.k) { st = KIT.parse(d.k); refused = ""; return bench(); }
     if (d.g) return cycle(+d.g);
-    if (b.id === "clear") { rules = []; return changed(); }
-    if (b.id === "gen") return generate(false); if (b.id === "genMore") return generate(true);
+    if (b.id === "allRules") { openAll = !openAll; return rulesUI(); }
+    if (b.id === "genMore") return generate(true);
     refused = ""; if (d.start) { st = KIT.parse(d.start + "||||"); return bench(); }
-    if (b.id === "use") { mine[$("#as").value] = copy(st); T = KIT.table({ ...BUILD, ...mine }); return draw(); }
-    if (b.id === "back") { mine = {}; T = KIT.table(BUILD); return draw(); }
+    if (b.id === "use") { mine[$("#as").value] = copy(st); T = tableFor({ ...BUILD, ...mine }); return draw(); }
+    if (b.id === "back") { mine = {}; T = tableFor(BUILD); return draw(); }
     toggle(b);
   });
   $("#from").addEventListener("change", () => loadLetter($("#from").value));
 
-  /* ----- everything ----- */
+  /* ================= 05 — selection: every build of B that passes its rules, and the one that was chosen ================= */
+  const COMPARE = { B: ["2112|||0,6|", "2112|||1,7|", "2112|||2,8|"] };
+  let passing = null;                                                   // B's passing builds: from wall.js when it was made from these rules, else drawn here
+  function selection() {
+    const L = SET[B0], sig = rulesOf(B0).map(r => (r.want ? "" : "!") + r.id).join(","), W = (window.WALL520 || {})[B0];
+    $$('[data-n="valid"]').forEach(e => { e.textContent = num(L.nAlts); });
+    $("#funnel").innerHTML = [[L.tried, "Generated"], [Math.max(L.tried - L.nAlts, 0), "Rejected"], [L.nAlts, "Valid"], [1, "Selected"]].map(([n, w], i) => `<div class="${["", "out", "", "last"][i]}"><dt>${num(n)}</dt><dd>${w}</dd></div>`).join("");
+    if (!passing) passing = W && W.sig === sig ? W.keys : L.alts;      // (without the file: the twelve the study kept)
+    $("#bwall").innerHTML = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
+    const i = L.alts.indexOf(L.st), near = (COMPARE[B0] || []).every(k => L.alts.includes(k)) && COMPARE[B0].includes(L.st) ? COMPARE[B0] : [L.alts[i - 1], L.st, L.alts[i + 1]].filter(Boolean);
+    const cuts = s => ["b", "x", "d", "s"].flatMap(f => s[f].map(KIT.NAMES[f])).map(t => t.replace(/^a /, "")).join(" · ");
+    $("#compare").innerHTML = near.map(k => { const s = KIT.parse(k); return `<figure class="${k === L.st ? "on" : ""}">${fixed(s, { grid: true })}<figcaption><b>${k === L.st ? "Chosen" : "Passed"}</b><span>${esc(cuts(s))}</span><code>${esc(k)}</code></figcaption></figure>`; }).join("");
+  }
+
+  /* ================= 06 — typeface: the set, shown as glyphs, as construction, or as data ================= */
+  const OPEN = k => k < 12 ? "NESW"[k / 3 | 0] : k < 16 ? ["NW", "NE", "ES", "SW"][k - 12] : k < 24 ? "NWNEESWS"[k - 16] : "NNEESSWW"[k - 24];   // the side a slit leaves through
   function sheet() {
-    const guides = $("#guides").checked ? "grid" : false;
-    $("#sheet").innerHTML = LETTERS.map(c => `<div class="cell${mine[c] ? " mine" : ""}" data-c="${c}">${svg(c, P, { guides, table: T })}<span>${c}${mine[c] ? " · yours" : SET[c].src === "picked" ? "" : " · not chosen yet"}</span><code>${esc(KIT.key(mine[c] || BUILD[c]))}</code></div>`).join("");
+    $("#sheet").innerHTML = LETTERS.map(c => `<div class="cell${mine[c] ? " mine" : ""}" data-c="${c}" title="${c}: open in the simulator">${svg(c, P, { guides: "grid", table: T })}<span>${c}${mine[c] ? " · yours" : SET[c].src === "picked" ? "" : " · not chosen yet"}</span><code>${esc(KIT.key(mine[c] || BUILD[c]))}</code></div>`).join("");
     const open = LETTERS.filter(c => SET[c].src !== "picked");
     $("#setNote").textContent = open.length ? `Not chosen yet: ${open.join(" ")}. Each stands as its first example, or as a generated build, until one is chosen.` : "";
   }
@@ -222,38 +379,58 @@
     group("slits open to", [["N", "top"], ["E", "right"], ["S", "bottom"], ["W", "left"]].map(([k, w]) => ({ name: "the " + w, num: c => B(c).s.filter(i => OPEN(i).includes(k)).length })));
     $("#matrix").innerHTML = `<div class="mr mh"><span></span>${LETTERS.map(c => `<b>${c}</b>`).join("")}<span></span></div>` + rows.map(r => r.title ? `<div class="mr mt"><span>${r.title}</span></div>` :
       `<div class="mr"><span>${r.name}</span>${LETTERS.map(c => r.num ? `<i class="n">${r.num(c) || ""}</i>` : `<i class="${r.cell(c)}"></i>`).join("")}<em>${r.num ? LETTERS.reduce((n, c) => n + r.num(c), 0) : LETTERS.filter(c => r.cell(c)).length}</em></div>`).join("");
-    $("#matrixNote").textContent = `Round cell: a round quarter. Square cell: a square quarter, or a piece in use. ${sl.length} of the 32 slits are used by at least one letter. The last column counts a row.`;
+    $("#matrixNote").textContent = `Round cell: a round quarter. Square cell: a square quarter, or a piece in use. ${sl.length} of the 32 slits are used by at least one character. The last column counts a row.`;
   }
-  /* 05: one square with every variable marked on it */
-  function varfig() {
-    const st = KIT.parse("1111|0||6|4"), m = 190, k = v => v * K, f = v => v.toFixed(3), g = P.g, off = 70, VB = [-m - 190, -m + 40, K + 2 * m + 380, K + 2 * m - 80], labels = [];   // the labels are HTML over the drawing, so they keep their size
-    const dim = (x0, y0, x1, y1, label, tx, ty, anchor = "middle") => { const v = x0 === x1, tk = 14;
-      return `<path d="M${x0} ${y0}L${x1} ${y1}M${v ? x0 - tk : x0} ${v ? y0 : y0 - tk}L${v ? x0 + tk : x0} ${v ? y0 : y0 + tk}M${v ? x1 - tk : x1} ${v ? y1 : y1 - tk}L${v ? x1 + tk : x1} ${v ? y1 : y1 + tk}"/>` + (labels.push(`<span class="${anchor}" style="left:${((tx - VB[0]) / VB[2] * 100).toFixed(2)}%;top:${((ty - 12 - VB[1]) / VB[3] * 100).toFixed(2)}%">${label}</span>`), ""); };
-    const body = one(st).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
-    const fig = `<svg class="t520" viewBox="${VB.join(" ")}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The variables, marked on one square">` + body +
-      `<g class="guides"><rect width="${K}" height="${K}"/><path d="${gridD()}"/></g><g class="dims">` +
-      dim(0, -off, k(g), -off, `<b>g</b> ${f(g)}`, k(g) / 2, -off - 26) +
-      dim(-off, 0, -off, k(P.t), `<b>t</b> ${f(P.t)}`, -off - 22, k(P.t) / 2 + 12, "end") +
-      dim(K + off, k(0.5 - P.w / 2), K + off, k(0.5 + P.w / 2), `<b>w</b> ${f(P.w)}`, K + off + 24, k(0.5) + 12, "start") +
-      dim(k(1 - P.l), K + off, K, K + off, `<b>l</b> ${f(P.l)}`, k(1 - P.l / 2), K + off + 50) +
-      dim(-off, k(1 - g - P.d), -off, k(1 - g + P.d), `<b>2d</b> ${f(2 * P.d)}`, -off - 22, k(1 - g) + 12, "end") +
-      `<path class="ext" d="M${k(g)} ${-off}V0M${-off} ${k(P.t)}H0M${K} ${k(0.5 - P.w / 2)}H${K + off}M${K} ${k(0.5 + P.w / 2)}H${K + off}M${k(1 - P.l)} ${k(0.5)}V${K + off}M${-off} ${k(1 - g - P.d)}H${k(g)}M${-off} ${k(1 - g + P.d)}H${k(g)}"/></g></svg>`;
-    $("#varfig").innerHTML = fig + labels.join("");
+  $("#views").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#views button").forEach(x => x.classList.toggle("on", x === b)); $("#sheet").dataset.view = b.dataset.view; $("#enc").hidden = b.dataset.view !== "encoding"; });
+  $("#sheet").addEventListener("click", e => { const c = e.target.closest(".cell"); if (!c) return; loadLetter(c.dataset.c); $("#rules").scrollIntoView({ block: "start", behavior: CALM ? "auto" : "smooth" }); });
+
+  /* ================= 07 — playground: type, size, spacing; and every character swapped for another build that passed ================= */
+  let variants = null;                                                 // after "Regenerate": one build line per character typed, in order
+  const charsOf = () => [...$("#text").value].filter(ch => /\S/.test(ch));
+  function tester() {
+    const size = +$("#size").value, lines = $("#text").value.split("\n"); let at = 0;
+    const mx = -0.13 * size, sp = (0.42 + 2 * P.gap) * size;                 // undo each word's side padding; a space between words, ink to ink
+    $("#sizeOut").textContent = size + " px"; $("#gapOut").textContent = P.gap.toFixed(3);
+    const word = w => { const tbl = variants ? { ...T } : T, text = [...w].map((ch, i) => { const v = variants && variants[at + i]; if (!v || (ch === "i" && iDot && !mine.i)) return ch; const u = String.fromCharCode(0xE000 + i); tbl[u] = typed(KIT.parse(v)); return u; }).join("");
+      at += [...w].length;
+      return svg(text, P, { table: tbl }).replace(/aria-label="[^"]*"/, `aria-label="${esc(w)}"`).replace("<svg ",                 // a word never breaks: one too long for the line is scaled down to fit
+        `<svg style="width:${(layout(text, P, tbl).width + 0.26) * size}px;max-width:calc(100% + ${-2 * mx}px);height:auto;margin:0 ${mx}px" `); };
+    $("#tester").innerHTML = lines.map(line => `<div class="line" style="gap:${0.14 * size}px ${sp}px;margin:0 0 ${0.14 * size}px;padding:0 ${0.03 * size}px">` + line.split(/\s+/).filter(Boolean).map(word).join("") + `</div>`).join("");
+    $("#regenBack").style.display = variants ? "" : "none";
+  }
+  /* the size at which the longest line fills the measure */
+  function fit() { const units = Math.max(1, ...$("#text").value.split("\n").map(l => { const ws = l.split(/\s+/).filter(Boolean); return ws.reduce((n, w) => n + layout(w, P, T).width, 0) + Math.max(ws.length - 1, 0) * (0.42 + 2 * P.gap) + 0.06; }));
+    const s = $("#size"); s.value = Math.max(+s.min, Math.min(+s.max, Math.floor($("#tester").clientWidth / units))); }
+  $("#regen").addEventListener("click", () => { const before = variants || [];
+    variants = charsOf().map((ch, i) => { const L = SET[ch] || SET[ch.toUpperCase()]; if (!L || mine[ch]) return ""; const pool = L.alts.filter(k => k !== (before[i] || L.st)); return pool.length ? pool[Math.random() * pool.length | 0] : ""; });
+    tester(); });
+  $("#regenBack").addEventListener("click", () => { variants = null; tester(); });
+  $("#text").addEventListener("input", () => { variants = null; tester(); });
+  $("#size").addEventListener("input", tester);
+  if (BUILD.i) { $("#iDot").checked = iDot; $("#iDot").addEventListener("change", e => { iDot = e.target.checked; T = tableFor({ ...BUILD, ...mine }); draw(); }); } else $("#iDot").closest("label").hidden = true;
+  $("#vars").innerHTML = ["g", "t", "w", "l", "d"].map(k => { const [min, max, step, label] = RANGE[k];
+    return `<div class="var"><code>${k}</code><small>${label}</small><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${P[k]}" aria-label="${label}"><output data-out="${k}"></output></div>`; }).join("");
+  $("#gap").value = P.gap;
+  $("#gap").addEventListener("input", e => { P.gap = +e.target.value; draw(); });
+  $("#vars").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { P[k] = +e.target.value; draw(); } });
+  $("#reset").addEventListener("click", () => { Object.assign(P, DEFAULTS); $$("#vars input").forEach(i => { i.value = P[i.dataset.k]; }); $("#gap").value = P.gap; draw(); });
+
+  /* ================= everything ================= */
+  function last() {
+    const n = LETTERS.length, rs = LETTERS.reduce((t, c) => t + SET[c].rules.length, 0), tried = LETTERS.reduce((t, c) => t + SET[c].tried, 0), picked = LETTERS.filter(c => SET[c].src === "picked").length;
+    $("#last").innerHTML = `${n} characters. ${num(rs)} rules. ${num(tried)} candidates. <b>${picked === n ? "Each final form chosen by eye." : `${picked} final forms chosen by eye so far.`}</b>`;
   }
   function draw() {
-    $("#hero").innerHTML = svg("TYPE 520", P, { table: T });
-    $("#overlay").innerHTML = overlay();
-    NUMS.forEach(([k]) => { $(`[data-num="${k}"]`).textContent = fmt(k, DEFAULTS[k]); });
-    Object.keys(RANGE).forEach(k => { const o = $(`[data-out="${k}"]`); if (o) o.textContent = fmt(k, P[k]); });
-    stats(); grammar(); picker(); $("#proc").innerHTML = proc();
-    sheet(); matrix(); varfig(); tester(); bench(); wall();
+    heroDraw(); heroSet(); HERO.slots.forEach((s, i) => s && slotSet(i, s));
+    $$("[data-out]").forEach(o => { o.textContent = fmt(o.dataset.out, P[o.dataset.out]); });
+    process(); pieces(); build(); bench(); wall(); selection(); sheet(); matrix(); tester();
   }
-  $("#sheet").addEventListener("click", e => { const c = e.target.closest(".cell"); if (!c) return; const ch = c.dataset.c; loadLetter(ch); $("#win").scrollIntoView({ block: "start", behavior: "smooth" }); });
-  $("#vars").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { P[k] = +e.target.value; draw(); } });
-  $("#reset").addEventListener("click", () => { Object.assign(P, DEFAULTS); document.querySelectorAll("#vars input").forEach(i => { i.value = P[i.dataset.k]; }); draw(); });
-  $("#guides").addEventListener("change", sheet);
-  $("#text").addEventListener("input", tester);
-  $("#size").addEventListener("input", tester);
-  rules = rulesOf(SET.B ? "B" : LETTERS[0]); st = copy(BUILD[SET.B ? "B" : LETTERS[0]]); $("#from").value = $("#as").value = SET.B ? "B" : LETTERS[0];
-  draw(); tell();
+  const options = LETTERS.map(c => `<option>${c}</option>`).join(""); $("#from").innerHTML = options; $("#as").innerHTML = options;
+  letter = B0; rules = rulesOf(B0); st = copy(BUILD[B0]); $("#from").value = $("#as").value = B0;
+  intro(); discovery(); last(); draw(); fit(); tester(); tell(); film();
+  /* the simulator draws its first forms when it is about to come into view */
+  const first = () => { if (seen) return; seen = true; generate(false); };
+  if (STILL || !("IntersectionObserver" in window)) first();
+  else new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); first(); } }, { rootMargin: "600px 0px" }).observe($("#rules"));
+  window.T520READY = true;
 })();

@@ -1,4 +1,4 @@
-/* TYPE 520 — two things no build may have, whatever its letter's rules say. Checked on the shapes themselves, so the study
+/* TYPE 520 — three things no build may have, whatever its letter's rules say. Checked on the shapes themselves, so the study
    (which generates builds) and the page (where a visitor puts one together) use the same test.
 
    OVERLAP   two slits that share any area: crossing, touching along their length, or one running into the other.
@@ -8,12 +8,18 @@
              stops, and a small stair is left. A slit that leaves the ink at a slant, through a round edge, is in ink on
              one side for a short way only, and is not a step.
 
-   CHECK520.faults(body, slits, w)  →  { overlap: [[i, j], …], step: [i, …] }   indices into slits
+   AIR       a slit that does not run through ink: less than AIR of its length (its centre line, inside the square) lies in
+             ink. It happens when a slit is put where a quarter is empty: it cuts nothing, or only clips a tip, and yet it
+             would count as a slit of the build ("one slit open to the top"). Added 2026-12-13, after the k space: 322 of
+             its 586 builds were letters with a quarter missing and a slit lying in the gap. A slit to a corner through a
+             round quarter has about 0.6 of its length in ink, and passes.
+
+   CHECK520.faults(body, slits, w)  →  { overlap: [[i, j], …], step: [i, …], air: [i, …] }   indices into slits
      body    the shapes of ink before anything is cut (rectangles, discs, outlines), in units of the square
      slits   the slit shapes: a rectangle running out through a side, or { k: "s", x, y, deg } from its inner end outward
      w       the slit width */
 (() => {
-  const STEP = 1.5, DS = 0.006, LANES = [-0.9, -0.45, 0, 0.45, 0.9];
+  const STEP = 1.5, AIR = 0.5, DS = 0.006, LANES = [-0.9, -0.45, 0, 0.45, 0.9];
   const inside = sh => sh.k === "r" ? (x, y) => x >= sh.x0 && x <= sh.x1 && y >= sh.y0 && y <= sh.y1
     : sh.k === "d" ? (x, y) => Math.hypot(x - sh.cx, y - sh.cy) <= sh.r
     : (x, y) => { let c = false; const p = sh.pts; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
@@ -36,19 +42,21 @@
       if (row.length === LANES.length) yield row; }
   }
   function faults(body, slits, w) {
-    const out = { overlap: [], step: [] }, B = slits.map(s => band(s, w)), ink = body.map(inside), inked = (x, y) => ink.some(f => f(x, y));
+    const out = { overlap: [], step: [], air: [] }, B = slits.map(s => band(s, w)), ink = body.map(inside), inked = (x, y) => ink.some(f => f(x, y));
     B.forEach((b, i) => {
-      let mixed = 0; const hit = new Set();
+      let mixed = 0, rows = 0, mid = 0; const hit = new Set(), C = LANES.indexOf(0);
       for (const row of points(b)) {
         let n = 0; for (const [x, y] of row) { if (inked(x, y)) n++; for (let j = i + 1; j < B.length; j++) if (within(B[j], x, y)) hit.add(j); }
         if (n > 0 && n < row.length) mixed += DS;
+        rows++; if (inked(row[C][0], row[C][1])) mid++;
       }
+      if (rows && mid / rows < AIR) out.air.push(i);
       hit.forEach(j => out.overlap.push([i, j]));
       if (mixed > STEP * 2 * b.hw) out.step.push(i);
     });
     return out;
   }
-  const any = f => f.overlap.length > 0 || f.step.length > 0;
-  const why = f => [f.overlap.length ? "two slits overlap" : "", f.step.length ? "a slit runs along an edge of the ink and leaves a step" : ""].filter(Boolean).join("; ");
+  const any = f => f.overlap.length > 0 || f.step.length > 0 || f.air.length > 0;
+  const why = f => [f.overlap.length ? "two slits overlap" : "", f.step.length ? "a slit runs along an edge of the ink and leaves a step" : "", f.air.length ? "a slit does not run through ink" : ""].filter(Boolean).join("; ");
   window.CHECK520 = { faults, any, why, band };
 })();
