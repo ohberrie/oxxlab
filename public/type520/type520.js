@@ -152,5 +152,10 @@
       inked(L, vb) + (guides ? `<g class="guides">${guides}</g>` : "") + `</svg>`;
   }
 
-  window.TYPE520 = { DEFAULTS, RANGE, GLYPHS, layout, svg, inked, paths, K };
+  /* The one exception to the pieces (Berrie, 2026-12-13): a lowercase i may carry its dot in ink. A stem, which is the bottom
+     left quarter as a square; a gap one slit wide; and a disc filling what is left above it. Half a square wide. It is not a
+     build: no piece adds a disc, so no rule and no generator ever makes it. It is switched on by hand, for i alone. */
+  const IDOT = p => { const r = (0.5 - p.w) / 2; return { adv: 0.5, body: [R(0, 0.5, 0.5, 1), D(0.25, r, r)], cut: [] }; };
+
+  window.TYPE520 = { DEFAULTS, RANGE, GLYPHS, IDOT, layout, svg, inked, paths, K };
 })();

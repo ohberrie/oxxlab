@@ -1932,6 +1932,11 @@
 "cases/style.css",
 "cases/theme.css",
 "cases/theme.js",
+"type520/assets/study-1.webp",
+"type520/assets/study-2.webp",
+"type520/assets/study-3.webp",
+"type520/assets/study-4.webp",
+"type520/assets/study-5.webp",
 "type520/checks.js",
 "type520/engine.js",
 "type520/generate.js",
@@ -1940,5 +1945,6 @@
 "type520/page.js",
 "type520/set.js",
 "type520/type520.css",
-"type520/type520.js"
+"type520/type520.js",
+"type520/wall.js"
 ]
