@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAPER — Ohfromzero.</title>
+<!-- SHAPER as a page of its own. Built from Berrie's Figma frame "Project — SHAPER (tidy, from Group 995464491)"
+     (file KcpP40BxIPbiCqJnpLPuGh, node 401:230) as she adjusted it on 2026-12-12: same order, same sizes, same words.
+     Styles: shaper.css (on top of theme.css and project.css). Behaviour: shaper.js (the two sideways scrollers, the gallery).
+     Figures named fg_* in assets/shaper/ are exported from that frame. The map and the list open this page (href in data.js); content/shaper.js is the older page, kept. -->
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;700;800&family=Nunito+Sans:wght@600;800;900&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="shaper.css">
+</head>
+<body class="page shaper">
+
+<header class="bar">
+  <a href="index.html#map">← Map</a>
+  <span>SHAPER</span>
+  <a id="barNext"></a>
+</header>
+
+<main class="sp">
+
+  <!-- 00 — the family of forms, then the name -->
+  <figure class="sp-hero"><img src="site/assets/img/shaper/004_8cb6d58656ae0.webp" width="1280" height="720" alt="The forms the algorithm can make, growing from a point to curves, surfaces and solids"></figure>
+
+  <div class="in">
+    <header class="sp-title">
+      <div>
+        <p class="sp-eyebrow">AI design agent</p>
+        <h1>SHAPER</h1>
+      </div>
+      <p class="sp-lead">A system that reads a condition, generates a form in a designer’s formal language, and explains why it was chosen.</p>
+    </header>
+    <div class="sp-facts">
+      <div><small>Type</small>Thesis project</div>
+      <div><small>Year</small>March 2024 – January 2025</div>
+      <div><small>Location</small>Seoul, South Korea</div>
+      <div><small>Tools</small>Grasshopper · Python · GPT-4o · Rhino 8 · ComfyUI</div>
+    </div>
+  </div>
+
+  <!-- Overview — the clip, one sentence, the whole logic -->
+  <section class="sp-sec open">
+    <div class="in">
+      <div class="sp-head"><h2>Overview</h2></div>
+      <figure class="fig mid mt-48">
+        <img src="assets/shaper/shaper_site.webp" width="1280" height="720" alt="The form being rebuilt on its site as the values change">
+        <figcaption>On a site: the values change and the form is rebuilt in place.</figcaption>
+      </figure>
+      <div class="col mt-48">
+        <p>One Grasshopper definition, driven by numbers. Each new set of values rebuilds the form; nothing is modelled by hand.</p>
+      </div>
+    </div>
+    <div class="sp-map mt-96" id="map" tabindex="0" aria-label="The whole Grasshopper definition. Scroll sideways to follow it.">
+      <img src="assets/shaper/algorithm-map.svg" width="24747" height="7862" alt="The whole Grasshopper definition, redrawn" draggable="false">
+    </div>
+    <div class="in">
+      <p class="cap">The whole Grasshopper definition, left to right: GPT reads the site and sets the five values; a base volume and its surface are built; six style branches (geometric, plane, division, organic, curve, array) each open their variations; one form comes out. Swipe to follow it.</p>
+      <p class="cap" style="margin-top:8px"><a class="more" href="assets/shaper/algorithm-map.svg" target="_blank" rel="noopener">Open the full map →</a></p>
+    </div>
+  </section>
+
+  <!-- 01 — the question -->
+  <section class="sp-sec plain">
+    <div class="in">
+      <div class="sp-head"><small>01 · The question</small><h2>What is being asked</h2></div>
+      <div class="col mt-56">
+        <p class="sp-statement">Can AI go beyond generating images, and help design and judge physical form?</p>
+        <figure class="fig frame mt-40"><img src="assets/shaper/m1_eyes_brain_mouth.webp" width="1269" height="267" alt="Eyes to see, a brain to think, a mouth to speak: a designer"></figure>
+        <p class="mt-40">Before, language models only had a mouth to talk. With GPT Vision they had eyes. Broken down, a designer is not much more than that: an eye for aesthetics, a brain that decides, and a mouth that persuades.</p>
+        <p>References, portfolios and thought processes are also data. If a model could be fed my past work, my preferences and my choices, it could begin to recognise not only <em>what</em> I make but <em>why</em>.</p>
+        <p>Well-known architects have design languages that are unmistakably theirs. If a language that personal can be recognised in references, it can be written down — broken into decisions small enough for a model to reproduce in 3D. SHAPER encodes one such language: mine. Another designer would have another algorithm.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — the logic: structure, then the three steps -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head">
+        <small>02 · Logic</small><h2>How it works</h2>
+        <p class="sp-note">The numbers in the diagram are Site 3’s.</p>
+      </div>
+
+      <figure class="sp-win mt-56">
+        <div class="sp-winbar"><i></i><i></i><i></i><b>SHAPER — Structure</b></div>
+        <div class="body"><img src="assets/shaper/fg_structure.webp" width="2228" height="888" alt="Structure: site photos and a design goal go in; the language model evaluates the site as five values, sets the five values the form should have, and explains them; the values are unpacked into the sliders of one Grasshopper definition; a form on its site comes out with its reasons, and is read again against the goal."></div>
+      </figure>
+
+      <div class="col mt-56">
+        <p>Any design process splits into two acts: a visual judgment, and the form-making that answers it. That gave the project two things to build and one to connect them: how I judge, as numbers; how I make form, as parameters; and GPT, to read a site, choose the values and say why.</p>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 1 of 3</small><h3>1. Parameterize : Judgment, as numbers</h3></div>
+        <p class="mt-28">The first problem was the judgment. How can it be made explicit: how do I quantify tacit visual judgment, so that a computer can understand and work with it?</p>
+        <p>Two first attempts failed: optimising a form against its site, and handing a model a pile of references. Both skipped the same step: saying what, exactly, I look at when I judge.</p>
+        <p>So I collected more than 500 references I am drawn to, and labelled and categorised all of them by hand. GPT, given design-principle books, described what they share: <em>clean and minimal, with high contrast, point colours, organicism.</em> Five criteria came out — Flexibility, Mass, Density, Variation, Materiality — each scored from 1.0 to 5.0.</p>
+        <p>The numbers are the point. A model cannot share my eye, but it can share a scale. Once every reference had five scores, sorting them showed which formal moves give a high or a low value.</p>
+      </div>
+
+      <div class="sp-strip mt-48" id="strip" tabindex="0" aria-label="Analysis images. Scroll sideways."></div>
+      <div class="sp-bar mt-14" id="stripBar">
+        <button data-step="-1" aria-label="Previous image">←</button><span class="n"></span><button data-step="1" aria-label="Next image">→</button><span class="cap"></span>
+      </div>
+      <div class="col" style="margin-top:10px">
+        <p class="cap" style="margin-top:0">The evaluation and parameterising stage: trying to extract interpretable, universal formal parameters, and to define where my taste lies, as a position.</p>
+      </div>
+
+      <div class="col mt-48">
+        <p><em>Clean and minimal aesthetic, with high contrast, point colours, organicism.</em></p>
+        <p>This seemed to be my taste as a designer. But no single, straight taste showed across such different forms: ‘contrast’ kept returning as the keyword, and contrast is a relationship between forms.</p>
+        <p style="margin-top:30px">Finally, the five parameters were defined as a way to evaluate every type of designs.</p>
+      </div>
+
+      <h4 class="sp-sub c mt-72">The five parameters</h4>
+      <figure class="sp-win fig mid" style="margin-top:16px">
+        <div class="sp-winbar"><i></i><i></i><i></i><b>SHAPER — the five parameters</b></div>
+        <div class="sp-pm"><div class="pm">
+    <div class="pm-row pm-head">
+      <span class="b">Parameter, and what it measures</span>
+      <span class="s1"><span class="v">1.0</span></span>
+      <span class="s3"><span class="v">3.0</span></span>
+      <span class="s5"><span class="v">5.0</span></span>
+    </div>
+
+    <div class="pm-body">
+      <!-- Flexibility: from a rigid figure to a free one -->
+      <div class="pm-row">
+        <div class="a">F</div>
+        <div class="b"><b>Flexibility</b><p>The degree of freedom or regularity in the structure, balancing between strict geometric forms and organic flows.</p></div>
+        <div class="s s1"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M5 5H35V35H5Z"/></svg><span>Symmetrical, geometrically rigid</span></div>
+        <div class="s s3"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M5 5H24C30 5 35 10 35 16V35H16C10 35 5 30 5 24Z"/></svg><span>Organic quality within geometric order</span></div>
+        <div class="s s5"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M14 4C22 2 33 6 34 14C35 20 28 21 30 27C32 33 27 37 20 36C12 35 5 32 5 24C5 18 11 18 10 12C9.500 8 11 5 14 4Z"/></svg><span>Asymmetrical, organic, free-flowing</span></div>
+      </div>
+
+      <!-- Mass: from an airy volume to a heavy one -->
+      <div class="pm-row">
+        <div class="a">M</div>
+        <div class="b"><b>Mass</b><p>The volumetric sense and visual weight of the design, reflecting how prominently the structure stands out in its environment.</p></div>
+        <div class="s s1"><svg viewBox="0 0 40 40" fill="none" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"><path d="M20 4L34 12V28L20 36L6 28V12Z"/><path d="M6 12L20 20L34 12"/><path d="M20 20V36"/></svg><span>Light massing, airy and spacious feeling</span></div>
+        <div class="s s3"><svg viewBox="0 0 40 40" fill="none" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round"><path d="M6 12L20 20V36L6 28Z" fill="#0a0a0a"/><path d="M20 4L34 12V28L20 36L6 28V12Z"/><path d="M20 20L34 12"/></svg><span>Moderate volumetric sense and weight</span></div>
+        <div class="s s5"><svg viewBox="0 0 40 40" fill="#0a0a0a" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"><path d="M20 4L34 12L20 20L6 12Z"/><path d="M6 12L20 20V36L6 28Z"/><path d="M34 12L20 20V36L34 28Z"/></svg><span>Heavy massing, presence of large masses</span></div>
+      </div>
+
+      <!-- Density: from an open arrangement to a compact one -->
+      <div class="pm-row">
+        <div class="a">D</div>
+        <div class="b"><b>Density</b><p>The spatial density of the structure, determining how filled or empty the space appears.</p></div>
+        <div class="s s1"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M5 5h6v6h-6z M29 5h6v6h-6z M5 29h6v6h-6z M29 29h6v6h-6z"/></svg><span>Wide and empty, open arrangement</span></div>
+        <div class="s s3"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M5 5h6v6h-6z M17 5h6v6h-6z M29 5h6v6h-6z M5 17h6v6h-6z M17 17h6v6h-6z M29 17h6v6h-6z M5 29h6v6h-6z M17 29h6v6h-6z M29 29h6v6h-6z"/></svg><span>Balanced combination of dense areas and openness</span></div>
+        <div class="s s5"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M5 5h5v5h-5z M11.250 5h5v5h-5z M17.500 5h5v5h-5z M23.750 5h5v5h-5z M30 5h5v5h-5z M5 11.250h5v5h-5z M11.250 11.250h5v5h-5z M17.500 11.250h5v5h-5z M23.750 11.250h5v5h-5z M30 11.250h5v5h-5z M5 17.500h5v5h-5z M11.250 17.500h5v5h-5z M17.500 17.500h5v5h-5z M23.750 17.500h5v5h-5z M30 17.500h5v5h-5z M5 23.750h5v5h-5z M11.250 23.750h5v5h-5z M17.500 23.750h5v5h-5z M23.750 23.750h5v5h-5z M30 23.750h5v5h-5z M5 30h5v5h-5z M11.250 30h5v5h-5z M17.500 30h5v5h-5z M23.750 30h5v5h-5z M30 30h5v5h-5z"/></svg><span>Dense and compact arrangement</span></div>
+      </div>
+
+      <!-- Variation: from one module repeated to modules that all differ -->
+      <div class="pm-row">
+        <div class="a">V</div>
+        <div class="b"><b>Variation</b><p>The degree of variation in modules or patterns, showcasing whether the structure is diverse and dynamic or simply repetitive.</p></div>
+        <div class="s s1"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M6 6h12v12h-12z M22 6h12v12h-12z M6 22h12v12h-12z M22 22h12v12h-12z"/></svg><span>Low variability, simple and repetitive</span></div>
+        <div class="s s3"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M6 6h12v12h-12z M22 22h12v12h-12z M28 3.500L36.500 12L28 20.500L19.500 12Z M8.800 20.300L19.700 25.200L14.800 36.100L3.900 31.200Z"/></svg><span>Repetition with moderate variation</span></div>
+        <div class="s s5"><svg viewBox="0 0 40 40" fill="#0a0a0a"><path d="M19 3L27 7.500L22.500 15.500L14.500 11Z M30 13L37 17L33 24L26 20Z M5 12L13 10.500L14.500 18.500L6.500 20Z M15 20L25 21.500L23.500 31.500L13.500 30Z M27 27L35 29.500L32.500 37.500L24.500 35Z M4 26L9 24.500L10.500 29.500L5.500 31Z"/></svg><span>Diverse variations between modules</span></div>
+      </div>
+
+      <!-- Materiality: from a plain surface to a textured one -->
+      <div class="pm-row">
+        <div class="a">Ma</div>
+        <div class="b"><b>Materiality</b><p>The sensory impact of the material, highlighting texture, weight, and tactile characteristics.</p></div>
+        <div class="s s1"><svg viewBox="0 0 40 40" fill="none" stroke="#0a0a0a" stroke-width="1"><path d="M5.500 5.500H34.500V34.500H5.500Z"/></svg><span>Low texture, soft materiality</span></div>
+        <div class="s s3"><svg viewBox="0 0 40 40" fill="none" stroke="#0a0a0a" stroke-width="1"><path d="M5.500 5.500H34.500V34.500H5.500Z"/><path d="M5.500 11.300H34.500 M5.500 17.100H34.500 M5.500 22.900H34.500 M5.500 28.700H34.500"/></svg><span>Medium level of texture</span></div>
+        <div class="s s5"><svg viewBox="0 0 40 40" fill="none" stroke="#0a0a0a" stroke-width="1"><path d="M5.500 5.500H34.500V34.500H5.500Z"/><path d="M5.500 8.400H34.500 M5.500 11.300H34.500 M5.500 14.200H34.500 M5.500 17.100H34.500 M5.500 20H34.500 M5.500 22.900H34.500 M5.500 25.800H34.500 M5.500 28.700H34.500 M5.500 31.600H34.500 M8.400 5.500V34.500 M11.300 5.500V34.500 M14.200 5.500V34.500 M17.100 5.500V34.500 M20 5.500V34.500 M22.900 5.500V34.500 M25.800 5.500V34.500 M28.700 5.500V34.500 M31.600 5.500V34.500"/></svg><span>Tactile richness, hard texture</span></div>
+      </div>
+    </div>
+  </div></div>
+      </figure>
+      <div class="col c" style="margin-top:34px">
+        <p>Each one is a scale from 1.0 to 5.0. A site is read as five values, and a form is asked for as five values.</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col mt-224">
+        <div class="sp-step"><small>Step 2 of 3 · The algorithm</small><h3>2. Language as algorithms / parameters</h3></div>
+        <p class="mt-28">One definition rather than a library of shapes. The algorithm starts from a single point and grows through curves, surfaces and solids. Every form it can produce is a position in the same space, so moving a value moves the form continuously, from static and orderly to organic and deconstructed.</p>
+      </div>
+
+      <figure class="fig over c mt-48" style="--l:20px;--r:108px">
+        <img src="assets/shaper/pf_algo_tree.webp" width="2400" height="1230" alt="The algorithm as a tree: a point, curves, surfaces, then solids and their variations">
+        <figcaption>Point → curve → surface → solid and variation. Each branch is a family of form.</figcaption>
+      </figure>
+
+      <figure class="fig narrow c mt-96">
+        <img src="assets/shaper/fg_gh_marked.webp" width="2152" height="689" alt="The Grasshopper definition, with the parts for GPT, the common structure, and the styles and their parameters marked">
+        <figcaption>Base shape, style selection and the variables each style opens (top), and where they sit in the Grasshopper definition (bottom). A shared base shape is set first. A style selection then opens the variables that belong to one family of form.</figcaption>
+      </figure>
+
+      <figure class="fig mid mt-72">
+        <img src="assets/shaper/shaper_forms.webp" width="1280" height="720" alt="The same definition moving through its space of forms">
+        <figcaption>On its own: the same definition moving through its space of forms.</figcaption>
+      </figure>
+
+      <!-- Step 3 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 3 of 3</small><h3>3. GPT chooses, and says why</h3></div>
+        <p class="mt-28">GPT sits inside the Grasshopper definition. It receives the photos of a site and a design goal, returns the five values with its reasoning, and those values drive the sliders directly.</p>
+        <p>Asked for the most striking form, it uses what the site lacks: where the surroundings read straight, massive and static, it proposes something curved, thin and dynamic.</p>
+        <p>To check that the values really steer this space, I laid the forms for one site out against their scores. The form-finding happens between the first four parameters; the fifth, Materiality, accentuates or lessens what is already there.</p>
+      </div>
+
+      <figure class="fig c mt-48">
+        <img src="assets/shaper/pf_board.webp" width="2400" height="1667" alt="Morphological evaluation board for Site 3: fifty-six forms, each with its five values">
+        <figcaption>Morphological evaluation board for Site 3. Top rows, Mass dominant; downwards, Density rising; bottom rows, Flexibility and Variation at their highest.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 — outcome: six sites, sheets, the render graph, Site 3 -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>03 · Outcome</small><h2>What it makes</h2></div>
+      <div class="col mt-56">
+        <p>I chose the pavilion as the test object on purpose. A building is constrained by its programme; a pavilion is the smallest architectural unit in which form is the main question.<br>The test was my own campus: six micro-sites along the secondary paths that cross the main route, chosen because they could catch the curiosity of people passing by. For each one the system read the place, scored it, and proposed a pavilion.</p>
+      </div>
+
+      <figure class="fig over mt-96" style="--l:53px;--r:120px">
+        <img src="assets/shaper/fg_sites.webp" width="2746" height="1947" alt="Pavilions on six micro-sites of the campus, each with its photo sequence and its five values">
+        <figcaption>Six micro-sites, each with the photo sequence it was read from and its five values.</figcaption>
+      </figure>
+
+      <figure class="fig c mt-72">
+        <img src="assets/shaper/fg_sheets.webp" width="2400" height="501" alt="Six sheets, one per pavilion: the form on its site and its five values">
+        <figcaption>One sheet per pavilion: the site, its five values, the generated form, and the reasons.</figcaption>
+      </figure>
+
+      <div class="col mt-72">
+        <p>Each chosen form then goes to rendering. Viewports are captured from the 3D model and sent to ComfyUI with a render prompt; Materiality decides the surface.</p>
+      </div>
+      <figure class="fig frame c mt-40">
+        <img src="assets/shaper/pf_s3_comfy.webp" width="2016" height="579" alt="The ComfyUI graph">
+        <figcaption>The ComfyUI graph: regional IP-Adapter, ControlNet and regional prompting, then upscaled with Magnific AI.</figcaption>
+      </figure>
+
+      <div class="sp-three mt-72">
+        <figure>
+          <div class="ph"><img src="assets/shaper/pf_s3_input.webp" width="846" height="561" alt="Site 3 — input photos" loading="lazy"></div>
+          <figcaption><b>1 · Read</b>Sequential photos go in. <em>“Site 3 has a straight, open, irregular, static visual language.”</em></figcaption>
+        </figure>
+        <figure>
+          <div class="ph"><img src="assets/shaper/pf_s3_base.webp" width="1050" height="702" alt="Site 3 — the generated form and its viewports" loading="lazy"></div>
+          <figcaption><b>2 · Decide and generate</b><em>“… needs an organic, semi-complex, regular, dynamic shape.”</em> The model sets the sliders; the definition returns a 3D model.</figcaption>
+        </figure>
+        <figure>
+          <div class="ph"><img src="assets/shaper/pf_s3_render.webp" width="2400" height="1509" alt="Site 3 — render" loading="lazy"></div>
+          <img class="more" src="assets/shaper/fg_renders4.webp" width="1173" height="217" alt="Four more renders of the same form, with other materials" loading="lazy">
+          <figcaption><b>3 · Render</b>Viewports go to ComfyUI with a render prompt; Materiality decides the surface. From here the human’s role is choosing and developing.</figcaption>
+        </figure>
+      </div>
+
+      <div class="col mt-72">
+        <p>Site 3, start to finish: a planted roof terrace between two slabs of building. The goal given was “the most eye-catching”.</p>
+        <p style="margin-top:27px">The system proposed interesting forms inside my language, and it gave reasons. A formal decision that arrives with an argument lets a designer keep their own style and still answer to context: the starting point is no longer arbitrary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — next -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>04 · Next</small><h2>Other designers’ algorithms</h2></div>
+      <div class="col mt-56">
+        <p>It cannot yet give stable results from run to run, follow intent closely, or handle real material behaviour. What I am after is an AI that gives nuanced feedback because it understands how one particular designer thinks.</p>
+        <p>SHAPER holds one designer’s judgment. The next step asks what changes when the judgment changes: the same site, read by designers who set different targets and work with different repertoires of form. OXX Lab takes the question further, and asks whether that judgment can be extracted from built work instead of being written by hand.</p>
+        <!-- Berrie's note on this figure in Figma: "다른 사람들은 다른 알고리즘이 있겠지? 싶은 그래픽" — a graphic still to be drawn; the sketch holds its place. -->
+        <figure class="sp-sketch mt-48"><img src="assets/shaper/fg_next_sketch.webp" width="959" height="623" alt="Sketch: several designers, each with an algorithm of their own" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — exhibition, credits, gallery -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>05 · Exhibition</small><h2>Graduation show</h2></div>
+      <div class="col mt-56">
+        <p>The form space as 3D prints on a pegboard, and the six pavilions on a site model of foam board, acrylic plates and metal rods.</p>
+      </div>
+      <div class="sp-photos two mt-72">
+        <div><img src="assets/shaper/pf_show.webp" width="1416" height="960" alt="The show: pegboard of 3D prints, screen and site model" loading="lazy"></div>
+        <div><img src="site/assets/img/shaper/046_a6f5376d6dba8.webp" width="1919" height="1214" alt="A card for each pavilion" loading="lazy"></div>
+      </div>
+      <div class="sp-photos three mt-40">
+        <div><img src="assets/shaper/pf_models.webp" width="1785" height="2085" alt="3D prints on the pegboard" loading="lazy"></div>
+        <div><img src="assets/shaper/pf_model.webp" width="1785" height="2334" alt="Pavilions on the site model" loading="lazy"></div>
+        <div><img src="site/assets/img/shaper/049_5699855eaf506.webp" width="1346" height="1795" alt="Prints after spraying" loading="lazy"></div>
+      </div>
+
+      <div class="sp-credits mt-56">
+        <h4 class="sp-sub">Credits</h4>
+        <div><small>Concept</small>Prof. Tzung Kuan Hsu<br>Prof. Ickseo Choi<br>Dir. Hyunjin Kwon</div>
+        <div><small>Graphics / Videos</small>Lee Yunsun<br>Kim Nayeon</div>
+        <div><small>Makings</small><div class="names"><span>Prof. Kug Weon Kim<br>Kim Jusung<br>Lee Jaewoong<br>Jang Hanbom<br>Yang SeongJi</span><span>Kim HyunJee<br>Oh comet<br>Kim Subong<br>Jeong Jinyoung<br>Jin Jeongwon</span></div></div>
+      </div>
+
+      <h4 class="sp-sub mt-96">Gallery</h4>
+      <p class="cap" style="margin-top:8px">Models, notebooks and working files that are not part of the argument above.</p>
+      <div class="gallery mt-20" id="gallery">
+        <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
+        <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
+        <div class="g-thumbs" id="gThumbs"></div>
+      </div>
+
+      <div class="col mt-96">
+        <h4 class="sp-sub">Further reading</h4>
+        <div class="links mt-20">
+          <a href="https://medium.com/@oh.berrie/can-ai-actually-design-the-future-of-architecture-creative-intelligence-eadc3b40fc55" target="_blank" rel="noopener"><span>Can AI ACTUALLY Design? (1) The Future of Architecture &amp; Creative Intelligence</span><span>↗</span></a>
+          <a href="https://medium.com/@oh.berrie/can-ai-actually-design-2-from-vision-to-execution-5a9dde4a7a93" target="_blank" rel="noopener"><span>Can AI ACTUALLY Design? (2) From Vision to Execution</span><span>↗</span></a>
+          <a href="https://www.youtube.com/watch?v=ULlukKkh3K0" target="_blank" rel="noopener"><span>Video: overall introduction to SHAPER</span><span>↗</span></a>
+        </div>
+      </div>
+
+      <footer class="foot" id="foot"></footer>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="shaper.js"></script>
+</body>
+</html>
