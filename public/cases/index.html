@@ -5,43 +5,328 @@
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ohfromzero.</title>
+<!--
+  The list of all work: the page behind "Cases" on oxxlab.com since 2026-12-12 (tools/publish_cases.py writes it as
+  cases/index.html and the map, index.html here, as cases/map.html).  It was _layouts/run.html, the landing proposal.
+  Positions follow Berrie's Figma frame "12 List — all work, 37 marks" (380:268): no text above the line for all work.
+  One layout, four orderings: the reader is the input, and the works are re-threaded on one line in the order
+  curated for that reader.  No reader = every work, in the order they were made: the twelve of the map and the
+  other works of the old site (archive.data.js) — small marks, two levels where a lane gets crowded, titles on hover.
+    ?for=future | critical | viral    start with that reader   (a link to send to each group)
+    ?hover=<project id>               show that work's hover state
+    ?still=1                          no entrance, no motion (used when the page is captured for Figma)
+    ?sheet=1                          the marks on one sheet, large, with what each one draws
+    ?theme=dark                       black, without touching the stored White / Black choice
+  Titles, captions, thumbnails, group notes and logos come from data.js and archive.data.js.  New here: LANE, RUNS, and the marks (marks.js).
+-->
 <script src="theme.js"></script>
+<script>if (/[?&]theme=dark/.test(location.search)) document.documentElement.dataset.theme = "dark";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="style.css">
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; --m: "IBM Plex Mono", Consolas, ui-monospace, monospace; }
+  .fit { position: fixed; inset: 0; }
+  .board { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
+  .board > * { position: absolute; }
+
+  /* chrome */
+  .word { left: 28px; top: 22px; font-size: 15px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  .nav { right: 28px; top: 24px; display: flex; gap: 22px; font-size: 13px; }
+  .nav a { text-decoration: none; }
+  .nav a:hover, .word:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .copy { left: 0; right: 0; bottom: 22px; text-align: center; font-size: 10px; color: var(--soft); }
+  .legend { right: 48px; bottom: 52px; font: 10px/1.5 var(--m); color: var(--soft); text-align: right; }
+
+  /* input: who is reading */
+  .label { font: 500 10px/1 var(--m); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .in-label { left: 96px; top: 84px; }
+  .readers { left: 96px; top: 106px; display: flex; align-items: flex-end; gap: 18px; height: 40px; }
+  .reader { position: relative; display: block; padding-bottom: 9px; transition: opacity .35s ease; }
+  .reader::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--ink); transition: right .4s var(--ease); }
+  .reader.on::after { right: 0; }
+  .reader.all { width: 148px; text-align: left; font-size: 13.5px; line-height: 1; }
+  .reader.all.on::after { right: 48px; }
+  .reader.all b { font-weight: 700; } .reader.all span { color: var(--soft); }
+  .reader svg { display: block; height: 30px; width: auto; }
+  .readers.has .reader:not(.on) { opacity: .26; }
+  .readers.has .reader:not(.on):hover { opacity: .7; }
+
+  /* the call and what it returns */
+  .call { left: 96px; top: 176px; font: 12px/1 var(--m); white-space: nowrap; }
+  .call i { font-style: normal; color: var(--soft); }
+  /* small enough to stay clear of the line, whose place is fixed (Berrie, 2026-12-12): two lines end at 244, the first step starts at 287 */
+  .say { left: 96px; top: 196px; width: 780px; margin: 0; font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -.015em; }
+  .swap { transition: opacity .25s ease; } .swap.out { opacity: 0; }
+
+  /* lines */
+  svg.lines { left: 0; top: 0; width: 1440px; height: 900px; overflow: visible; pointer-events: none; }
+  .guide { fill: none; stroke: var(--line-light); stroke-width: 1; stroke-dasharray: 1 4; }
+  .rule { fill: none; stroke: var(--line-light); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity .4s ease; }
+  .path { fill: none; stroke: var(--line); stroke-width: 1.3; }
+  .endcap { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 1.3px solid var(--ink); background: var(--paper); transition: transform .7s var(--ease); }
+
+  /* origin, lanes */
+  .root { left: 96px; top: 505px; cursor: pointer; }
+  .root .r-dot { position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .root .r-name { position: absolute; left: 0; top: -22px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .root .r-sub { position: absolute; left: 0; top: 20px; font-size: 10.5px; color: var(--soft); white-space: nowrap; }
+  .lane { left: 244px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lane small { font: 400 10px var(--m); color: var(--soft); margin-left: 6px; }
+  .rest-label { left: 1162px; top: 243px; transition: opacity .4s ease; }
+  .year { top: 261px; transition: opacity .4s ease, transform .7s var(--ease); }
+
+  /* one work: mark above the line, node on it, title under it.
+     The box is 112 × 150 with the node at (56, 90), so every part sits inside it (the Figma converter drops
+     children that lie wholly above or left of their parent). Neighbouring boxes overlap, so only the parts take the pointer. */
+  .w { left: 0; top: 0; width: 112px; height: 150px; transition: transform .8s var(--ease), opacity .4s ease; pointer-events: none; }
+  .w > * { position: absolute; pointer-events: auto; cursor: pointer; }
+  .node { left: 52.5px; top: 86.5px; width: 7px; height: 7px; background: var(--ink); }
+  .mark { left: 28px; top: 24px; width: 56px; height: 56px; transform-origin: 50% 100%; transition: transform .8s var(--ease), opacity .3s ease; }
+  .mark svg, .cell svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+  .mark svg { width: 56px; height: 56px; }
+  .mark svg .s, .cell svg .s { fill: currentColor; stroke: none; }
+  .step { left: 28px; top: 4px; font: 500 10px/1 var(--m); color: var(--paper); background: var(--ink); padding: 2px 4px 2px; transition: opacity .3s ease; }
+  .title { left: 0; top: 102px; width: 112px; text-align: center; font-size: 12px; line-height: 1.2; font-weight: 700; transition: opacity .3s ease; }
+  .title .wip { font: 400 8px var(--m); color: var(--soft); vertical-align: top; margin-left: 3px; }
+  .cap { left: -34px; top: 134px; width: 180px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--soft); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+  .shot { left: 28px; bottom: 70px; width: 56px; height: 56px; overflow: hidden; opacity: 0; background: var(--box); box-shadow: var(--shadow-hot); transition: width .45s var(--ease), height .45s var(--ease), opacity .2s ease; pointer-events: none; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .w.flip .shot { left: auto; right: 28px; }
+
+  /* all work, by year: one column per work */
+  .board[data-for="all"] .title { left: 19px; width: 74px; font-size: 10.5px; }
+  .board[data-for="all"] .step, .board[data-for="all"] .rest-label, .board[data-for="all"] .rule { opacity: 0; }
+  .board:not([data-for="all"]) .year { opacity: 0; }
+  /* … and when there are too many for that: marks at 36 px, no titles until a mark is pointed at.
+     Where two works of one lane come close, the second stands one level up, on a stem. */
+  .board.dense[data-for="all"] .mark { transform: scale(.643); }
+  .board.dense[data-for="all"] .w.high .mark { transform: translateY(-44px) scale(.643); }
+  .board.dense[data-for="all"] .node { transform: scale(.72); }
+  .board.dense[data-for="all"] .w.high .node::after { content: ""; position: absolute; left: 3px; bottom: 12px; width: 1px; height: 58px; background: var(--line-light); }
+  .board.dense[data-for="all"] .title { opacity: 0; pointer-events: none; }
+  .board.dense[data-for="all"] .w.hot .title { opacity: 1; }
+
+  /* not in this run: small, grey, at the end of its lane */
+  .w.rest .mark { transform: scale(.5); opacity: .34; }
+  .w.rest .node { transform: scale(.6); background: var(--line-light); }
+  .w.rest.up .node { opacity: 0; }                      /* the rows above the first have no place on the line */
+  .w.rest .title, .w.rest .step { opacity: 0; }
+  .w.rest:hover .mark { opacity: 1; }
+
+  /* hover: the mark gives way to the work itself */
+  .w.hot { z-index: 5; }
+  .w.hot .shot.has { width: 252px; height: 168px; opacity: 1; }
+  .w.hot .shot.has ~ .mark { opacity: 0; }
+  .w.hot .title { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+  .w.hot .cap { opacity: 1; }
+  .w.hot .step { opacity: 0; }
+  .board.peek .w:not(.hot) { opacity: .3; }
+  .board[data-for="all"] .w.hot .title { left: -34px; width: 180px; font-size: 12px; }
+
+  /* ?sheet: the marks, large */
+  .board.sheet .readers, .board.sheet .in-label, .board.sheet svg.lines, .board.sheet .endcap, .board.sheet .root,
+  .board.sheet .rest-label, .board.sheet .lane, .board.sheet .year, .board.sheet .w, .board.sheet .legend { display: none; }
+  .board.sheet .call { top: 84px; } .board.sheet .say { top: 106px; font-size: 22px; }
+  .cell { width: 112px; }
+  .cell svg { width: 64px; height: 64px; }
+  .strip { left: 96px; display: flex; align-items: center; }
+  .strip svg { flex: none; display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
+  .strip svg .s { fill: currentColor; stroke: none; }
+  .strip small { position: absolute; left: 0; top: -22px; font: 500 9px/1 var(--m); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .cell b { display: block; margin-top: 10px; font-size: 11.5px; line-height: 1.2; }
+  .cell p { margin: 2px 0 0; font-size: 10px; line-height: 1.25; color: var(--soft); }
+  .cell span { display: block; margin-top: 5px; font: 500 8px/1 var(--m); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  .cell span.mv { color: var(--ink); }
+  .board.boot .w, .board.boot .mark, .board.boot .year, .board.boot .endcap, .board.boot .reader::after { transition: none; }
+  body.still *, body.still *::after { transition: none !important; animation: none !important; }
+</style>
 </head>
-<body class="intro">
+<body>
+<main class="fit">
+  <div class="board boot" id="board" data-for="all">
+    <a class="word" href="./">Ohfromzero.</a>
+    <nav class="nav"><a href="map.html#map">About</a><a href="map.html#map">CV</a><a href="map.html#map">Statement</a><a href="map.html#map">Contact</a></nav>
 
-<!-- splash -->
-<div class="splash" id="splash">
-  <h1 class="word">Ohfromzero<i class="zero" id="zero"></i></h1>
-</div>
-<script>if (location.hash === "#map") document.body.classList.add("skip");</script>
+    <div class="label in-label">Reader</div>
+    <div class="readers" id="readers"></div>
+    <div class="call swap" id="call"></div>
+    <p class="say swap" id="say"></p>
 
-<!-- chrome -->
-<nav class="views" id="views">
-  <button data-view="algo" class="on">Algorithm view</button><span>/</span><button data-view="chrono">Chronological view</button>
-</nav>
-<div class="groups" id="groups"></div>
-<div class="menu" id="menu"></div>
-<footer class="copy">copyright@oxxlab2026</footer>
+    <svg class="lines" id="lines" viewBox="0 0 1440 900"></svg>
+    <div class="endcap" id="endcap"></div>
 
-<!-- the map: a 2300 × 1380 artboard scaled to the window -->
-<main class="fit" id="fit">
-  <div class="stage pre" id="stage" data-view="algo">
-    <svg class="lines" id="lines" viewBox="0 0 2300 1380" width="2300" height="1380"></svg>
+    <div class="root" id="root"><span class="r-name">Berrie Oh</span><span class="r-dot"></span><span class="r-sub">About / Details</span></div>
+    <div class="label rest-label">Not in this run</div>
+
+    <div class="legend">A mark that moves is a work made by a rule.<br>Hover a mark for the work itself.</div>
+    <footer class="copy">copyright@oxxlab2026</footer>
   </div>
 </main>
 
-<!-- about / menu sheet -->
-<section class="sheet" id="sheet" aria-hidden="true">
-  <button class="sheet-back" id="sheetBack">← Map</button>
-  <div class="sheet-body" id="sheetBody"></div>
-</section>
-
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="archive.data.js"></script>
+<script src="marks.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search), STILL = Q.has("still");
+  if (STILL) document.body.classList.add("still");
+  const $ = s => document.querySelector(s), board = $("#board"), svg = $("#lines");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  // the works of this proposal: OXX : Stage and OXX : LAB are read as one work, OXX
+  const MAP = PROJECTS.filter(p => p.id !== "lab").map(p => (p.id === "stage" ? { ...p, title: "OXX", caption: "stages grown from single formal rules, and the relationships that stay between them" } : p));
+  // … and the other works of the old site come in between, by year (the sort keeps the order inside a year: the map's works first)
+  const OTHER = typeof ARCHIVE === "undefined" ? [] : ARCHIVE;
+  const WORKS = [...MAP, ...OTHER].map((p, i) => [p, i]).sort((a, b) => a[0].year - b[0].year || a[1] - b[1]).map(a => a[0]);
+  const P = Object.fromEntries(WORKS.map(p => [p.id, p]));
+
+  /* ---------- what is new in this proposal ---------- */
+  // three lanes: Berrie's own first branches (see three-branches.data.js)
+  const LANES = [{ id: "comp", label: "Computation", y: 373 }, { id: "inter", label: "Interaction", y: 513 }, { id: "make", label: "Making", y: 653 }];
+  const LANE = { shaper: "comp", denoise: "comp", mama: "comp", mama2026: "comp", stage: "comp",
+                 saeng: "inter", club520: "inter", type520: "comp", hwanseung: "inter", aa: "make", workingstones: "make", idol: "make" };
+  OTHER.forEach(p => { LANE[p.id] = p.lane; });          // the other works carry their lane in archive.data.js
+  // the reading order for each reader — DRAFT orders, to be set by Berrie
+  const RUNS = {
+    future:   ["shaper", "mama", "type520", "denoise", "stage", "idol", "saeng"],
+    critical: ["workingstones", "aa", "saeng", "denoise"],
+    viral:    ["stage", "mama", "mama2026", "hwanseung", "idol", "club520"],
+  };
+  const LIVE = MARKS.LIVE;                     // works whose mark moves: the ones made by a rule
+
+  /* ---------- the marks: one small drawing of each work's logic — drawn in marks.js ---------- */
+  const G = Object.fromEntries(WORKS.map(p => [p.id, MARKS.svg(p.id, STILL || matchMedia("(prefers-reduced-motion: reduce)").matches)]));
+
+  /* ---------- build ---------- */
+  const laneY = id => LANES.find(l => l.id === LANE[id]).y;
+  LANES.forEach(l => { const e = el("div", "lane", `${l.label}<small>${String(WORKS.filter(p => LANE[p.id] === l.id).length).padStart(2, "0")}</small>`); e.style.top = (l.y - 24) + "px"; board.appendChild(e); });
+  svg.innerHTML = `<path class="guide" d="M110 513H232M232 373V653"/>` + LANES.map(l => `<path class="guide" d="M232 ${l.y}H1392"/>`).join("") +
+    `<path class="rule" d="M1150 253V711"/><path class="path" id="path"/>`;
+  const pathEl = $("#path"), endcap = $("#endcap");
+
+  const years = {};
+  [...new Set(WORKS.map(p => p.year))].forEach(y => { years[y] = el("div", "label year", y); board.appendChild(years[y]); });
+
+  const W = {};
+  WORKS.forEach(p => {
+    const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
+      <span class="shot${p.thumb ? " has" : ""}">${p.thumb ? `<img src="${T + p.thumb}" alt="">` : ""}</span>
+      <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
+      <span class="node"></span><span class="step"></span>
+      <span class="title">${p.title}${p.wip ? `<span class="wip">WIP</span>` : ""}</span>
+      ${p.caption ? `<span class="cap">${p.caption}</span>` : ""}`);
+    if (p.slug || p.big) w.href = `project.html?id=${p.id}`;
+    w.addEventListener("mouseenter", () => hover(p.id));
+    w.addEventListener("mouseleave", () => hover(null));
+    board.appendChild(w); W[p.id] = w;
+  });
+  /* a moving mark does not move all the time: it plays for a while at its own speed, holds where it is, plays again —
+     each mark on its own clock, the lengths drawn at random.  A mark that is not in the run rests on its finished drawing. */
+  const clocks = new Map(), rnd = (a, b) => a + Math.random() * (b - a);
+  function breathe(m, on) {
+    clearTimeout(clocks.get(m));
+    if (!m || !m.pauseAnimations || STILL) return;
+    if (!on) { m.pauseAnimations(); m.setCurrentTime(0); return; }
+    const turn = play => { if (play) m.unpauseAnimations(); else m.pauseAnimations(); clocks.set(m, setTimeout(turn, 1000 * (play ? rnd(2.2, 6.5) : rnd(1.6, 6)), !play)); };
+    turn(Math.random() < .55);
+  }
+  function hover(id) {
+    Object.entries(W).forEach(([k, w]) => w.classList.toggle("hot", k === id && (!w.classList.contains("rest") || true)));
+    board.classList.toggle("peek", !!id);
+  }
+
+  /* readers: no one in particular, then the three groups */
+  const readers = $("#readers");
+  const all = el("button", "reader all on", `<b>All works</b>`); all.dataset.for = "all"; readers.appendChild(all);
+  GROUPS.forEach(g => {
+    const b = el("button", "reader", `<span>${g.name}</span>`); b.dataset.for = g.id; b.setAttribute("aria-label", g.name); readers.appendChild(b);
+    fetch(g.logo).then(r => r.text()).then(t => { b.innerHTML = t.slice(t.indexOf("<svg")); });
+  });
+  readers.addEventListener("click", e => { const b = e.target.closest(".reader"); if (b) run(b.dataset.for); });
+  $("#root").addEventListener("click", () => { location.href = "map.html#map"; });
+
+  /* ---------- run: order the works for this reader, thread the line through them ---------- */
+  const X0 = 400, STEP = 112, REST0 = 1180, RESTSTEP = 32, RESTCOLS = 7, RESTROW = 34;
+  const DENSE = WORKS.length > 14, ALL0 = DENSE ? 388 : X0, YEARSTEP = Math.min(74, Math.floor((1392 - ALL0) / (WORKS.length - 1)));
+  board.classList.toggle("dense", DENSE);
+  let first = true;
+  function run(who) {
+    const g = GROUPS.find(x => x.id === who), order = g ? RUNS[who] : WORKS.map(p => p.id);
+    board.dataset.for = g ? who : "all";
+    readers.classList.toggle("has", !!g);
+    readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? who : "all")));
+
+    const pos = {}, restN = {}, lift = {}, high = {}, before = {};
+    order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + i * YEARSTEP, laneY(id)];
+      // all work, crowded: a work that follows close on another of its lane goes one level up (never two in a row)
+      const l = LANE[id], prev = before[l]; high[id] = !g && DENSE && prev && pos[id][0] - pos[prev][0] < 52 && !high[prev]; before[l] = id; });
+    WORKS.forEach(p => {
+      const w = W[p.id], on = p.id in pos;
+      // not in the run: small, in rows of seven at the end of its lane
+      if (!on) { const k = restN[LANE[p.id]] = (restN[LANE[p.id]] || 0) + 1; pos[p.id] = [REST0 + ((k - 1) % RESTCOLS) * RESTSTEP, laneY(p.id)]; lift[p.id] = Math.floor((k - 1) / RESTCOLS) * RESTROW; }
+      w.classList.toggle("rest", !on);
+      w.classList.toggle("up", !!lift[p.id]);
+      w.classList.toggle("high", !!high[p.id]);
+      if (LIVE.includes(p.id)) breathe(w.querySelector(".mark svg"), on);
+      w.classList.toggle("flip", pos[p.id][0] > 1080);
+      w.style.transform = `translate(${pos[p.id][0] - 56}px, ${pos[p.id][1] - 90 - (lift[p.id] || 0)}px)`;
+      w.querySelector(".step").textContent = on ? String(order.indexOf(p.id) + 1).padStart(2, "0") : "";
+    });
+    Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + i * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
+
+    // the line: origin → trunk → every step in order; it changes lane half-way between two steps
+    let d = `M110 513H232V${pos[order[0]][1]}H${pos[order[0]][0]}`;
+    // (crowded, it changes lane at a work instead — going down at the one it leaves, going up at the one it reaches — so it never crosses a mark)
+    for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? `H${x1}` : !g && DENSE ? (y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
+    pathEl.setAttribute("d", d);
+    const len = pathEl.getTotalLength(), last = pos[order[order.length - 1]];
+    endcap.style.transform = `translate(${last[0]}px, ${last[1]}px)`;
+    if (!STILL) {
+      pathEl.style.transition = "none"; pathEl.style.strokeDasharray = len; pathEl.style.strokeDashoffset = len;
+      pathEl.getBoundingClientRect();
+      pathEl.style.transition = `stroke-dashoffset ${first ? 1.6 : 1.1}s cubic-bezier(.65,0,.15,1) ${first ? .2 : .35}s`; pathEl.style.strokeDashoffset = 0;
+    }
+
+    const call = $("#call"), say = $("#say");
+    const text = () => {
+      call.innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
+                         : "";
+      say.textContent = g ? g.note : "";
+    };
+    if (first || STILL) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }
+    first = false;
+  }
+
+  /* ---------- ?sheet: every mark, large, with what it draws; then the set at the two sizes it is used at ---------- */
+  const DRAWS = MARKS.DRAWS;
+  if (Q.has("sheet")) {
+    board.classList.add("sheet");
+    // the marks that move, the rest of the map's twelve, then the other works in the order they were made
+    const ids = [...LIVE, ...MAP.map(p => p.id).filter(id => !LIVE.includes(id)), ...OTHER.map(p => p.id)];
+    ids.forEach((id, i) => {
+      const c = el("div", "cell", `<svg viewBox="0 0 56 56" aria-hidden="true">${G[id]}</svg><b>${P[id].title}</b><p>${DRAWS[id] || ""}</p><span class="${LIVE.includes(id) ? "mv" : ""}">${LIVE.includes(id) ? "moves" : "still"}</span>`);
+      c.style.left = (96 + (i % 10) * 127) + "px"; c.style.top = (172 + Math.floor(i / 10) * 156) + "px";
+      board.appendChild(c);
+      if (LIVE.includes(id)) breathe(c.querySelector("svg"), true);
+    });
+    [[28, 6, 822, "At rest, 28 px"]].forEach(([size, gap, top, label]) => {
+      const s = el("div", "strip", `<small>${label}</small>` + ids.map(id => `<svg viewBox="0 0 56 56" width="${size}" height="${size}" style="margin-right:${gap}px" aria-hidden="true">${MARKS.svg(id, true)}</svg>`).join(""));
+      s.style.top = top + "px"; board.appendChild(s);
+    });
+  }
+
+  /* ---------- fit the 1440 × 900 board to the window ---------- */
+  function fit() { const s = Math.min(innerWidth / 1440, innerHeight / 900); board.style.transform = `translate(${((innerWidth - 1440 * s) / 2).toFixed(1)}px, ${((innerHeight - 900 * s) / 2).toFixed(1)}px) scale(${s.toFixed(4)})`;
+    const r = document.documentElement.style; r.setProperty("--cell", (12 * s).toFixed(3) + "px"); r.setProperty("--gx", ((innerWidth - 1440 * s) / 2).toFixed(1) + "px"); r.setProperty("--gy", ((innerHeight - 900 * s) / 2).toFixed(1) + "px"); }
+  addEventListener("resize", fit); fit();
+
+  run(Q.get("for") || "all");
+  if (Q.has("sheet")) { $("#call").innerHTML = `marks<i>(</i> works <i>)</i> <i>→</i> ${WORKS.length} drawings<i>: one field, solid parts, white only as a gap or a cut</i>`; $("#say").textContent = "One small drawing of each work’s logic. A mark that moves is a work made by a rule."; }
+  requestAnimationFrame(() => requestAnimationFrame(() => board.classList.remove("boot")));
+  if (Q.get("hover")) hover(Q.get("hover"));
+})();
+</script>
 </body>
 </html>

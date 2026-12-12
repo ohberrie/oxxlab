@@ -25,16 +25,18 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = n => String(n).padStart(2, "0");
   const id = new URLSearchParams(location.search).get("id") || PROJECTS[0].id;
-  const idx = Math.max(0, PROJECTS.findIndex(p => p.id === id));
-  const p = PROJECTS[idx];
-  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+  // a work that is not on the map is looked up in archive.data.js; "Next" stays inside the list the work is in
+  const LIST = typeof ARCHIVE !== "undefined" && ARCHIVE.some(p => p.id === id) ? ARCHIVE : PROJECTS;
+  const idx = Math.max(0, LIST.findIndex(p => p.id === id));
+  const p = LIST[idx];
+  const next = LIST[(idx + 1) % LIST.length];
   const years = p.children ? "2025–26" : p.year;
 
   document.title = `${p.title} — Ohfromzero.`;
   $("#barTitle").textContent = p.title;
   const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = next.href || `project.html?id=${next.id}`;
 
-  if (p.slug) {                                    // only projects with written content have a file
+  if (p.slug || p.big) {                           // only projects with written content have a file
     const s = document.createElement("script");
     s.src = `content/${id}.js`;
     s.onload = () => render(window.PAGE || {});
