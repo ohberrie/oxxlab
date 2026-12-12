@@ -23,7 +23,7 @@
     36: ["036_a6d2d5004e168", 1919, 1080], 37: ["037_26cf2932db4e7", 1920, 1619], 38: ["038_16fab8934da32", 1920, 2485],
     39: ["039_ccc0aad27c72c", 1920, 2483], 40: ["040_ff37736e59722", 1920, 1440], 41: ["041_562a18411cc9d", 1559, 877],
     42: ["042_307af87bc628c", 1919, 1088], 43: ["043_0669340c18d2c", 570, 261], 44: ["044_bb4ac82ebfecc", 1280, 720],
-    47: ["047_d19b02cd99d78", 1919, 1198], 48: ["048_68600b4b799ec", 1920, 1453], 50: ["050_c8c148227b20a", 1795, 1347],
+    46: ["046_a6f5376d6dba8", 1919, 1214], 47: ["047_d19b02cd99d78", 1919, 1198], 48: ["048_68600b4b799ec", 1920, 1453], 49: ["049_5699855eaf506", 1346, 1795], 50: ["050_c8c148227b20a", 1795, 1347],
     51: ["051_e8f7aab9a2359", 1920, 1728],
   };
   const s = (n, cap = "") => ({ src: SITE + FILES[n][0] + ".webp", thumb: SITE + FILES[n][0] + "-s.webp", w: FILES[n][1], h: FILES[n][2], cap });
@@ -44,10 +44,13 @@
     s(23, "Working sheets"),
   ];
 
-  /* the gallery at the end: photos that are not part of the argument */
+  /* the gallery at the end: the graduation show first, then photos that are not part of the argument */
+  const m = (f, w, h, cap = "") => ({ src: M + f, thumb: M + f, w, h, cap });
   const GALLERY = [
+    m("pf_show.webp", 1416, 960, "The show: pegboard of 3D prints, screen and site model."), s(46, "A card for each pavilion."),
+    m("pf_models.webp", 1785, 2085, "3D prints on the pegboard."), m("pf_model.webp", 1785, 2334, "Pavilions on the site model."), s(49, "Prints after spraying."),
     s(47, "The six pavilions on the site model."), s(50), s(51), s(41), s(40), s(42), s(13), s(35), s(7), s(3), s(26), s(25), s(14), s(48),
-    { src: M + "m1_memo.webp", thumb: M + "m1_memo.webp", w: 941, h: 667, cap: "A memo from ten years earlier: designing AI for people." },
+    m("m1_memo.webp", 941, 667, "A memo from ten years earlier: designing AI for people."),
     s(6), s(27), s(28), s(29), s(30), s(31), s(32), s(33), s(36), s(37), s(38), s(39), s(43), s(44), s(15), s(16), s(5),
   ];
 
