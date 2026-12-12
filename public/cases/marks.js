@@ -16,7 +16,7 @@
    MARKS.LIVE            → ids of the marks that move                                              */
 window.MARKS = (() => {
   const f = n => +n.toFixed(2), rad = d => d * Math.PI / 180;
-  const LIVE = ["shaper", "denoise", "mama", "stage", "type520", "saeng", "idol"];
+  const LIVE = ["shaper", "denoise", "mama", "stage", "club520", "saeng", "idol"];
   const ease = `calcMode="spline" keySplines="`;
   const splines = n => ease + Array(n).fill(".6 0 .3 1").join(";") + `"`;
   // a loop of n states: each held for `hold` of its slot, then eased into the next
@@ -185,12 +185,13 @@ window.MARKS = (() => {
   /* Soda — bubbles rising through a glass */
   const soda = () => solid(rect(16, 4, 24, 48) + disc(24, 41, 5) + disc(33, 30, 4) + disc(25, 20, 3) + disc(32, 11, 2), CUT);
 
-  const DRAW = { shaper, denoise, mama, stage, club520, type520, saeng, aa, workingstones, idol, hwanseung, mama2026,
+  const DRAW = { shaper, denoise, mama, stage, club520: type520, saeng,     // CLUB520 and TYPE 520 are one work now: it shows the typeface's mark; the club's own (club520, above) is kept but not shown
+    aa, workingstones, idol, hwanseung, mama2026,
     flow, postcovid, youtube, hub, herbology, artbasel, broadgate, coquimbo, wave, iland2, jungdong,
     e904, e909, ald1, e912, e917, e920, e923, e926, e929, e932, e938, e944, e949, soda };
   const DRAWS = {
     shaper: "five criteria, scored, give a shape", denoise: "cube frames of three sizes, left as the noise clears", mama: "one family of modules packed into a shape, largest first",
-    stage: "one figure, repeated; then varied: plane, point, line", club520: "the path of one ball through the form, landing as a dot", type520: "four pieces to a letter, then a dot and a slit taken out",
+    stage: "one figure, repeated; then varied: plane, point, line", club520: "four pieces to a letter, then a dot and a slit taken out",
     saeng: "the ritual’s water, answering a touch", aa: "straight timber laid into a ring, hung from a tree", workingstones: "coursed blocks, one bay left open",
     idol: "a round table in four modules; one comes out", hwanseung: "twelve X-rooms around one sculpture room", mama2026: "a laboratory shelf, its boards stopping at a strand of DNA",
     flow: "one ceiling coming down into its piers", postcovid: "two seats, a screen between them", youtube: "the loop of the algorithm, one person inside it", hub: "one round room, four others docking onto it",

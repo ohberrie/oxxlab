@@ -115,6 +115,7 @@
         `<svg style="width:${(layout(word, P, T).width + 0.26) * size}px;max-width:calc(100% + ${-2 * mx}px);height:auto;margin:0 ${mx}px" `)).join("") + `</div>`).join("");
   }
   let st = KIT.parse("1111||||"), refused = "";
+  const SLANT = [[16, 24, 13], [17, 25, 12], [20, 27, 13], [19, 26, 14], [21, 28, 15], [22, 29, 14], [18, 31, 15], [23, 30, 12]];   // side × lean → along the side, ending in the corner
   const copy = s => ({ q: s.q.slice(), b: s.b.slice(), x: s.x.slice(), d: s.d.slice(), s: s.s.slice() });
   const flip = (list, k) => list.includes(k) ? list.filter(v => v !== k) : [...list, k].sort((a, b) => a - b);
   function bench() {
@@ -128,7 +129,9 @@
       Array.from({ length: 9 }, (_, k) => `<circle class="pt${st.d.includes(k) ? " on" : ""}" data-d="${k}" cx="${G[k % 3]}" cy="${G[k / 3 | 0]}" r="24"><title>${KIT.NAMES.d(k)}</title></circle>`).join("");
     const thumb = (f, k, shape) => `<button data-${f}="${k}" class="${st[f].includes(k) ? "on" : ""}" title="${KIT.NAMES[f](k)}"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/><path d="${pathOf(shape)}"/></svg></button>`;
     $("#tb").innerHTML = Array.from({ length: 8 }, (_, k) => thumb("b", k, KIT.bar(k, 0, P.t))).join("") + Array.from({ length: 4 }, (_, k) => thumb("x", k, KIT.axis(k, P.t))).join("");
-    $("#ts").innerHTML = Array.from({ length: 20 }, (_, i) => thumb("s", i + 12, KIT.slit(i + 12, P))).join("");
+    $("#ts").innerHTML = ["", "top", "right", "bottom", "left"].map(w => `<span>${w}</span>`).join("") + [0, 1].map(a => `<span>${"/\\"[a]}</span>` + [0, 1, 2, 3].map(sd => { const g = sd * 2 + a, ids = SLANT[g], on = ids.findIndex(k => st.s.includes(k));
+      return `<button data-g="${g}" class="${on < 0 ? "" : "on"}" title="slanting slits from the ${KIT.NAMES.side[sd]}: click to move along the side"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/>` +
+        ids.map((k, i) => `<path class="${i === on ? "" : "ghost"}" d="${pathOf(KIT.slit(k, P))}"/>`).join("") + `</svg><i>${ids.map((_, i) => `<b class="${i === on ? "on" : ""}"></b>`).join("")}</i></button>`; }).join("")).join("");
     $("#words").innerHTML = esc(st.q.some(Boolean) || st.b.length || st.x.length ? KIT.words(st) : "Nothing yet: click a quarter.") + (refused ? `<br><span class="refused">${esc(refused)}</span>` : "");
     const n = Object.keys(mine).length; $("#back").style.display = n ? "" : "none";
     $("#mineNote").textContent = n ? `Yours, on this page only: ${Object.keys(mine).join(" ")}. The set itself is not changed.` : "";
@@ -179,6 +182,12 @@
         refused = `Taken out with it: ${gone.map(KIT.NAMES.s).join(", ")}. It would have run along an edge of the ink.`; }
     }
     st = next; bench(); return true; };
+  /* the twenty slanting slits, by the side they leave through and the way they lean: two on the side, then the corner.
+     Slits of one group lie side by side and overlap, so a group holds one at most; a click moves it to the next place that is free. */
+  const cycle = g => { const ids = SLANT[g], i = ids.findIndex(k => st.s.includes(k)), base = st.s.filter(k => !ids.includes(k)); refused = "";
+    for (let j = i + 1; j < ids.length; j++) { const next = { ...st, s: [...base, ids[j]].sort((a, b) => a - b) }; if (!CHECK520.any(faults(next))) { st = next; return bench(); } }
+    if (i < 0) refused = "Not added: every place on that side would overlap another slit, or run along an edge of the ink."; else st = { ...st, s: base };
+    bench(); };
   $("#sq").addEventListener("click", e => toggle(e.target));
   $("#win").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
@@ -186,6 +195,7 @@
     if (d.rx) { rules.splice(+d.rx, 1); return changed(); }
     if (d.fact) { const f = GEN.facts(st).find(x => x.id === d.fact); if (f) rules.push({ id: f.id, want: true, text: f.text }); return changed(); }
     if (d.w) { st = copy(job.info.found[+d.w]); refused = ""; return bench(); }
+    if (d.g) return cycle(+d.g);
     if (b.id === "clear") { rules = []; return changed(); }
     if (b.id === "gen") return generate(false); if (b.id === "genMore") return generate(true);
     refused = ""; if (d.start) { st = KIT.parse(d.start + "||||"); return bench(); }
@@ -194,10 +204,6 @@
     toggle(b);
   });
   $("#from").addEventListener("change", () => loadLetter($("#from").value));
-  { const w = $("#win"), bar = $("#winbar"); let p = null, x = 0, y = 0;                    // the window moves by its bar; a double click puts it back
-    bar.addEventListener("pointerdown", e => { if (e.target.closest("select, button, label") || e.pointerType === "touch") return; p = [e.clientX - x, e.clientY - y]; bar.setPointerCapture(e.pointerId); });
-    bar.addEventListener("pointermove", e => { if (!p) return; x = e.clientX - p[0]; y = e.clientY - p[1]; w.style.transform = `translate(${x}px, ${y}px)`; });
-    bar.addEventListener("pointerup", () => { p = null; }); bar.addEventListener("dblclick", () => { x = y = 0; w.style.transform = ""; }); }
 
   /* ----- everything ----- */
   function sheet() {

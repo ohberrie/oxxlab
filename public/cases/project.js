@@ -30,6 +30,7 @@
   const idx = Math.max(0, LIST.findIndex(p => p.id === id));
   const p = LIST[idx];
   const next = LIST[(idx + 1) % LIST.length];
+  if (p.href) return location.replace(p.href);      // a work with a page of its own (CLUB520): go there
   const years = p.children ? "2025–26" : p.year;
 
   document.title = `${p.title} — Ohfromzero.`;

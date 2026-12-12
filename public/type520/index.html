@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TYPE 520 — Ohfromzero.</title>
+<title>CLUB520 — Ohfromzero.</title>
 <script src="../cases/theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,16 +15,49 @@
 <body>
 
 <header class="bar">
-  <a href="../cases/project.html?id=club520">← CLUB520</a>
-  <span>TYPE 520</span>
-  <span class="quiet">2026</span>
+  <a href="../cases/index.html#map">← Map</a>
+  <span>CLUB520</span>
+  <span class="quiet">2025–2026</span>
 </header>
+
+<section class="stage top" id="sim">
+  <div class="stagein">
+    <p class="stagehead">A typeface grown from the three numerals of the Club 520 logo. No letter is drawn. Put one together on the square: what it reads as is listed beside it. Click a line to make it a rule, then generate every build the rules allow.</p>
+    <div class="win" id="win">
+      <header class="winbar" id="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><label>rules of <select id="from" aria-label="letter whose rules to load"></select></label></header>
+      <div class="winbody">
+        <div class="pane">
+          <h4>Rules <button id="clear">clear</button></h4>
+          <ul class="rules" id="rules"></ul>
+          <h4>This build reads as <small>click to make it a rule</small></h4>
+          <div class="facts" id="facts"></div>
+        </div>
+        <div class="pane mid">
+          <svg class="t520" id="sq" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square a letter is put together in"></svg>
+          <p class="words" id="words"></p>
+          <div class="btns"><span>Start from</span><button data-start="1111">a disc</button><button data-start="2222">a square</button><button data-start="0000">nothing</button></div>
+        </div>
+        <div class="pane benchside">
+          <h4>Bars</h4><div class="tiles" id="tb"></div>
+          <h4>Slanting slits</h4><div class="tiles" id="ts"></div>
+          <h4>Sizes <button id="reset">back to the logo’s values</button></h4>
+          <div class="varfig" id="varfig"></div>
+          <div class="vars" id="vars"></div>
+        </div>
+      </div>
+      <div class="genbar"><button class="solid" id="gen">Generate</button><p id="genNote"></p><button id="genMore"></button></div>
+      <div class="wall" id="wall"></div>
+      <footer class="winfoot btns"><button class="solid" id="use">Use the build on the square as the letter</button><select id="as" aria-label="letter to replace"></select><button id="back">back to the set</button><span id="mineNote"></span></footer>
+    </div>
+    <p class="stagenote">Click a quarter: empty, round, square. A red line near the edge: a straight slit. A crossing: a dot. Two things no build may have, here or in the set: two slits that overlap, and a slit that lies along an edge of the ink.</p>
+  </div>
+</section>
 
 <section class="hero">
   <div class="heroin">
     <div class="specimen" id="hero"></div>
     <div class="herorow">
-      <p class="lead">A typeface grown from the three numerals of the Club 520 logo. No letter is drawn. Each one is written as rules, generated as every build the rules allow, and chosen.</p>
+      <p class="lead">Club 520 is a pickleball club. Its mark, from 2025, is three numerals and the path of one ball through them. TYPE 520, from 2026, is the alphabet those numerals imply: each letter written as rules, generated as every build the rules allow, and chosen.</p>
       <dl class="stats" id="stats"></dl>
     </div>
   </div>
@@ -54,42 +87,6 @@
     </div>
   </section>
 
-</main>
-
-<section class="stage" id="sim">
-  <div class="stagein">
-    <p class="stagehead">Put a letter together on the square. What it reads as is listed beside it: click a line to make it a rule, then generate every build the rules allow.</p>
-    <div class="win" id="win">
-      <header class="winbar" id="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><label>rules of <select id="from" aria-label="letter whose rules to load"></select></label></header>
-      <div class="winbody">
-        <div class="pane">
-          <h4>Rules <button id="clear">clear</button></h4>
-          <ul class="rules" id="rules"></ul>
-          <h4>This build reads as <small>click to make it a rule</small></h4>
-          <div class="facts" id="facts"></div>
-        </div>
-        <div class="pane mid">
-          <svg class="t520" id="sq" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square a letter is put together in"></svg>
-          <p class="words" id="words"></p>
-          <div class="btns"><span>Start from</span><button data-start="1111">a disc</button><button data-start="2222">a square</button><button data-start="0000">nothing</button></div>
-        </div>
-        <div class="pane benchside">
-          <h4>Bars</h4><div class="tiles" id="tb"></div>
-          <h4>Slanting slits</h4><div class="tiles" id="ts"></div>
-          <h4>Sizes <button id="reset">back to the logo’s values</button></h4>
-          <div class="varfig" id="varfig"></div>
-          <div class="vars" id="vars"></div>
-        </div>
-      </div>
-      <div class="genbar"><button class="solid" id="gen">Generate</button><p id="genNote"></p><button id="genMore"></button></div>
-      <div class="wall" id="wall"></div>
-      <footer class="winfoot btns"><button class="solid" id="use">Use the build on the square as the letter</button><select id="as" aria-label="letter to replace"></select><button id="back">back to the set</button><span id="mineNote"></span></footer>
-    </div>
-    <p class="stagenote">Click a quarter: empty, round, square. A red line near the edge: a straight slit. A crossing: a dot. Two things no build may have, here or in the set: two slits that overlap, and a slit that lies along an edge of the ink. Drag the window by its bar.</p>
-  </div>
-</section>
-
-<div class="wrap">
 
   <section class="sec">
     <h2><small>03</small>Rules, then every build, then a choice</h2>
@@ -125,7 +122,86 @@ CLUB 520.</textarea>
     <div class="full tester" id="tester"></div>
   </section>
 
-</div>
+  <section class="sec" id="identity">
+    <h2><small>06</small>The identity</h2>
+    <div class="col">
+      <p class="lead">A mark for Club 520, a pickleball community: three numerals, and the path of one ball through them.</p>
+      <p>Club 520 wants pickleball to grow past a sports club into a culture of its own: fun before skill, belonging before ranking. Its slogan is <em>One Dink, One Joy</em>. The mark had to carry that by shape alone, so that it would still be itself in any colour, on a paddle, a card or a sign.</p>
+      <dl class="meta">
+        <dt>Type</dt><dd>Professional — brand identity</dd>
+        <dt>Client</dt><dd>Club 520, Inc.</dd>
+        <dt>Year</dt><dd>2025 (June)</dd>
+        <dt>Delivered</dt><dd>Logo system · guidelines · business card · signage</dd>
+        <dt>Typeface</dt><dd>Noto Sans KR</dd>
+      </dl>
+    </div>
+    <div class="full shots one"><figure><img src="../cases/assets/club520/signage.webp" width="2400" height="1905" alt="" loading="lazy"><figcaption>Signage: a sample shot from the brand identity guidelines.</figcaption></figure></div>
+  </section>
+
+  <section class="sec">
+    <h2><small>07</small>The mark</h2>
+    <div class="col">
+      <p>It began with the ping-pong rhythm of a rally. Each numeral is built inside its own square. One line runs through all three: down through the 5, up through the 2, down again past the 0, where it lands as the full stop. The cuts in the 5 and the 2 are that line; nothing else is added.</p>
+    </div>
+    <div class="full shots">
+      <figure><img src="../cases/assets/club520/concept.webp" width="1887" height="796" alt="" loading="lazy"><figcaption>The path of the ball, and the squares. Each square is divided at the golden ratio, 1 : 1.618.</figcaption></figure>
+      <figure><img src="../cases/assets/club520/grid.webp" width="2016" height="867" alt="" loading="lazy"><figcaption>The same lines as a construction grid.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>08</small>Studies</h2>
+    <div class="col">
+      <p>Earlier versions drew the game more literally: a trajectory curling into each numeral, the ball with its holes as the zero, the numerals as three paddles, three plain discs.</p>
+    </div>
+    <div class="full shots">
+      <figure><img src="../cases/assets/club520/studies_1.webp" width="1589" height="760" alt="" loading="lazy"><figcaption>Stacked numerals with the ball’s trajectory.</figcaption></figure>
+      <figure><img src="../cases/assets/club520/studies_2.webp" width="1558" height="760" alt="" loading="lazy"><figcaption>Three discs.</figcaption></figure>
+    </div>
+    <div class="col"><figure><img src="../cases/assets/club520/candidates.webp" width="734" height="163" alt="" loading="lazy"><figcaption>Two candidates from the proposal: plain geometry, and three paddles.</figcaption></figure></div>
+    <div class="full shots">
+      <figure><img src="../cases/assets/club520/rounded.webp" width="947" height="324" alt="" loading="lazy"><figcaption>The chosen one, first with rounded ends.</figcaption></figure>
+      <figure><img src="../cases/assets/club520/squared.webp" width="932" height="321" alt="" loading="lazy"><figcaption>Final: every end cut square.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>09</small>System</h2>
+    <div class="col">
+      <p>Three lockups. The horizontal one is the default; the vertical and the square are for formats that ask for them. A fixed clear space keeps the mark apart from whatever is next to it, and it is not used narrower than 1.5 cm, a size settled by test prints.</p>
+    </div>
+    <div class="full shots">
+      <figure><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="" loading="lazy"><figcaption>01 horizontal · 02 vertical · 03 square.</figcaption></figure>
+      <figure><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="" loading="lazy"><figcaption>Clear space.</figcaption></figure>
+    </div>
+    <div class="col">
+      <p>No colour is fixed. Because the shape is the identity, the logo may take any colour; only contrast is regulated. On a ground up to 30 % black the logo is black, beyond that it is white, and a light-coloured logo gets a dark ground.</p>
+    </div>
+    <div class="full shots one"><figure><img src="../cases/assets/club520/colours.webp" width="1539" height="386" alt="" loading="lazy"></figure></div>
+  </section>
+
+  <section class="sec">
+    <h2><small>10</small>Applications</h2>
+    <div class="col">
+      <p>The back of the business card is the ball’s holes as a pattern, with the slogan set around one of them.</p>
+    </div>
+    <div class="full shots one"><figure><img src="../cases/assets/club520/cards.webp" width="2034" height="1468" alt="" loading="lazy"><figcaption>Business card, 85 × 55 mm, front and back. Contact details removed here.</figcaption></figure></div>
+  </section>
+
+  <section class="sec">
+    <h2><small>11</small>On court</h2>
+    <div class="col">
+      <p>The mark in use, on the barrier nets between the courts: white on black, as the contrast rule asks.</p>
+    </div>
+    <div class="full shots tall">
+      <figure><img src="../cases/assets/club520/court_wide.webp" width="1600" height="2133" alt="" loading="lazy"><figcaption>Barrier nets between the courts.</figcaption></figure>
+      <figure><img src="../cases/assets/club520/court_close.webp" width="721" height="960" alt="" loading="lazy"><figcaption>The mark on a net sleeve.</figcaption></figure>
+    </div>
+  </section>
+
+  <footer class="end"><a href="../cases/index.html#map">← Map</a></footer>
+
+</main>
 
 <script src="type520.js"></script>
 <script src="kit.js"></script>

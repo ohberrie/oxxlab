@@ -41,7 +41,7 @@
     const i = (k - 24) >> 1; return S(...mid[i], MID[i][(k - 24) % 2]);
   }
   const SIDE = ["top", "right", "bottom", "left"], LN = ["first", "centre", "last"];
-  const NAMES = {
+  const NAMES = { side: SIDE,
     b: k => `a bar ${k % 2 ? "standing" : "lying"} on the ${QN[k >> 1]} edge`, x: k => `a bar on the centre line, from the ${SIDE[k]}`,
     d: k => `a dot, ${["upper", "middle", "lower"][k / 3 | 0]} ${["left", "centre", "right"][k % 3]}`,
     s: k => k < 12 ? `a slit from the ${SIDE[k / 3 | 0]} along the ${LN[k % 3]} line` : k < 16 ? `a slanting slit to the ${QN[k - 12]} corner`

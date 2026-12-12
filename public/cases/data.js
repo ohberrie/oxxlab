@@ -29,16 +29,12 @@ const PROJECTS = [
     caption: "generative-AI objects for a speculative future of interaction",
     meta: "Academic — product, fiction, interface" },
 
+  /* href = a page of its own, opened instead of project.html.
+     CLUB520 is one work on one page (type520/): the typeface grown from the mark, with its simulator first, then the identity. */
   { id: "club520", title: "CLUB520", year: 2025, x: 1580, y: 1030,
-    thumb: "club520-s.webp", slug: "club520",
-    caption: "an identity for a pickleball club, drawn from the bounce of the ball",
-    meta: "Club 520 — brand identity" },
-
-  /* href = a page of its own, opened instead of project.html */
-  { id: "type520", title: "TYPE 520", year: 2026, x: 1940, y: 1030,
-    thumb: "type520-s.webp", href: "../type520/",
-    caption: "a typeface grown from the club's three numerals: written as rules, generated, then chosen",
-    meta: "Club 520 — typeface, generator" },
+    thumb: "club520-s.webp", href: "../type520/",
+    caption: "an identity for a pickleball club, and the typeface grown from its three numerals",
+    meta: "Club 520 — brand identity, typeface, generator" },
 
   { id: "denoise", title: "AIAA : DENOISE", year: 2025, x: 1220, y: 560,
     thumb: "07_Denoise_-_AIAA-s.webp", slug: "aiaa_denoise",
@@ -104,7 +100,7 @@ const BRANCHES = [
 const HAND = ["aa", "workingstones"];
 const RULE = ["shaper", "denoise", "lab"];
 const SCALE = ["mama", "stage", "mama2026", "lab"];
-const SETS = ["hwanseung", "idol", "club520", "type520"];
+const SETS = ["hwanseung", "idol", "club520"];
 const LIVE = ["saeng"];
 
 const SEGMENTS = [
@@ -132,9 +128,8 @@ const SEGMENTS = [
   { pts: [[1400, 820], [1580, 820]], for: ["mama2026"] },
   { pts: [[1400, 820], [1400, 560]], for: ["lab"] },                       // stage → back into the LAB
   { pts: [[640, 820], [640, 1030], [860, 1030]], for: SETS, light: true },
-  { pts: [[860, 1030], [1220, 1030]], for: ["idol", "club520", "type520"], light: true },
-  { pts: [[1220, 1030], [1580, 1030]], for: ["club520", "type520"], light: true },
-  { pts: [[1580, 1030], [1940, 1030]], for: ["type520"], light: true },                    // the club's logo → its typeface
+  { pts: [[860, 1030], [1220, 1030]], for: ["idol", "club520"], light: true },
+  { pts: [[1220, 1030], [1580, 1030]], for: ["club520"], light: true },
 
   // 04 — living with it
   { pts: [[430, 1260], [860, 1260]], for: LIVE },
@@ -144,7 +139,7 @@ const SEGMENTS = [
    logo = the group's own mark, taken from its page on media.mit.edu (mono/lines only draw a stand-in tile when logo is missing). */
 const GROUPS = [
   { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "Rules as a sketching medium — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
-    members: ["shaper", "mama", "denoise", "stage", "lab", "saeng", "type520"] },
+    members: ["shaper", "mama", "denoise", "stage", "lab", "saeng", "club520"] },
   { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Material that answers back — stone, timber, light, and the body among them.", mono: "CM", lines: ["critical", "matter"],
     members: ["aa", "workingstones", "saeng", "denoise"] },
   { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Design made to be broadcast — stages and sets built for millions of screens.", mono: "VC", lines: ["viral", "communications"],
