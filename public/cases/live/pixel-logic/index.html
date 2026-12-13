@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Logic AIAA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,200;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<!-- Copy of ohberrie/ghpython web/ (the Pixel Logic script and its page). Opened with ?embed it shows the tool only:
+     that is how denoise.html places it in a window. -->
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed");</script>
+<style>
+  .embed body { background: #fff; }
+  .embed .top, .embed main > section:not(#tool), .embed footer, .embed #tool > h2, .embed .opth, .embed #options { display: none; }
+  .embed #tool { padding: 20px 0 24px; }
+  .embed .wrap { max-width: none; padding: 0 20px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <p class="eyebrow">AI Artist Awards exhibition structure · Urban Break 2025, COEX Seoul</p>
+      <p class="eyebrow dim">Generative script · 2 m + 1 m cubes on 0.5 m cells</p>
+    </div>
+    <h1>Pixel<b>LOGIC</b></h1>
+    <p class="lede">Divide the available box into 0.5 m cells, delete the cells along a cross of paths coming in from all four sides, then drop cubes at random into what is left. Any cube too far from a foot gets a leg of cubes stacked from the floor. The last step is done by a person. The generative logic of an exhibition structure that had to fill a large hall, stay open on every side and cost very little. Step through it below.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="tool" aria-labelledby="h-tool">
+  <h2 id="h-tool">Run the script</h2>
+  <div class="tool">
+    <div class="stagebox">
+      <div class="viewbar">
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="v-axo">3D</button>
+          <button type="button" id="v-plan">Plan</button>
+          <button type="button" id="v-front">Elevation</button>
+          <button type="button" id="z-out" aria-label="Zoom out">−</button>
+          <button type="button" id="z-in" aria-label="Zoom in">+</button>
+        </div>
+        <button type="button" id="play" class="ghost">Play the sequence</button>
+      </div>
+      <div id="stages" class="stages"></div>
+      <canvas id="view" tabindex="0" aria-label="3D view of the generated structure. Drag or use the arrow keys to rotate."></canvas>
+      <p id="stage-note" class="note"></p>
+      <ul class="legend">
+        <li><i class="k-pipe"></i><span>Cube frame, 40 × 40 mm tube</span></li>
+        <li><i class="k-gone"></i><span>Cells, and those deleted for a path</span></li>
+        <li><i class="k-bad"></i><span>Floating cube</span></li>
+        <li><i class="k-new"></i><span>Added at this step</span></li>
+        <li><i class="k-mon"></i><span>Screen</span></li>
+        <li><i class="k-solid"></i><span>Lit cube, by hand</span></li>
+        <li><i class="k-wire"></i><span>Cables, by hand</span></li>
+      </ul>
+      <div class="opth"><h3>Catalogue · other options from the same inputs</h3></div>
+      <div id="options" class="options"></div>
+    </div>
+
+    <aside class="panel" aria-label="Inputs">
+      <div class="panelhead">
+        <h3>Inputs</h3>
+        <button type="button" id="shuffle" class="ghost">New seed</button>
+      </div>
+      <div id="controls"></div>
+    </aside>
+  </div>
+
+  <div id="kpi" class="kpi"></div>
+
+  <div class="out">
+    <h3>Rule checks</h3>
+    <ul id="checks" class="checks"></ul>
+  </div>
+</section>
+
+<section id="shaper" aria-labelledby="h-shaper">
+  <h2 id="h-shaper">Where the form started: SHAPER</h2>
+  <div class="shaper">
+    <div class="body">
+      <p>Before any generative logic, the formal language had to be chosen. SHAPER, the formal evaluation framework from my thesis (built on GPT-4o), was given the existing and the projected environment of the art fair to analyse.</p>
+      <blockquote><span>Based on the formal evaluation framework developed in my thesis ‘SHAPER’, analyze the visual environment of the exhibition space and propose which type of structural form would most effectively capture visitors’ attention.</span><cite>The prompt</cite></blockquote>
+      <p>The analysis read the site as a collection of box-shaped booths: overflowing in colour and content, repetitive in structure. It proposed the opposite: something refined, metallic, with the order of an algorithm showing. The cubes of galvanised 40 × 40 mm square tube, and a generative logic that began as simple aggregation, come from that proposal.</p>
+    </div>
+    <div class="scroll">
+      <table class="data">
+        <caption>Summary of the site analysis · SHAPER's five parameters</caption>
+        <thead><tr><th>Parameter</th><th>Score</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Flexibility (F)</td><td class="num">2.2</td><td>Straight lines and box-shaped booths throughout. Almost no curves or free forms.</td></tr>
+          <tr><td>Mass (M)</td><td class="num">2.4</td><td>Most booths are light structures; some sculptures, cars and LED walls add weight.</td></tr>
+          <tr><td>Density (D)</td><td class="num">2.5</td><td>Narrow circulation, high density. Little space between elements, visual pressure.</td></tr>
+          <tr><td>Variety (V)</td><td class="num">2.1</td><td>Colour and content vary, but the structure is repetitive, regular boxes.</td></tr>
+          <tr><td>Materiality (Ma)</td><td class="num">2.3</td><td>Mostly semi-finished materials: plywood, plastic, neon. Some reflection, little that is metallic.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline" aria-labelledby="h-pipe">
+  <h2 id="h-pipe">Sequence of the logic</h2>
+  <p class="body">What follows is rule-based procedural generation: the script produces many options, the rules filter them, and a person chooses and finishes. The eight plans below are drawn from the option currently shown in the tool above.</p>
+  <div id="seq" class="seq"></div>
+
+  <h3>Pseudocode</h3>
+<pre class="code"><code><b>0  CELLS</b>        cells ← box (12 × 10 × 5 m) / 0.5 m     <i># 24 × 20 × 10 = 4,800 cells</i>
+                 if angle = 45°: turn the lattice of cells 45°, keep the cells inside the box
+                 large cube = 4 × 4 × 4 cells,  small cube = 2 × 2 × 2 cells
+
+<b>1  PATHS</b>        S, E, N, W ← a random point on each side      <i># reachable from all four</i>
+                 M ← a random point in the middle
+                 join S–M–N and W–M–E                         <i># a cross</i>
+                   bend = 0: straight legs, a kink at M
+                   bend = 1: each pair passes through M as one smooth curve
+                 <b>delete</b> the cells along the cross, from the floor up to 2 m
+
+<b>2  LARGE CUBES</b>  repeat n_large times:
+                   pick a random position among the cells, at any height but one cell above the floor
+                   keep it if all its cells are still there and empty
+
+<b>3  SMALL CUBES</b>  repeat n_small times:
+                   pick a random position among the cells, at any height but one cell above the floor
+                   keep it if its cells are there and empty, and it is against a cube already placed
+
+<b>4  CHECK</b>        grounded ← cubes touching the floor, and every cube reached from them
+                              through touching faces
+                 floating ← all the others
+
+<b>5  SUPPORT</b>      for each cube, from the lowest up:                 <i># R = leg spacing</i>
+                   skip it if it already has a foot
+                   on the floor: it is a foot for the cubes joined to it within R
+                   in the air:   stack 1 m cubes from the floor up to it,
+                                 under it, or against its side if it sits half a module off
+                                 it is now a foot for the cubes joined to it within R
+                 for each cluster:                                  <i># balance</i>
+                   if its centre of gravity is not over its feet:
+                     give the lowest cube on the far side a leg
+
+<b>6  SCREENS</b>      for each large cube: hang two screens inside it, back to back,
+                   one facing M and one facing out
+
+<b>7  BY HAND</b>      <i># not generated</i>
+                 close and light some small cubes, spread apart, to calm the frames
+                 hang the cables, in colour
+
+<b>OUT</b>             cubes by type, support cubes, pipes, screens, deleted cells, checks R1–R4</code></pre>
+</section>
+
+<section id="rules" aria-labelledby="h-rules">
+  <h2 id="h-rules">Form rules</h2>
+  <div class="rules">
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Plan: a point on each side and one in the middle; opposite sides joined through the middle point, straight in dashes and curved in solid lines">
+        <rect x="24" y="10" width="172" height="110" class="d"/>
+        <path d="M70 10Q84 44 106 62Q128 80 150 120M24 92Q64 72 106 62Q150 52 196 44" class="band"/>
+        <path d="M70 10L106 62L150 120M24 92L106 62L196 44" class="g dash"/>
+        <path d="M70 10Q84 44 106 62Q128 80 150 120M24 92Q64 72 106 62Q150 52 196 44" class="p"/>
+        <circle cx="106" cy="62" r="4" class="af"/><circle cx="70" cy="10" r="3" class="af"/><circle cx="150" cy="120" r="3" class="af"/><circle cx="24" cy="92" r="3" class="af"/><circle cx="196" cy="44" r="3" class="af"/>
+      </svg>
+      <figcaption><b>R1</b> <strong>Paths come first: a cross</strong><span>One random point on each side, one in the middle, and opposite sides joined through the middle point. Bend 0 gives straight legs with a kink; bend 1 a smooth curve. The cells along it are deleted before any cube is placed.</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Elevation: a person walking under cubes that cross above a path at two metres">
+        <path d="M14 115H206" class="g"/>
+        <rect x="30" y="55" width="60" height="60" class="pb"/><rect x="130" y="55" width="60" height="60" class="pb"/>
+        <rect x="90" y="25" width="30" height="30" class="p"/><rect x="105" y="25" width="30" height="30" class="p dash"/>
+        <path d="M110 113V90" class="pb"/><circle cx="110" cy="84" r="5" class="af"/>
+        <path d="M100 113V57" class="dim" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text x="86" y="88" class="t on" text-anchor="end">2 m</text>
+      </svg>
+      <figcaption><b>R1</b> <strong>Clear up to 2 m</strong><span>Cells are deleted only up to 2 m. The cells above remain, so cubes may cross over the way.</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Grid of half-metre cells with a four-cell cube and two-cell cubes attached to it, shifted by one cell">
+        <path d="M30 20h160M30 35h160M30 50h160M30 65h160M30 80h160M30 95h160M30 110h160M30 20v90M45 20v90M60 20v90M75 20v90M90 20v90M105 20v90M120 20v90M135 20v90M150 20v90M165 20v90M180 20v90" class="cell"/>
+        <rect x="45" y="35" width="60" height="60" class="pb"/>
+        <rect x="105" y="50" width="30" height="30" class="p"/><rect x="135" y="65" width="30" height="30" class="p"/><rect x="60" y="95" width="30" height="15" class="p"/>
+        <text x="75" y="69" class="t on" text-anchor="middle">2 m</text><text x="120" y="69" class="t" text-anchor="middle">1 m</text>
+      </svg>
+      <figcaption><b>R2</b> <strong>At random, but attached</strong><span>Large cubes land at random among the remaining cells, at any height; small cubes land at random against a cube already there. Cells are 0.5 m, so they sit half a module off.</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Elevation: a cluster connected to the floor, and a separate cluster hanging in the air, marked">
+        <path d="M14 115H206" class="g"/>
+        <rect x="24" y="85" width="30" height="30" class="p"/><rect x="54" y="70" width="30" height="30" class="p"/><rect x="60" y="20" width="50" height="50" class="pb"/><rect x="110" y="40" width="30" height="30" class="p"/>
+        <rect x="156" y="30" width="30" height="30" class="w"/><rect x="186" y="45" width="20" height="20" class="w"/>
+      </svg>
+      <figcaption><b>R3</b> <strong>Check: does it reach the floor?</strong><span>Cubes must connect to the floor through touching faces. The check finds the cubes and clusters that hang on their own.</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Elevation: cells under a floating cluster filled with a stack of cubes from the floor">
+        <path d="M14 115H206" class="g"/>
+        <path d="M150 25v90M165 25v90M180 25v90M195 25v90M150 40h45M150 55h45M150 70h45M150 85h45M150 100h45" class="cell"/>
+        <rect x="24" y="85" width="30" height="30" class="p"/><rect x="54" y="70" width="30" height="30" class="p"/><rect x="60" y="20" width="50" height="50" class="pb"/>
+        <rect x="150" y="25" width="30" height="30" class="p"/><rect x="180" y="40" width="15" height="15" class="p"/>
+        <rect x="150" y="55" width="30" height="30" class="k thick"/><rect x="150" y="85" width="30" height="30" class="k thick"/>
+      </svg>
+      <figcaption><b>R3</b> <strong>Support: a foot within the leg spacing</strong><span>From the lowest cube up, any cube without a foot among the cubes joined to it within R gets a stack of 1 m cubes from the floor. Then each cluster's centre of gravity must fall over its feet. The option is propped, not thrown away.</span></figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 220 130" role="img" aria-label="Plan of a large cube with a diagonal brace and two screens back to back">
+        <rect x="70" y="25" width="80" height="80" class="k"/>
+        <path d="M70 25L150 105" class="p"/>
+        <path d="M84 45L126 87" class="scr thick"/><path d="M94 37L132 75" class="scr"/>
+        <path d="M102 74L72 104" class="a" marker-end="url(#ah)"/><path d="M116 54L144 26" class="a" marker-end="url(#ah)"/>
+      </svg>
+      <figcaption><b>End</b> <strong>Screens, then the hand</strong><span>Two screens hang back to back inside a large cube. After that, the lit cubes and the coloured cables are not generated: a person decides them.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="runs" aria-labelledby="h-runs">
+  <h2 id="h-runs">How the support rule developed</h2>
+  <p class="body">The same option, seed 7, under three versions of step 5, in the order they were written. Each recording is the script running.</p>
+  <div class="wins">
+    <figure class="win">
+      <div class="winbar"><i></i><i></i><i></i><span>01 · touch what floats</span></div>
+      <img src="../../assets/denoise/pl_support_a.webp" width="660" height="555" loading="lazy" alt="Animation: floating cubes shown as outlines; a short stack rises from the floor until it touches one of them, and the whole cluster turns black.">
+      <figcaption><b>01</b> <strong>Touch what floats</strong><span>The shortest stack from the floor that touches any floating cube, anywhere on it. 5 support cubes. Nothing floats, but a stack against one side carries a whole cluster: in 28 of 30 options at least one cluster leans outside its feet.</span></figcaption>
+    </figure>
+    <figure class="win">
+      <div class="winbar"><i></i><i></i><i></i><span>02 · a foot within R</span></div>
+      <img src="../../assets/denoise/pl_support_b.webp" width="660" height="555" loading="lazy" alt="Animation: cubes are visited from the lowest up; each one without a foot within the leg spacing gets a stack from the floor, and the cubes around it turn black.">
+      <figcaption><b>02</b> <strong>A foot within R</strong><span>From the lowest cube up, every cube needs a foot among the cubes joined to it within R = 3 m; the lowest one without gets the leg. 19 support cubes. Legs now land where the form is lowest, but the lowest point is not the balance point: 12 of 30 options still lean.</span></figcaption>
+    </figure>
+    <figure class="win">
+      <div class="winbar"><i></i><i></i><i></i><span>03 · and balance</span></div>
+      <img src="../../assets/denoise/pl_support_c.webp" width="660" height="555" loading="lazy" alt="Animation: the same process, followed by two balance corrections where a cluster's centre of gravity is marked and a leg is added on its far side.">
+      <figcaption><b>03</b> <strong>And balance</strong><span>The same, then each cluster's centre of gravity must fall over its feet; if not, the lowest cube on the far side gets a leg. 24 support cubes. 0 of 30 options lean. This is the rule the tool above runs.</span></figcaption>
+    </figure>
+  </div>
+  <ul class="legend winkey">
+    <li><i class="k-solid"></i><span>Floating, or no foot yet</span></li>
+    <li><i class="k-mon"></i><span>Supported</span></li>
+    <li><i class="k-cur"></i><span>Being looked at</span></li>
+    <li><i class="k-leg"></i><span>Support cube</span></li>
+  </ul>
+</section>
+
+<section id="io" aria-labelledby="h-io">
+  <h2 id="h-io">Inputs and outputs</h2>
+  <div class="io">
+    <div class="scroll">
+      <table class="data">
+        <caption>Inputs</caption>
+        <thead><tr><th>Name</th><th>Type</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>tilt</code></td><td>0 / 45°</td><td>Angle of the lattice of cells. 0° is the built scheme, 45° the original.</td></tr>
+          <tr><td><code>big_count</code></td><td>int</td><td>Number of large cubes, 2 m.</td></tr>
+          <tr><td><code>small_count</code></td><td>int</td><td>Number of small cubes, 1 m.</td></tr>
+          <tr><td><code>path</code></td><td>m</td><td>Width deleted along each path.</td></tr>
+          <tr><td><code>bend</code></td><td>0–1</td><td>How much the paths curve. 0 is straight with a kink, 1 a smooth curve.</td></tr>
+          <tr><td><code>span</code></td><td>m</td><td>Leg spacing R: how far a cube may be from a foot, through the cubes it is joined to.</td></tr>
+          <tr><td><code>seed</code></td><td>int</td><td>The same seed always gives the same option.</td></tr>
+          <tr><td><code>lit_count</code></td><td>int</td><td>Small cubes a person closes and lights.</td></tr>
+          <tr><td colspan="3" class="fixed">Fixed by the site, not inputs: box 12 × 10 × 5 m, cell 0.5 m, cubes 2 m and 1 m, 2 m clear above a path.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="scroll">
+      <table class="data">
+        <caption>Outputs</caption>
+        <thead><tr><th>Name</th><th>Type</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td><code>Cubes2m</code> <code>Cubes1m</code></td><td>Box[ ]</td><td>Cube positions. Module quantities and the install drawing.</td></tr>
+          <tr><td><code>Pipes</code> <code>Braces</code></td><td>Line[ ]</td><td>Twelve frame edges per cube and, at 0°, the diagonal brace of each large cube.</td></tr>
+          <tr><td><code>Paths</code> <code>Deleted</code></td><td>Curve[ ], Box[ ]</td><td>The path curves and the deleted cells.</td></tr>
+          <tr><td><code>Screens</code></td><td>Rectangle[ ]</td><td>Screen positions and facing.</td></tr>
+          <tr><td><code>Supports</code></td><td>Box[ ]</td><td>1 m cubes added as support.</td></tr>
+          <tr><td><code>Floating</code></td><td>Box[ ]</td><td>Cubes that floated before the supports went in.</td></tr>
+          <tr><td><code>Lit</code> <code>Cables</code></td><td>Box[ ], Polyline[ ]</td><td>A suggestion for what is decided by hand: lit cubes and cables.</td></tr>
+          <tr><td><code>Report</code></td><td>text</td><td>Quantities, number of support cubes, rule checks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="wrap foot">
+  <p>This script is rewritten from the project's Grasshopper definition, its design documents and the designer's account. The sequence, the dimensions and the cross of paths are the project's. How the paths bend into curves, placing small cubes only against a cube already there, and the rule for supports (a foot within the leg spacing, then balance) were fixed in this reconstruction. Balance on site was judged by eye; here it is a check in plan with weight taken as frame length. Neither is a structural calculation. Screens hang only in large cubes here.</p>
+  <p>The same logic ships as a GhPython component: <code>aiaa/pixel_logic.py</code></p>
+</footer>
+
+<script src="pixel-logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

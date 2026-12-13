@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIAA : DENOISE — Ohfromzero.</title>
+<!-- AIAA : DENOISE as a page of its own. Built from the Figma frame "Project — AIAA : DENOISE"
+     (file KcpP40BxIPbiCqJnpLPuGh, node 473:111), which follows the SHAPER page: same measure, same type, same order of parts.
+     Styles: shaper.css (the layout it shares with SHAPER), then denoise.css (what this page adds). Behaviour: denoise.js (the gallery, the frame of the simulation).
+     Section 04 is new: the rule written again in 2026 as a script (github.com/ohberrie/ghpython). A copy of that script's page is in live/pixel-logic/;
+     figures named pl_* in assets/denoise/ are rendered from it. The map and the list open this page (href in data.js); content/denoise.js is the older page, kept. -->
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;700;800&family=Nunito+Sans:wght@600;800;900&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="shaper.css">
+<link rel="stylesheet" href="denoise.css">
+</head>
+<body class="page shaper dn">
+
+<header class="bar">
+  <a href="./">← All works</a>
+  <span>AIAA : DENOISE</span>
+  <a id="barNext"></a>
+</header>
+
+<main class="sp">
+
+  <figure class="sp-hero dn-hero"><img src="site/assets/img/aiaa_denoise/001_55c77b533d008.webp" width="1280" height="861" alt="The structure in the exhibition hall: cube frames carrying screens"></figure>
+
+  <div class="in">
+    <header class="sp-title">
+      <div>
+        <p class="sp-eyebrow">Pixel pavilion</p>
+        <h1>AIAA : DENOISE</h1>
+      </div>
+      <p class="sp-lead">A diffusion model’s denoising, built as a pixel pavilion: one structure for the exhibition hall of the AI Artist Awards and the backdrop of its ceremony.</p>
+    </header>
+    <div class="sp-facts">
+      <div><small>Type</small>Professional — built</div>
+      <div><small>Client</small>UBBK — AI Artist Awards</div>
+      <div><small>Role</small>Main designer / artist</div>
+      <div><small>Year</small>2025 (July – August)</div>
+      <div><small>Location</small>Seoul, South Korea</div>
+      <div><small>Tools</small>Rhino 8 · Grasshopper · Python · GPT-4o</div>
+    </div>
+  </div>
+
+  <!-- Overview — one paragraph, the logic in short -->
+  <section class="sp-sec open" style="padding-bottom:120px">
+    <div class="in">
+      <div class="sp-head"><h2>Overview</h2></div>
+      <div class="col mt-56">
+        <p>Denoise is a large installation built on a pixelated system for the AI Artist Awards exhibition. The commission came out of my graduation project: it asked for the main exhibition structure, and the stage sculptures behind the events and the award ceremony, to be tied to AI-driven design.</p>
+        <div class="mt-48"><div class="chain"><div><i>01</i><b>Commission</b><span>One structure for the AI Artist Awards: the exhibition hall, and the backdrop for the events and the ceremony.</span></div><div><i>02</i><b>Reading</b><span>SHAPER’s five values, applied to a real site for the first time: what does this art fair look like, and what would stand out in it?</span></div><div><i>03</i><b>Rule</b><span>Divide a box into 0.5 m cells, delete the paths, and place 1 m and 2 m cubes at random — AI images appear by denoising, pixel by pixel.</span></div><div><i>04</i><b>Constraint</b><span>A small budget, no structural engineer, parts that could not be sourced in Korea.</span></div><div><i>05</i><b>Built</b><span>Zinc-pipe cube frames in ten sets and two bridges, assembled on site and carrying the screens.</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — the commission -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>01 · The commission</small><h2>What was asked</h2></div>
+      <div class="col mt-56">
+        <p class="sp-statement">AI art emerges through denoising during rendering. The structure was to make that formation visible.</p>
+        <p class="mt-40">Stacked, pixel-like modules that let visitors stand on the boundary between the digital and the physical.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — the logic: four steps, in the order they happened in 2025 -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head">
+        <small>02 · Logic</small><h2>How it works</h2>
+        <p class="sp-note">Four steps, in the order they happened in 2025.</p>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 1 of 4</small><h3>Reading the site with SHAPER</h3></div>
+        <div class="mt-28"><div class="io"><div><small>In</small><span>images of the hall as it is and as it would be during the fair; the evaluation framework from SHAPER</span></div><div><small>Does</small><span>GPT-4o scores the visual environment on the five values, and proposes what would attract attention in it</span></div><div><small>Out</small><span>a direction for the form, with reasons</span></div></div></div>
+        <p class="mt-28">The prompt: <em>“Based on the formal evaluation framework developed in my thesis SHAPER, analyse the visual environment of the exhibition space and propose which type of structural form would most effectively capture visitors’ attention.”</em></p>
+        <div class="mt-28"><figure class="scores"><div class="sc-key"><span><i class="o"></i>the exhibition hall, as read</span><span class="sc-ends">1.0 — 5.0</span></div><div class="sc-row"><b>F</b><span>Flexibility</span><div class="sc-track"><i class="o" style="left:30.0%"></i></div><em>2.2</em></div><div class="sc-row"><b>M</b><span>Mass</span><div class="sc-track"><i class="o" style="left:35.0%"></i></div><em>2.4</em></div><div class="sc-row"><b>D</b><span>Density</span><div class="sc-track"><i class="o" style="left:37.5%"></i></div><em>2.5</em></div><div class="sc-row"><b>V</b><span>Variation</span><div class="sc-track"><i class="o" style="left:27.5%"></i></div><em>2.1</em></div><div class="sc-row"><b>Ma</b><span>Materiality</span><div class="sc-track"><i class="o" style="left:32.5%"></i></div><em>2.3</em></div></figure></div>
+        <div class="mt-28"><figure class="tbl"><table><thead><tr><th></th><th>Reason given</th></tr></thead><tbody><tr><td>F</td><td>Mostly straight lines and box-shaped booths; almost no curves or free forms.</td></tr><tr><td>M</td><td>Most booths are light structures; a few sculptures, cars and LED walls add weight.</td></tr><tr><td>D</td><td>Narrow circulation and high density; little room between elements, visual pressure.</td></tr><tr><td>V</td><td>Colour and content vary, but the structures are repetitive, regular boxes.</td></tr><tr><td>Ma</td><td>Plywood, plastic and neon — semi-finished materials; some light and reflection, little that is metallic.</td></tr></tbody></table><figcaption>Translated from the Korean output.</figcaption></figure></div>
+        <p class="mt-28">Its conclusion: the fair is an environment of visual excess, colour and cultural codes. A restrained, metallic object with an algorithmic order would produce strong contrast and hold attention — a machine-like structure of reason and order, built by AI. That set the direction, and from then on real constraints — stability, installation, fabrication — defined the language.</p>
+      </div>
+      <div class="mt-48"><div class="dn-row frame"><figure style="flex:1.178 1 0"><img src="assets/denoise/gpt.webp" width="1050" height="891" alt="GPT inside Grasshopper: the returned values and the reasons." loading="lazy"><figcaption>GPT inside Grasshopper: the returned values and the reasons.</figcaption></figure><figure style="flex:4.272 1 0"><img src="assets/denoise/gh.webp" width="1602" height="375" alt="The definition, developed from a simple aggregation logic." loading="lazy"><figcaption>The definition, developed from a simple aggregation logic.</figcaption></figure></div></div>
+
+      <!-- Step 2 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 2 of 4</small><h3>The rule: pixels</h3></div>
+        <div class="mt-28"><div class="io"><div><small>In</small><span>a box on the exhibition floor, 12 × 10 × 5 m, divided into 0.5 m cells</span></div><div><small>Does</small><span>deletes the paths, places 2 m and 1 m cubes at random in the cells that are left, and adds legs under whatever floats</span></div><div><small>Out</small><span>cube positions that stand, and their visual rhythm</span></div></div></div>
+        <p class="mt-28">The core of the algorithm was to voxelise a given volume into cube modules and experiment with how each voxel could be filled. Some modules were defined as planar arrangements, others were tilted at 45 degrees. This was the first time my formal research, combined with AI design principles, met a real setting.</p>
+      </div>
+      <div class="mt-48"><div class="dn-row frame"><figure style="flex:1.648 1 0"><img src="assets/denoise/voxel.webp" width="1335" height="810" alt="The voxel script in Grasshopper’s Python editor, and what it places." loading="lazy"><figcaption>The voxel script in Grasshopper’s Python editor, and what it places.</figcaption></figure><figure style="flex:2.487 1 0"><img src="assets/denoise/tilt.webp" width="1470" height="591" alt="The first design, tilted at 45° (left), and the orthogonal version that was built (right)." loading="lazy"><figcaption>The first design, tilted at 45° (left), and the orthogonal version that was built (right).</figcaption></figure></div></div>
+      <figure class="fig mid mt-48">
+        <img src="assets/denoise/prints.webp" width="1125" height="705" alt="3D-printed alternatives of the logic" loading="lazy">
+        <figcaption>3D-printed alternatives of the logic.</figcaption>
+      </figure>
+      <div class="col mt-48">
+        <p>The tilted cubes did not pass the plausibility check: the joints were not available in Korea and there was no specialist to assess the structure. The exhibition structure became orthogonal; the tilted language survived in the stage, realised with an LED truss as its supporting frame.</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 3 of 4</small><h3>Modular pixels</h3></div>
+        <p class="mt-28">With little budget, the system had to be modular and made of existing material from the very beginning. Three frames, with 3 mm aluminium plate where a face is closed.</p>
+      </div>
+      <figure class="fig frame mt-48">
+        <img src="assets/denoise/modules.webp" width="2400" height="618" alt="The three frames" loading="lazy">
+        <figcaption>A — 1 × 1 m. B — 2 × 1.5 m. C — 2 × 2 m.</figcaption>
+      </figure>
+      <div class="mt-48"><div class="dn-row frame"><figure style="flex:1.277 1 0"><img src="assets/denoise/axon.webp" width="1935" height="1515" alt="The whole structure, with the screens it carries." loading="lazy"><figcaption>The whole structure, with the screens it carries.</figcaption></figure><figure style="flex:0.657 1 0"><img src="assets/denoise/plan.webp" width="690" height="1050" alt="Plan, and the numbering of every module." loading="lazy"><figcaption>Plan, and the numbering of every module.</figcaption></figure></div></div>
+
+      <!-- Step 4 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Step 4 of 4</small><h3>Sets, and building</h3></div>
+        <div class="mt-28"><div class="io"><div><small>In</small><span>the numbered modules</span></div><div><small>Does</small><span>groups neighbouring modules into ten sets and two bridges that can be pre-assembled</span></div><div><small>Out</small><span>an assembly order for the site</span></div></div></div>
+      </div>
+      <div class="mt-48"><div class="dn-row frame"><figure style="flex:1.718 1 0"><img src="assets/denoise/sets_a.webp" width="1206" height="702" alt="Ten sets and two bridges." loading="lazy"><figcaption>Ten sets and two bridges.</figcaption></figure><figure style="flex:1.641 1 0"><img src="assets/denoise/sets_b.webp" width="1206" height="735" alt="Parts per set." loading="lazy"><figcaption>Parts per set.</figcaption></figure><figure style="flex:1.625 1 0"><img src="assets/denoise/joints.webp" width="1170" height="720" alt="How the sets meet, and the joint." loading="lazy"><figcaption>How the sets meet, and the joint.</figcaption></figure></div></div>
+      <div class="col mt-48">
+        <p>The structure uses 1.8 mm zinc pipe as its basic module, fixed with L- and bracket joints and screws. The budget pushed the final build towards lighter material, which meant continuous adjustment and reinforcement on site. Without a structural engineer I had to secure the stability myself while keeping the design — and after countless revisions it stood safely, with its language intact.</p>
+      </div>
+      <div class="mt-48"><div class="dn-photos" style="--n:3;--r:391 / 521"><div><img src="assets/denoise/build1.webp" width="570" height="750" alt="Building on site" loading="lazy"></div><div><img src="assets/denoise/build2.webp" width="573" height="750" alt="Building on site" loading="lazy"></div><div><img src="assets/denoise/build3.webp" width="567" height="750" alt="Building on site" loading="lazy"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 03 — built -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>03 · Outcome</small><h2>Built</h2></div>
+      <div class="mt-56"><div class="dn-photos" style="--n:1;--r:1200 / 793"><div><img src="assets/denoise/site.webp" width="1590" height="1065" alt="The structure in the hall" loading="lazy"></div></div></div>
+      <div class="mt-14"><div class="dn-photos" style="--n:2;--r:593 / 444"><div><img src="site/assets/img/aiaa_denoise/004_2ec3ac815c78f.webp" width="1920" height="1440" alt="The structure in the hall" loading="lazy"></div><div><img src="site/assets/img/aiaa_denoise/005_970079df80c2e.webp" width="1920" height="1440" alt="The structure in the hall" loading="lazy"></div></div></div>
+      <div class="mt-14"><div class="dn-photos" style="--n:3;--r:391 / 521"><div><img src="assets/denoise/cover.webp" width="1785" height="2085" alt="Cube frames and screens" loading="lazy"></div><div><img src="site/assets/img/aiaa_denoise/002_18d8f47cd4433.webp" width="1920" height="2560" alt="Cube frames and screens" loading="lazy"></div><div><img src="site/assets/img/aiaa_denoise/003_720e284a89e06.webp" width="1920" height="2560" alt="Cube frames and screens" loading="lazy"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 04 — the rule, written again in 2026 as a script that can be replayed -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head">
+        <small>04 · Replay</small><h2>The rule, run again</h2>
+        <p class="sp-note">Written again in 2026. The numbers are seed 007’s.</p>
+      </div>
+      <div class="col mt-56">
+        <p>The orthogonal rule, written out again in 2026 so it can be replayed: eight steps. Steps 0 to 6 are generated from a seed; step 7 was done by hand on site.</p>
+      </div>
+      <div class="mt-48"><div class="dn-steps"><figure><img src="assets/denoise/pl_step0.webp" width="1200" height="786" alt="Step 0: Cells" loading="lazy"><figcaption><b>0 · Cells</b>The box is divided into 0.5 m cells. Everything that follows happens in these cells.<small>4,800 cells</small></figcaption></figure><figure><img src="assets/denoise/pl_step1.webp" width="1200" height="786" alt="Step 1: Paths" loading="lazy"><figcaption><b>1 · Paths</b>A random point on each side and one in the middle are joined into a cross. The cells along it are deleted up to 2 m.<small>592 cells deleted</small></figcaption></figure><figure><img src="assets/denoise/pl_step2.webp" width="1200" height="786" alt="Step 2: Large cubes" loading="lazy"><figcaption><b>2 · Large cubes</b>2 m cubes go to random cells of what is left, at any height except one cell above the floor, where nothing fits under them.<small>7 cubes</small></figcaption></figure><figure><img src="assets/denoise/pl_step3.webp" width="1200" height="786" alt="Step 3: Small cubes" loading="lazy"><figcaption><b>3 · Small cubes</b>1 m cubes go to random cells against a cube that is already there.<small>36 cubes</small></figcaption></figure><figure><img src="assets/denoise/pl_step4.webp" width="1200" height="786" alt="Step 4: Check" loading="lazy"><figcaption><b>4 · Check</b>Every cube must reach the ground through other cubes. The ones that do not are marked.<small>14 floating</small></figcaption></figure><figure><img src="assets/denoise/pl_step5.webp" width="1200" height="786" alt="Step 5: Support" loading="lazy"><figcaption><b>5 · Support</b>From the lowest cube up: a cube with no foot within the leg spacing gets a leg of 1 m cubes. Then each cluster is checked for balance.<small>+24 support cubes</small></figcaption></figure><figure><img src="assets/denoise/pl_step6.webp" width="1200" height="786" alt="Step 6: Screens" loading="lazy"><figcaption><b>6 · Screens</b>Each large cube gets two screens, hung high inside it, back to back.<small>14 screens</small></figcaption></figure><figure><img src="assets/denoise/pl_step7.webp" width="1200" height="786" alt="Step 7: By hand" loading="lazy"><figcaption><b>7 · By hand</b>Not generated. Some cubes are closed and lit; cables hang between them in colour and trail on the floor.<small>9 lit cubes</small></figcaption></figure></div></div>
+      <p class="cap mt-28">Seed 007 on the orthogonal lattice. Counts are from this run; another seed gives other numbers.</p>
+
+      <!-- Replay 1 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Replay · 1 of 3</small><h3>Simulation</h3></div>
+        <p class="mt-28">The same script runs in the browser. Move a value and the whole sequence is generated again; the step tabs replay it one decision at a time.</p>
+      </div>
+      <figure class="sp-win dn-live mt-48">
+        <div class="sp-winbar"><i></i><i></i><i></i><b>Pixel Logic — seed 007</b></div>
+        <iframe id="plFrame" src="live/pixel-logic/index.html?embed" title="Pixel Logic: the script, with its inputs, the view of the result, its counts and its checks" loading="lazy"></iframe>
+      </figure>
+      <div class="col mt-28">
+        <p class="cap" style="margin-top:0">It opens on seed 007. The last check compares weight by frame length with the outline of the feet, in plan: a plausibility check, not a structural calculation.</p>
+        <p class="cap" style="margin-top:8px"><a class="more" href="live/pixel-logic/index.html">Open the script on a page of its own →</a></p>
+      </div>
+
+      <!-- Replay 2 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Replay · 2 of 3</small><h3>Options from the same inputs</h3></div>
+        <p class="mt-28">Nothing but the seed changes between these twelve. The cube counts, the path width and the leg spacing are the ones above, so they can be compared as alternatives of one brief rather than as different designs.</p>
+      </div>
+      <div class="mt-48"><div class="dn-opts"><figure><img src="assets/denoise/pl_opt01.webp" width="680" height="522" alt="Option from seed 001" loading="lazy"><figcaption>Seed 001</figcaption></figure><figure><img src="assets/denoise/pl_opt02.webp" width="680" height="522" alt="Option from seed 002" loading="lazy"><figcaption>Seed 002</figcaption></figure><figure><img src="assets/denoise/pl_opt03.webp" width="680" height="522" alt="Option from seed 003" loading="lazy"><figcaption>Seed 003</figcaption></figure><figure><img src="assets/denoise/pl_opt04.webp" width="680" height="522" alt="Option from seed 004" loading="lazy"><figcaption>Seed 004</figcaption></figure><figure><img src="assets/denoise/pl_opt05.webp" width="680" height="522" alt="Option from seed 005" loading="lazy"><figcaption>Seed 005</figcaption></figure><figure><img src="assets/denoise/pl_opt06.webp" width="680" height="522" alt="Option from seed 006" loading="lazy"><figcaption>Seed 006</figcaption></figure><figure class="on"><img src="assets/denoise/pl_opt07.webp" width="680" height="522" alt="Option from seed 007" loading="lazy"><figcaption>Seed 007</figcaption></figure><figure><img src="assets/denoise/pl_opt08.webp" width="680" height="522" alt="Option from seed 008" loading="lazy"><figcaption>Seed 008</figcaption></figure><figure><img src="assets/denoise/pl_opt09.webp" width="680" height="522" alt="Option from seed 009" loading="lazy"><figcaption>Seed 009</figcaption></figure><figure><img src="assets/denoise/pl_opt10.webp" width="680" height="522" alt="Option from seed 010" loading="lazy"><figcaption>Seed 010</figcaption></figure><figure><img src="assets/denoise/pl_opt11.webp" width="680" height="522" alt="Option from seed 011" loading="lazy"><figcaption>Seed 011</figcaption></figure><figure><img src="assets/denoise/pl_opt12.webp" width="680" height="522" alt="Option from seed 012" loading="lazy"><figcaption>Seed 012</figcaption></figure></div></div>
+      <p class="cap mt-28">Black: frames. White: the cubes closed and lit by hand. Dotted: the box and the paths. Seed 007 is the one shown above.</p>
+
+      <!-- Replay 3 -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Replay · 3 of 3</small><h3>How the support rule developed</h3></div>
+        <div class="mt-28"><div class="io"><div><small>In</small><span>cubes placed at random, some of them in the air</span></div><div><small>Does</small><span>adds 1 m cubes from the floor until every cube has a foot nearby and every cluster stands over its feet</span></div><div><small>Out</small><span>support cubes, and a list of what was added for which cube</span></div></div></div>
+        <p class="mt-28">The rule was written three times. Each pass is the same seed, so the difference between the windows is only the rule.</p>
+      </div>
+      <div class="mt-48"><div class="dn-wins"><figure><div class="sp-win"><div class="sp-winbar"><i></i><i></i><i></i><b>rule 1 — stack — seed 007</b></div><img src="assets/denoise/pl_support_a.webp" width="660" height="555" alt="Animation: floating cubes outlined, one stack added under each group" loading="lazy"></div><figcaption><b>1 · Touch what floats</b>The shortest stack from the floor that touches any floating cube. Few cubes, but whole clusters hang off one leg.</figcaption></figure><figure><div class="sp-win"><div class="sp-winbar"><i></i><i></i><i></i><b>rule 2 — span — seed 007</b></div><img src="assets/denoise/pl_support_b.webp" width="660" height="555" alt="Animation: cubes visited from the lowest up, each given a leg where no foot is near" loading="lazy"></div><figcaption><b>2 · A foot within R</b>From the lowest cube up, a cube with no foot among its neighbours within 3 m gets its own leg.</figcaption></figure><figure><div class="sp-win"><div class="sp-winbar"><i></i><i></i><i></i><b>rule 3 — span + balance — seed 007</b></div><img src="assets/denoise/pl_support_c.webp" width="660" height="555" alt="Animation: the same process, followed by a balance check that adds legs to leaning clusters" loading="lazy"></div><figcaption><b>3 · And balance</b>Each cluster’s centre of gravity must fall inside the outline of its feet; if not, the cube furthest out gets a leg.</figcaption></figure></div></div>
+      <p class="cap mt-28">Grey: cubes already standing. Outlined: the cube being served. Black: the leg added for it.</p>
+      <div class="col mt-48">
+        <figure class="tbl num"><table>
+          <thead><tr><th>Rule</th><th>Support cubes, average</th><th>Options with a leaning cluster</th></tr></thead>
+          <tbody>
+            <tr><td>01&nbsp; Touch what floats</td><td>4.1</td><td>28 of 30</td></tr>
+            <tr><td>02&nbsp; A foot within R</td><td>11.7</td><td>12 of 30</td></tr>
+            <tr><td>03&nbsp; And balance</td><td>13.2</td><td>0 of 30</td></tr>
+          </tbody></table>
+          <figcaption>Seeds 1–30, orthogonal lattice, leg spacing 3 m. On the 45° lattice 2 of 30 options still lean under rule 3.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — gallery, further reading -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>05 · Exhibition</small><h2>Gallery</h2></div>
+      <div class="gallery mt-72" id="gallery">
+        <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
+        <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
+        <div class="g-thumbs" id="gThumbs"></div>
+      </div>
+
+      <div class="col mt-96">
+        <h4 class="sp-sub">Further reading</h4>
+        <div class="links mt-20">
+          <a href="https://aiaa.urbanbreak.com/vote" target="_blank" rel="noopener"><span>AI Artist Awards</span><span>↗</span></a>
+          <a href="live/pixel-logic/index.html"><span>Pixel Logic: the script and its rules</span><span>→</span></a>
+        </div>
+      </div>
+
+      <footer class="foot" id="foot"></footer>
+    </div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="denoise.js"></script>
+</body>
+</html>
