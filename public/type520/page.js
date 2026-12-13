@@ -1,6 +1,6 @@
 /* TYPE 520 page: draws every part from the variables (type520.js), the kit (kit.js) and the set (set.js), and redraws
    when a variable moves. The set is written by the study (type520/_study/rules.html); nothing about a letter is decided here.
-   Parts, in page order: hero · origin · discovery · grammar · rules (the simulator) · selection · typeface · playground. */
+   Parts, in page order: hero · origin · discovery · grammar · rules (sums, the study, the simulator) · selection · typeface · playground. */
 (() => {
   const { DEFAULTS, RANGE, layout, svg, inked, K } = TYPE520, KIT = KIT520, SET = (window.SET520 || { letters: {} }).letters, GEN = window.GEN520;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -112,14 +112,15 @@
   $("#heroSet").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; take(); const i = HERO.next; HERO.next = (i + 1) % 3; morph(i, b.dataset.c); });
   stage.addEventListener("click", e => { const g = e.target.closest(".slot"); if (!g) return; take(); const now = HERO.slots.map(s => s && s.ch), pool = LETTERS.filter(c => !now.includes(c)); morph(+g.dataset.i, pool[Math.random() * pool.length | 0]); });
 
-  /* ================= 01 — origin: the mark as it was drawn ================= */
-  $("#logoMark").innerHTML = `<svg viewBox="31 30 410 131" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Club 520 mark">${logoShapes()}</svg>`;
+  /* ================= under the hero: the page's name, set in the typeface itself ================= */
+  const introName = () => { $("#introName").innerHTML = ["TYPE", "520."].map(w => svg(w, P, { table: T }).replace(/aria-label="[^"]*"/, 'aria-hidden="true"')).join(""); };
 
   /* ================= 02 — discovery: the logo in its squares, measured, and drawn again from the numbers ================= */
   $("#nums").innerHTML = NUMS.map(([k, name, note]) => `<tr><td>${k}</td><td>${fmt(k, DEFAULTS[k])}</td><td><b>${name}</b> — ${note}</td></tr>`).join("");
   function logoFig() {
     const D = DEFAULTS, L = layout("520.", D), s = K / LOGO.u, VB = [-0.2 * K, -0.3 * K, (L.width + 0.4) * K, 1.6 * K], k = v => (v * K).toFixed(1), x = i => i * (1 + D.gap);
-    const labels = [], lab = (u, v, name, key) => labels.push(`<span class="dl" tabindex="0" style="left:${((u * K - VB[0]) / VB[2] * 100).toFixed(2)}%;top:${((v * K - VB[1]) / VB[3] * 100).toFixed(2)}%">${name} <b>${fmt(key, D[key])}</b><i>${esc(WHY[key])}</i></span>`);
+    const at = (u, v) => `left:${((u * K - VB[0]) / VB[2] * 100).toFixed(2)}%;top:${((v * K - VB[1]) / VB[3] * 100).toFixed(2)}%`;
+    const labels = [], lab = (u, v, name, key) => labels.push(`<span class="dl m" tabindex="0" style="${at(u, v)}">${name} <b>${fmt(key, D[key])}</b><i>${esc(WHY[key])}</i></span>`);
     const e = 0.02, dim = (x0, y0, x1, y1) => { const dx = x1 - x0, dy = y1 - y0, n = Math.hypot(dx, dy), nx = -dy / n * e, ny = dx / n * e;                // a measured length, with a tick at each end
       return `M${k(x0)} ${k(y0)}L${k(x1)} ${k(y1)}M${k(x0 - nx)} ${k(y0 - ny)}L${k(x0 + nx)} ${k(y0 + ny)}M${k(x1 - nx)} ${k(y1 - ny)}L${k(x1 + nx)} ${k(y1 + ny)}`; };
     const top = -0.17, low = 1.2, x2 = x(1), x0 = x(2), c = [x2 + D.g - 0.7071 * 0.36, 1 - D.g + 0.7071 * 0.36], hw = D.w / 2 * 0.7071;
@@ -131,10 +132,21 @@
     lab(x2, low, "Slit width", "w");
     ext += `M${k(x0 + D.h)} ${k(D.h - D.d - 0.02)}V${k(top + 0.06)}`;                                      // the hole of the 0
     lab(x0 + D.h - 0.01, top, "Dot radius", "d");
-    return `<svg viewBox="${VB.join(" ")}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The logo in three squares, measured, and drawn again from its numbers">` +
+    /* the division: every square cut at g, the short part to the long part 1 : 1.618. In the 5 and the 2 the lines cross where the
+       slit ends; in the 0 the crossing is mirrored to the top, beside the hole. The ball's path is one line through all three. */
+    const tan = Math.tan(D.a * Math.PI / 180), bx = [VB[0] / K, 0, 0, 0, 0, 0, 0], by = [0, 0, 0, 0, 0, 0, 0];
+    by[0] = (1 - D.g) + tan * (bx[0] - D.g);                                                              // in from the left, along the slit of the 5
+    bx[1] = D.g + D.g / tan; by[1] = 1; bx[2] = x2; by[2] = 1; bx[3] = x2 + 1; by[3] = 0; bx[4] = x0; by[4] = 0;
+    bx[5] = x0 + 1 - D.d; by[5] = 1 - D.d; bx[6] = x0 + 1; by[6] = 1 - D.d;                               // through the hole of the 0, to the full stop
+    const ball = bx.map((v, i) => `${i ? "L" : "M"}${k(v)} ${k(by[i])}`).join("");
+    const cross = [0, 1, 2].map(i => { const h = i === 2 ? D.g : 1 - D.g; return `M${k(x(i) + D.g)} 0V${K}M${k(x(i))} ${k(h)}H${k(x(i) + 1)}`; }).join("");
+    const ratio = [0, 1, 2].map(i => dim(x(i), 1.09, x(i) + D.g, 1.09) + dim(x(i) + D.g, 1.09, x(i) + 1, 1.09)).join("");
+    labels.push(`<span class="dl g" tabindex="0" style="${at(x2, low)}">Golden ratio <b>1 : ${((1 - D.g) / D.g).toFixed(3)}</b><i>Every square is cut at ${fmt("g", D.g)} of its side, both ways: the short part to the long part is 1 : 1.618.</i></span>`);
+    return `<svg viewBox="${VB.join(" ")}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The logo in three squares, divided, measured, and drawn again from its numbers">` +
       `<g class="l-re">${inked(L, VB)}</g>` +
       `<g class="l-logo" transform="scale(${s}) translate(${-LOGO.x} ${-LOGO.y})">${logoShapes()}</g>` +
       `<g class="l-sq">${[0, 1, 2].map(i => `<rect x="${k(x(i))}" y="0" width="${K}" height="${K}"/>`).join("")}</g>` +
+      `<g class="l-div"><path class="ball" d="${ball}"/><path d="${cross}"/><path class="rt" d="${ratio}"/></g>` +
       `<g class="l-dim"><path d="${dims}"/><path class="ext" d="${ext}"/><circle class="pt" cx="${k(D.g)}" cy="${k(1 - D.g)}" r="9"/><circle cx="${k(x0 + D.h)}" cy="${k(D.h)}" r="${k(D.d + 0.02)}"/></g></svg>` + labels.join("");
   }
   /* the whole process in one row: what each of the next four parts does, and what it hands to the next */
@@ -154,11 +166,12 @@
   }
   /* the study's window: stills of the tool in use, one after another */
   function film() {
-    const f = $("#film"); if (!f) return; const im = [...f.querySelectorAll("img")]; if (!im.length) return;
-    if (CALM) { im.forEach((x, i) => { if (i !== +f.dataset.still) x.remove(); else x.classList.add("on"); }); return; }
-    let at = 0; im[0].classList.add("on");
-    const cap = $("#filmCap"), say = () => { if (cap) cap.textContent = im[at].alt; }; say();
-    setInterval(() => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return; im[at].classList.remove("on"); at = (at + 1) % im.length; im[at].classList.add("on"); say(); }, 1700);
+    $$(".film").forEach((f, n) => { const im = [...f.querySelectorAll("img")]; if (!im.length) return;
+      const cap = f.closest("figure").querySelector("figcaption span");
+      if (CALM) { im.forEach((x, i) => { if (i !== +f.dataset.still) x.remove(); else { x.classList.add("on"); if (cap) cap.textContent = x.alt; } }); return; }
+      let at = 0; im[0].classList.add("on");
+      const say = () => { if (cap) cap.textContent = im[at].alt; }; say();
+      setTimeout(() => setInterval(() => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return; im[at].classList.remove("on"); at = (at + 1) % im.length; im[at].classList.add("on"); say(); }, 2200), n * 1100); });
   }
   function discovery() {
     const html = logoFig(), root = $("#disc"); root.querySelectorAll(".logofig").forEach(f => { f.innerHTML = html; });
@@ -189,9 +202,10 @@
     if (!pieceAt) pieceAt = PIECES.map(pc => pc.pick(R));
     const ghost = (n, shape) => Array.from({ length: n }, (_, k) => `<path class="gh" d="${pathOf(shape(k))}"/>`).join("");
     const lines = () => Array.from({ length: 32 }, (_, k) => { const b = CHECK520.band(KIT.slit(k, P), P.w); return `<path class="sl" d="M${b.x * K} ${b.y * K}L${(b.x + b.ux * b.len) * K} ${(b.y + b.uy * b.len) * K}"/>`; }).join("");
-    const half = `<path class="hf" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/>`;
-    const under = [half, ghost(8, k => KIT.bar(k, 0, P.t)) + ghost(4, k => KIT.axis(k, P.t)), ghost(9, k => KIT.dot(k, P)), lines()];
-    $("#pieces").innerHTML = PIECES.map((pc, i) => `<div class="piece" data-i="${i}"><svg ${SQ}><clipPath id="psq${i}"><rect width="${K}" height="${K}"/></clipPath><g clip-path="url(#psq${i})">${under[i]}<g class="now">${pc.at(pieceAt[i])}</g></g><rect class="sq" width="${K}" height="${K}"/></svg>` +
+    /* the lines a piece is placed on, red and dashed, over it: a quarter on the two halves, the others on the square's three lines each way */
+    const half = `<path class="gd" d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/>`, grid = `<path class="gd" d="${gridD()}"/>`;
+    const under = ["", ghost(8, k => KIT.bar(k, 0, P.t)) + ghost(4, k => KIT.axis(k, P.t)), ghost(9, k => KIT.dot(k, P)), lines()];
+    $("#pieces").innerHTML = PIECES.map((pc, i) => `<div class="piece" data-i="${i}"><svg ${SQ}><clipPath id="psq${i}"><rect width="${K}" height="${K}"/></clipPath><g clip-path="url(#psq${i})">${under[i]}<g class="now">${pc.at(pieceAt[i])}</g>${i ? grid : half}</g><rect class="sq" width="${K}" height="${K}"/></svg>` +
       `<b>${pc.name}</b><small>${pc.role}</small><span>${pc.how}</span><code><i>${pieceAt[i] + 1}</i> ${pc.unit}</code></div>`).join("");
     if (CALM || pieceTimer) return;
     /* one piece moves at a time, in turn, while the part is on screen */
@@ -354,9 +368,11 @@
   function selection() {
     const L = SET[B0], sig = rulesOf(B0).map(r => (r.want ? "" : "!") + r.id).join(","), W = (window.WALL520 || {})[B0];
     $$('[data-n="valid"]').forEach(e => { e.textContent = num(L.nAlts); });
-    $("#funnel").innerHTML = [[L.tried, "Generated"], [Math.max(L.tried - L.nAlts, 0), "Rejected"], [L.nAlts, "Valid"], [1, "Selected"]].map(([n, w], i) => `<div class="${["", "out", "", "last"][i]}"><dt>${num(n)}</dt><dd>${w}</dd></div>`).join("");
+    const count = [[L.tried, "Generated"], [Math.max(L.tried - L.nAlts, 0), "Rejected"], [L.nAlts, "Valid"], [1, "Selected"]].map(([n, w], i) => `<div class="${["", "out", "", "last"][i]}"><dt>${num(n)}</dt><dd>${w}</dd></div>`);
+    $("#funnelAll").innerHTML = count.slice(0, 3).join(""); $("#funnel").innerHTML = count.join("");
     if (!passing) passing = W && W.sig === sig ? W.keys : L.alts;      // (without the file: the twelve the study kept)
-    $("#bwall").innerHTML = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
+    const tiles = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
+    $("#bwallAll").innerHTML = tiles; $("#bwall").innerHTML = tiles;
     const i = L.alts.indexOf(L.st), near = (COMPARE[B0] || []).every(k => L.alts.includes(k)) && COMPARE[B0].includes(L.st) ? COMPARE[B0] : [L.alts[i - 1], L.st, L.alts[i + 1]].filter(Boolean);
     const cuts = s => ["b", "x", "d", "s"].flatMap(f => s[f].map(KIT.NAMES[f])).map(t => t.replace(/^a /, "")).join(" · ");
     $("#compare").innerHTML = near.map(k => { const s = KIT.parse(k); return `<figure class="${k === L.st ? "on" : ""}">${fixed(s, { grid: true })}<figcaption><b>${k === L.st ? "Chosen" : "Passed"}</b><span>${esc(cuts(s))}</span><code>${esc(k)}</code></figcaption></figure>`; }).join("");
@@ -370,7 +386,7 @@
     $("#setNote").textContent = open.length ? `Not chosen yet: ${open.join(" ")}. Each stands as its first example, or as a generated build, until one is chosen.` : "";
   }
   function matrix() {
-    const B = c => mine[c] || BUILD[c], short = s => s.replace(/^a /, "").replace("slanting slit", "slit 45°").replace(" on the ", " · ").replace(" from the ", " · ").replace(" to the ", " → ");
+    const B = c => mine[c] || BUILD[c], short = s => s.replace(/^a /, "").replace("slanting slit", "slit 45°").replace(" on the ", " · ").replace(" from the ", " · ").replace(" to the ", " → ").replace(", ·", " ·");
     const rows = [], group = (title, list) => { if (list.length) rows.push({ title }, ...list); };
     group("quarters", KIT.QN.map((n, i) => ({ name: n, cell: c => ["", "r", "s"][B(c).q[i]] })));
     const used = (f, n, names) => Array.from({ length: n }, (_, k) => k).filter(k => LETTERS.some(c => B(c)[f].includes(k))).map(k => ({ name: short(names(k)), cell: c => B(c)[f].includes(k) ? "s" : "" }));
@@ -381,8 +397,8 @@
       `<div class="mr"><span>${r.name}</span>${LETTERS.map(c => r.num ? `<i class="n">${r.num(c) || ""}</i>` : `<i class="${r.cell(c)}"></i>`).join("")}<em>${r.num ? LETTERS.reduce((n, c) => n + r.num(c), 0) : LETTERS.filter(c => r.cell(c)).length}</em></div>`).join("");
     $("#matrixNote").textContent = `Round cell: a round quarter. Square cell: a square quarter, or a piece in use. ${sl.length} of the 32 slits are used by at least one character. The last column counts a row.`;
   }
-  $("#views").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#views button").forEach(x => x.classList.toggle("on", x === b)); $("#sheet").dataset.view = b.dataset.view; $("#enc").hidden = b.dataset.view !== "encoding"; });
-  $("#sheet").addEventListener("click", e => { const c = e.target.closest(".cell"); if (!c) return; loadLetter(c.dataset.c); $("#rules").scrollIntoView({ block: "start", behavior: CALM ? "auto" : "smooth" }); });
+  $("#views").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#views button").forEach(x => x.classList.toggle("on", x === b)); $("#sheet").dataset.view = b.dataset.view; });
+  $("#sheet").addEventListener("click", e => { const c = e.target.closest(".cell"); if (!c) return; loadLetter(c.dataset.c); $("#simulator").scrollIntoView({ block: "start", behavior: CALM ? "auto" : "smooth" }); });
 
   /* ================= 07 — playground: type, size, spacing; and every character swapped for another build that passed ================= */
   let variants = null;                                                 // after "Regenerate": one build line per character typed, in order
@@ -409,7 +425,7 @@
   $("#size").addEventListener("input", tester);
   if (BUILD.i) { $("#iDot").checked = iDot; $("#iDot").addEventListener("change", e => { iDot = e.target.checked; T = tableFor({ ...BUILD, ...mine }); draw(); }); } else $("#iDot").closest("label").hidden = true;
   $("#vars").innerHTML = ["g", "t", "w", "l", "d"].map(k => { const [min, max, step, label] = RANGE[k];
-    return `<div class="var"><code>${k}</code><small>${label}</small><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${P[k]}" aria-label="${label}"><output data-out="${k}"></output></div>`; }).join("");
+    return `<label class="var"><code>${k}</code><small>${label.replace(/\s*\(.*\)/, "")}</small><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${P[k]}" aria-label="${label}"><output data-out="${k}"></output></label>`; }).join("");
   $("#gap").value = P.gap;
   $("#gap").addEventListener("input", e => { P.gap = +e.target.value; draw(); });
   $("#vars").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { P[k] = +e.target.value; draw(); } });
@@ -423,7 +439,7 @@
   function draw() {
     heroDraw(); heroSet(); HERO.slots.forEach((s, i) => s && slotSet(i, s));
     $$("[data-out]").forEach(o => { o.textContent = fmt(o.dataset.out, P[o.dataset.out]); });
-    process(); pieces(); build(); bench(); wall(); selection(); sheet(); matrix(); tester();
+    introName(); process(); pieces(); build(); bench(); wall(); selection(); sheet(); matrix(); tester();
   }
   const options = LETTERS.map(c => `<option>${c}</option>`).join(""); $("#from").innerHTML = options; $("#as").innerHTML = options;
   letter = B0; rules = rulesOf(B0); st = copy(BUILD[B0]); $("#from").value = $("#as").value = B0;

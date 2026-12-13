@@ -5,15 +5,15 @@
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TYPE 520 — An alphabet hidden in three numerals. Ohfromzero.</title>
-<!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026), told in eight parts, one question each:
-       00 Hero       what is this?            the three numerals turning into letters
-       01 Origin     where did it start?      the commission and the mark
-       02 Discovery  how were the rules found? the logo, measured backwards
-       03 Grammar    what is it made of?      four pieces, each moving through its places; glyphs as sums of them
-       04 Rules      what makes a letter?     the study the rules were written in, and the simulator
-       05 Selection  which one was chosen?    every B that passes, and the one picked
-       06 Typeface   what is the result?      the 62 glyphs, in three views
-       07 Playground what can I do with it?   typing, and the mark back on court
+<!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026). The order is Berrie's (Figma, 12-13):
+       00 Hero       on black: the three numerals turning into letters; then what the page is, and five facts
+       01 Origin     the commission: what was delivered, the sketches, the line the cuts come from
+       02 Discovery  the logo read backwards: squares, the golden division, the measures; then the process in one row
+       03 Grammar    Step 1: the four pieces, each moving through its places
+       04 Rules      Step 2: glyphs as sums of the pieces, beside the study the rules were written in · Step 3: the simulator
+       05 Selection  every B that passes · Step 4: the one that was chosen
+       06 Typeface   the 62 glyphs, in three views; the same set as data
+       07 Playground typing, with the variables beside the type; and the mark back on court
      Black and white throughout; red only where a rule that is otherwise invisible is being shown.
      Layout names are the SHAPER page's (.in 1200, .col 700, .sp-sec, .sp-head). Styles: type520.css.
      Everything with an id is filled in by page.js.  ?still=1 shows every part in its end state (for captures). -->
@@ -34,7 +34,7 @@
 
 <main class="sp">
 
-  <!-- 00 — Hero: three numerals, an alphabet -->
+  <!-- 00 — Hero, on black: three numerals, an alphabet -->
   <section class="hero" id="hero">
     <div class="in">
       <div class="hero-meta">
@@ -48,26 +48,42 @@
         <button data-show="520">520</button><button data-show="ABC">ABC</button><button data-show="abc">abc</button><button data-show="?">Random</button>
         <a href="#rules">Explore the rules ↓</a>
       </div>
-      <p class="hero-q">How much of an alphabet can you find in three numerals?</p>
-      <p class="hero-a">A commissioned identity for a pickleball club became the starting point for a rule-based typeface.</p>
+    </div>
+  </section>
+
+  <!-- what this is, in one paragraph and five facts -->
+  <section class="sp-intro">
+    <div class="in">
+      <div class="intro">
+        <div>
+          <small>Brand identity · typeface</small>
+          <div class="intro-name" id="introName" role="img" aria-label="TYPE 520."></div>
+        </div>
+        <p>How much of an alphabet can you find in three numerals? A commissioned identity for a pickleball club, and the rule-based typeface grown from its three numerals. No letter is drawn.</p>
+      </div>
+      <dl class="intro-facts">
+        <div><dt>Type</dt><dd>Professional — brand identity</dd></div>
+        <div><dt>Client</dt><dd>Club 520, Inc.</dd></div>
+        <div><dt>Year</dt><dd>2025 (June) · TYPE 520, 2026</dd></div>
+        <div><dt>Delivered</dt><dd>Logo system · guidelines · business card · signage</dd></div>
+        <div><dt>Typeface</dt><dd>Noto Sans KR · TYPE 520</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- 01 — Origin: the commission -->
-  <section class="sp-sec" id="origin">
+  <section class="sp-sec first" id="origin">
     <div class="in">
       <div class="sp-head"><small>01 · Origin</small><h2>It began with a commission.</h2></div>
-      <div class="origin mt-56">
-        <figure class="fig"><img src="../cases/assets/club520/signage.webp" width="2400" height="1905" alt="The 520 mark on a wall sign"><figcaption>Signage: a sample shot from the brand identity guidelines.</figcaption></figure>
-        <div class="origin-side">
-          <div class="origin-logo" id="logoMark"></div>
-          <p>In 2025, Club 520 commissioned me to design an identity for its pickleball community. I traced the rhythm of a rally through the three numerals, cutting one continuous trajectory into their forms.</p>
-          <dl class="sp-facts">
-            <div><dt>Client</dt><dd>Club 520, Inc.</dd></div>
-            <div><dt>Year</dt><dd>2025 (June)</dd></div>
-            <div><dt>Scope</dt><dd>Logo system · guidelines · business card · signage</dd></div>
-          </dl>
+      <div class="col mt-72">
+        <p>In 2025, I was lucky to be commissioned by Club 520 to design the identity of its newly founded pickleball community. I found the look of the sport itself compelling, so I took the round holes of the ball as the key asset and played around them. I traced the rhythm of a rally through the three numerals, cutting one continuous trajectory into their forms.</p>
+      </div>
+      <div class="deliv mt-96">
+        <div class="deliv-a">
+          <figure class="fig"><img src="../cases/assets/club520/cards.webp" width="2034" height="1468" alt="The business card, front and back" loading="lazy"><figcaption>Business card, 85 × 55 mm, front and back: the ball’s holes as a pattern, the slogan set around one of them.</figcaption></figure>
+          <figure class="fig"><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="The mark with its clear space marked" loading="lazy"><figcaption>Clear space: the mark is kept apart from whatever is next to it.</figcaption></figure>
         </div>
+        <figure class="fig"><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="The three lockups of the mark" loading="lazy"><figcaption>Three lockups: 01 horizontal, the default · 02 vertical · 03 square.</figcaption></figure>
       </div>
       <div class="sketches mt-96">
         <figure><div><img src="../cases/assets/club520/studies_1.webp" width="1589" height="760" alt="" loading="lazy"></div><figcaption>Stacked numerals with the ball’s trajectory.</figcaption></figure>
@@ -75,23 +91,9 @@
         <figure><div><img src="../cases/assets/club520/candidates.webp" width="734" height="163" alt="" loading="lazy"></div><figcaption>Two candidates from the proposal: plain geometry, and three paddles.</figcaption></figure>
         <figure><div><img src="../cases/assets/club520/squared.webp" width="932" height="321" alt="" loading="lazy"></div><figcaption>Final: plain geometry, every end cut square.</figcaption></figure>
       </div>
-      <details class="more mt-72">
-        <summary>Identity guidelines</summary>
-        <div class="more-in">
-          <div class="col">
-            <p>Three lockups. The horizontal one is the default; the vertical and the square are for formats that ask for them. A fixed clear space keeps the mark apart from whatever is next to it, and it is not used narrower than 1.5 cm, a size settled by test prints.</p>
-          </div>
-          <div class="sp-pair top mt-48">
-            <figure class="fig"><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="" loading="lazy"><figcaption>01 horizontal · 02 vertical · 03 square.</figcaption></figure>
-            <figure class="fig"><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="" loading="lazy"><figcaption>Clear space.</figcaption></figure>
-          </div>
-          <div class="col mt-72">
-            <p>No colour is fixed. Because the shape is the identity, the logo may take any colour; only contrast is regulated. On a ground up to 30 % black the logo is black, beyond that it is white, and a light-coloured logo gets a dark ground.</p>
-          </div>
-          <figure class="fig mt-48"><img src="../cases/assets/club520/colours.webp" width="1539" height="386" alt="" loading="lazy"></figure>
-          <figure class="fig mid mt-72"><img src="../cases/assets/club520/cards.webp" width="2034" height="1468" alt="" loading="lazy"><figcaption>Business card, 85 × 55 mm, front and back: the ball’s holes as a pattern, the slogan set around one of them. Contact details removed here.</figcaption></figure>
-        </div>
-      </details>
+      <div class="col mt-96">
+        <p>It began with the ping-pong rhythm of a rally. Each numeral is built inside its own square. One line runs through all three: down through the 5, up through the 2, down again past the 0, where it lands as the full stop. The cuts in the 5 and the 2 are that line; nothing else is added.</p>
+      </div>
     </div>
   </section>
 
@@ -99,15 +101,17 @@
   <section class="sp-sec" id="discovery">
     <div class="in">
       <div class="sp-head"><small>02 · Discovery</small><h2>Reading the logo backwards.</h2></div>
-      <p class="sp-ask mt-96">A year later, I returned to the mark with a different question. <b>What else could I make with the same rules?</b></p>
-      <ol class="proc mt-96" id="proc" aria-label="The process, in four steps"></ol>
+      <div class="col mt-72">
+        <p>A year later, I returned to the mark with a different question: what else could I make with the same rules? I had set out to build a logo that was highly geometric, strict to its rules, and strong as an identity. So I thought I could play with the system I had built by intuition: if I could write a rule-based space of possibilities for each letter, the three numerals could grow into an alphabet.</p>
+      </div>
       <div class="scrolly mt-96" id="disc">
         <div class="sc-pin">
         <div class="sc-fig"><div class="logofig" id="logoFig" data-step="1"></div></div>
         <ol class="sc-steps">
           <li data-step="1"><div class="logofig" data-step="1"></div><small>Step 01</small><h3>Normalize</h3><p>Each of the three numerals is set in the same square, of side U.</p></li>
-          <li data-step="2"><div class="logofig" data-step="2"></div><small>Step 02</small><h3>Measure</h3><p>Measured in U, the logo uses very few numbers: a division, a bar, a slit and a dot.</p></li>
-          <li data-step="3"><div class="logofig" data-step="3"></div><small>Step 03</small><h3>Reconstruct</h3><p>Grey: the numerals drawn again from those numbers alone. Red: the outline of the logo file, laid over them.</p></li>
+          <li data-step="2"><div class="logofig" data-step="2"></div><small>Step 02</small><h3>Divide</h3><p>Each square is divided at the golden ratio, 1 : 1.618. The path of the ball runs through the dividing point, and both slits end on it.</p></li>
+          <li data-step="3"><div class="logofig" data-step="3"></div><small>Step 03</small><h3>Measure</h3><p>Measured in U, the logo uses very few numbers: a division, a bar, a slit and a dot.</p></li>
+          <li data-step="4"><div class="logofig" data-step="4"></div><small>Step 04</small><h3>Reconstruct</h3><p>Grey: the numerals drawn again from those numbers alone. Red: the outline of the logo file, laid over them.</p></li>
         </ol>
         </div>
       </div>
@@ -115,44 +119,58 @@
         <summary>All eight measurements</summary>
         <div class="more-in"><div class="col"><table class="nums" id="nums"></table></div></div>
       </details>
+      <ol class="proc mt-96" id="proc" aria-label="The process, in four steps"></ol>
     </div>
   </section>
 
   <!-- 03 — Grammar: four pieces -->
   <section class="sp-sec" id="grammar">
     <div class="in">
-      <div class="sp-head"><small>03 · Grammar</small><h2>Four pieces.</h2></div>
-      <div class="pieces mt-72" id="pieces"></div>
-      <p class="sp-formula mt-112"><b>Letter</b> = (Quarters ∪ Bars) ∖ (Dots ∪ Slits)</p>
-      <div class="eqs mt-72" id="eqs"></div>
-      <p class="cap" id="buildNote"></p>
+      <div class="sp-head"><small>03 · Grammar</small><h2>Step 1: Four rules.</h2></div>
+      <p class="sp-formula mt-96"><b>Letter</b> = (Quarters ∪ Bars) ∖ (Dots ∪ Slits)</p>
+      <div class="pieces mt-56" id="pieces"></div>
     </div>
   </section>
 
-  <!-- 04 — Rules: the simulator -->
+  <!-- 04 — Rules: glyphs as sums of the pieces, the study the rules were written in, and the simulator -->
   <section class="sp-sec" id="rules">
     <div class="in">
-      <div class="sp-head"><small>04 · Rules</small><h2>What makes a B a B?</h2></div>
-      <div class="col mt-40">
-        <p>The pieces make shapes, not letters. So for each character I looked for the smallest set of rules under which every build still reads as that character: which properties must remain, and which can change. I wrote them one letter at a time, in a tool made for it.</p>
+      <div class="sp-head"><small>04 · Rules</small><h2>Step 2: What makes a K a K?</h2></div>
+      <div class="col mt-72">
+        <p>The pieces make shapes, not letters. So for each character I looked for the smallest set of rules under which every build still reads as that character: the minimal properties that must remain, and what can change. That is the design space of a letter. I wrote the rules one letter at a time, in a tool made for it.</p>
       </div>
-      <figure class="fig study mt-72">
-        <div class="desk">
-          <div class="win mac">
-            <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — Study</b><span></span></header>
-            <div class="film" id="film" data-still="3">
-              <img src="assets/study-1.webp" width="1440" height="900" alt="1. Build the letter in the square: quarters, bars, dots, slits." loading="lazy">
-              <img src="assets/study-2.webp" width="1440" height="900" alt="2. Read what the build is made of, and pin what the letter cannot lose." loading="lazy">
-              <img src="assets/study-3.webp" width="1440" height="900" alt="3. Set the direction of its slits: how many open to each side." loading="lazy">
-              <img src="assets/study-4.webp" width="1440" height="900" alt="4. Generate every build these rules allow, and look for what does not read as the letter." loading="lazy">
-              <img src="assets/study-5.webp" width="1440" height="900" alt="5. Choose one. The set, and a line of text, redraw with it." loading="lazy">
-            </div>
-          </div>
+      <div class="rules-two mt-96">
+        <div>
+          <div class="eqs" id="eqs"></div>
+          <p class="cap" id="buildNote"></p>
         </div>
-        <figcaption><b>TYPE 520 Study.</b> <span id="filmCap">Build the letter, pin what it cannot lose, generate what the rules allow, choose one.</span></figcaption>
-      </figure>
-      <p class="sp-ask mt-112">The same rules, here. <b>Switch one off, and the forms it was holding back appear.</b></p>
-      <div class="win mt-56" id="win">
+        <div class="study">
+          <figure class="fig">
+            <div class="win mac">
+              <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — Study</b><span></span></header>
+              <div class="film" data-still="1">
+                <img src="assets/study-1.webp" width="1200" height="750" alt="Build the letter in the square: quarters, bars, dots, slits." loading="lazy">
+                <img src="assets/study-2.webp" width="1200" height="750" alt="Read what the build is made of, and pin what the letter cannot lose." loading="lazy">
+                <img src="assets/study-3.webp" width="1200" height="750" alt="Set the direction of its slits: how many open to each side." loading="lazy">
+              </div>
+            </div>
+            <figcaption><b>Write the rules.</b> <span>Read what the build is made of, and pin what the letter cannot lose.</span></figcaption>
+          </figure>
+          <figure class="fig">
+            <div class="win mac">
+              <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — Study</b><span></span></header>
+              <div class="film" data-still="0">
+                <img src="assets/study-4.webp" width="1200" height="750" alt="Generate every build these rules allow, and look for what does not read as the letter." loading="lazy">
+                <img src="assets/study-5.webp" width="1200" height="750" alt="Choose one. The set, and a line of text, redraw with it." loading="lazy">
+              </div>
+            </div>
+            <figcaption><b>See what they allow.</b> <span>Generate every build these rules allow, and look for what does not read as the letter.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="sp-head next" id="simulator"><small>04 · Rules</small><h2>Step 3: Built a simulator to easily record rulesets</h2></div>
+      <div class="win mt-72" id="win">
         <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><label>letter <select id="from" aria-label="letter whose rules to load"></select></label></header>
         <div class="winbody">
           <div class="pane">
@@ -193,15 +211,18 @@
   <section class="sp-sec" id="selection">
     <div class="in">
       <div class="sp-head"><small>05 · Selection</small><h2><span data-n="valid"></span> ways to make a B.</h2></div>
+      <div class="bwall all mt-72" id="bwallAll"></div>
+      <dl class="funnel mt-56" id="funnelAll"></dl>
+
+      <div class="sp-head next" id="choose"><small>05 · Selection</small><h2>Step 4: Choosing one!</h2></div>
       <div class="bwall mt-72" id="bwall"></div>
-      <dl class="funnel mt-72" id="funnel"></dl>
-      <p class="sp-ask mt-112"><span data-n="valid"></span> forms satisfied the rules. <b>I still had to choose one.</b></p>
+      <dl class="funnel mt-56" id="funnel"></dl>
       <div class="compare mt-96" id="compare"></div>
       <p class="cap center">The computer draws and checks; it does not choose.</p>
     </div>
   </section>
 
-  <!-- 06 — Typeface: the complete set, in three views -->
+  <!-- 06 — Typeface: the complete set, and the same set as data -->
   <section class="sp-sec" id="typeface">
     <div class="in">
       <div class="sp-head row"><div><small>06 · Typeface</small><h2>The complete set.</h2></div>
@@ -209,11 +230,12 @@
       </div>
       <div class="sheet mt-72" id="sheet" data-view="specimen"></div>
       <p class="cap" id="setNote"></p>
-      <div class="enc" id="enc" hidden>
-        <div class="col mt-96">
-          <p>A build is stored as one line of five fields: quarters | bars on the edges | bars on the centre lines | dots | slits. Below, the same set read the other way: one column per character, one row per piece.</p>
+      <div class="asdata mt-112">
+        <div class="asdata-head">
+          <h3>The set, as data.</h3>
+          <p>A build is stored as one line of five fields: quarters | bars on the edges | bars on the centre lines | dots | slits. Here the same set is read the other way: one column per character, one row per piece. A filled cell means the character uses that piece.</p>
         </div>
-        <figure class="fig mt-48">
+        <figure class="fig mt-56">
           <div class="matrix" id="matrix"></div>
           <figcaption id="matrixNote"></figcaption>
         </figure>
@@ -221,28 +243,28 @@
     </div>
   </section>
 
-  <!-- 07 — Playground: type with it, then back on court -->
-  <section class="play" id="play">
+  <!-- 07 — Playground: type with it, with the variables beside the type -->
+  <section class="sp-sec play" id="play">
     <div class="in">
       <div class="sp-head"><small>07 · Playground</small><h2>Type with it.</h2></div>
-      <div class="tester mt-72" id="tester"></div>
-      <div class="play-ctl mt-72">
-        <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
+      <div class="play-two mt-72">
+        <div class="play-main">
+          <div class="tester" id="tester"></div>
+          <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
 ONE JOY.</textarea>
-        <div class="play-sl">
-          <label>Size <input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
-          <label>Spacing <input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
         </div>
-        <div class="play-btns">
-          <button class="solid" id="regen">Regenerate this text ↻</button>
-          <button id="regenBack">back to the chosen forms</button>
-          <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
-        </div>
+        <aside class="panel" aria-label="Variables of the typeface">
+          <h4>Variables <button class="link" id="reset">back to the logo’s values</button></h4>
+          <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
+          <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
+          <div class="vars" id="vars"></div>
+          <div class="play-btns">
+            <button class="solid" id="regen">Regenerate this text ↻</button>
+            <button id="regenBack">back to the chosen forms</button>
+            <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
+          </div>
+        </aside>
       </div>
-      <details class="more dark mt-56">
-        <summary>More variables</summary>
-        <div class="more-in"><div class="vars" id="vars"></div><button class="link" id="reset">back to the logo’s values</button></div>
-      </details>
     </div>
   </section>
 
