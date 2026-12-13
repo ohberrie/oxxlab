@@ -1,0 +1,65 @@
+/* AIAA : DENOISE — a page of its own (denoise.html), built from the Figma frame "Project — AIAA : DENOISE"
+   (file KcpP40BxIPbiCqJnpLPuGh, node 473:111), which follows the SHAPER page's layout.
+   Loaded after theme.css, project.css and shaper.css: the measure, the type, the sections, the windows and the
+   figures are SHAPER's (body carries the class "shaper" for that). Only what this page adds is here. */
+
+/* the opening photo: cropped to the frame's 1440 × 751 */
+.dn-hero { background: none; }
+.dn-hero img { aspect-ratio: 1440 / 751; object-fit: cover; object-position: 50% 58%; }
+
+/* six facts instead of four */
+.dn .sp-facts { grid-template-columns: 180px 220px 200px 200px 180px minmax(0, 1fr); column-gap: 0; }
+
+/* tables in the text column (project.css draws them): the logic in short, in / does / out, the scores, the reasons */
+.dn .chain, .dn .io, .dn .scores, .dn .tbl { margin-bottom: 0; font-family: var(--fb); }
+.dn .chain div { grid-template-columns: 30px 128px minmax(0, 1fr); }
+.dn .tbl figcaption, .dn .scores figcaption { margin-top: 12px; }
+.dn .tbl.num td:not(:first-child), .dn .tbl.num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.dn .tbl.num td { font-size: 16px; }
+
+/* drawings side by side: same height, nothing cropped (the flex value on each figure is its width / height) */
+.dn-row { display: flex; gap: 14px; align-items: flex-start; }
+.dn-row figure { min-width: 0; }
+.dn-row img { display: block; width: 100%; height: auto; }
+.dn-row.frame img { box-shadow: 0 0 0 1px var(--rule); }
+
+/* photos: equal cells */
+.dn-photos { display: grid; gap: 14px; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+.dn-photos div { aspect-ratio: var(--r, 391 / 521); overflow: hidden; }
+.dn-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* the eight steps: four to a row, a drawing, its name, one sentence, a count from the run */
+.dn-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 14px; }
+.dn-steps img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+.dn-steps figcaption { font-size: 14px; line-height: 22px; letter-spacing: 0; color: var(--ink); margin-top: 12px; padding-right: 12px; max-width: none; }
+.dn-steps figcaption b { display: block; font: 600 13px/18px var(--ft); letter-spacing: .02em; margin-bottom: 4px; }
+.dn-steps figcaption small { display: block; font-size: 13px; line-height: 20px; letter-spacing: .01em; color: var(--soft); margin-top: 8px; }
+
+/* the script itself, in a window: live/pixel-logic/?embed in a frame as tall as its content (denoise.js) */
+.dn-live iframe { display: block; width: 100%; height: 1180px; border: 0; border-radius: 0 0 10px 10px; background: #fff; }
+
+/* twelve options from the same inputs */
+.dn-opts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 14px; }
+.dn-opts img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+.dn-opts figcaption { margin-top: 10px; }
+.dn-opts .on figcaption { color: var(--ink); font-weight: 700; }
+
+/* the support rule, three times: small windows with the animation */
+.dn-wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.dn-wins .sp-win { box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .3), 0 4px 10px -5px rgba(0, 0, 0, .14); }
+.dn-wins .sp-win img { display: block; width: 100%; height: auto; border-radius: 0 0 10px 10px; }
+.dn-wins figcaption { font-size: 14px; line-height: 22px; letter-spacing: 0; color: var(--ink); margin-top: 16px; padding-right: 12px; max-width: none; }
+.dn-wins figcaption b { display: block; font: 600 13px/18px var(--ft); letter-spacing: .02em; margin-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .dn .sp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dn .chain div { grid-template-columns: 26px 96px minmax(0, 1fr); }
+  .dn .io { grid-template-columns: 1fr; }
+  .dn .io div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .dn-row { flex-direction: column; }
+  .dn-row figure { flex: none !important; width: 100%; }
+  .dn-photos { grid-template-columns: repeat(min(var(--n, 3), 2), minmax(0, 1fr)); }
+  .dn-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 12px; }
+  .dn-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dn-wins { grid-template-columns: 1fr; gap: 36px; }
+}

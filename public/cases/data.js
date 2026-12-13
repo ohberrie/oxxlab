@@ -37,8 +37,9 @@ const PROJECTS = [
     caption: "an identity for a pickleball club, and the typeface grown from its three numerals",
     meta: "Club 520 — brand identity, typeface, generator" },
 
+  /* AIAA : DENOISE has a page of its own too (denoise.html, built from the Figma frame); content/denoise.js is the older page. */
   { id: "denoise", title: "AIAA : DENOISE", year: 2025, x: 1220, y: 560,
-    thumb: "07_Denoise_-_AIAA-s.webp", slug: "aiaa_denoise",
+    thumb: "07_Denoise_-_AIAA-s.webp", slug: "aiaa_denoise", href: "denoise.html",
     caption: "a diffusion model's denoising, built as a pixel pavilion",
     meta: "AI Artist Awards pavilion — Seoul" },
 
