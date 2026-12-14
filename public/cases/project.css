@@ -284,3 +284,43 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .links a.live-link::before, .links a.live-link::after { left: 9px; }
   .foot { grid-template-columns: 1fr; row-gap: 26px; }
 }
+
+/* ---------- every project page on the SHAPER page's layout (2026-12-14) ----------
+   project.html has body.page.shaper.proj and loads shaper.css after this file: the measure (1200), the column (700),
+   the type and the section pauses come from there. Here: what a page built from content/<id>.js needs on top. */
+.proj .sp-hero img { aspect-ratio: 1440 / 760; object-fit: cover; }
+.proj .sp-hero.contain img { object-fit: contain; }                    /* a drawing is shown whole */
+.proj .sp-hero.soon { aspect-ratio: 1440 / 760; display: grid; place-items: center; background: var(--box); color: #fff; font-size: 12px; letter-spacing: .06em; }
+/* the name and its sentence share a line when the name is short; a long name takes the line and the sentence goes under it, on the right */
+.proj .sp-title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.proj .sp-title > div { min-width: min(460px, 100%); max-width: 100%; }
+.proj .sp-title h1 { overflow-wrap: break-word; }
+.proj .sp-lead { flex: 0 1 700px; margin-left: auto; }
+.proj .sp-facts { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.proj .sp-facts > div { max-width: 320px; }
+
+.proj .sp-sec.open { padding-bottom: 120px; }
+.proj .sp-sec .in > * + * { margin-top: 56px; }
+.proj .sp-sec .in > .pj-band + .pj-band { margin-top: 14px; }          /* rows of pictures close up into one grid */
+.proj .col > * { margin-top: 0; margin-bottom: 0; }
+.proj .col > * + * { margin-top: 28px; }
+.proj .col > p + p { margin-top: 20px; }
+.proj .col > .sp-statement + * { margin-top: 40px; }
+.proj .col > h3 { font: 800 20px/26px var(--ft); padding: 0; border: 0; }
+.proj .col > * + h3 { margin-top: 56px; }
+.proj .col > .quote { margin: 40px 0 0 !important; }
+.proj .col > .quote:first-child { margin-top: 0 !important; }
+.proj .pj-band > .cap { margin-top: 14px; }
+.proj .pj-band .wide img, .proj .band-in img { box-shadow: 0 0 0 1px var(--rule); }
+.proj .live, .proj .flow { font-family: var(--f); }
+.proj .live figcaption, .proj .code figcaption { font-family: var(--fb); }
+.proj [data-live="lattice:play"] { line-height: 1.4; }
+.proj .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.proj .g-stage { height: min(720px, 60vw); }
+.proj .foot { margin-top: 0; }
+@media (max-width: 900px) {
+  .proj .sp-sec.open { padding-bottom: 72px; }
+  .proj .sp-sec .in > * + * { margin-top: 40px; }
+  .proj .sp-sec .in > .pj-band + .pj-band { margin-top: 8px; }
+  .proj .sp-facts { gap: 20px 32px; }
+}

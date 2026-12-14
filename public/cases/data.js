@@ -141,7 +141,7 @@ const SEGMENTS = [
    logo = the group's own mark, taken from its page on media.mit.edu (mono/lines only draw a stand-in tile when logo is missing). */
 const GROUPS = [
   { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "Rules as a sketching medium — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
-    members: ["shaper", "mama", "denoise", "stage", "lab", "saeng", "club520"] },
+    members: ["shaper", "denoise", "club520", "mama", "saeng", "stage", "lab"] },
   { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Material that answers back — stone, timber, light, and the body among them.", mono: "CM", lines: ["critical", "matter"],
     members: ["aa", "workingstones", "saeng", "denoise"] },
   { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Design made to be broadcast — stages and sets built for millions of screens.", mono: "VC", lines: ["viral", "communications"],
