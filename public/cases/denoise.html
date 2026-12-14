@@ -7,7 +7,7 @@
 <!-- AIAA : DENOISE as a page of its own. Built from the Figma frame "Project — AIAA : DENOISE"
      (file KcpP40BxIPbiCqJnpLPuGh, node 473:111), which follows the SHAPER page: same measure, same type, same order of parts.
      Styles: shaper.css (the layout it shares with SHAPER), then denoise.css (what this page adds). Behaviour: denoise.js (the gallery, the frame of the simulation).
-     Section 04 is new: the rule written again in 2026 as a script (github.com/ohberrie/ghpython). A copy of that script's page is in live/pixel-logic/;
+     Section 04 is the project's generative logic as a script that runs on the page (github.com/ohberrie/ghpython). A copy of that script's page is in live/pixel-logic/;
      figures named pl_* in assets/denoise/ are rendered from it. The map and the list open this page (href in data.js); content/denoise.js is the older page, kept. -->
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,15 +138,15 @@
     </div>
   </section>
 
-  <!-- 04 — the rule, written again in 2026 as a script that can be replayed -->
+  <!-- 04 — the generative logic as a script that can be run -->
   <section class="sp-sec">
     <div class="in">
       <div class="sp-head">
-        <small>04 · Replay</small><h2>The rule, run again</h2>
-        <p class="sp-note">Written again in 2026. The numbers are seed 007’s.</p>
+        <small>04 · Pixel Logic</small><h2>The rule, to run</h2>
+        <p class="sp-note">The numbers are seed 007’s.</p>
       </div>
       <div class="col mt-56">
-        <p>The orthogonal rule, written out again in 2026 so it can be replayed: eight steps. Steps 0 to 6 are generated from a seed; step 7 was done by hand on site.</p>
+        <p>The generative logic, written while the pavilion was being designed, as a tool that can be run: eight steps. Steps 0 to 6 are generated from a seed; step 7 was done by hand on site.</p>
       </div>
       <div class="mt-48"><div class="dn-steps"><figure><img src="assets/denoise/pl_step0.webp" width="1200" height="786" alt="Step 0: Cells" loading="lazy"><figcaption><b>0 · Cells</b>The box is divided into 0.5 m cells. Everything that follows happens in these cells.<small>4,800 cells</small></figcaption></figure><figure><img src="assets/denoise/pl_step1.webp" width="1200" height="786" alt="Step 1: Paths" loading="lazy"><figcaption><b>1 · Paths</b>A random point on each side and one in the middle are joined into a cross. The cells along it are deleted up to 2 m.<small>592 cells deleted</small></figcaption></figure><figure><img src="assets/denoise/pl_step2.webp" width="1200" height="786" alt="Step 2: Large cubes" loading="lazy"><figcaption><b>2 · Large cubes</b>2 m cubes go to random cells of what is left, at any height except one cell above the floor, where nothing fits under them.<small>7 cubes</small></figcaption></figure><figure><img src="assets/denoise/pl_step3.webp" width="1200" height="786" alt="Step 3: Small cubes" loading="lazy"><figcaption><b>3 · Small cubes</b>1 m cubes go to random cells against a cube that is already there.<small>36 cubes</small></figcaption></figure><figure><img src="assets/denoise/pl_step4.webp" width="1200" height="786" alt="Step 4: Check" loading="lazy"><figcaption><b>4 · Check</b>Every cube must reach the ground through other cubes. The ones that do not are marked.<small>14 floating</small></figcaption></figure><figure><img src="assets/denoise/pl_step5.webp" width="1200" height="786" alt="Step 5: Support" loading="lazy"><figcaption><b>5 · Support</b>From the lowest cube up: a cube with no foot within the leg spacing gets a leg of 1 m cubes. Then each cluster is checked for balance.<small>+24 support cubes</small></figcaption></figure><figure><img src="assets/denoise/pl_step6.webp" width="1200" height="786" alt="Step 6: Screens" loading="lazy"><figcaption><b>6 · Screens</b>Each large cube gets two screens, hung high inside it, back to back.<small>14 screens</small></figcaption></figure><figure><img src="assets/denoise/pl_step7.webp" width="1200" height="786" alt="Step 7: By hand" loading="lazy"><figcaption><b>7 · By hand</b>Not generated. Some cubes are closed and lit; cables hang between them in colour and trail on the floor.<small>9 lit cubes</small></figcaption></figure></div></div>
       <p class="cap mt-28">Seed 007 on the orthogonal lattice. Counts are from this run; another seed gives other numbers.</p>

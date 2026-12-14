@@ -13,18 +13,8 @@
       { key: 'bigCount', en: 'Large cubes, 2 m', min: 1, max: 12, step: 1, unit: '' },
       { key: 'smallCount', en: 'Small cubes, 1 m', min: 0, max: 80, step: 1, unit: '' }
     ] },
-    { group: ['Paths'], items: [
-      { key: 'path', en: 'Width deleted', min: 1, max: 2.5, step: 0.5, unit: 'm' },
-      { key: 'bend', en: 'Bend', min: 0, max: 1, step: 0.1, unit: '' }
-    ] },
-    { group: ['Support'], items: [
-      { key: 'span', en: 'Leg spacing', min: 2, max: 5, step: 0.5, unit: 'm' }
-    ] },
-    { group: ['By hand'], items: [
-      { key: 'litCount', en: 'Closed, lit cubes', min: 0, max: 15, step: 1, unit: '' }
-    ] },
     { group: ['Random'], items: [
-      { key: 'seed', en: 'Seed', min: 1, max: 240, step: 1, unit: '' }
+      { key: 'seed', en: 'Seed', min: 1, max: 999, step: 1, unit: '' }
     ] }
   ];
   var STAGES = ['cells', 'paths', 'big', 'small', 'check', 'support', 'screens', 'hand'];
@@ -80,21 +70,24 @@
     });
   }
 
-  // ── run the generator: the current option and eleven more from neighbouring seeds ──
-  var res = null, options = [], SHOWN = 12;
+  // ── the catalogue: twelve fixed options. They were picked from 6,000 random combinations of the four inputs, among the 236
+  //    that pass every check with all cubes placed, keep the middle open (no cube over the place where the paths meet, at any
+  //    height) and need few support cubes. They do not change with the inputs; choosing one loads its inputs into the tool.
+  var CATALOGUE = [[0, 4, 25, 337], [45, 4, 23, 888], [0, 6, 23, 361], [45, 5, 27, 620], [0, 4, 34, 602], [45, 4, 30, 456],
+                   [0, 6, 38, 115], [45, 7, 28, 123], [0, 4, 46, 571], [45, 4, 44, 934], [0, 7, 43, 872], [45, 8, 33, 603]];
+  var res = null, options = CATALOGUE.map(function (c) {
+    var p = {}, k;
+    for (k in PL.DEFAULTS) p[k] = PL.DEFAULTS[k];
+    p.tilt = c[0]; p.bigCount = c[1]; p.smallCount = c[2]; p.seed = c[3];
+    return PL.generate(p);
+  });
+  function same(r) { var p = r.params; return p.tilt === params.tilt && p.bigCount === params.bigCount && p.smallCount === params.smallCount && p.seed === params.seed; }
   function run() {
-    var base = Math.floor((params.seed - 1) / SHOWN) * SHOWN + 1;
-    options = [];
-    for (var n = 0; n < SHOWN; n++) {
-      var p = {}, k;
-      for (k in params) p[k] = params[k];
-      p.seed = base + n;
-      options.push(PL.generate(p));
-    }
-    res = options[params.seed - base];
+    if (raf) stopNoise();
+    res = PL.generate(params);
     if (state.stage < 0 || state.stage >= STAGES.length) state.stage = STAGES.length - 1;
     buildScene();
-    showValues(); showStages(); showReadouts(); showOptions(); showSequence();
+    showValues(); showStages(); showOptions(); showSequence();
     draw();
   }
 
@@ -103,12 +96,27 @@
   var EDGES = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
   var FACES = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
   var WIRES = ['#d2382a', '#2f9a57', '#8c8c8c', '#ffffff', '#8c8c8c'];   // red, green, grey, white
+  // people for scale: flat black figures cut from a few straight lines. x is across (in body heights), y is up (0 = floor, 1 = top of the head)
+  var HEAD = [[-0.035, 0.93], [0, 0.995], [0.035, 0.93], [0.02, 0.885], [-0.02, 0.885]];
+  var FIGURES = [
+    { h: 1.72, body: [[-0.03, 0.88], [0.03, 0.88], [0.13, 0.2], [-0.13, 0.2]],
+      lines: [[[-0.05, 0.2], [-0.05, 0], [-0.09, 0]], [[0.05, 0.2], [0.05, 0], [0.01, 0]]] },
+    { h: 1.8, body: [[-0.09, 0.86], [0.09, 0.86], [0.075, 0.42], [-0.075, 0.42]],
+      lines: [[[-0.09, 0.84], [-0.15, 0.6], [-0.11, 0.5]], [[0.09, 0.84], [0.15, 0.62], [0.19, 0.66]], [[-0.05, 0.42], [-0.06, 0], [-0.1, 0]], [[0.05, 0.42], [0.06, 0], [0.1, 0]]] },
+    { h: 1.66, body: [[-0.04, 0.87], [0.05, 0.87], [0.1, 0.4], [-0.1, 0.36]],
+      lines: [[[-0.06, 0.38], [-0.16, 0.02], [-0.2, 0.04]], [[0.05, 0.4], [0.14, 0], [0.19, 0]], [[0.05, 0.8], [0.14, 0.58], [0.18, 0.62]]] },
+    { h: 1.58, body: [[-0.05, 0.87], [0.05, 0.87], [0.15, 0.66], [0.13, 0.38], [0.06, 0.3], [-0.06, 0.3], [-0.13, 0.38], [-0.15, 0.66]],
+      lines: [[[-0.06, 0.3], [-0.06, 0], [-0.1, 0]], [[0.06, 0.3], [0.06, 0], [0.1, 0]]] },
+    { h: 1.2, body: [[-0.08, 0.85], [0.08, 0.85], [0.1, 0.36], [-0.1, 0.36]],
+      lines: [[[-0.08, 0.82], [-0.2, 0.9]], [[0.08, 0.82], [0.2, 0.7]], [[-0.05, 0.36], [-0.07, 0], [-0.12, 0]], [[0.05, 0.36], [0.07, 0], [0.12, 0]]] }
+  ];
 
   function shell(r, mode) {                            // outer faces of a set of cells: 'all', those 'left' after the paths, or those 'gone'
     var g = r.grid, out = [];
     var AX = [[g.cos, 0, g.sin], [0, 1, 0], [-g.sin, 0, g.cos]];      // world direction of the lattice axes i, j, k
     function has(i, j, k) {
       if (!PL.inBox(g, i, j, k, 1)) return false;
+      if (typeof mode === 'function') return mode(PL.at(g, i, j, k));
       return mode === 'all' || (mode === 'gone') === !!g.gone[PL.at(g, i, j, k)];
     }
     for (var i = 0; i < g.nI; i++) for (var k = 0; k < g.nK; k++) {
@@ -148,9 +156,9 @@
       var pts = PL.cablePoints(g, res.cubes, cb);
       for (var m = 0; m < pts.length - 1; m++) items.push({ t: 'seg', a: pts[m], b: pts[m + 1], kind: 'cable', colour: WIRES[cb.colour] });
     });
-    if (n >= 1) [[0, 0.42], [2, 0.7]].forEach(function (w) {       // one or two people on the paths
-      var leg = res.paths[w[0]], q = leg[Math.round((leg.length - 1) * w[1])];
-      items.push({ t: 'person', at: [q[0], q[1], 0] });
+    if (n >= 1) [[0, 0.42], [2, 0.7], [1, 0.25], [3, 0.6]].forEach(function (w, m) {       // a few people on the paths
+      var leg = res.paths[w[0] % res.paths.length], q = leg[Math.round((leg.length - 1) * w[1])];
+      items.push({ t: 'person', at: [q[0], q[1], 0], fig: FIGURES[(m + res.params.seed) % FIGURES.length] });
     });
     scene = { items: items, id: id, count: cubes.length, bad: bad.length, lattice: n < 4 ? shell(res, n === 0 ? 'all' : 'left') : null, gone: n === 1 ? shell(res, 'gone') : null };
   }
@@ -176,7 +184,7 @@
     function P(pt) {
       var dx = pt[0] - SW / 2, dy = pt[1] - SD / 2, dz = pt[2] - SH * 0.36;
       var x1 = dx * cy0 - dy * sy0, y1 = dx * sy0 + dy * cy0;
-      var depth = y1 * cp - dz * sp, up = y1 * sp + dz * cp, f = far / (far + depth);
+      var depth = y1 * cp - dz * sp, up = y1 * sp + dz * cp, f = 1;      // parallel projection: no perspective
       return [w / 2 + x1 * scale * f, h / 2 - up * scale * f, depth, f];
     }
     P.scale = scale; P.dir = [sy0 * cp, cy0 * cp, -sp];
@@ -187,7 +195,53 @@
     pts.forEach(function (pt, n) { var q = P(pt); if (n) c2.lineTo(q[0], q[1]); else c2.moveTo(q[0], q[1]); });
     if (close) c2.closePath();
   }
-  function drawFloor(c2, P, r, showPaths, small) {      // the viewer gets a solid floor with the paths cut out in white; the thumbnails a dotted outline
+  // The figure of the paths in plan: the strips of the paths, with every corner between two of them filled by an arc of radius R
+  // that touches both (a circle rolled into the corner). A large R draws the junction out into long points along the paths.
+  // Returned as small polygons, one per 0.1 m square.
+  function pathFigure(r) {
+    if (r._figure) return r._figure;
+    var g = r.grid, half = r.params.path / 2, R = 2.6, S = 0.1, pad = Math.ceil((R + 0.3) / S);
+    var nx = Math.round(g.W / S) + 2 * pad, ny = Math.round(g.D / S) + 2 * pad, d = [], f = [], rim = [], x, y, n;
+    function dist(pts, px, py) {
+      var best = 1e9;
+      for (var n = 0; n < pts.length - 1; n++) {
+        var ax = pts[n][0], ay = pts[n][1], dx = pts[n + 1][0] - ax, dy = pts[n + 1][1] - ay, len = dx * dx + dy * dy || 1;
+        var t = ((px - ax) * dx + (py - ay) * dy) / len;
+        if (n === 0 && t < 0) { /* past the edge of the box: the strip runs on */ } else t = Math.max(0, Math.min(1, t));
+        var ex = px - ax - dx * t, ey = py - ay - dy * t; best = Math.min(best, ex * ex + ey * ey);
+      }
+      return Math.sqrt(best);
+    }
+    function all(px, py) { var best = 1e9; r.paths.forEach(function (pts) { best = Math.min(best, dist(pts, px, py)); }); return best; }
+    for (y = 0; y <= ny; y++) for (x = 0; x <= nx; x++) {
+      var px = (x - pad) * S, py = (y - pad) * S, best = 1e9;
+      best = all(px, py);
+      d.push(best);
+      if (best >= half + R && best < half + R + 1.5 * S) {                      // where the centre of the rolling circle can sit:
+        var gx = all(px + 0.01, py) - all(px - 0.01, py), gy = all(px, py + 0.01) - all(px, py - 0.01), gl = Math.sqrt(gx * gx + gy * gy) || 1, off = best - half - R;
+        rim.push([px - gx / gl * off, py - gy / gl * off]);                      // moved onto the line at exactly half + R from the paths
+      }
+    }
+    for (y = 0; y <= ny; y++) for (x = 0; x <= nx; x++) {
+      var qx = (x - pad) * S, qy = (y - pad) * S, near = 1e9, m = d[y * (nx + 1) + x];
+      if (m >= half + R) { f.push(-1); continue; }
+      for (n = 0; n < rim.length; n++) { var ex = qx - rim[n][0], ey = qy - rim[n][1], e = ex * ex + ey * ey; if (e < near) near = e; }
+      f.push(Math.max(half - m, Math.sqrt(near) - R));                                  // positive inside the figure
+    }
+    var out = [];
+    for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) {
+      var c = [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], v = c.map(function (q) { return f[q[1] * (nx + 1) + q[0]]; }), poly = [];
+      if (v[0] <= 0 && v[1] <= 0 && v[2] <= 0 && v[3] <= 0) continue;
+      for (var e2 = 0; e2 < 4; e2++) {
+        var a = c[e2], b = c[(e2 + 1) % 4], va = v[e2], vb = v[(e2 + 1) % 4];
+        if (va > 0) poly.push([(a[0] - pad) * S, (a[1] - pad) * S]);
+        if ((va > 0) !== (vb > 0)) { var t = va / (va - vb); poly.push([(a[0] + (b[0] - a[0]) * t - pad) * S, (a[1] + (b[1] - a[1]) * t - pad) * S]); }
+      }
+      if (poly.length > 2) out.push(poly);
+    }
+    return (r._figure = out);
+  }
+  function drawFloor(c2, P, r, showPaths, small) {      // the viewer gets the paths as a grey figure inside the outline of the box; the thumbnails a dotted outline
     var g = r.grid, box = [[0, 0, 0], [g.W, 0, 0], [g.W, g.D, 0], [0, g.D, 0]];
     c2.lineCap = 'round'; c2.globalAlpha = 1; c2.setLineDash([]);
     if (small) {
@@ -197,25 +251,16 @@
       c2.setLineDash([]);
       return;
     }
-    trace(c2, P, box, true); c2.fillStyle = C.floor; c2.fill();
-    if (!showPaths) return;
-    var half = r.params.path / 2;
+    if (!showPaths) { trace(c2, P, box, true); c2.fillStyle = C.floor; c2.fill(); return; }
+    // the paths as one grey figure on the white sheet: where two of them meet, the corner between them is rounded off
+    c2.strokeStyle = C.zinc; c2.lineWidth = 1; trace(c2, P, box, true); c2.stroke();
     c2.save(); trace(c2, P, box, true); c2.clip();
-    c2.fillStyle = '#ffffff';
-    r.paths.forEach(function (pts) {
-      var left = [], right = [];
-      pts.forEach(function (q, n) {
-        var a = pts[Math.max(0, n - 1)], b = pts[Math.min(pts.length - 1, n + 1)], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
-        var ext = n === 0 ? 1 : 0;                       // run a little past the edge, so the strip meets it square
-        left.push([q[0] - dy / len * half - dx / len * ext, q[1] + dx / len * half - dy / len * ext, 0]);
-        right.unshift([q[0] + dy / len * half - dx / len * ext, q[1] - dx / len * half - dy / len * ext, 0]);
-      });
-      trace(c2, P, left.concat(right), true); c2.fill();
+    c2.beginPath();
+    pathFigure(r).forEach(function (poly) {
+      poly.forEach(function (pt, n) { var q = P([pt[0], pt[1], 0]); if (n) c2.lineTo(q[0], q[1]); else c2.moveTo(q[0], q[1]); });
+      c2.closePath();
     });
-    var m = r.centre, steps = [];
-    for (var n = 0; n < 16; n++) steps.push([m[0] + half * Math.cos(n * Math.PI / 8), m[1] + half * Math.sin(n * Math.PI / 8), 0]);
-    trace(c2, P, steps, true); c2.fill();
-    c2.restore();
+    c2.fillStyle = C.floor; c2.fill(); c2.restore();
     c2.strokeStyle = C.zinc; c2.lineWidth = 1; c2.setLineDash([2, 5]);
     r.paths.forEach(function (pts) { trace(c2, P, pts.map(function (q) { return [q[0], q[1], 0]; })); c2.stroke(); });
     c2.setLineDash([]);
@@ -225,6 +270,15 @@
     if (!scene) return;
     var wh = fit(cv, ctx), g = res.grid, P = projector(g, cam, wh[0], wh[1]), scale = P.scale;
     drawFloor(ctx, P, res, state.stage >= 1);
+    if (scene.id === 'screens' && !noise) {                 // where the screens look: from the meeting point out to every large cube
+      ctx.save(); ctx.strokeStyle = C.warn; ctx.lineWidth = 0.8; ctx.setLineDash([2, 3]); ctx.globalAlpha = 0.9;
+      var m0 = P([res.centre[0], res.centre[1], 0]);
+      res.screens.forEach(function (sc) {
+        var o = PL.centre(g, res.cubes[sc.cube]), q = P([o[0], o[1], 0]);
+        ctx.beginPath(); ctx.moveTo(m0[0], m0[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      });
+      ctx.restore();
+    }
     function solid(faces, side, rgb, fill, line, stroke) {     // side: 1 = faces turned to the viewer, -1 = turned away, 0 = all
       var vis = [];
       faces.forEach(function (f) {
@@ -249,10 +303,15 @@
       else solid(scene.lattice, -1, CELL, n0 === 1 ? 0.35 : 0.3, 0.1);
     }
     if (scene.gone) solid(scene.gone, 1, BLACK, 0.92, 0.7, '#ffffff');   // the cells being deleted
+    var show = noise ? Math.max(0, Math.min(1, (noise.t - 0.84) / 0.14)) : 1;   // the cells that are left turn into the frames at the end
+    if (noise && show < 1) {                           // the cells still there, as a solid
+      var times = clearTimes(res), tn = noise.t;
+      solid(shell(res, function (id) { return times[id] > tn; }), 1, BLACK, 1 - show, 0.9 * (1 - show), '#ffffff');
+    }
     var list = scene.items.map(function (it) {
       var o = { it: it };
       if (it.t === 'seg') { o.a = P(it.a); o.b = P(it.b); o.d = (o.a[2] + o.b[2]) / 2; }
-      else if (it.t === 'person') { o.a = P(it.at); o.b = P([it.at[0], it.at[1], 1.72]); o.d = (o.a[2] + o.b[2]) / 2; }
+      else if (it.t === 'person') { o.a = P(it.at); o.b = P([it.at[0], it.at[1], it.fig.h]); o.d = (o.a[2] + o.b[2]) / 2; }
       else { o.p = it.pts.map(P); o.d = (o.p[0][2] + o.p[2][2]) / 2 + (it.kind === 'screen' ? -0.05 : 0.02); }
       return o;
     });
@@ -262,6 +321,7 @@
     ctx.lineCap = 'round';
     list.forEach(function (o) {
       var fog = 1 - 0.3 * (o.d - dmin) / Math.max(1e-6, dmax - dmin), it = o.it;
+      if (noise) { if (show <= 0) return; if (it.t === 'person' && noise.t < 0.9) return; }
       if (it.t === 'seg') {
         var base = Math.max(1, 0.04 * scale * o.a[3]);       // 40 × 40 mm square tube, to scale
         ctx.beginPath(); ctx.moveTo(o.a[0], o.a[1]); ctx.lineTo(o.b[0], o.b[1]);
@@ -273,17 +333,21 @@
         }
         else if (it.kind === 'new') { ctx.strokeStyle = C.ink; ctx.globalAlpha = 1; ctx.lineWidth = base + 0.6; }
         else { ctx.strokeStyle = scene.id === 'small' || scene.id === 'big' || scene.id === 'support' ? C.zinc : C.ink; ctx.globalAlpha = fog; ctx.lineWidth = base; }
+        if (noise) ctx.globalAlpha *= show;
         ctx.stroke();
       } else if (it.t === 'person') {
-        var ux = o.b[0] - o.a[0], uy = o.b[1] - o.a[1], hgt = Math.sqrt(ux * ux + uy * uy), wide = 1.72 * scale * o.a[3];
-        ctx.globalAlpha = 1; ctx.fillStyle = '#3a3a3a';
-        if (hgt < wide * 0.2) { ctx.beginPath(); ctx.arc(o.a[0], o.a[1], wide * 0.11, 0, 6.2832); ctx.fill(); }      // seen from above
+        var ux = o.b[0] - o.a[0], uy = o.b[1] - o.a[1], hgt = Math.sqrt(ux * ux + uy * uy), wide = it.fig.h * scale * o.a[3];
+        ctx.globalAlpha = 1; ctx.fillStyle = C.ink; ctx.strokeStyle = C.ink;
+        if (hgt < wide * 0.2) { ctx.beginPath(); ctx.arc(o.a[0], o.a[1], wide * 0.1, 0, 6.2832); ctx.fill(); }      // seen from above
         else {
           ux /= hgt; uy /= hgt;
-          var at = function (along, across) { return [o.a[0] + ux * hgt * along - uy * wide * across, o.a[1] + uy * hgt * along + ux * wide * across]; };
-          var body = [at(0, -0.035), at(0.5, -0.075), at(0.84, -0.115), at(0.84, 0.115), at(0.5, 0.075), at(0, 0.035)], head = at(0.94, 0);
-          ctx.beginPath(); body.forEach(function (q, m) { if (m) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.arc(head[0], head[1], wide * 0.062, 0, 6.2832); ctx.fill();
+          var at = function (q) { return [o.a[0] + ux * hgt * q[1] - uy * wide * q[0], o.a[1] + uy * hgt * q[1] + ux * wide * q[0]]; };
+          var path = function (pts) { ctx.beginPath(); pts.forEach(function (q, m) { var v = at(q); if (m) ctx.lineTo(v[0], v[1]); else ctx.moveTo(v[0], v[1]); }); };
+          path(it.fig.body); ctx.closePath(); ctx.fill();
+          path(HEAD); ctx.closePath(); ctx.fill();
+          ctx.lineWidth = Math.max(1, wide * 0.022); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+          it.fig.lines.forEach(function (ln) { path(ln); ctx.stroke(); });
+          ctx.lineCap = 'round';
         }
       } else {
         ctx.beginPath(); o.p.forEach(function (q, m) { if (m) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath();
@@ -296,6 +360,41 @@
     ctx.globalAlpha = 1;
     if (scene.lattice && n0 >= 1) solid(scene.lattice, 1, CELL, n0 === 1 ? 0.12 : 0.2, n0 === 1 ? 0.3 : 0.22);   // the near faces, over what is inside
   }
+
+  // ── denoise: the box as solid cells; once the form is fixed, the cells it does not use are taken away one by one and it is left ──
+  var noise = null, raf = 0;
+  function clearTimes(r) {                             // for every cell, the moment it is taken away; the cells of the cubes never are
+    if (r._clear) return r._clear;
+    var g = r.grid, t = new Float32Array(g.size).fill(2), used = {};
+    r.cubes.forEach(function (c) {
+      for (var a = 0; a < c.n; a++) for (var b = 0; b < c.n; b++) for (var d = 0; d < c.n; d++) used[PL.at(g, c.i + a, c.j + b, c.k + d)] = 1;
+    });
+    for (var i = 0; i < g.nI; i++) for (var j = 0; j < g.nJ; j++) for (var k = 0; k < g.nK; k++) {
+      if (!PL.inBox(g, i, j, k, 1)) continue;
+      var id = PL.at(g, i, j, k);
+      if (used[id]) continue;
+      var p0 = PL.world(g, i, j, k), p1 = PL.world(g, i + 1, j + 1, k + 1), x = (p0[0] + p1[0]) / 2, y = (p0[1] + p1[1]) / 2, z = (p0[2] + p1[2]) / 2;
+      var deep = Math.min(1, Math.max(0, Math.min(x, g.W - x, y, g.D - y, g.H - z) / (g.H / 2)));   // from the outside in, loosely
+      t[id] = 0.04 + 0.76 * (0.72 * PL.h32(r.params.seed, i, j, k, 71) / 4294967296 + 0.28 * deep);
+    }
+    return (r._clear = t);
+  }
+  function stopNoise() { if (raf) cancelAnimationFrame(raf); raf = 0; noise = null; $('denoise').textContent = 'Denoise'; }
+  function setNoise(t) { noise = t === null ? null : { t: t }; draw(); }      // also used to step the sequence from outside
+  window.PixelLogicDenoise = setNoise;
+  $('denoise').addEventListener('click', function () {
+    if (raf) { stopNoise(); draw(); return; }
+    stopPlay(); if (state.stage < STAGES.indexOf('screens')) setStage(STAGES.length - 1);
+    $('denoise').textContent = 'Stop';
+    var t0 = 0, DUR = 4800;
+    (function step(now) {
+      if (!t0) t0 = now;
+      var t = (now - t0) / DUR;
+      if (t >= 1) { stopNoise(); draw(); return; }
+      noise = { t: t }; draw();
+      raf = requestAnimationFrame(step);
+    })(performance.now());
+  });
 
   // ── the other options, as a catalogue of small black models ───────────
   var THUMB = { yaw: -0.62, pitch: 0.62, zoom: 1.02 };
@@ -317,20 +416,25 @@
       });
     });
   }
+  var thumbs = false;
   function showOptions() {
-    var html = '';
-    options.forEach(function (r) {
-      var on = r === res, ok = r.checks.R3, seed = r.params.seed;
-      html += '<button type="button" class="opt' + (on ? ' on' : '') + (ok ? '' : ' bad') + '" data-seed="' + seed + '" aria-pressed="' + on + '">' +
-        '<canvas></canvas><span class="cap"><b>Seed ' + ('00' + seed).slice(-3) + '</b>' + (ok ? '' : 'not supported') + '</span></button>';
-    });
-    $('options').innerHTML = html;
-    var cs = $('options').querySelectorAll('canvas');
-    for (var m = 0; m < cs.length; m++) drawThumb(cs[m], options[m]);
+    if (!thumbs) {
+      $('options').innerHTML = options.map(function (r, m) {
+        var p = r.params;
+        return '<button type="button" class="opt" data-n="' + m + '"><canvas></canvas><span class="cap"><b>' + ('00' + p.seed).slice(-3) + '</b>' +
+          (p.tilt ? '45°' : '90°') + ' · ' + p.bigCount + ' + ' + p.smallCount + '</span></button>';
+      }).join('');
+      var cs = $('options').querySelectorAll('canvas');
+      for (var m = 0; m < cs.length; m++) drawThumb(cs[m], options[m]);
+      thumbs = true;
+    }
+    var bs = $('options').querySelectorAll('button');
+    for (var n = 0; n < bs.length; n++) { var on = same(options[n]); bs[n].classList.toggle('on', on); bs[n].setAttribute('aria-pressed', String(on)); }
   }
   $('options').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    stopPlay(); params.seed = +b.dataset.seed; state.stage = -1; run();
+    var p = options[+b.dataset.n].params;
+    stopPlay(); params.tilt = p.tilt; params.bigCount = p.bigCount; params.smallCount = p.smallCount; params.seed = p.seed; state.stage = -1; run();
   });
 
   var drag = null;
@@ -367,8 +471,8 @@
     small: ['Small cubes', 'The 1 m cubes go to random cells against a cube that is already there. Their number is an input of its own, separate from the large cubes.'],
     check: ['Check', 'Every cube must be connected to the ground through other cubes. The ones that are not, single cubes or whole clusters hanging in the air, are marked.'],
     support: ['Support', 'Going from the lowest cube up: a cube on the floor is a foot. A cube with no foot among the cubes joined to it within the leg spacing gets a leg, 1 m cubes from the floor, under it where the cells allow and against its side where it sits half a module off. Then every cluster is checked for balance.'],
-    screens: ['Screens', 'Each large cube gets two screens, hung high inside it, back to back. The cube becomes the frame of the work.'],
-    hand: ['By hand', 'The last step is not generated. A person closes and lights some cubes to calm the density of frames, and lets the cables hang between them in colour: several strands over the same span, some slack enough to lie on the floor, loose ends dropped to it.']
+    screens: ['Screens', 'Each large cube gets two screens, back to back, hung from the middle of its top diagonal so that their angle can be set. The inner one looks at the place where the paths meet, the outer one away from it, so the screens stand radially around the middle: the works can be seen from inside the structure and from anywhere around it.'],
+    hand: ['By hand', 'The last step is not generated. A person closes and lights some cubes to calm the density of frames, and lets a few cables hang between them in colour: a strand or two over a span, some slack enough to lie on the floor, a loose end dropped to it here and there.']
   };
   function showStages() {
     var html = '';
@@ -388,7 +492,7 @@
   }
   $('stages').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
-    stopPlay(); setStage(+b.dataset.n);
+    stopPlay(); if (raf) stopNoise(); setStage(+b.dataset.n);
   });
   function setStage(n) { state.stage = n; buildScene(); showStages(); draw(); }
   var timer = null;
@@ -403,18 +507,20 @@
     }, 1400);
   });
 
-  $('shuffle').addEventListener('click', function () { params.seed = 1 + Math.floor(Math.random() * 240); state.stage = -1; run(); });
+  $('shuffle').addEventListener('click', function () { params.seed = 1 + Math.floor(Math.random() * 999); state.stage = -1; run(); });
 
-  // ── the sequence as eight plan diagrams of the current option ──────────
+  // ── the sequence as eight plans of the current option, all in one drawing convention ──
+  //    reference grid: faint lines · removed: light dashes · existing: thin outline, pale fill · added by the step: solid
+  //    the operation itself: vermilion · supports: hatched · by hand: lamp symbol and dash-dot lines
   var SEQ = [
-    'The available box is divided into 0.5 m cells.',
-    'A point on each side and one in the middle. The cells along the cross between them are deleted.',
-    'Large cubes land at random in what is left, at any height.',
-    'Small cubes land at random against a cube already there.',
-    'The cubes that do not reach the floor are found.',
-    'Any cube without a foot within the leg spacing gets a leg from the floor.',
-    'Two screens are hung back to back in each large cube.',
-    'By hand: some cubes are closed and lit, and the cables are hung.'
+    ['Subdivide', 'The available box is divided into 0.5 m cells.'],
+    ['Carve circulation', 'A point on each side and one in the middle. The cells along the cross between them are removed.'],
+    ['Place large cubes', 'The 2 m cubes land at random in what is left, at any height.'],
+    ['Attach small cubes', 'The 1 m cubes land at random against a cube already there.'],
+    ['Detect floating cubes', 'The cubes that do not reach the floor through other cubes are marked.'],
+    ['Generate supports', 'A cube without a foot within the leg spacing gets a leg of cubes from the floor.'],
+    ['Insert screens', 'Two screens, back to back, in each large cube: one faces the middle, one faces out.'],
+    ['Finish by hand', 'Some cubes are closed and lit, and a few cables are hung between them.']
   ];
   function showSequence() {
     var g = res.grid, W = g.W, D = g.D, half = res.params.path / 2;
@@ -430,10 +536,20 @@
         return false;
       });
     }
-    var cols = Math.round(W / (g.tilt ? g.s * Math.SQRT2 : g.s)), rows = Math.round(D / g.s), cw = W / cols, ch = D / rows, gap = 0.07, all = '', kept = '';
-    for (var a = 0; a < cols; a++) for (var b = 0; b < rows; b++) {
-      var d = 'M' + f(a * cw + gap) + ' ' + f(D - (b + 1) * ch + gap) + 'h' + f(cw - 2 * gap) + 'v' + f(ch - 2 * gap) + 'h' + f(2 * gap - cw) + 'z';
-      all += d; if (!near((a + 0.5) * cw, (b + 0.5) * ch)) kept += d;
+    var cols = Math.round(W / (g.tilt ? g.s * Math.SQRT2 : g.s)), rows = Math.round(D / g.s), cw = W / cols, ch = D / rows, a, b;
+    var keep = [], full = '', kept = '', edge = '';
+    for (a = 0; a < cols; a++) { keep.push([]); for (b = 0; b < rows; b++) keep[a].push(!near((a + 0.5) * cw, (b + 0.5) * ch)); }
+    for (a = 0; a <= cols; a++) full += 'M' + f(a * cw) + ' 0V' + f(D);
+    for (b = 0; b <= rows; b++) full += 'M0 ' + f(b * ch) + 'H' + f(W);
+    for (a = 0; a < cols; a++) for (b = 0; b < rows; b++) {
+      var x = a * cw, y = D - (b + 1) * ch;
+      if (keep[a][b]) kept += 'M' + f(x) + ' ' + f(y) + 'h' + f(cw) + 'v' + f(ch) + 'h' + f(-cw) + 'z';
+      else {                                           // the outline of what was removed, where it meets what is left
+        if (a > 0 && keep[a - 1][b]) edge += 'M' + f(x) + ' ' + f(y) + 'v' + f(ch);
+        if (a < cols - 1 && keep[a + 1][b]) edge += 'M' + f(x + cw) + ' ' + f(y) + 'v' + f(ch);
+        if (b > 0 && keep[a][b - 1]) edge += 'M' + f(x) + ' ' + f(y + ch) + 'h' + f(cw);
+        if (b < rows - 1 && keep[a][b + 1]) edge += 'M' + f(x) + ' ' + f(y) + 'h' + f(cw);
+      }
     }
     var foot = res.cubes.map(function (c, m) {           // plan footprint of each cube, lowest first
       var v = PL.corners(g, c), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z1 = -1e9;
@@ -442,64 +558,44 @@
     });
     foot.sort(function (u, v) { return u.z - v.z; });
     function cubes(upto, cls) {
-      var under = '', over = '';                         // what the step adds is drawn black, and on top
+      var under = '', over = '';                         // what the step acts on is drawn on top
       foot.forEach(function (q) {
         var k = q.m < upto ? cls(q.c, q.m) : '';
         if (!k) return;
-        var r = '<rect x="' + f(q.x0) + '" y="' + f(D - q.y1) + '" width="' + f(q.x1 - q.x0) + '" height="' + f(q.y1 - q.y0) + '" class="' + k + '"/>';
-        if (k === 'b') over += r; else under += r;
+        var X = f(q.x0), Y = f(D - q.y1), w = q.x1 - q.x0, h = q.y1 - q.y0, cx = (q.x0 + q.x1) / 2, cy = D - (q.y0 + q.y1) / 2;
+        var r = '<rect x="' + X + '" y="' + Y + '" width="' + f(w) + '" height="' + f(h) + '" class="' + k + '"/>';
+        if (k === 'f') r += '<path d="M' + X + ' ' + Y + 'l' + f(w) + ' ' + f(h) + 'M' + f(q.x1) + ' ' + Y + 'l' + f(-w) + ' ' + f(h) + '" class="fx"/>';   // crossed: nothing under it
+        if (k === 'l') r += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="0.2" class="lamp"/><path d="M' + f(cx - 0.14) + ' ' + f(cy - 0.14) + 'l0.28 0.28M' + f(cx + 0.14) + ' ' + f(cy - 0.14) + 'l-0.28 0.28" class="lamp"/>';
+        if (k === 'e' || k === 'hl') under += r; else over += r;
       });
       return under + over;
     }
-    function dot(x, y) { return '<circle cx="' + f(x) + '" cy="' + f(D - y) + '" r="0.85" class="g1"/><circle cx="' + f(x) + '" cy="' + f(D - y) + '" r="0.5" class="g2"/><circle cx="' + f(x) + '" cy="' + f(D - y) + '" r="0.17" class="g3"/>'; }
-    function line(pts, cls, style) { return '<polyline points="' + pts.map(function (q) { return f(q[0]) + ',' + f(D - q[1]); }).join(' ') + '" class="' + cls + '"' + (style || '') + '/>'; }
-    var faint = '<path d="' + kept + '" class="o"/>', n1 = res.placed, nAll = res.cubes.length;
+    function point(x, y) { return '<circle cx="' + f(x) + '" cy="' + f(D - y) + '" r="0.36" class="pr"/><circle cx="' + f(x) + '" cy="' + f(D - y) + '" r="0.13" class="pt"/>'; }
+    function line(pts, cls) { return '<polyline points="' + pts.map(function (q) { return f(q[0]) + ',' + f(D - q[1]); }).join(' ') + '" class="' + cls + '"/>'; }
+    var box = '<rect x="0" y="0" width="' + f(W) + '" height="' + f(D) + '" class="bx"/>';
+    var ref = '<path d="' + kept + '" class="gr"/><path d="' + edge + '" class="rm"/>' + box, n1 = res.placed, nAll = res.cubes.length;
     var isBig = function (c) { return c.type === 'big'; };
+    var screens = function (cls) { return res.screens.map(function (sc) { return PL.screenQuads(g, res.cubes, sc).map(function (q) { return line([q[0], q[1]], cls); }).join(''); }).join(''); };
     var art = [
-      '<path d="' + all + '" class="b"/>',
-      '<path d="' + kept + '" class="b"/>' + res.paths.map(function (p) { return dot(p[0][0], p[0][1]); }).join('') + dot(res.centre[0], res.centre[1]),
-      faint + cubes(n1, function (c) { return isBig(c) ? 'b' : ''; }),
-      faint + cubes(n1, function (c) { return isBig(c) ? 'w' : 'b'; }),
-      cubes(n1, function (c, m) { return res.floating.indexOf(m) >= 0 ? 'b' : 'w'; }) +
-        foot.map(function (q) { return res.floating.indexOf(q.m) >= 0 && isBig(q.c) ? dot((q.x0 + q.x1) / 2, (q.y0 + q.y1) / 2) : ''; }).join(''),
-      cubes(nAll, function (c) { return c.leg ? 'b' : 'w'; }),
-      cubes(nAll, function () { return 'w'; }) + res.screens.map(function (sc) {
-        return PL.screenQuads(g, res.cubes, sc).map(function (q) { return line([q[0], q[1]], 's'); }).join('');
-      }).join(''),
-      cubes(nAll, function (c, m) { return res.lit.indexOf(m) >= 0 ? 'b' : 'w'; }) + res.cables.map(function (cb) {
-        var pts = PL.cablePoints(g, res.cubes, cb), colour = WIRES[cb.colour];
-        return (colour === '#ffffff' ? line(pts, 'c', ' style="stroke:#5c5c5c;stroke-width:.2"') : '') + line(pts, 'c', ' style="stroke:' + colour + '"');
-      }).join('')
+      '<defs><pattern id="seq-hatch" patternUnits="userSpaceOnUse" width="0.2" height="0.2" patternTransform="rotate(45)"><rect width="0.2" height="0.2" fill="#fff"/><path d="M0 0V0.2" stroke="#2a2a2a" stroke-width="0.07"/></pattern></defs>' +
+        '<path d="' + full + '" class="g0"/>' + box,
+      '<path d="' + kept + '" class="g1"/><path d="' + edge + '" class="rm"/>' + box + res.paths.map(function (p) { return line(p, 'op'); }).join('') +
+        res.paths.map(function (p) { return point(p[0][0], p[0][1]); }).join('') + point(res.centre[0], res.centre[1]),
+      ref + cubes(n1, function (c) { return isBig(c) ? 'a' : ''; }),
+      ref + cubes(n1, function (c) { return isBig(c) ? 'e' : 'a'; }),
+      ref + cubes(n1, function (c, m) { return res.floating.indexOf(m) >= 0 ? 'f' : 'e'; }),
+      ref + cubes(nAll, function (c) { return c.leg ? 'h' : 'e'; }),
+      ref + cubes(nAll, function (c) { return c.leg ? 'hl' : 'e'; }) + screens('s'),
+      ref + cubes(nAll, function (c, m) { return res.lit.indexOf(m) >= 0 ? 'l' : c.leg ? 'hl' : 'e'; }) + screens('s2') +
+        res.cables.map(function (cb) { return line(PL.cablePoints(g, res.cubes, cb), 'c'); }).join('')
     ];
-    var note = [res.cells.toLocaleString('en-US') + ' cells', res.deleted + ' cells deleted', res.bom.big + ' large', res.bom.small + ' small',
-      res.floating.length ? res.floating.length + ' floating' : 'nothing floats', '+' + res.bom.legs + ' support cubes', res.bom.screens + ' screens', res.lit.length + ' lit, ' + res.cables.length + ' cables'];
+    var num = function (n) { return n.toLocaleString('en-US'); };
+    var note = [num(res.cells) + ' cells', num(res.deleted) + ' cells removed', res.bom.big + ' large cubes', res.bom.small + ' small cubes',
+      res.floating.length ? res.floating.length + ' floating cubes' : 'nothing floats', '+' + res.bom.legs + ' support cubes', res.bom.screens + ' screens', res.lit.length + ' lit · ' + res.cables.length + ' cables'];
     $('seq').innerHTML = art.map(function (svg, n) {
-      return '<figure><svg viewBox="-0.3 -0.3 ' + f(W + 0.6) + ' ' + f(D + 0.6) + '" role="img" aria-label="Plan, step ' + n + ': ' + SEQ[n] + '">' + svg + '</svg>' +
-        '<figcaption>' + n + '. ' + SEQ[n] + ' <span>' + note[n] + '</span></figcaption></figure>';
-    }).join('');
-  }
-
-  // ── readouts ──────────────────────────────────────────────────────────
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function showReadouts() {
-    var b = res.bom, ck = res.checks;
-    var kpi = [
-      ['Cells', res.cells.toLocaleString('en-US'), '0.5 m · ' + (res.grid.tilt ? '45°' : '0°')],
-      ['Deleted for paths', String(res.deleted), 'cells, up to 2 m'],
-      ['Large cubes', b.big + ' / ' + res.want[0], '2 m'],
-      ['Small cubes', b.small + ' / ' + res.want[1], '1 m'],
-      ['Support cubes', '+' + b.legs, res.floating.length + ' cubes floated'],
-      ['Frame', fmt(b.pipeLength) + ' m', '40 × 40 mm square tube']
-    ];
-    $('kpi').innerHTML = kpi.map(function (k) { return '<div class="tile"><span>' + k[0] + '</span><b>' + k[1] + '</b><small>' + k[2] + '</small></div>'; }).join('');
-    var rules = [
-      ['R1', 'The paths are empty', ck.R1, res.deleted + ' cells deleted along four curves; no cube stands in them'],
-      ['R2', 'Every cube found a cell', ck.R2, (b.big + b.small) + ' / ' + (res.want[0] + res.want[1]) + (ck.R2 ? '' : ' — no free cell left for the rest')],
-      ['R3', 'Nothing floats', ck.R3, ck.R3 ? res.floating.length + ' cubes floated; ' + b.legs + ' support cubes were added' : 'some cubes could not be reached from the floor'],
-      ['R4', 'Every cluster stands over its feet', ck.R4, ck.R4 ? 'centre of gravity inside the outline of the feet, in plan' + (res.noFoot ? '; ' + res.noFoot + ' cubes have no foot within ' + res.params.span + ' m' : '') : res.tipping + ' cluster could not be brought into balance']
-    ];
-    $('checks').innerHTML = rules.map(function (r) {
-      return '<li class="' + (r[2] ? 'pass' : 'fail') + '"><b>' + r[0] + '</b><span>' + r[1] + '</span><em>' + (r[2] ? 'pass' : 'fail') + '</em><small>' + r[3] + '</small></li>';
+      return '<figure' + (n === 7 ? ' class="hand"' : '') + '><div class="op"><span>0' + n + '</span><b>' + SEQ[n][0] + '</b>' + (n === 7 ? '<em>Human intervention</em>' : '') + '</div>' +
+        '<svg viewBox="-0.1 -0.1 ' + f(W + 0.2) + ' ' + f(D + 0.2) + '" role="img" aria-label="Plan, operation ' + n + ', ' + SEQ[n][0] + ': ' + SEQ[n][1] + '">' + svg + '</svg>' +
+        '<figcaption>' + SEQ[n][1] + '<span>' + note[n] + '</span></figcaption></figure>';
     }).join('');
   }
 

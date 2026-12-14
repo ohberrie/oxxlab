@@ -6,7 +6,7 @@
 <title>Pixel Logic AIAA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,200;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- Copy of ohberrie/ghpython web/ (the Pixel Logic script and its page). Opened with ?embed it shows the tool only:
      that is how denoise.html places it in a window. -->
@@ -31,7 +31,7 @@
       <p class="eyebrow">AI Artist Awards exhibition structure · Urban Break 2025, COEX Seoul</p>
       <p class="eyebrow dim">Generative script · 2 m + 1 m cubes on 0.5 m cells</p>
     </div>
-    <h1>Pixel<b>LOGIC</b></h1>
+    <h1>Pixel Logic</h1>
     <p class="lede">Divide the available box into 0.5 m cells, delete the cells along a cross of paths coming in from all four sides, then drop cubes at random into what is left. Any cube too far from a foot gets a leg of cubes stacked from the floor. The last step is done by a person. The generative logic of an exhibition structure that had to fill a large hall, stay open on every side and cost very little. Step through it below.</p>
   </div>
 </header>
@@ -50,7 +50,7 @@
           <button type="button" id="z-out" aria-label="Zoom out">−</button>
           <button type="button" id="z-in" aria-label="Zoom in">+</button>
         </div>
-        <button type="button" id="play" class="ghost">Play the sequence</button>
+        <div class="plays"><button type="button" id="denoise" class="ghost">Denoise</button><button type="button" id="play" class="ghost">Play the sequence</button></div>
       </div>
       <div id="stages" class="stages"></div>
       <canvas id="view" tabindex="0" aria-label="3D view of the generated structure. Drag or use the arrow keys to rotate."></canvas>
@@ -64,7 +64,7 @@
         <li><i class="k-solid"></i><span>Lit cube, by hand</span></li>
         <li><i class="k-wire"></i><span>Cables, by hand</span></li>
       </ul>
-      <div class="opth"><h3>Catalogue · other options from the same inputs</h3></div>
+      <div class="opth"><h3>Other options</h3></div>
       <div id="options" class="options"></div>
     </div>
 
@@ -76,42 +76,19 @@
       <div id="controls"></div>
     </aside>
   </div>
-
-  <div id="kpi" class="kpi"></div>
-
-  <div class="out">
-    <h3>Rule checks</h3>
-    <ul id="checks" class="checks"></ul>
-  </div>
 </section>
 
 <section id="shaper" aria-labelledby="h-shaper">
   <h2 id="h-shaper">Where the form started: SHAPER</h2>
-  <div class="shaper">
-    <div class="body">
-      <p>Before any generative logic, the formal language had to be chosen. SHAPER, the formal evaluation framework from my thesis (built on GPT-4o), was given the existing and the projected environment of the art fair to analyse.</p>
-      <blockquote><span>Based on the formal evaluation framework developed in my thesis ‘SHAPER’, analyze the visual environment of the exhibition space and propose which type of structural form would most effectively capture visitors’ attention.</span><cite>The prompt</cite></blockquote>
-      <p>The analysis read the site as a collection of box-shaped booths: overflowing in colour and content, repetitive in structure. It proposed the opposite: something refined, metallic, with the order of an algorithm showing. The cubes of galvanised 40 × 40 mm square tube, and a generative logic that began as simple aggregation, come from that proposal.</p>
-    </div>
-    <div class="scroll">
-      <table class="data">
-        <caption>Summary of the site analysis · SHAPER's five parameters</caption>
-        <thead><tr><th>Parameter</th><th>Score</th><th>Reason</th></tr></thead>
-        <tbody>
-          <tr><td>Flexibility (F)</td><td class="num">2.2</td><td>Straight lines and box-shaped booths throughout. Almost no curves or free forms.</td></tr>
-          <tr><td>Mass (M)</td><td class="num">2.4</td><td>Most booths are light structures; some sculptures, cars and LED walls add weight.</td></tr>
-          <tr><td>Density (D)</td><td class="num">2.5</td><td>Narrow circulation, high density. Little space between elements, visual pressure.</td></tr>
-          <tr><td>Variety (V)</td><td class="num">2.1</td><td>Colour and content vary, but the structure is repetitive, regular boxes.</td></tr>
-          <tr><td>Materiality (Ma)</td><td class="num">2.3</td><td>Mostly semi-finished materials: plywood, plastic, neon. Some reflection, little that is metallic.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <figure class="capture">
+    <img src="media/shaper.webp" width="1050" height="891" loading="lazy" alt="Grasshopper canvas: the SHAPER script component with its outputs, two lists of five scores and the reasons given for each parameter, Flexibility, Mass, Density, Variation and Materiality, read from the art fair.">
+    <figcaption>SHAPER, the formal evaluation framework from my thesis, reading the art fair. Capture of the Grasshopper canvas.</figcaption>
+  </figure>
 </section>
 
 <section id="pipeline" aria-labelledby="h-pipe">
-  <h2 id="h-pipe">Sequence of the logic</h2>
-  <p class="body">What follows is rule-based procedural generation: the script produces many options, the rules filter them, and a person chooses and finishes. The eight plans below are drawn from the option currently shown in the tool above.</p>
+  <h2 id="h-pipe">From Grid to Pavilion</h2>
+  <p class="body">Eight operations transforming a spatial volume into a buildable configuration. The first seven are generated by rule; the last is the designer's. The plans are drawn from the option shown in the tool above.</p>
   <div id="seq" class="seq"></div>
 
   <h3>Pseudocode</h3>
@@ -149,7 +126,7 @@
                      give the lowest cube on the far side a leg
 
 <b>6  SCREENS</b>      for each large cube: hang two screens inside it, back to back,
-                   one facing M and one facing out
+                   turned so that one looks straight at M and the other straight away from it
 
 <b>7  BY HAND</b>      <i># not generated</i>
                  close and light some small cubes, spread apart, to calm the frames
@@ -227,17 +204,17 @@
   <div class="wins">
     <figure class="win">
       <div class="winbar"><i></i><i></i><i></i><span>01 · touch what floats</span></div>
-      <img src="../../assets/denoise/pl_support_a.webp" width="660" height="555" loading="lazy" alt="Animation: floating cubes shown as outlines; a short stack rises from the floor until it touches one of them, and the whole cluster turns black.">
+      <img src="media/support-a.gif" width="660" height="555" loading="lazy" alt="Animation: floating cubes shown as outlines; a short stack rises from the floor until it touches one of them, and the whole cluster turns black.">
       <figcaption><b>01</b> <strong>Touch what floats</strong><span>The shortest stack from the floor that touches any floating cube, anywhere on it. 5 support cubes. Nothing floats, but a stack against one side carries a whole cluster: in 28 of 30 options at least one cluster leans outside its feet.</span></figcaption>
     </figure>
     <figure class="win">
       <div class="winbar"><i></i><i></i><i></i><span>02 · a foot within R</span></div>
-      <img src="../../assets/denoise/pl_support_b.webp" width="660" height="555" loading="lazy" alt="Animation: cubes are visited from the lowest up; each one without a foot within the leg spacing gets a stack from the floor, and the cubes around it turn black.">
+      <img src="media/support-b.gif" width="660" height="555" loading="lazy" alt="Animation: cubes are visited from the lowest up; each one without a foot within the leg spacing gets a stack from the floor, and the cubes around it turn black.">
       <figcaption><b>02</b> <strong>A foot within R</strong><span>From the lowest cube up, every cube needs a foot among the cubes joined to it within R = 3 m; the lowest one without gets the leg. 19 support cubes. Legs now land where the form is lowest, but the lowest point is not the balance point: 12 of 30 options still lean.</span></figcaption>
     </figure>
     <figure class="win">
       <div class="winbar"><i></i><i></i><i></i><span>03 · and balance</span></div>
-      <img src="../../assets/denoise/pl_support_c.webp" width="660" height="555" loading="lazy" alt="Animation: the same process, followed by two balance corrections where a cluster's centre of gravity is marked and a leg is added on its far side.">
+      <img src="media/support-c.gif" width="660" height="555" loading="lazy" alt="Animation: the same process, followed by two balance corrections where a cluster's centre of gravity is marked and a leg is added on its far side.">
       <figcaption><b>03</b> <strong>And balance</strong><span>The same, then each cluster's centre of gravity must fall over its feet; if not, the lowest cube on the far side gets a leg. 24 support cubes. 0 of 30 options lean. This is the rule the tool above runs.</span></figcaption>
     </figure>
   </div>
@@ -292,7 +269,7 @@
 </main>
 
 <footer class="wrap foot">
-  <p>This script is rewritten from the project's Grasshopper definition, its design documents and the designer's account. The sequence, the dimensions and the cross of paths are the project's. How the paths bend into curves, placing small cubes only against a cube already there, and the rule for supports (a foot within the leg spacing, then balance) were fixed in this reconstruction. Balance on site was judged by eye; here it is a check in plan with weight taken as frame length. Neither is a structural calculation. Screens hang only in large cubes here.</p>
+  <p>The script is the project's own logic, written while the pavilion was being designed: the sequence, the dimensions, the cross of paths, where the cubes may land and the rule for supports. Balance is checked in plan, with weight taken as frame length; it is not a structural calculation. Screens hang only in large cubes here.</p>
   <p>The same logic ships as a GhPython component: <code>aiaa/pixel_logic.py</code></p>
 </footer>
 

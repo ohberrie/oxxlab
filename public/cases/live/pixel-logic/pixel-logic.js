@@ -449,22 +449,23 @@
             world(g, i, j, k + n), world(g, i + n, j, k + n), world(g, i + n, j + n, k + n), world(g, i, j + n, k + n)];
   }
 
-  // 5 ── screens: two per large cube, back to back, facing to and away from the meeting point
+  // 5 ── screens: two per large cube, back to back; the inner one looks at the meeting point, the outer one away from it
   function hangScreens(g, cubes, meet) {
     var out = [];
     for (var n = 0; n < cubes.length; n++) {
       var c = cubes[n];
       if (c.type !== 'big') continue;
-      var o = centre(g, c), dx = meet[0] - o[0], dy = meet[1] - o[1];
-      if (g.tilt) out.push({ cube: n, diag: 2, sign: dx >= 0 ? 1 : -1 });             // under the ridge, facing along x
-      else if (dx * dy < 0) out.push({ cube: n, diag: 0, sign: dx - dy >= 0 ? 1 : -1 });   // brace along (1, 1), screens face (1, -1)
-      else out.push({ cube: n, diag: 1, sign: dx + dy >= 0 ? 1 : -1 });               // brace along (1, -1), screens face (1, 1)
+      var o = centre(g, c), dx = meet[0] - o[0], dy = meet[1] - o[1], len = Math.sqrt(dx * dx + dy * dy);
+      var nx = len > 0 ? dx / len : 1, ny = len > 0 ? dy / len : 0;                   // straight at the meeting point: the screens stand radially around it
+      if (g.tilt) out.push({ cube: n, diag: 2, sign: dx >= 0 ? 1 : -1, nx: nx, ny: ny });   // under the ridge, turned to the meeting point like the others
+      else if (dx * dy < 0) out.push({ cube: n, diag: 0, sign: dx - dy >= 0 ? 1 : -1, nx: nx, ny: ny });   // under the brace along (1, 1)
+      else out.push({ cube: n, diag: 1, sign: dx + dy >= 0 ? 1 : -1, nx: nx, ny: ny });               // under the brace along (1, -1)
     }
     return out;
   }
   function screenQuads(g, cubes, sc) {                 // 75 inch facing out, 55 inch facing the meeting point
     var c = cubes[sc.cube], o = centre(g, c);
-    var nx = sc.diag === 2 ? sc.sign : sc.sign * Q, ny = sc.diag === 2 ? 0 : sc.sign * (sc.diag === 0 ? -Q : Q), ux = -ny, uy = nx;
+    var nx = sc.nx, ny = sc.ny, ux = -ny, uy = nx;    // the normal points at the meeting point
     var pz = sc.diag === 2 ? o[2] : topZ(g, c) - 0.75;
     return [[-1, 1.66, 0.93], [1, 1.22, 0.69]].map(function (m) {
       var px = o[0] + m[0] * nx * 0.07, py = o[1] + m[0] * ny * 0.07, w = m[1] / 2, h = m[2] / 2;
@@ -507,7 +508,7 @@
       }
       lit.push(best);
     }
-    // cables: several strands between the same two cubes, some slack enough to lie on the floor, and loose ends dropped to it
+    // cables, sparingly: a strand or two between two cubes, some slack enough to lie on the floor, and loose ends dropped to it
     function strand(a, b, s) {
       var h = h32(p.seed, a, b, s, 8), h2 = h32(p.seed, a, b, s, 9);
       var sag = h % 6 === 0 ? Math.max(topZ(g, cubes[a]), topZ(g, cubes[b])) * 1.2 : 0.2 + 0.2 * (h % 7);
@@ -522,14 +523,14 @@
     }
     for (m = 0; m < lit.length; m++) {
       var to = nearestBig(cubes, lit[m]);
-      if (to >= 0) add(to, lit[m], 1, 3);
-      if (h32(p.seed, lit[m], 0, 0, 12) % 2 === 0) drop(lit[m], 0);
+      if (to >= 0) add(to, lit[m], 1, 1);
+      if (h32(p.seed, lit[m], 0, 0, 12) % 4 === 0) drop(lit[m], 0);
     }
     for (n = 0; n < cubes.length; n++) {
       if (cubes[n].type !== 'big') continue;
       var r = nearestBig(cubes, n);
-      if (r >= 0 && !(r < n && nearestBig(cubes, r) === n)) add(n, r, 3, 4);
-      var drops = 1 + h32(p.seed, n, 0, 0, 13) % 3;
+      if (r >= 0 && !(r < n && nearestBig(cubes, r) === n)) add(n, r, 1, 2);
+      var drops = h32(p.seed, n, 0, 0, 13) % 2;
       for (m = 0; m < drops; m++) drop(n, m);
     }
     return { lit: lit, cables: cables };
