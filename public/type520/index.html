@@ -5,15 +5,15 @@
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TYPE 520 — An alphabet hidden in three numerals. Ohfromzero.</title>
-<!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026). The order is Berrie's (Figma, 12-13):
-       00 Hero       on black: the three numerals turning into letters; then what the page is, and five facts
-       01 Origin     the commission: what was delivered, the sketches, the line the cuts come from
+<!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026). The order is Berrie's (Figma, 12-14):
+       00 Hero       on black, under a black bar: the three numerals turning into letters; then what the page is, five facts
+       07 Playground typing, with the variables beside the type (moved up here by her; the label keeps its number)
+       01 Origin     the commission: what was delivered, the line the cuts come from
        02 Discovery  the logo read backwards: squares, the golden division, the measures; then the process in one row
        03 Grammar    Step 1: the four pieces, each moving through its places
        04 Rules      Step 2: glyphs as sums of the pieces, beside the study the rules were written in · Step 3: the simulator
        05 Selection  every B that passes · Step 4: the one that was chosen
-       06 Typeface   the 62 glyphs, in three views; the same set as data
-       07 Playground typing, with the variables beside the type; and the mark back on court
+       06 Typeface   the 62 glyphs, in three views; the same set as data; and the mark back on court
      Black and white throughout; red only where a rule that is otherwise invisible is being shown.
      Layout names are the SHAPER page's (.in 1200, .col 700, .sp-sec, .sp-head). Styles: type520.css.
      Everything with an id is filled in by page.js.  ?still=1 shows every part in its end state (for captures). -->
@@ -59,7 +59,7 @@
           <small>Brand identity · typeface</small>
           <div class="intro-name" id="introName" role="img" aria-label="TYPE 520."></div>
         </div>
-        <p>How much of an alphabet can you find in three numerals? A commissioned identity for a pickleball club, and the rule-based typeface grown from its three numerals. No letter is drawn.</p>
+        <p>How much of an alphabet can you find in three numerals? A commissioned identity for a pickleball club, and the rule-based typeface grown from its three numerals.</p>
       </div>
       <dl class="intro-facts">
         <div><dt>Type</dt><dd>Professional — brand identity</dd></div>
@@ -71,10 +71,36 @@
     </div>
   </section>
 
+  <!-- Playground: type with it, with the variables beside the type. Second on the page since Berrie's frame of 12-14;
+       the small label still reads 07, as in her frame -->
+  <section class="sp-sec play" id="play">
+    <div class="in">
+      <div class="sp-head"><small>07 · Playground</small><h2>Type with it.</h2></div>
+      <div class="play-two mt-72">
+        <div class="play-main">
+          <div class="tester" id="tester"></div>
+          <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
+ONE JOY.</textarea>
+        </div>
+        <aside class="panel" aria-label="Variables of the typeface">
+          <h4>Variables <button class="link" id="reset">back to the logo’s values</button></h4>
+          <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
+          <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
+          <div class="vars" id="vars"></div>
+          <div class="play-btns">
+            <button class="solid" id="regen">Regenerate this text ↻</button>
+            <button id="regenBack">back to the chosen forms</button>
+            <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- 01 — Origin: the commission -->
   <section class="sp-sec first" id="origin">
     <div class="in">
-      <div class="sp-head"><small>01 · Origin</small><h2>It began with a commission.</h2></div>
+      <div class="sp-head"><small>01 · Origin</small><h2>Overview : It began with a commission.</h2></div>
       <div class="col mt-72">
         <p>In 2025, I was lucky to be commissioned by Club 520 to design the identity of its newly founded pickleball community. I found the look of the sport itself compelling, so I took the round holes of the ball as the key asset and played around them. I traced the rhythm of a rally through the three numerals, cutting one continuous trajectory into their forms.</p>
       </div>
@@ -84,12 +110,6 @@
           <figure class="fig"><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="The mark with its clear space marked" loading="lazy"><figcaption>Clear space: the mark is kept apart from whatever is next to it.</figcaption></figure>
         </div>
         <figure class="fig"><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="The three lockups of the mark" loading="lazy"><figcaption>Three lockups: 01 horizontal, the default · 02 vertical · 03 square.</figcaption></figure>
-      </div>
-      <div class="sketches mt-96">
-        <figure><div><img src="../cases/assets/club520/studies_1.webp" width="1589" height="760" alt="" loading="lazy"></div><figcaption>Stacked numerals with the ball’s trajectory.</figcaption></figure>
-        <figure><div><img src="../cases/assets/club520/studies_2.webp" width="1558" height="760" alt="" loading="lazy"></div><figcaption>Three discs.</figcaption></figure>
-        <figure><div><img src="../cases/assets/club520/candidates.webp" width="734" height="163" alt="" loading="lazy"></div><figcaption>Two candidates from the proposal: plain geometry, and three paddles.</figcaption></figure>
-        <figure><div><img src="../cases/assets/club520/squared.webp" width="932" height="321" alt="" loading="lazy"></div><figcaption>Final: plain geometry, every end cut square.</figcaption></figure>
       </div>
       <div class="col mt-96">
         <p>It began with the ping-pong rhythm of a rally. Each numeral is built inside its own square. One line runs through all three: down through the 5, up through the 2, down again past the 0, where it lands as the full stop. The cuts in the 5 and the 2 are that line; nothing else is added.</p>
@@ -239,31 +259,6 @@
           <div class="matrix" id="matrix"></div>
           <figcaption id="matrixNote"></figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 — Playground: type with it, with the variables beside the type -->
-  <section class="sp-sec play" id="play">
-    <div class="in">
-      <div class="sp-head"><small>07 · Playground</small><h2>Type with it.</h2></div>
-      <div class="play-two mt-72">
-        <div class="play-main">
-          <div class="tester" id="tester"></div>
-          <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
-ONE JOY.</textarea>
-        </div>
-        <aside class="panel" aria-label="Variables of the typeface">
-          <h4>Variables <button class="link" id="reset">back to the logo’s values</button></h4>
-          <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
-          <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
-          <div class="vars" id="vars"></div>
-          <div class="play-btns">
-            <button class="solid" id="regen">Regenerate this text ↻</button>
-            <button id="regenBack">back to the chosen forms</button>
-            <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
