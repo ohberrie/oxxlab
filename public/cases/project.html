@@ -7,11 +7,13 @@
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=Nunito+Sans:wght@600;800;900&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="shaper.css">
 </head>
-<body class="page">
+<!-- the layout is the SHAPER page's (shaper.css); ".proj" at the end of project.css holds what these pages add -->
+<body class="page shaper proj">
 
 <header class="bar">
   <a href="./">← All works</a>
@@ -19,10 +21,10 @@
   <a id="barNext"></a>
 </header>
 
-<main class="wrap">
-  <section class="hero" id="hero"></section>
+<main class="sp">
+  <div id="hero"></div>
   <div id="body"></div>
-  <footer class="foot" id="foot"></footer>
+  <div class="in"><footer class="foot" id="foot"></footer></div>
 </main>
 
 <script src="data.js"></script>
