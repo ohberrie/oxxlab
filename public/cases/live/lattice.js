@@ -566,6 +566,26 @@
     new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { yaw: -0.62, pitch: 0.36, dist: V.fitRadius(430), t: [375, 215, 0] }); V.redraw(); }).observe(stage);
   }
 
+  /* ================= part: study — one flat arrangement, three relations between size and depth, still =================
+     The same placements each time (default curve, default seed); only the depth of each family changes. */
+  function study(el) {
+    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(BEAN, P);
+    const SETS = [
+      ["Uniform depth", "Every module has the same depth.", [300, 300, 300, 300, 300]],
+      ["Scale-dependent depth", "The larger the module, the deeper: the rule as built.", DEFAULTS.depths.slice()],
+      ["Reversed depth", "The smaller the module, the deeper.", DEFAULTS.depths.slice().reverse()],
+    ];
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    BEAN.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
+    el.innerHTML = SETS.map(([t, cap]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}</figcaption></figure>`).join("");
+    [...el.querySelectorAll(".lat-stage")].forEach((stage, i) => {
+      const V = View(stage);
+      V.setBoxes(boxes(res, { ...P, depths: SETS[i][2] }, "depth", res.placements.length));
+      V.radius = Math.hypot(c - a, d - b) / 2 + 500;
+      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { yaw: -0.95, pitch: 0.42, dist: V.fitRect(c - a, d - b) * 0.9, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
+    });
+  }
+
   /* ================= part: modules — the family, to scale ================= */
   function modules(el) {
     const x = 6, y = 4, c = 16, gap = 24, top = 4;
@@ -602,5 +622,5 @@
   }
 
   window.LIVE = window.LIVE || {};
-  window.LIVE.lattice = { play, member, modules, bias, generate, moduleSizes };
+  window.LIVE.lattice = { play, member, modules, bias, study, generate, moduleSizes };
 })();

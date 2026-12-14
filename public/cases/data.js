@@ -44,7 +44,7 @@ const PROJECTS = [
     meta: "AI Artist Awards pavilion — Seoul" },
 
   { id: "mama", title: "MAMA Opening VCR", year: 2025, x: 860, y: 820,
-    thumb: "05_MAMA_2026_Opening_VCR_set-s.webp", slug: "2025mamaopening",
+    thumb: "05_MAMA_2026_Opening_VCR_set-s.webp", slug: "2025mamaopening", href: "mama.html",   /* a page of its own since 2026-12-14; content/mama.js is the older page */
     caption: "opening VCR set for the MAMA Awards",
     meta: "CJ ENM — VCR set design" },
 
