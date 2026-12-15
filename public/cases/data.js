@@ -43,9 +43,9 @@ const PROJECTS = [
     caption: "a diffusion model's denoising, built as a pixel pavilion",
     meta: "AI Artist Awards pavilion — Seoul" },
 
-  { id: "mama", title: "MAMA Opening VCR", year: 2025, x: 860, y: 820,
+  { id: "mama", title: "MAMA 2025 Hong Kong", year: 2025, x: 860, y: 820,
     thumb: "05_MAMA_2026_Opening_VCR_set-s.webp", slug: "2025mamaopening", href: "mama.html",   /* a page of its own since 2026-12-14; content/mama.js is the older page */
-    caption: "opening VCR set for the MAMA Awards",
+    caption: "opening VCR set for the 2025 MAMA Awards, Hong Kong",
     meta: "CJ ENM — VCR set design" },
 
   { id: "stage", title: "OXX : Stage", year: 2025, x: 1220, y: 820,
@@ -80,9 +80,9 @@ const PROJECTS = [
     caption: "a sculpture room and twelve X-rooms, built around the programme’s concept",
     meta: "EXchange (TVING) — set design" },
 
-  { id: "mama2026", title: "MAMA2026", year: 2026, x: 1580, y: 820,
+  { id: "mama2026", title: "MAMA 2026 Osaka", year: 2026, x: 1580, y: 820,
     thumb: "mama2026_opening-s.webp", slug: "mamazb1",
-    caption: "VCR sets for the 2026 MAMA Awards", meta: "CJ ENM — VCR set design" },
+    caption: "VCR sets for the 2026 MAMA Awards, Osaka", meta: "CJ ENM — VCR set design" },
 ];
 
 /* The trunk is a chain of questions, read top to bottom: each row is what the
@@ -195,14 +195,14 @@ const RESEARCH = {
   methods: ["Formal analysis", "Generative systems", "Possibility space exploration", "Perceptual evaluation", "Interactive tool building", "Physical experimentation"],
 };
 
-/* Who is behind the map.  Text and CV come from the CV document (A4 – EN v2).
+/* Who is behind the map.  Text and CV come from the CV document (A4 – EN v4).
    The phone number is left out on purpose; add `linkedin` when the URL is known.
    cv rows:  when · what (bold) · role · where · note (one line) · links [[label, project id]] */
 const ABOUT = {
   name: "Berrie Oh",
   fullName: "Berrie (Seoyoon) Oh",
-  line: "Designer and researcher working across spatial design, computation, and physical making.",
-  summary: "My practice investigates how aesthetic and formal judgment can be translated into explicit systems, and how interaction with computation can reveal new forms that neither human intuition nor algorithms would reach alone.",
+  line: "Designer and researcher working across spatial design, computation, and physical making, with K-pop stage and broadcast set design (Mnet / CJ ENM) as a production testbed.",
+  summary: "My practice investigates how aesthetic and formal judgment can be translated into explicit systems, and whether computation can extend, rather than only replicate, a designer’s formal language.",
   place: "Seoul, KR",
   languages: "Korean (native), English (fluent)",
   contact: "oh.berrie@gmail.com",
@@ -210,49 +210,47 @@ const ABOUT = {
 
   cv: [
     { title: "Education", items: [
-      { when: "", what: "BFA, Industrial Design (Spatial Design)", where: "Hongik University, Seoul",
+      { when: "2019 – 2026", what: "BFA, Industrial Design (Spatial Design)", where: "Hongik University, Seoul",
         note: "Additional studies: business management, wood furniture design, metal crafts, architecture, product design." },
       { when: "Spring 2023", what: "AA School of Architecture", role: "Exchange", where: "London, UK",
         note: "Urban studies, architectural research." },
     ] },
 
     { title: "Research & computational work", items: [
-      { when: "2024", what: "SHAPER — AI and a Designer’s Formal Language", role: "Thesis project · Outstanding Work", where: "Hongik Univ. Industrial Design",
+      { when: "Jun 2025 – present", what: "AI-based Design Evaluation System", role: "Research Assistant (National R&D)", where: "Hongik Univ. & KAIST",
+        note: "A national R&D project (multi-institutional, led by KAIST) developing an AI model that interprets and evaluates design work. With the architecture team, defining criteria that decompose spatial works into image-detectable elements linked to expert critiques; built the data pipeline and collected about 1,000 of the team’s 3,000 records." },
+      { when: "2024", what: "SHAPER — AI and a Designer’s Formal Language", role: "Thesis · Outstanding Work (dept. jury)", where: "Hongik Univ. Industrial Design",
         note: "An LLM-guided design assistant built around a designer’s explicit formal criteria: GPT-4o as the judgment layer, Grasshopper executing the geometry.",
         links: [["Project", "shaper"]] },
       { when: "Jul – Aug 2025", what: "‘Denoise’ — AIAA (AI Artist Awards) Main Pavilion", role: "Artist & Lead Designer", where: "Muze A/C & UBBK Artfair",
-        note: "The full-scale main pavilion of the inaugural UBBK AI Artist Awards at COEX, Seoul: stage and exhibition environment in one.",
+        note: "The full-scale main pavilion (12 × 10 × 5 m) of the inaugural UBBK AI Artist Awards at COEX, Seoul: stage and exhibition environment in one, built from 40 × 40 mm galvanized square pipe.",
         links: [["Project", "denoise"]] },
-      { when: "Jun 2025 – present", what: "AI-based Design Evaluation System", role: "Research Assistant (National R&D)", where: "Hongik Univ. & KAIST",
-        note: "A multi-institutional project led by KAIST, developing an AI system that interprets and evaluates design work across disciplines." },
-      { when: "Mar – Dec 2025", what: "ADD+ Architectural Digital Design Group", role: "Member", where: "Hongik Univ. Dept. of Architecture",
-        note: "A cross-disciplinary group studying the role of AI in computational, data-driven design." },
-      { when: "Mar – Oct 2025", what: "Gyeonggi Youth Gap Year 2025", role: "Selected Participant", where: "Gyeonggi-do, KR",
-        note: "A government-funded programme: an interactive website driven by generative algorithms, and computationally generated forms cast in metal." },
-      { when: "Aug 2025", what: "AA DRL Computational Design Preview", role: "Participant", where: "AA DRL & Beyond Chapter",
-        note: "A one-week intensive on computational 3D pattern-making in C# and Unity." },
+      { when: "Mar – Dec 2025", what: "ADD+ Architectural Digital Design Group", role: "Selected Member", where: "Hongik Univ. Dept. of Architecture",
+        note: "A peer research group exploring computational approaches to design and architecture problems; a flocking study of pedestrian flow on Hongdae’s Red Road, using Urban Network Analysis and Unity." },
     ] },
 
     { title: "Professional practice", items: [
       { when: "Aug 2025 – Oct 2026", what: "Mnet M Countdown — K-pop Stage Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
-        note: "The main stage set and pre-recording stages of Mnet’s weekly K-pop music programme; comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
+        note: "About 15 stages in 14 months for Mnet’s weekly K-pop music programme: the main stage set, pre-recording stages, and comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
         links: [["Project", "stage"]] },
       { when: "2025, 2026", what: "MAMA Awards 2025 & 2026 — Opening VCR Set Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
-        note: "Opening VCR sets, among them the ‘K-POP DNA Lab’ at Kyocera Dome Osaka.",
+        note: "MAMA 2025 Hong Kong: six VCR sets, and the main opening set built from a module-packing rule. MAMA 2026 Osaka: the ‘K-POP DNA Lab’ opening VCR set.",
         links: [["2025", "mama"], ["2026", "mama2026"]] },
       { when: "Oct 2023 – Feb 2024", what: "Mnet I-LAND2 — Broadcast Set Design", role: "Junior Designer", where: "Knownowbetter studio & CJ ENM",
         note: "Redesign of the main lobby, producer room and living spaces; led design-for-manufacture of a 6 × 6 m spherical turntable structure." },
       { when: "Sep – Nov 2026", what: "EXchange (TVING)", role: "Set Designer", where: "Knownowbetter studio & CJ ENM",
-        note: "The conceptual Sculpture Room and 12 X-Rooms, built as sculptural spaces around the programme’s concept." },
+        note: "Season 5 (filmed, not yet aired). The Sculpture Room and 12 X-Rooms, where former couples revisit their memories before meeting again; each X-Room gives spatial form to one participant’s remembered story." },
       { when: "Sep – Nov 2026", what: "Idol’s Table (Mnet Plus)", role: "Set Designer", where: "Knownowbetter studio & CJ ENM",
-        note: "The centerpiece: a modular table based on the traditional Korean dining table, integrating four monitors and rebuilt for every recording." },
+        note: "The centerpiece: a modular table based on the traditional Korean dining table, with four integrated monitors, assembled and struck for each recording." },
       { when: "Jul – Aug 2024", what: "Jungdong High School Entrance Design", role: "Designer", where: "Freelance, Seoul",
-        note: "The school’s main entrance, designed to sit with its existing architecture." },
-      { when: "May – Aug 2022", what: "WE Studio", role: "Interior Design Intern", where: "Seoul, KR",
-        note: "Residential and commercial interiors." },
+        note: "The school’s main entrance, now built, designed in keeping with its existing architecture." },
     ] },
 
-    { title: "Workshops & fieldwork", items: [
+    { title: "Programmes & workshops", items: [
+      { when: "Mar – Oct 2025", what: "Gyeonggi Youth Gap Year 2025", role: "Selected Participant", where: "Gyeonggi-do, KR",
+        note: "A KRW 5 million government grant for a self-initiated project, an early pilot of what became OXX: an interactive website driven by generative algorithms, and about 12 generated forms cast in metal." },
+      { when: "Aug 2025", what: "AA DRL Computational Design Preview", role: "Participant", where: "AA DRL & Beyond Chapter",
+        note: "A one-week intensive on computational 3D pattern-making in C# and Unity, using LLMs to write and modify the C# scripts." },
       { when: "Jun – Aug 2023", what: "AA Visiting School Workshops", role: "Participant", where: "AA School, UK & CH",
         note: "Working Stones, Dorset · Maeda Hooke Park, Dorset · Materiality of Art Fairs, Art Basel · Hempcrete Shed, London.",
         links: [["Working Stones", "workingstones"], ["Maeda Hooke Park", "aa"]] },
@@ -260,12 +258,14 @@ const ABOUT = {
 
     { title: "Exhibitions & leadership", items: [
       { when: "Jun – Oct 2024", what: "7 Whispers of Tomorrow", role: "Exhibitor", where: "BKID design studio & Seoul DDP",
-        note: "Interactive Arduino prototypes with video documentation and a sci-fi fiction website; shown at BKID Studio, then in a group show at DDP." },
+        note: "Interactive Arduino prototypes reinterpreting a traditional ritual: handling the ritual instruments triggers light and a low woofer hum. Shown at BKID Studio, then in a group show at DDP." },
       { when: "Apr 2024 – Jan 2025", what: "Graduation Exhibition Committee", role: "Branding Team Leader", where: "Hongik Univ. Industrial Design",
         note: "Exhibition concept and visual identity for the Industrial Design degree show; 2,000+ visitors in five days." },
     ] },
 
     { title: "Teaching & community", items: [
+      { when: "Jul – Aug 2024", what: "Hongik Design High School — Summer Mentoring Course", role: "Tutor", where: "Seoul, KR",
+        note: "Mentored four second-year students in formal principles of layout and typography, each through a self-directed project." },
       { when: "Sep 2023 – Sep 2024", what: "LST English Conversation Community", role: "Group Leader", where: "Seoul, KR",
         note: "Adult conversation groups conducted entirely in English; 120+ participants." },
       { when: "Nov 2021 – Nov 2022", what: "Woori Art Academy", role: "Freelance Instructor", where: "Seoul, KR",
