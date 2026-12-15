@@ -13,7 +13,8 @@
        03 Grammar    Step 1: the four pieces, each moving through its places
        04 Rules      Step 2: glyphs as sums of the pieces, beside the study the rules were written in · Step 3: the simulator
        05 Selection  every B that passes · Step 4: the one that was chosen
-       06 Typeface   the 62 glyphs, in three views; the same set as data; and the mark back on court
+       06 Typeface   the 62 glyphs, in three views; the same set as data
+       08 Variations a second simulator: the same builds drawn with other pieces (corner, slit, dot); then the mark back on court
      Black and white throughout; red only where a rule that is otherwise invisible is being shown.
      Layout names are the SHAPER page's (.in 1200, .col 700, .sp-sec, .sp-head). Styles: type520.css.
      Everything with an id is filled in by page.js.  ?still=1 shows every part in its end state (for captures). -->
@@ -227,15 +228,12 @@ ONE JOY.</textarea>
     </div>
   </section>
 
-  <!-- 05 — Selection: every B that passes, and the one chosen -->
+  <!-- 05 — Selection: every B that passes, with the one chosen in black (one wall since 12-15) -->
   <section class="sp-sec" id="selection">
     <div class="in">
-      <div class="sp-head"><small>05 · Selection</small><h2><span data-n="valid"></span> ways to make a B.</h2></div>
-      <div class="bwall all mt-72" id="bwallAll"></div>
-      <dl class="funnel mt-56" id="funnelAll"></dl>
-
-      <div class="sp-head next" id="choose"><small>05 · Selection</small><h2>Step 4: Choosing one!</h2></div>
-      <div class="bwall mt-72" id="bwall"></div>
+      <div class="sp-head"><small>05 · Selection</small><h2>Step 4: Choosing one!</h2></div>
+      <h3 class="sp-sub mt-72"><span data-n="valid"></span> ways to make a B.</h3>
+      <div class="bwall mt-40" id="bwall"></div>
       <dl class="funnel mt-56" id="funnel"></dl>
       <div class="compare mt-96" id="compare"></div>
       <p class="cap center">The computer draws and checks; it does not choose.</p>
@@ -259,6 +257,29 @@ ONE JOY.</textarea>
           <div class="matrix" id="matrix"></div>
           <figcaption id="matrixNote"></figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 — Variations: a second simulator. The builds stay; what a quarter, a slit and a dot look like changes -->
+  <section class="sp-sec lab" id="lab">
+    <div class="in">
+      <div class="sp-head"><small>08 · Variations</small><h2>Same rules, other pieces.</h2></div>
+      <div class="col mt-72">
+        <p>A letter is stored as a build: which quarters, bars, dots and slits, and where. Nothing in a build says what a quarter or a slit looks like. Here the builds stay as they are and the pieces change: the round quarter becomes the corner of a filleted square, a slit starts to bend. Each setting is another typeface from the same rule set.</p>
+      </div>
+      <div class="lab-two mt-96">
+        <div class="lab-main">
+          <div class="lab-line" id="labLine"></div>
+          <input type="text" id="labText" value="TYPE 520" maxlength="24" spellcheck="false" aria-label="Text to set in the changed pieces">
+          <div class="lab-set" id="labSet" aria-label="The 62 characters, drawn with the changed pieces"></div>
+        </div>
+        <aside class="panel" aria-label="The shape of the pieces">
+          <h4>Pieces <button class="link" id="labReset">back to the logo’s pieces</button></h4>
+          <div class="presets" id="labPresets"></div>
+          <div class="unit" id="labUnit"></div>
+          <div id="labCtl"></div>
+        </aside>
       </div>
     </div>
   </section>

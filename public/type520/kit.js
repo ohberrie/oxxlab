@@ -10,9 +10,15 @@
                 farther off (8), and from a crossing on a centre line through the side it faces, turning either way (8). 32 in all.
    A build is written q|b|x|d|s — the four quarters (top left, top right, bottom right, bottom left), then the numbers of its
    edge bars, centre-line bars, dots and slits, e.g. "2112|||1,7|" for a B. A build whose right half is empty is half a square wide.
-   The numbering is the study's (type520/_study/quarters.js), where the builds were made and chosen. */
+   The numbering is the study's (type520/_study/quarters.js), where the builds were made and chosen.
+
+   p.style (optional, see type520.js) redraws the pieces without moving them:
+     corner  what the outer corner of a round quarter is: "round" (an arc) | "squircle" | "chamfer" | "scoop" | "step"
+     cr      how far in from the corner it starts, 0 to 0.5. Round at 0.5 is the quarter disc of the logo; smaller, the four
+             quarters together are a square with filleted corners.
+     slit    anything but "straight": a straight slit is handed on as a band (from its inner end outward), so it can be bent */
 (() => {
-  const R = (x0, y0, x1, y1) => ({ k: "r", x0, y0, x1, y1 }), D = (cx, cy, r) => ({ k: "d", cx, cy, r }), S = (x, y, deg) => ({ k: "s", x, y, deg });
+  const R = (x0, y0, x1, y1) => ({ k: "r", x0, y0, x1, y1 }), D = (cx, cy, r) => ({ k: "d", cx, cy, r }), S = (x, y, deg, len) => (len ? { k: "s", x, y, deg, len } : { k: "s", x, y, deg });
   const QN = ["top left", "top right", "bottom right", "bottom left"], QW = ["empty", "round", "square"], QX = [0, 1, 1, 0], QY = [0, 0, 1, 1];
   const BESIDE = [1, 0, 3, 2], BELOW = [3, 2, 1, 0], lap = 0.02;     // pieces side by side overlap a little, so no seam shows
   const memo = new Map(), once = (k, make) => memo.get(k) || (memo.set(k, make()), memo.get(k));
@@ -22,6 +28,21 @@
     pts.push(i % 2 ? [first[0] + sx, first[1]] : [first[0], first[1] + sy]);
     for (let k = 0; k <= n; k++) pts.push(arc(k));
     pts.push(i % 2 ? [last[0], last[1] + sy] : [last[0] + sx, last[1]]);
+    return { k: "p", pts };
+  });
+  /* the same quarter with another outer corner. In the corner's own frame (1, 0) and (0, 1) are where the corner starts on
+     its two sides, (1, 1) is the corner of the square, (0, 0) the centre of the fillet. */
+  const corner = (i, ex, ey, kind, rho, n = 24) => once(`c${i}${ex}${ey}${kind}${rho}`, () => {
+    const a0 = [Math.PI, 1.5 * Math.PI, 0, 0.5 * Math.PI][i], u0 = [Math.cos(a0), Math.sin(a0)], u1 = [-Math.sin(a0), Math.cos(a0)];
+    const sx = (QX[i] ? -1 : 1) * ex * lap, sy = (QY[i] ? -1 : 1) * ey * lap, pts = [[0.5 + sx, 0.5 + sy]];
+    const first = [0.5 + 0.5 * u0[0], 0.5 + 0.5 * u0[1]], last = [0.5 + 0.5 * u1[0], 0.5 + 0.5 * u1[1]], f = 0.5 - rho;
+    const at = (a, b) => [0.5 + (f + rho * a) * u0[0] + (f + rho * b) * u1[0], 0.5 + (f + rho * a) * u0[1] + (f + rho * b) * u1[1]];
+    pts.push(i % 2 ? [first[0] + sx, first[1]] : [first[0], first[1] + sy], first);
+    if (kind === "chamfer") pts.push(at(1, 0), at(0, 1));
+    else if (kind === "step") pts.push(at(1, 0), at(0, 0), at(0, 1));
+    else for (let j = 0; j <= n; j++) { const t = j / n * Math.PI / 2, c = Math.cos(t), s = Math.sin(t);
+      pts.push(kind === "scoop" ? at(1 - s, 1 - c) : kind === "squircle" ? at(Math.sqrt(c), Math.sqrt(s)) : at(c, s)); }
+    pts.push(last, i % 2 ? [last[0], last[1] + sy] : [last[0] + sx, last[1]]);
     return { k: "p", pts };
   });
   const square = (i, ex, ey) => R(QX[i] ? 0.5 - ex * lap : 0, QY[i] ? 0.5 - ey * lap : 0, QX[i] ? 1 : 0.5 + ex * lap, QY[i] ? 1 : 0.5 + ey * lap);
@@ -50,10 +71,14 @@
   const narrow = st => !st.x.length && !st.q[1] && !st.q[2] && !st.b.some(k => (k >> 1) === 1 || (k >> 1) === 2) && (st.q[0] || st.q[3]);
   function glyph(st, p) {
     const body = [], lay = (make, i, ex, ey) => ex && ey ? [make(i, 1, 0), make(i, 0, 1)] : [make(i, ex, ey)];
-    st.q.forEach((v, i) => { const ex = st.q[BESIDE[i]] ? 1 : 0, ey = st.q[BELOW[i]] ? 1 : 0; if (v === 1) body.push(...lay(quarter, i, ex, ey)); if (v === 2) body.push(...lay(square, i, ex, ey)); });
+    const sty = p.style || {}, rho = sty.cr == null ? 0.5 : Math.max(0, Math.min(0.5, +sty.cr)), kind = sty.corner || "round";
+    const round = kind === "round" && rho === 0.5 ? quarter : (i, ex, ey) => corner(i, ex, ey, kind, rho);
+    const bent = sty.slit && sty.slit !== "straight", out = 0.2;      // a straight slit as a band, so type520.js can bend it
+    const band = (j, sh) => { if (!bent || sh.k !== "r") return sh; const c = lines(p)[j % 3]; return [S(c, p.l, 270, p.l + out), S(1 - p.l, c, 0, p.l + out), S(c, 1 - p.l, 90, p.l + out), S(p.l, c, 180, p.l + out)][j / 3 | 0]; };
+    st.q.forEach((v, i) => { const ex = st.q[BESIDE[i]] ? 1 : 0, ey = st.q[BELOW[i]] ? 1 : 0; if (v === 1) body.push(...lay(round, i, ex, ey)); if (v === 2) body.push(...lay(square, i, ex, ey)); });
     st.x.forEach(k => body.push(axis(k, p.t)));
     st.b.forEach(k => { const i = k >> 1, next = k % 2 ? BELOW[i] : BESIDE[i]; body.push(bar(k, st.q[next] || st.b.includes(next * 2 + k % 2) ? 1 : 0, p.t)); });
-    return { adv: narrow(st) ? 0.5 : 1, body, cut: [...st.d.map(k => dot(k, p)), ...st.s.map(k => slit(k, p))] };
+    return { adv: narrow(st) ? 0.5 : 1, body, cut: [...st.d.map(k => dot(k, p)), ...st.s.map(k => band(k, slit(k, p)))] };
   }
   const list = v => v ? v.split(",").map(Number) : [];
   const parse = key => { const [q, b, x, d, s] = key.split("|"); return { q: [...q].map(Number), b: list(b), x: list(x), d: list(d), s: list(s) }; };
