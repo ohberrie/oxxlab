@@ -1,6 +1,6 @@
 /* TYPE 520 page: draws every part from the variables (type520.js), the kit (kit.js) and the set (set.js), and redraws
    when a variable moves. The set is written by the study (type520/_study/rules.html); nothing about a letter is decided here.
-   Parts, in page order: hero · origin · discovery · grammar · rules (sums, the study, the simulator) · selection · typeface · playground. */
+   Parts: hero · playground · origin · discovery · grammar · rules (sums, the study, the simulator) · selection · typeface · variations. */
 (() => {
   const { DEFAULTS, RANGE, layout, svg, inked, K } = TYPE520, KIT = KIT520, SET = (window.SET520 || { letters: {} }).letters, GEN = window.GEN520;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -369,10 +369,10 @@
     const L = SET[B0], sig = rulesOf(B0).map(r => (r.want ? "" : "!") + r.id).join(","), W = (window.WALL520 || {})[B0];
     $$('[data-n="valid"]').forEach(e => { e.textContent = num(L.nAlts); });
     const count = [[L.tried, "Generated"], [Math.max(L.tried - L.nAlts, 0), "Rejected"], [L.nAlts, "Valid"], [1, "Selected"]].map(([n, w], i) => `<div class="${["", "out", "", "last"][i]}"><dt>${num(n)}</dt><dd>${w}</dd></div>`);
-    $("#funnelAll").innerHTML = count.slice(0, 3).join(""); $("#funnel").innerHTML = count.join("");
+    $("#funnel").innerHTML = count.join("");
     if (!passing) passing = W && W.sig === sig ? W.keys : L.alts;      // (without the file: the twelve the study kept)
-    const tiles = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
-    $("#bwallAll").innerHTML = tiles; $("#bwall").innerHTML = tiles;
+    $("#bwall").innerHTML = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
+    $("#bwall").classList.toggle("few", passing.length <= 32);          // a small space: larger tiles, eight to a row
     const i = L.alts.indexOf(L.st), near = (COMPARE[B0] || []).every(k => L.alts.includes(k)) && COMPARE[B0].includes(L.st) ? COMPARE[B0] : [L.alts[i - 1], L.st, L.alts[i + 1]].filter(Boolean);
     const cuts = s => ["b", "x", "d", "s"].flatMap(f => s[f].map(KIT.NAMES[f])).map(t => t.replace(/^a /, "")).join(" · ");
     $("#compare").innerHTML = near.map(k => { const s = KIT.parse(k); return `<figure class="${k === L.st ? "on" : ""}">${fixed(s, { grid: true })}<figcaption><b>${k === L.st ? "Chosen" : "Passed"}</b><span>${esc(cuts(s))}</span><code>${esc(k)}</code></figcaption></figure>`; }).join("");
@@ -431,6 +431,45 @@
   $("#vars").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { P[k] = +e.target.value; draw(); } });
   $("#reset").addEventListener("click", () => { Object.assign(P, DEFAULTS); $$("#vars input").forEach(i => { i.value = P[i.dataset.k]; }); $("#gap").value = P.gap; draw(); });
 
+  /* ================= 08 — variations: the same builds, drawn with other pieces =================
+     The set is not touched: a build says which pieces and where. p.style (type520.js, kit.js) says what a piece looks like. */
+  const STYLE0 = { corner: "round", cr: 0.5, slit: "straight", seg: 0.12, amp: 0.8, dot: "round" };
+  const PRESETS = [["520", {}], ["Fillet", { cr: 0.2 }], ["Squircle", { corner: "squircle" }], ["Chamfer", { corner: "chamfer", cr: 0.26, dot: "diamond" }],
+    ["Scoop", { corner: "scoop", cr: 0.3 }], ["Zigzag", { slit: "zigzag", seg: 0.1, amp: 0.9 }], ["Wave", { slit: "wave", seg: 0.12, amp: 1 }], ["Wedge", { slit: "wedge", amp: 0.8 }]];
+  const LAB = { ...DEFAULTS, style: { ...STYLE0, ...PRESETS[1][1] } };   // it opens on the fillet, so the change shows before anything is touched
+  const LABUI = [                                                      // [title, style key, kinds, sliders: s = of the style, p = a variable]
+    ["Quarter", "corner", ["round", "squircle", "chamfer", "scoop", "step"], [["s", "cr", "corner radius", 0, 0.5, 0.005]]],
+    ["Slit", "slit", ["straight", "zigzag", "wave", "wedge"], [["s", "seg", "bend length", 0.05, 0.3, 0.005], ["s", "amp", "bend depth", 0, 1.5, 0.01], ["p", "w"], ["p", "l"]]],
+    ["Dot", "dot", ["round", "square", "diamond"], [["p", "d"]]],
+    ["Bar", "", [], [["p", "t"]]],
+  ];
+  const labInk = (key, dx = 0) => `<svg class="t520" ${SQV} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(${dx * K} 0)">${inked(layout(ONE, LAB, tableOf(KIT.parse(key))), BIG)}</g><g class="guides"><rect width="${K}" height="${K}"/></g></svg>`;
+  function lab() {
+    if (!$("#lab")) return;
+    const text = $("#labText").value.trim() || "TYPE 520", L = layout(text, LAB, T), ratio = (L.width + 0.26) / 1.1;
+    $("#labLine").innerHTML = svg(text, LAB, { table: T }).replace("<svg ", `<svg style="width:min(100%, ${Math.round(ratio * 200)}px);height:auto" `);
+    $("#labSet").innerHTML = LETTERS.map(c => svg(c, LAB, { table: T })).join("");
+    $("#labUnit").innerHTML = [["1111||||", "module", 0], ["1000||||", "quarter", 0.25], ["2222||||1,14", "slit", 0], ["2222|||4|", "dot", 0]].map(([k, w, dx]) => `<figure>${labInk(k, dx)}<figcaption>${w}</figcaption></figure>`).join("");
+    const S = LAB.style, same = o => Object.keys(STYLE0).every(k => (k in o ? o[k] : STYLE0[k]) === S[k]);
+    $$("#labPresets button").forEach((b, i) => b.classList.toggle("on", same(PRESETS[i][1])));
+    $$("#labCtl .seg button").forEach(b => b.classList.toggle("on", S[b.parentNode.dataset.k] === b.dataset.v));
+    $$("#labCtl input").forEach(i => { const v = i.dataset.s ? S[i.dataset.s] : LAB[i.dataset.p]; i.value = v; i.nextElementSibling.textContent = (+v).toFixed(i.dataset.s === "amp" ? 2 : 3); });
+    const bends = S.slit === "zigzag" || S.slit === "wave";            // a slider that does nothing in this setting steps back
+    $$("#labCtl .var").forEach(r => { const s = r.querySelector("input").dataset.s; r.classList.toggle("off", s === "seg" ? !bends : s === "amp" ? S.slit === "straight" : s === "cr" ? false : false); });
+  }
+  if ($("#lab")) {
+    $("#labPresets").innerHTML = PRESETS.map(([n], i) => `<button data-i="${i}">${n}</button>`).join("");
+    $("#labCtl").innerHTML = LABUI.map(([title, key, kinds, rows]) => `<div class="lab-g"><h5>${title}</h5>` +
+      (key ? `<div class="seg" data-k="${key}">${kinds.map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>` : "") +
+      rows.map(([at, k, label, min, max, step]) => { if (at === "p") [min, max, step, label] = RANGE[k];
+        return `<label class="var"><code>${at === "p" ? k : ""}</code><small>${label.replace(/\s*\(.*\)/, "")}</small><input type="range" data-${at}="${k}" min="${min}" max="${max}" step="${step}" aria-label="${label}"><output></output></label>`; }).join("") + `</div>`).join("");
+    $("#labPresets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LAB.style = { ...STYLE0, ...PRESETS[+b.dataset.i][1] }; lab(); });
+    $("#labCtl").addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return; LAB.style[b.parentNode.dataset.k] = b.dataset.v; lab(); });
+    $("#labCtl").addEventListener("input", e => { const i = e.target; if (i.dataset.s) LAB.style[i.dataset.s] = +i.value; else if (i.dataset.p) LAB[i.dataset.p] = +i.value; lab(); });
+    $("#labText").addEventListener("input", lab);
+    $("#labReset").addEventListener("click", () => { Object.assign(LAB, DEFAULTS, { style: { ...STYLE0 } }); lab(); });
+  }
+
   /* ================= everything ================= */
   function last() {
     const n = LETTERS.length, rs = LETTERS.reduce((t, c) => t + SET[c].rules.length, 0), tried = LETTERS.reduce((t, c) => t + SET[c].tried, 0), picked = LETTERS.filter(c => SET[c].src === "picked").length;
@@ -439,7 +478,7 @@
   function draw() {
     heroDraw(); heroSet(); HERO.slots.forEach((s, i) => s && slotSet(i, s));
     $$("[data-out]").forEach(o => { o.textContent = fmt(o.dataset.out, P[o.dataset.out]); });
-    introName(); process(); pieces(); build(); bench(); wall(); selection(); sheet(); matrix(); tester();
+    introName(); process(); pieces(); build(); bench(); wall(); selection(); sheet(); matrix(); tester(); lab();
   }
   const options = LETTERS.map(c => `<option>${c}</option>`).join(""); $("#from").innerHTML = options; $("#as").innerHTML = options;
   letter = B0; rules = rulesOf(B0); st = copy(BUILD[B0]); $("#from").value = $("#as").value = B0;
