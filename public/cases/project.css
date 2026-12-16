@@ -19,7 +19,6 @@ body.page {
 .bar a { text-decoration: none; font-weight: 700; }
 .bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .bar span { font-weight: 500; }
-.bar #barNext { justify-self: end; }
 
 .wrap { max-width: 1320px; margin: 0 auto; padding: 50px 8vw 0; }
 
