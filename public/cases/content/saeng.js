@@ -64,6 +64,9 @@
           { q: "What does this world turn into a story?", note: "Three themes, six ideas, one novel.",
             svg: '<svg viewBox="0 0 856 300" role="img" aria-label="Biodiversity, nature conservation and social change converge on the fiction"><circle cx="8" cy="40" r="6" class="ink"/><text x="26" y="45" text-anchor="start" class="b">Biodiversity</text><text x="26" y="66" text-anchor="start" class="m">new jobs managing extinct species</text><text x="26" y="84" text-anchor="start" class="m">a black market around protected animals</text><path d="M300 40L716 150" class="hair"/><circle cx="8" cy="135" r="6" class="ink"/><text x="26" y="140" text-anchor="start" class="b">Nature conservation</text><text x="26" y="161" text-anchor="start" class="m">conservation as a global task</text><text x="26" y="179" text-anchor="start" class="m">predicting the future of nature</text><path d="M300 135L716 150" class="hair"/><circle cx="8" cy="230" r="6" class="ink"/><text x="26" y="235" text-anchor="start" class="b">Social change</text><text x="26" y="256" text-anchor="start" class="m">daily life polarised by scarce resources</text><text x="26" y="274" text-anchor="start" class="m">human choices that change the world</text><path d="M300 230L716 150" class="hair"/><circle cx="740" cy="150" r="44" class="ring"/><circle cx="740" cy="150" r="28" class="ring"/><circle cx="740" cy="150" r="9" class="dot"/><text x="740" y="224" text-anchor="middle" class="t">Fiction</text><text x="740" y="246" text-anchor="middle" class="m">the sci-fi novel</text></svg>' },
         ] },
+      ] },
+
+      { title: "The Sci-Fi fiction", blocks: [
         { t: "p", html: "The world was then written as a science-fiction novel. It follows J, who becomes a <em>Vulture</em> — a collector of the genetic information of dying species — to pay for his sick mother’s care, and comes to doubt what “saving” a species means. Each scene was written first, then generated as an image." },
         { t: "story", title: "The plot, scene by scene", cap: "Fifteen scenes of the novel. Images generated with Midjourney, Stable Diffusion and Luma AI; text translated from the Korean scenario. Click the picture to move on.", items: [
           { ...a("plot-01", 1057, 508), act: "Beginning", ch: "Chapter 1 · Ceremonial Death and a New Planet",
@@ -97,11 +100,11 @@
           { ...a("plot-15", 1057, 508), act: "Epilogue", ch: "Chapter 3 · Savior of Whom",
             text: "The white figure overlaps with the Farewell Ceremony he saw as a child. He cannot tell what is right. Is it for humans to judge? Where does the real value lie? J stands there, lost." },
         ] },
-        { t: "row", items: [a("aesthetics", 1686, 684, "Science as religion. Re-renaissance aesthetics: a rational religion made by scientists carries the metaphor of regular geometry, the pursuit of perfection.")] },
+        { t: "row", half: true, items: [a("aesthetics", 1686, 684, "Science as religion. Re-renaissance aesthetics: a rational religion made by scientists carries the metaphor of regular geometry, the pursuit of perfection.")] },
       ] },
 
       { title: "Prototype", blocks: [
-        { t: "plates", items: [a("render", 1647, 993, "Render.")] },
+        { t: "plates", items: [a("render", 1647, 993, "AI-generated initial renders.")] },
         { t: "plates", cols: 4, ratio: 1, items: [a("make8", 831, 699), a("make3", 534, 408), a("make4", 417, 408), a("make1", 435, 450), a("make6", 720, 567), a("make2", 588, 525), a("make5", 591, 645), a("film1", 684, 492)] },
         { t: "row", items: [a("story", 1266, 240, "Storyboard for the film.")] },
       ] },
