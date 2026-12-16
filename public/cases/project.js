@@ -25,6 +25,7 @@
    media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
                           row {items, cap, half}                  drawings, equal height, never cropped; half: on the left half only
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
+                          film {src, poster, cap}                 a film file played on the page
                           asks {title, items: [{q, note, svg}], cap}   one drawn diagram per question (SAENG research)
                           story {title, items: [{src, w, h, act, ch, text}], cap}   scenes to click through, the text follows (SAENG plot)
    in the column:         fig {size: col}   (system pages only) */
@@ -179,6 +180,7 @@
           ? here === "live" ? `<a class="live-link" href="${u}"><span>${esc(t)}</span><span>Try it →</span></a>`      // "live": a page with controls, marked by the red button
           : `<a href="${u}"><span>${esc(t)}</span><span>→</span></a>`
           : `<a href="${u}" target="_blank" rel="noopener"><span>${esc(t)}</span><span>↗</span></a>`).join("")}</div>`;
+        else if (b.t === "film") band(`<figure class="video"><video src="${b.src}" poster="${b.poster}" controls playsinline preload="none"></video>${figcap(b)}</figure>`);   // a film kept with the site, not on YouTube
         else if (b.t === "yt") {                          // two films in a row share it
           if (blocks[i - 1] && blocks[i - 1].t === "yt") return;
           const films = [b]; if (blocks[i + 1] && blocks[i + 1].t === "yt") films.push(blocks[i + 1]);

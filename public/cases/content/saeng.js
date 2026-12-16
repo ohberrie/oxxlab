@@ -36,6 +36,7 @@
       ] },
 
       { title: "The ritual", blocks: [
+        { t: "film", src: A + "ritual-film.mp4", poster: A + "ritual-film.webp", cap: "The ritual, performed. Film, 3 min 34 s." },
         { t: "plates", items: [a("ritual", 2163, 1545)] },
         { t: "plates", items: [a("film2", 684, 498), a("film3", 684, 441), a("cover", 1785, 2100)], ratio: 4 / 3 },
         { t: "row", items: [a("strip", 2400, 225, "The sequence of gestures, one instrument at a time.")] },

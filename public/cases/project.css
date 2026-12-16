@@ -400,3 +400,4 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .st-text { grid-template-columns: 1fr; gap: 12px; }
   .st-ticks { gap: 2px; margin-right: 6px; } .st-ticks button.act { margin-left: 6px; }
 }
+.video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
