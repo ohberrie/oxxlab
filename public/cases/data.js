@@ -142,10 +142,10 @@ const SEGMENTS = [
 const GROUPS = [
   { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "Rules as a sketching medium — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
     members: ["shaper", "denoise", "club520", "mama", "saeng", "stage", "lab"] },
-  { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Material that answers back — stone, timber, light, and the body among them.", mono: "CM", lines: ["critical", "matter"],
-    members: ["aa", "workingstones", "saeng", "denoise"] },
-  { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Design made to be broadcast — stages and sets built for millions of screens.", mono: "VC", lines: ["viral", "communications"],
-    members: ["mama", "mama2026", "stage", "club520", "idol", "hwanseung"] },
+  { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Psychological, material, computational — a ritual for the body, stone and stage built at full scale, and the rules behind them.", mono: "CM", lines: ["critical", "matter"],
+    members: ["saeng", "workingstones", "mama", "denoise", "shaper", "club520", "stage"] },
+  { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "People and machines in one loop — an algorithm made visible, rules that write form, and work made for millions of screens.", mono: "VC", lines: ["viral", "communications"],
+    members: ["denoise", "shaper", "club520", "mama", "mama2026", "stage"] },
 ];
 
 /* The five squares, top right — the menu.
