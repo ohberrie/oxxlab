@@ -44,7 +44,7 @@ const PROJECTS = [
     meta: "AI Artist Awards pavilion — Seoul" },
 
   { id: "mama", title: "MAMA Opening VCR", year: 2025, x: 860, y: 820,
-    thumb: "05_MAMA_2026_Opening_VCR_set-s.webp", slug: "2025mamaopening",
+    thumb: "05_MAMA_2026_Opening_VCR_set-s.webp", slug: "2025mamaopening", href: "mama.html",   /* a page of its own since 2026-12-14; content/mama.js is the older page */
     caption: "opening VCR set for the MAMA Awards",
     meta: "CJ ENM — VCR set design" },
 
@@ -140,12 +140,12 @@ const SEGMENTS = [
 /* Media Lab groups → which projects stay lit, and one line on why (shown under the logos).
    logo = the group's own mark, taken from its page on media.mit.edu (mono/lines only draw a stand-in tile when logo is missing). */
 const GROUPS = [
-  { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "Rules as a sketching medium — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
-    members: ["shaper", "mama", "denoise", "stage", "lab", "saeng", "club520"] },
-  { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Material that answers back — stone, timber, light, and the body among them.", mono: "CM", lines: ["critical", "matter"],
-    members: ["aa", "workingstones", "saeng", "denoise"] },
-  { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Design made to be broadcast — stages and sets built for millions of screens.", mono: "VC", lines: ["viral", "communications"],
-    members: ["mama", "mama2026", "stage", "club520", "idol", "hwanseung"] },
+  { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "A vocabulary of rules to sketch with — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
+    members: ["shaper", "denoise", "club520", "mama", "saeng", "stage", "lab"] },
+  { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Where the rule leaves the screen and meets bodies and memory — ritual objects, a pavilion, carved stone, and sets and stages at full size.", mono: "CM", lines: ["critical", "matter"],
+    members: ["shaper", "saeng", "denoise", "workingstones", "mama", "club520", "stage"] },
+  { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Taste as a map others can walk — an agent that says why it chooses, an algorithm made visible, and the relationships these stages keep reaching for.", mono: "VC", lines: ["viral", "communications"],
+    members: ["shaper", "denoise", "club520", "mama", "stage"] },
 ];
 
 /* The five squares, top right — the menu.

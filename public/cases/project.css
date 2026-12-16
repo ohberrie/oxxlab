@@ -19,7 +19,6 @@ body.page {
 .bar a { text-decoration: none; font-weight: 700; }
 .bar a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .bar span { font-weight: 500; }
-.bar #barNext { justify-self: end; }
 
 .wrap { max-width: 1320px; margin: 0 auto; padding: 50px 8vw 0; }
 
@@ -283,4 +282,70 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .links a.live-link { padding-left: 52px; }                       /* no margin to sit in: the button moves inside the row */
   .links a.live-link::before, .links a.live-link::after { left: 9px; }
   .foot { grid-template-columns: 1fr; row-gap: 26px; }
+}
+
+/* ---------- every project page on the SHAPER page's layout (2026-12-14) ----------
+   project.html has body.page.shaper.proj and loads shaper.css after this file: the measure (1200), the column (700),
+   the type and the section pauses come from there. Here: what a page built from content/<id>.js needs on top. */
+.proj .sp-hero img { aspect-ratio: 1440 / 760; object-fit: cover; }
+.proj .sp-hero.contain img { object-fit: contain; }                    /* a drawing is shown whole */
+.proj .sp-hero.soon { aspect-ratio: 1440 / 760; display: grid; place-items: center; background: var(--box); color: #fff; font-size: 12px; letter-spacing: .06em; }
+/* the name and its sentence share a line when the name is short; a long name takes the line and the sentence goes under it, on the right */
+.proj .sp-title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.proj .sp-title > div { min-width: min(460px, 100%); max-width: 100%; }
+.proj .sp-title h1 { overflow-wrap: break-word; }
+.proj .sp-lead { flex: 0 1 700px; margin-left: auto; }
+.proj .sp-facts { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.proj .sp-facts > div { max-width: 320px; }
+
+.proj .sp-sec.open { padding-bottom: 120px; }
+.proj .sp-sec .in > * + * { margin-top: 56px; }
+.proj .sp-sec .in > .pj-band + .pj-band { margin-top: 14px; }          /* rows of pictures close up into one grid */
+.proj .col > * { margin-top: 0; margin-bottom: 0; }
+.proj .col > * + * { margin-top: 28px; }
+.proj .col > p + p { margin-top: 20px; }
+.proj .col > .sp-statement + * { margin-top: 40px; }
+.proj .col > h3 { font: 800 20px/26px var(--ft); padding: 0; border: 0; }
+.proj .col > * + h3 { margin-top: 56px; }
+.proj .col > .quote { margin: 40px 0 0 !important; }
+.proj .col > .quote:first-child { margin-top: 0 !important; }
+.proj .pj-band > .cap { margin-top: 14px; }
+.proj .pj-band .wide img, .proj .band-in img { box-shadow: 0 0 0 1px var(--rule); }
+.proj .live, .proj .flow { font-family: var(--f); }
+.proj .live figcaption, .proj .code figcaption { font-family: var(--fb); }
+.proj [data-live="lattice:play"] { line-height: 1.4; }
+.proj .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.proj .g-stage { height: min(720px, 60vw); }
+.proj .foot { margin-top: 0; }
+@media (max-width: 900px) {
+  .proj .sp-sec.open { padding-bottom: 72px; }
+  .proj .sp-sec .in > * + * { margin-top: 40px; }
+  .proj .sp-sec .in > .pj-band + .pj-band { margin-top: 8px; }
+  .proj .sp-facts { gap: 20px 32px; }
+}
+
+/* ---------- asks: one drawn diagram per question (SAENG research). The drawings are inline SVG, 856 units wide ---------- */
+.asks { --go: #00c93c; }
+.asks > h3 { font: 800 26px/32px var(--ft); letter-spacing: -.005em; margin: 26px 0 40px; }
+.ask { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 64px; padding: 56px 0; border-top: 1px solid var(--rule); }
+.ask:last-child { border-bottom: 1px solid var(--rule); }
+.ask-q { display: flex; flex-direction: column; gap: 10px; }
+.ask-q small { font: 600 13px/18px var(--ft); color: var(--soft); }
+.ask-q b { font: 800 20px/26px var(--ft); }
+.ask-q span { font-size: 14px; line-height: 1.5; color: var(--soft); }
+.ask-d svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--fb); font-size: 14px; }
+.ask-d .ln { fill: none; stroke: var(--ink); stroke-width: 1; }
+.ask-d .hair { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, var(--paper)); stroke-width: 1; }
+.ask-d .go { fill: none; stroke: var(--go); }
+.ask-d .ring { fill: none; stroke: color-mix(in srgb, #5b9ae0 70%, var(--paper)); stroke-width: .75; }
+.ask-d .ink { fill: var(--ink); } .ask-d .paper { fill: var(--paper); } .ask-d .dot { fill: var(--go); }
+.ask-d .pale { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+.ask-d .mint { fill: color-mix(in srgb, var(--go) 15%, var(--paper)); }
+.ask-d text { fill: var(--ink); }
+.ask-d .b { font-weight: 700; } .ask-d .m { font-size: 12px; fill: var(--soft); } .ask-d .mi { font-size: 12px; }
+.ask-d .t { font: 800 20px var(--ft); } .ask-d .g { font: 600 13px var(--ft); fill: var(--go); } .ask-d .l { font: 600 13px var(--ft); fill: var(--soft); }
+.ask-d .on { fill: var(--paper); } .ask-d .tg { fill: var(--go); }
+@media (max-width: 900px) {
+  .ask { grid-template-columns: minmax(0, 1fr); gap: 26px 0; padding: 40px 0; }
+  .ask-d { overflow-x: auto; } .ask-d svg { min-width: 640px; }
 }

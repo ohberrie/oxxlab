@@ -16,7 +16,27 @@
   .embed .top, .embed main > section:not(#tool), .embed footer, .embed #tool > h2, .embed .opth, .embed #options { display: none; }
   .embed #tool { padding: 20px 0 24px; }
   .embed .wrap { max-width: none; padding: 0 20px; }
+  /* ?embed=options — the tool as denoise.html shows it since 2026-12-16 ("Configure your pavilion"): the view, the eight steps,
+     four inputs (angle, large cubes, small cubes, seed) and four other options under them. The note, the legend, the counts and the checks are left out. */
+  .embed-options #stage-note, .embed-options .legend, .embed-options #kpi, .embed-options .out,
+  .embed-options #controls fieldset:nth-of-type(3), .embed-options #controls fieldset:nth-of-type(4), .embed-options #controls fieldset:nth-of-type(5),
+  .embed-options #z-out, .embed-options #z-in, .embed-options .opt:nth-child(n+5) { display: none; }
+  .embed-options .opth, .embed-options #options { display: revert; }
+  .embed-options .opth { display: block; border-top: 0; margin-top: 22px; padding-top: 0; }
+  .embed-options #options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; margin-top: 10px; }
+  .embed-options #tool { padding: 8px 0 4px; }
 </style>
+<script>
+  if (/[?&]embed=options\b/.test(location.search)) {
+    document.documentElement.classList.add("embed-options");
+    addEventListener("DOMContentLoaded", function () {        // the options move under the inputs, with a shorter heading
+      var panel = document.querySelector("aside.panel"), h = document.querySelector(".opth"), o = document.getElementById("options");
+      if (!panel || !h || !o) return;
+      h.querySelector("h3").textContent = "Other options";
+      panel.appendChild(h); panel.appendChild(o);
+    });
+  }
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

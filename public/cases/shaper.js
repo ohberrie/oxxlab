@@ -2,7 +2,7 @@
    1. the two rows that scroll sideways (the logic map, the analysis images) can be dragged with the mouse,
       and the analysis row has arrows, a count and a caption for the image at its left edge;
    2. the gallery at the end: one photo at a time, previews underneath (same behaviour as project.js);
-   3. "Next" in the bar and the foot, from data.js, as on every project page. */
+   "← Back" in the bar and the foot is back.js, as on every project page. */
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -49,35 +49,116 @@
   const GALLERY = [
     m("pf_show.webp", 1416, 960, "The show: pegboard of 3D prints, screen and site model."), s(46, "A card for each pavilion."),
     m("pf_models.webp", 1785, 2085, "3D prints on the pegboard."), m("pf_model.webp", 1785, 2334, "Pavilions on the site model."), s(49, "Prints after spraying."),
-    s(47, "The six pavilions on the site model."), s(50), s(51), s(41), s(40), s(42), s(13), s(35), s(7), s(3), s(26), s(25), s(14), s(48),
+    s(3), s(5), s(6), s(7), s(13), s(14), s(15), s(16), s(25), s(26), s(27), s(28), s(29), s(30), s(31), s(32), s(33), s(35), s(36), s(37), s(38), s(39),
+    s(40), s(41), s(42), s(43), s(44), s(47, "The six pavilions on the site model."), s(48), s(50), s(51),
     m("m1_memo.webp", 941, 667, "A memo from ten years earlier: designing AI for people."),
-    s(6), s(27), s(28), s(29), s(30), s(31), s(32), s(33), s(36), s(37), s(38), s(39), s(43), s(44), s(15), s(16), s(5),
   ];
 
-  /* ----- next project, as on project.html ----- */
-  if (typeof PROJECTS !== "undefined") {
-    const i = Math.max(0, PROJECTS.findIndex(p => p.id === "shaper"));
-    const next = PROJECTS[(i + 1) % PROJECTS.length], href = next.href || `project.html?id=${next.id}`;
-    const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = href;
-    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
-      <a class="next" href="${href}"><small>Next</small><b>${esc(next.title)}</b></a>`;
-  }
 
-  /* ----- a row that scrolls sideways can also be dragged with the mouse (touch and trackpad scroll it already) ----- */
+  /* ----- a row that scrolls can also be dragged with the mouse (touch and trackpad scroll it already) ----- */
   function draggable(el) {
-    let down = false, x0 = 0, s0 = 0;
+    let down = false, x0 = 0, y0 = 0, s0 = 0, t0 = 0;
     el.addEventListener("pointerdown", e => {
       if (e.pointerType !== "mouse" || e.button) return;
-      down = true; x0 = e.clientX; s0 = el.scrollLeft;
+      down = true; x0 = e.clientX; y0 = e.clientY; s0 = el.scrollLeft; t0 = el.scrollTop;
       el.setPointerCapture(e.pointerId); el.classList.add("dragging");
     });
-    el.addEventListener("pointermove", e => { if (down) el.scrollLeft = s0 - (e.clientX - x0); });
+    el.addEventListener("pointermove", e => { if (down) { el.scrollLeft = s0 - (e.clientX - x0); el.scrollTop = t0 - (e.clientY - y0); } });
     const up = () => { down = false; el.classList.remove("dragging"); };
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
     el.addEventListener("dragstart", e => e.preventDefault());
   }
-  draggable($("#map"));
+  /* ----- the logic map is read in its window: drag to move it, Ctrl (or ⌘) + scroll, a pinch, a double click,
+     the buttons or the + and − keys to zoom. The image is an SVG, so it is given a new size instead of being scaled:
+     it stays sharp. Zoom 1 = the map as high as the window (the starting view, on its middle); "Fit" = the whole map in the window.
+     A plain wheel is left alone, so the page still scrolls past the window. ----- */
+  (() => {
+    const box = $("#map"), img = box.querySelector("img"), ctl = $("#mapZoom");
+    const NW = 24747, NH = 7862.3, R = NW / NH;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const zMin = () => Math.min(1, box.clientWidth / (box.clientHeight * R));
+    const zMax = () => Math.max(4, NH * 1.25 / box.clientHeight);        // a little past the drawing's own size
+    let z = 1;
+    function zoomTo(nz, cx = box.clientWidth / 2, cy = box.clientHeight / 2) {   // (cx, cy): the point of the window that stays put
+      nz = clamp(nz, zMin(), zMax());
+      const r = img.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const px = (b.left + cx - r.left) / r.width, py = (b.top + cy - r.top) / r.height;
+      z = nz;
+      const h = box.clientHeight * z, w = h * R;
+      img.style.height = h + "px"; img.style.width = w + "px";
+      box.scrollLeft = px * w - cx; box.scrollTop = py * h - cy;
+      box.classList.toggle("zoomed", z > 1.001);
+      ctl.querySelector('[data-z="out"]').disabled = z <= zMin() + 1e-3;
+      ctl.querySelector('[data-z="in"]').disabled = z >= zMax() - 1e-3;
+      ctl.querySelector('[data-z="fit"]').disabled = zMin() > .999 ? z <= 1.001 : z <= zMin() + 1e-3;
+    }
+    const at = e => { const b = box.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    const home = () => { zoomTo(1); box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = 0; };   // the starting view: as high as the window, on the middle of the map (as the frame shows it)
+    box.classList.add("zoomable"); ctl.hidden = false; home();
+
+    box.addEventListener("wheel", e => {
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1, dx = e.deltaX * unit, dy = e.deltaY * unit;
+      if (e.ctrlKey || e.metaKey) {                                        // Ctrl + wheel; a trackpad pinch arrives the same way
+        e.preventDefault();
+        zoomTo(z * Math.exp(-dy * (Math.abs(dy) < 50 ? .01 : .002)), ...at(e));
+      } else if (e.shiftKey || Math.abs(dx) > Math.abs(dy)) {              // sideways (trackpad, or Shift + wheel): move along the map
+        const d = e.shiftKey && !dx ? dy : dx, s0 = box.scrollLeft;
+        box.scrollLeft += d;
+        if (box.scrollLeft !== s0) e.preventDefault();
+      }
+    }, { passive: false });
+
+    // one pointer moves the map, two (touch) zoom it
+    const pts = new Map(); let last = null, pinch = null;
+    const mid = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+    box.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { box.setPointerCapture(e.pointerId); } catch (_) {}
+      if (pts.size === 1) { last = { x: e.clientX, y: e.clientY }; box.classList.add("dragging"); }
+      else if (pts.size === 2) { pinch = { d: mid().d, z }; last = null; }
+    });
+    box.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinch) {
+        const m = mid(), b = box.getBoundingClientRect();
+        zoomTo(pinch.z * m.d / pinch.d, m.x - b.left, m.y - b.top);
+      } else if (pts.size === 1 && last) {
+        box.scrollLeft -= e.clientX - last.x; box.scrollTop -= e.clientY - last.y;
+        last = { x: e.clientX, y: e.clientY };
+      }
+    });
+    const up = e => {
+      pts.delete(e.pointerId); pinch = null;
+      last = pts.size === 1 ? { ...[...pts.values()][0] } : null;
+      if (!pts.size) box.classList.remove("dragging");
+    };
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
+    box.addEventListener("dragstart", e => e.preventDefault());
+    box.addEventListener("dblclick", e => zoomTo(z * (e.shiftKey ? .5 : 2), ...at(e)));
+
+    ctl.addEventListener("click", e => {
+      const k = e.target.closest("button")?.dataset.z;
+      if (k === "in") zoomTo(z * 1.6); else if (k === "out") zoomTo(z / 1.6);
+      else if (k === "fit") { if (zMin() > .999) home(); else zoomTo(zMin()); }
+    });
+    box.addEventListener("keydown", e => {
+      const step = 120, k = e.key;
+      if (k === "+" || k === "=") zoomTo(z * 1.6);
+      else if (k === "-" || k === "_") zoomTo(z / 1.6);
+      else if (k === "0") home();
+      else if (k === "ArrowLeft") box.scrollLeft -= step;
+      else if (k === "ArrowRight") box.scrollLeft += step;
+      else if (k === "ArrowUp" && box.scrollHeight > box.clientHeight + 1) box.scrollTop -= step;
+      else if (k === "ArrowDown" && box.scrollHeight > box.clientHeight + 1) box.scrollTop += step;
+      else return;
+      e.preventDefault();
+    });
+    addEventListener("resize", () => zoomTo(z));
+  })();
 
   /* ----- the analysis strip ----- */
   (() => {

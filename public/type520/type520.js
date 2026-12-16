@@ -14,6 +14,12 @@
      gap 0.085   space between two squares (10.5 and 10.8 in the logo)
      l   0.382   length of a straight slit of the kit (kit.js), in from the side: to the golden line
 
+   p.style (optional, 2026-12-15) changes what a piece looks like and nothing else: where the pieces are stays the same.
+     slit   "straight" (as measured) | "zigzag" | "wave" | "wedge";  seg = length of one bend, amp = its depth in slit widths
+     dot    "round" | "square" | "diamond"
+     corner, cr: the round quarter of the kit (kit.js)
+   Without p.style everything is drawn exactly as before.
+
    A glyph is { adv, body: [shape], cut: [shape] }: the body is filled, the cuts are taken out of it.
    Shapes: rect, disc, polygon, and slit — a band w wide that starts square at a point and runs out of the glyph. */
 (() => {
@@ -99,11 +105,26 @@
       if (uy > 1e-9) ts.push((1 + m - s.y) / uy); if (uy < -1e-9) ts.push((-m - s.y) / uy);
       L = Math.min(...ts) + p.w;
     }
+    const st = p.style, kind = st && st.slit;
+    if (kind && kind !== "straight") {                         // the same band, bent: a = along the slit from its inner end, o = across it
+      const at = (a, o) => [s.x + ux * a + nx * o, s.y + uy * a + ny * o], amp = st.amp == null ? 0.8 : +st.amp;
+      if (kind === "wedge") { const i = hw * Math.max(0.08, 1 - amp), e = hw * (1 + amp); return [at(0, i), at(L, e), at(L, -e), at(0, -i)]; }
+      const seg = Math.max(0.04, +st.seg || 0.12), A = amp * p.w / 2, up = [], dn = [];
+      if (kind === "wave") for (let a = 0; a < L + seg / 8; a += seg / 8) { const o = A * Math.sin(Math.PI * a / seg), k = hw * Math.hypot(1, A * Math.PI / seg * Math.cos(Math.PI * a / seg)); up.push(at(a, o + k)); dn.push(at(a, o - k)); }
+      else { const k = hw * Math.hypot(1, 2 * A / seg);        // zigzag: the band keeps its width across the slope
+        for (let i = 0, a = 0; a < L; i++) { a = i ? (i - 0.5) * seg : 0; const o = i ? (i % 2 ? A : -A) : 0; up.push(at(a, o + k)); dn.push(at(a, o - k)); } }
+      return [...up, ...dn.reverse()];
+    }
     return [[s.x + nx * hw, s.y + ny * hw], [s.x + nx * hw + ux * L, s.y + ny * hw + uy * L], [s.x - nx * hw + ux * L, s.y - ny * hw + uy * L], [s.x - nx * hw, s.y - ny * hw]];
   }
   function d(shape, dx, adv, p) {
     const X = v => n(v + dx);
     if (shape.k === "r") return `M${X(shape.x0)} ${n(shape.y0)}H${X(shape.x1)}V${n(shape.y1)}H${X(shape.x0)}Z`;
+    if (shape.k === "d" && p.style && shape.r < 0.2 && p.style.dot && p.style.dot !== "round") {   // a dot (not a disc of the body) in another shape
+      const c = shape.cx, e = shape.cy, r = shape.r * (p.style.dot === "diamond" ? 1.3 : 0.9);
+      const pts = p.style.dot === "diamond" ? [[c, e - r], [c + r, e], [c, e + r], [c - r, e]] : [[c - r, e - r], [c + r, e - r], [c + r, e + r], [c - r, e + r]];
+      return "M" + pts.map(([x, y]) => `${X(x)} ${n(y)}`).join("L") + "Z";
+    }
     if (shape.k === "d") { const r = n(shape.r); return `M${X(shape.cx - shape.r)} ${n(shape.cy)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; }
     const pts = shape.k === "s" ? slitPoly(shape, adv, p) : shape.pts;
     return "M" + pts.map(([x, y]) => `${X(x)} ${n(y)}`).join("L") + "Z";

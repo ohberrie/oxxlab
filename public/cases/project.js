@@ -3,6 +3,12 @@
    The page is static on purpose: no scroll effects, no lightbox, nothing to operate —
    except a `live` block, where a rule that a project runs on can be tried (live/<src>.js).
 
+   Since 2026-12-14 every project page stands on the SHAPER page's layout (shaper.css; what is particular to these
+   pages is at the end of project.css, under ".proj"): the picture across the window, the name with one sentence
+   beside it and the facts under it, then sections with a number and a title on the left edge of a 1200 px page,
+   text in a 700 px column, pictures across the 1200, the gallery, and the way on.
+   The Figma frames on "Final Project pages" were brought onto this layout first (tools/figma/to-shaper-layout.js).
+
    PAGE = { kind, caption, meta: [[k, v]], hero: {src, w, h, fit, pos}, links: [[label, url]],
             sections: [{ title, blocks: [...] }] }      (or a flat `blocks` list with {t:"sec"} markers)
 
@@ -10,7 +16,7 @@
         Loose `fig` blocks are gathered into plates automatically, so no image picks its own size.
    kind "system"           — the logic is the point: text in the column, diagrams uncropped, plus flow / io / scores / table.
 
-   Only two widths exist for anything: the text column, and the full width of the page.
+   Only two widths exist for anything: the text column (700), and the page (1200).
 
    text blocks (column):  p · lead · quote · h {text} · chain {items: [[label, text]]} · io {items: [[label, text]]}
                           · table {head, rows, note} · scores {keys, a, b, la, lb} · code {text, cap} · links {items: [[label, url, "here" | "live"?]]}
@@ -19,23 +25,22 @@
    media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
                           row {items, cap}                        drawings, equal height, never cropped
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
+                          asks {title, items: [{q, note, svg}], cap}   one drawn diagram per question (SAENG research)
    in the column:         fig {size: col}   (system pages only) */
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = n => String(n).padStart(2, "0");
   const id = new URLSearchParams(location.search).get("id") || PROJECTS[0].id;
-  // a work that is not on the map is looked up in archive.data.js; "Next" stays inside the list the work is in
+  // a work that is not on the map is looked up in archive.data.js
   const LIST = typeof ARCHIVE !== "undefined" && ARCHIVE.some(p => p.id === id) ? ARCHIVE : PROJECTS;
   const idx = Math.max(0, LIST.findIndex(p => p.id === id));
   const p = LIST[idx];
-  const next = LIST[(idx + 1) % LIST.length];
   if (p.href) return location.replace(p.href);      // a work with a page of its own (CLUB520): go there
   const years = p.children ? "2025–26" : p.year;
 
   document.title = `${p.title} — Ohfromzero.`;
   $("#barTitle").textContent = p.title;
-  const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = next.href || `project.html?id=${next.id}`;
 
   if (p.slug || p.big) {                           // only projects with written content have a file
     const s = document.createElement("script");
@@ -109,46 +114,55 @@
     const system = page.kind === "system";
     document.body.classList.add(system ? "k-system" : "k-result");
 
-    /* ----- top ----- */
-    const meta = page.meta || [["Year", years], ...(p.meta ? [["Info", p.meta]] : [])];
+    /* ----- top: the picture across the window, then the name with one sentence beside it, then the facts ----- */
+    const meta = (page.meta || (p.meta ? [["Info", p.meta]] : [])).slice();
+    if (!meta.some(([k]) => k === "Year")) meta.push(["Year", years]);
+    const fact = k => (meta.find(m => m[0] === k) || [])[1];
+    const eyebrow = fact("Role") || (fact("Type") || "").split(" — ")[0] || (p.wip ? "Work in progress" : "");   // the small line above the name
     const hero = page.hero || (p.thumb ? { src: T + p.thumb } : null);
     const caption = page.caption || p.caption;
     $("#hero").innerHTML = `
-      <div>
-        <div class="h-year">${years}${p.wip ? " — work in progress" : ""}</div>
-        <h1 class="h-title">${esc(p.title)}</h1>
-        ${caption ? `<p class="h-cap">${esc(caption)}</p>` : ""}
-        <dl class="h-meta">${meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-      </div>
-      <div class="h-media ${hero && hero.fit === "contain" ? "contain" : ""}">${hero ? `<img src="${hero.src}" alt="${esc(p.title)}"${hero.w ? ` width="${hero.w}" height="${hero.h}"` : ""}${hero.pos ? ` style="object-position:${hero.pos}"` : ""}>` : `<div class="soon">${p.wip ? "WORK IN PROGRESS" : "IMAGES TO COME"}</div>`}</div>`;
+      ${hero ? `<figure class="sp-hero${hero.fit === "contain" ? " contain" : ""}"><img src="${hero.src}" alt="${esc(p.title)}"${hero.w ? ` width="${hero.w}" height="${hero.h}"` : ""}${hero.pos ? ` style="object-position:${hero.pos}"` : ""}></figure>`
+             : `<div class="sp-hero soon">${p.wip ? "WORK IN PROGRESS" : "IMAGES TO COME"}</div>`}
+      <div class="in">
+        <header class="sp-title">
+          <div>${eyebrow ? `<p class="sp-eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${esc(page.title || p.title)}</h1></div>
+          ${caption ? `<p class="sp-lead">${esc(caption)}</p>` : ""}
+        </header>
+        <div class="sp-facts">${meta.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div>
+      </div>`;
 
     /* ----- sections ----- */
     let sections = toSections(page).slice();
+    // what comes before the first titled section, and a section called Overview, are one part: "Overview", its statement first
+    const open = [];
+    while (sections.length && !sections[0].title) open.push(...sections.shift().blocks);
+    if (sections.length && /^(project )?overview$/i.test(sections[0].title.trim())) open.push(...sections.shift().blocks);
+    if (open.length) sections.unshift({ title: "Overview", open: true, blocks: [...open.filter(b => b.t === "lead"), ...open.filter(b => b.t !== "lead")] });
     if (p.children) {
       const grid = { title: "Stages", blocks: [{ t: "plates", cols: 4, ratio: 3 / 2, items: p.children.map(c => ({ src: T + c.thumb, w: 16, h: 10.4, cap: c.title })) }] };
-      sections.splice(sections[0] && !sections[0].title ? 1 : 0, 0, grid);        // after the opening lines, if the page has any
+      sections.splice(open.length ? 1 : 0, 0, grid);        // after the overview, if the page has one
     }
     // every loose collection of photos ends up in one flip-through gallery at the bottom
     const shots = [];
     sections = sections
       .map(sec => ({ ...sec, blocks: sec.blocks.filter(b => b.t !== "gallery" || (shots.push(...b.items), false)) }))
       .filter(sec => sec.blocks.length);
-    if (shots.length) sections.push({ title: "Gallery", blocks: [{ t: "gallery", items: shots }] });
+    if (shots.length) sections.push({ title: "Gallery", label: "Photographs", blocks: [{ t: "gallery", items: shots }] });
     if ((page.links || []).length) sections.push({ title: "Further reading", blocks: [{ t: "links", items: page.links }] });
 
     let n = 0;
     $("#body").innerHTML = sections.map(sec => {
-      const head = sec.title ? `<h2><small>${pad(++n)}</small>${esc(sec.title)}</h2>` : "";
-      let html = "", run = "", first = true;
-      const flush = () => {                               // a run of text sits in the right-hand column
-        if (run || first) html += `<div class="run">${first ? head : ""}${run}</div>`;
-        run = ""; first = false;
-      };
-      const band = inner => { flush(); html += `<div class="band">${inner}</div>`; };   // media across the full width
+      // the head stands on the left edge of the page: a number, then the title. The overview has no number.
+      const head = !sec.title ? "" : sec.open ? `<div class="sp-head"><h2>${esc(sec.title)}</h2></div>`
+        : `<div class="sp-head"><small>${pad(++n)}${sec.label ? ` · ${esc(sec.label)}` : ""}</small><h2>${esc(sec.title)}</h2></div>`;
+      let html = head, run = "";
+      const flush = () => { if (run) html += `<div class="col">${run}</div>`; run = ""; };      // a run of text sits in the 700 px column
+      const band = inner => { flush(); html += `<div class="pj-band">${inner}</div>`; };          // media across the page (1200)
       const blocks = system ? sec.blocks : gather(sec.blocks);
       blocks.forEach((b, i) => {
         if (b.t === "p") run += `<p>${b.html}</p>`;
-        else if (b.t === "lead") run += `<p class="lead">${esc(b.text)}</p>`;
+        else if (b.t === "lead") run += `<p class="sp-statement">${esc(b.text)}</p>`;
         else if (b.t === "quote") run += `<p class="quote">${esc(b.text)}</p>`;
         else if (b.t === "h") run += `<h3>${esc(b.text)}</h3>`;
         else if (b.t === "code") run += `<figure class="code"><pre><code>${esc(b.text)}</code></pre>${figcap(b)}</figure>`;
@@ -173,6 +187,9 @@
         else if (b.t === "plates") band(plates(b.items, b));
         else if (b.t === "row") band(`<div class="band-in">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "flow") band(flow(b));
+        else if (b.t === "asks") band(`<div class="asks">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}${b.items.map((r, i) => `<div class="ask">
+            <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
+            <div class="ask-d">${r.svg}</div></div>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
@@ -180,11 +197,8 @@
           </div>`);
       });
       flush();
-      return `<section class="sec">${html}</section>`;
+      return `<section class="sp-sec${sec.open ? " open" : ""}${sec.title ? "" : " bare"}"><div class="in">${html}</div></section>`;
     }).join("");
-
-    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
-      <a class="next" href="${next.href || `project.html?id=${next.id}`}"><small>Next</small><b>${esc(next.title)}</b></a>`;
 
     if (shots.length) gallery(shots);
 

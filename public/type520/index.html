@@ -5,15 +5,16 @@
 <script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TYPE 520 — An alphabet hidden in three numerals. Ohfromzero.</title>
-<!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026). The order is Berrie's (Figma, 12-13):
-       00 Hero       on black: the three numerals turning into letters; then what the page is, and five facts
-       01 Origin     the commission: what was delivered, the sketches, the line the cuts come from
+<!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026). The order is Berrie's (Figma, 12-14):
+       00 Hero       on black, under a black bar: the three numerals turning into letters; then what the page is, five facts
+       07 Playground typing, with the variables beside the type (moved up here by her; the label keeps its number)
+       01 Origin     the commission: what was delivered, the line the cuts come from
        02 Discovery  the logo read backwards: squares, the golden division, the measures; then the process in one row
        03 Grammar    Step 1: the four pieces, each moving through its places
        04 Rules      Step 2: glyphs as sums of the pieces, beside the study the rules were written in · Step 3: the simulator
        05 Selection  every B that passes · Step 4: the one that was chosen
        06 Typeface   the 62 glyphs, in three views; the same set as data
-       07 Playground typing, with the variables beside the type; and the mark back on court
+       08 Variations a second simulator: the same builds drawn with other pieces (corner, slit, dot); then the mark back on court
      Black and white throughout; red only where a rule that is otherwise invisible is being shown.
      Layout names are the SHAPER page's (.in 1200, .col 700, .sp-sec, .sp-head). Styles: type520.css.
      Everything with an id is filled in by page.js.  ?still=1 shows every part in its end state (for captures). -->
@@ -27,9 +28,9 @@
 <body>
 
 <header class="bar">
-  <a href="../cases/">← All works</a>
+  <a href="../cases/" data-back>← Back</a>
   <span>TYPE 520</span>
-  <a id="barNext"></a>
+  <i></i>
 </header>
 
 <main class="sp">
@@ -59,7 +60,7 @@
           <small>Brand identity · typeface</small>
           <div class="intro-name" id="introName" role="img" aria-label="TYPE 520."></div>
         </div>
-        <p>How much of an alphabet can you find in three numerals? A commissioned identity for a pickleball club, and the rule-based typeface grown from its three numerals. No letter is drawn.</p>
+        <p>How much of an alphabet can you find in three numerals? A commissioned identity for a pickleball club, and the rule-based typeface grown from its three numerals.</p>
       </div>
       <dl class="intro-facts">
         <div><dt>Type</dt><dd>Professional — brand identity</dd></div>
@@ -71,10 +72,36 @@
     </div>
   </section>
 
+  <!-- Playground: type with it, with the variables beside the type. Second on the page since Berrie's frame of 12-14;
+       the small label still reads 07, as in her frame -->
+  <section class="sp-sec play" id="play">
+    <div class="in">
+      <div class="sp-head"><small>07 · Playground</small><h2>Type with it.</h2></div>
+      <div class="play-two mt-72">
+        <div class="play-main">
+          <div class="tester" id="tester"></div>
+          <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
+ONE JOY.</textarea>
+        </div>
+        <aside class="panel" aria-label="Variables of the typeface">
+          <h4>Variables <button class="link" id="reset">back to the logo’s values</button></h4>
+          <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
+          <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
+          <div class="vars" id="vars"></div>
+          <div class="play-btns">
+            <button class="solid" id="regen">Regenerate this text ↻</button>
+            <button id="regenBack">back to the chosen forms</button>
+            <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- 01 — Origin: the commission -->
   <section class="sp-sec first" id="origin">
     <div class="in">
-      <div class="sp-head"><small>01 · Origin</small><h2>It began with a commission.</h2></div>
+      <div class="sp-head"><small>01 · Origin</small><h2>Overview : It began with a commission.</h2></div>
       <div class="col mt-72">
         <p>In 2025, I was lucky to be commissioned by Club 520 to design the identity of its newly founded pickleball community. I found the look of the sport itself compelling, so I took the round holes of the ball as the key asset and played around them. I traced the rhythm of a rally through the three numerals, cutting one continuous trajectory into their forms.</p>
       </div>
@@ -84,12 +111,6 @@
           <figure class="fig"><img src="../cases/assets/club520/margin.webp" width="1485" height="672" alt="The mark with its clear space marked" loading="lazy"><figcaption>Clear space: the mark is kept apart from whatever is next to it.</figcaption></figure>
         </div>
         <figure class="fig"><img src="../cases/assets/club520/lockups.webp" width="1763" height="1492" alt="The three lockups of the mark" loading="lazy"><figcaption>Three lockups: 01 horizontal, the default · 02 vertical · 03 square.</figcaption></figure>
-      </div>
-      <div class="sketches mt-96">
-        <figure><div><img src="../cases/assets/club520/studies_1.webp" width="1589" height="760" alt="" loading="lazy"></div><figcaption>Stacked numerals with the ball’s trajectory.</figcaption></figure>
-        <figure><div><img src="../cases/assets/club520/studies_2.webp" width="1558" height="760" alt="" loading="lazy"></div><figcaption>Three discs.</figcaption></figure>
-        <figure><div><img src="../cases/assets/club520/candidates.webp" width="734" height="163" alt="" loading="lazy"></div><figcaption>Two candidates from the proposal: plain geometry, and three paddles.</figcaption></figure>
-        <figure><div><img src="../cases/assets/club520/squared.webp" width="932" height="321" alt="" loading="lazy"></div><figcaption>Final: plain geometry, every end cut square.</figcaption></figure>
       </div>
       <div class="col mt-96">
         <p>It began with the ping-pong rhythm of a rally. Each numeral is built inside its own square. One line runs through all three: down through the 5, up through the 2, down again past the 0, where it lands as the full stop. The cuts in the 5 and the 2 are that line; nothing else is added.</p>
@@ -207,15 +228,12 @@
     </div>
   </section>
 
-  <!-- 05 — Selection: every B that passes, and the one chosen -->
+  <!-- 05 — Selection: every B that passes, with the one chosen in black (one wall since 12-15) -->
   <section class="sp-sec" id="selection">
     <div class="in">
-      <div class="sp-head"><small>05 · Selection</small><h2><span data-n="valid"></span> ways to make a B.</h2></div>
-      <div class="bwall all mt-72" id="bwallAll"></div>
-      <dl class="funnel mt-56" id="funnelAll"></dl>
-
-      <div class="sp-head next" id="choose"><small>05 · Selection</small><h2>Step 4: Choosing one!</h2></div>
-      <div class="bwall mt-72" id="bwall"></div>
+      <div class="sp-head"><small>05 · Selection</small><h2>Step 4: Choosing one!</h2></div>
+      <h3 class="sp-sub mt-72"><span data-n="valid"></span> ways to make a B.</h3>
+      <div class="bwall mt-40" id="bwall"></div>
       <dl class="funnel mt-56" id="funnel"></dl>
       <div class="compare mt-96" id="compare"></div>
       <p class="cap center">The computer draws and checks; it does not choose.</p>
@@ -243,26 +261,24 @@
     </div>
   </section>
 
-  <!-- 07 — Playground: type with it, with the variables beside the type -->
-  <section class="sp-sec play" id="play">
+  <!-- 08 — Variations: a second simulator. The builds stay; what a quarter, a slit and a dot look like changes -->
+  <section class="sp-sec lab" id="lab">
     <div class="in">
-      <div class="sp-head"><small>07 · Playground</small><h2>Type with it.</h2></div>
-      <div class="play-two mt-72">
-        <div class="play-main">
-          <div class="tester" id="tester"></div>
-          <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
-ONE JOY.</textarea>
+      <div class="sp-head"><small>08 · Variations</small><h2>Same rules, other pieces.</h2></div>
+      <div class="col mt-72">
+        <p>A letter is stored as a build: which quarters, bars, dots and slits, and where. Nothing in a build says what a quarter or a slit looks like. Here the builds stay as they are and the pieces change: the round quarter becomes the corner of a filleted square, a slit starts to bend. Each setting is another typeface from the same rule set.</p>
+      </div>
+      <div class="lab-two mt-96">
+        <div class="lab-main">
+          <div class="lab-line" id="labLine"></div>
+          <input type="text" id="labText" value="TYPE 520" maxlength="24" spellcheck="false" aria-label="Text to set in the changed pieces">
+          <div class="lab-set" id="labSet" aria-label="The 62 characters, drawn with the changed pieces"></div>
         </div>
-        <aside class="panel" aria-label="Variables of the typeface">
-          <h4>Variables <button class="link" id="reset">back to the logo’s values</button></h4>
-          <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
-          <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
-          <div class="vars" id="vars"></div>
-          <div class="play-btns">
-            <button class="solid" id="regen">Regenerate this text ↻</button>
-            <button id="regenBack">back to the chosen forms</button>
-            <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
-          </div>
+        <aside class="panel" aria-label="The shape of the pieces">
+          <h4>Pieces <button class="link" id="labReset">back to the logo’s pieces</button></h4>
+          <div class="presets" id="labPresets"></div>
+          <div class="unit" id="labUnit"></div>
+          <div id="labCtl"></div>
         </aside>
       </div>
     </div>
@@ -272,25 +288,12 @@ ONE JOY.</textarea>
     <div class="in">
       <figure class="fig"><img class="court" src="../cases/assets/club520/court_wide.webp" width="1600" height="2133" alt="The 520 mark on a net sleeve between pickleball courts" loading="lazy"><figcaption>Where it started: the original mark in use at Club 520, on the barrier nets between the courts.</figcaption></figure>
       <p class="sp-last" id="last"></p>
-      <footer class="foot" id="foot"></footer>
+      <footer class="foot" id="foot"><a class="to-map" href="../cases/" data-back>← Back</a></footer>
     </div>
   </section>
 </main>
 
-<script src="../cases/data.js"></script>
-<script>
-/* "Next" in the bar and the foot, from the map's data, as on every project page */
-(() => {
-  if (typeof PROJECTS === "undefined") return;
-  const i = Math.max(0, PROJECTS.findIndex(p => p.id === "club520")), next = PROJECTS[(i + 1) % PROJECTS.length];
-  const href = "../cases/" + (next.href || "project.html?id=" + next.id);
-  const bn = document.querySelector("#barNext"); bn.textContent = "Next: " + next.title + " →"; bn.href = href;
-  const foot = document.querySelector("#foot"), a = document.createElement("a"), b = document.createElement("a");
-  a.className = "to-map"; a.href = "../cases/"; a.textContent = "← All works";
-  b.className = "next"; b.href = href; b.innerHTML = "<small>Next</small><b></b>"; b.querySelector("b").textContent = next.title;
-  foot.append(a, b);
-})();
-</script>
+<script src="../cases/back.js"></script>
 <script src="type520.js"></script>
 <script src="kit.js"></script>
 <script src="checks.js"></script>

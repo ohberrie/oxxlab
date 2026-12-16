@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAMA Opening VCR — Ohfromzero.</title>
+<!-- MAMA Opening VCR as a page of its own. Built from the Figma frame "Project — MAMA Opening VCR (proposal 12-14:
+     feedback structure, SHAPER layout)" (file KcpP40BxIPbiCqJnpLPuGh, node 577:129), which Berrie chose on 2026-12-14.
+     Layout: the SHAPER page's (shaper.css); what this page adds is in mama.css. Behaviour: mama.js (the gallery, the
+     live figures of live/lattice.js, "Next").
+     Left out of the frame because they were empty slots or notes to Berrie: the reference / line-extraction boxes of 02
+     (the three relationships stay, as text), the fabrication-drawing box of 05 (the exploded view carries that label).
+     The three depth pictures of 07 are drawn by the rule itself (live/lattice.js, part "study").
+     The map and the list open this page (href in data.js); content/mama.js is the older page, kept. -->
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;700;800&family=Nunito+Sans:wght@600;800;900&family=Noto+Sans+KR:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="shaper.css">
+<link rel="stylesheet" href="mama.css">
+</head>
+<body class="page shaper mama">
+
+<header class="bar">
+  <a href="./" data-back>← Back</a>
+  <span>MAMA Opening VCR</span>
+  <i></i>
+</header>
+
+<main class="sp">
+
+  <!-- 00 — as broadcast, then the name, one sentence, the facts and the schedule -->
+  <figure class="sp-hero"><img src="assets/mama/air_wide.webp" width="2072" height="1166" alt="The opening set as broadcast"></figure>
+
+  <div class="in">
+    <header class="sp-title">
+      <div>
+        <h1>MAMA Opening VCR</h1>
+      </div>
+      <p class="sp-lead">An expressive spatial composition designed for rapid modular fabrication.</p>
+    </header>
+    <div class="sp-facts">
+      <div><small>Type</small>Professional — built</div>
+      <div><small>Client</small>CJ ENM / Mnet</div>
+      <div><small>Role</small>Main designer, team of two</div>
+      <div><small>Year</small>2025 (winter)</div>
+      <div><small>Location</small>Seoul, South Korea</div>
+      <div><small>Tools</small>Rhino 8 · Grasshopper · Python</div>
+    </div>
+    <div class="mm-sched">
+      <h4 class="sp-sub">Schedule</h4>
+      <div><small>Design</small><b>Approx. 2 days</b></div>
+      <div><small>Fabrication</small><b>Approx. 1 week</b></div>
+    </div>
+  </div>
+
+  <!-- Overview — the challenge, and what computation was for -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><h2>Overview</h2></div>
+      <div class="col mt-56">
+        <p class="sp-statement">The challenge was to achieve visual richness without introducing unnecessary fabrication complexity.</p>
+        <p class="mt-40">Designed for the MAMA Awards opening VCR, the set had to convey a distinctly Korean yet contemporary aesthetic within an exceptionally compressed production schedule: approximately two days for design and one week for fabrication.</p>
+        <p>Rather than using computation to determine the aesthetic direction, I used it to translate an intuitive formal composition into a modular construction system. A custom Grasshopper and Python algorithm converted hand-drawn silhouettes into arrangements of standardized frames, assigning dimensions and depths while simplifying the transition from design to fabrication.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — the brief: two problems -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>01 · The brief</small><h2>Two problems, given at once</h2></div>
+      <div class="col mt-56">
+        <p>How can a large broadcast set balance cultural identity, speed and visual impact inside an extreme production timeline? Rather than quoting tradition as decoration, the set reconstructs its proportional systems, spatial layering and structural rhythm in a language made for the camera.</p>
+      </div>
+      <div class="mm-two mt-56">
+        <div>
+          <small>Aesthetic problem</small>
+          <p class="sp-statement">What form do I want to make?</p>
+          <dl>
+            <dt>Starting point</dt><dd>Korean yet contemporary</dd>
+            <dt>Approach</dt><dd>Reading references, intuitive judgment</dd>
+            <dt>Result</dt><dd>The silhouette and the formal language of the space</dd>
+            <dt>Method</dt><dd>Human judgment</dd>
+          </dl>
+        </div>
+        <div>
+          <small>Fabrication problem</small>
+          <p class="sp-statement">How can it be built this fast?</p>
+          <dl>
+            <dt>Starting point</dt><dd>About two days of design, about one week of fabrication</dd>
+            <dt>Approach</dt><dd>Rule-based decomposition into modules</dd>
+            <dt>Result</dt><dd>A frame system that can be fabricated</dd>
+            <dt>Method</dt><dd>Computation</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="col mt-56">
+        <p>Module Lattice is what connects the two. The aesthetic decision was not handed to an algorithm; the algorithm carried a decision already made into something that could be built.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — the references, and what was read from them -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>02 · Reading the references</small><h2>What makes the reference compelling?</h2></div>
+      <div class="col mt-56">
+        <p>Mood board: where tradition meets the new cool.</p>
+      </div>
+      <figure class="fig mt-56"><img src="assets/mama/mood.webp" width="1593" height="936" alt="Mood board" loading="lazy"></figure>
+
+      <div class="col mt-96">
+        <div class="sp-step"><small>Retrospective formal analysis</small><h3>Not the squares, but how they relate</h3></div>
+        <p class="mt-28">What drew me was less the rectangle itself than the impression rectangles make together. Three relationships, read from the references, carry into the set.</p>
+      </div>
+      <div class="mm-three mt-48">
+        <div><small>01</small><b>Nested frames</b><span>Spatial depth and visual focus</span></div>
+        <div><small>02</small><b>Hierarchy of scale</b><span>Visual order and rhythm</span></div>
+        <div><small>03</small><b>Variation in depth</b><span>Relief, and light that changes</span></div>
+      </div>
+
+      <div class="mm-row mt-72">
+        <figure class="fig" style="flex:1.526 1 0"><img src="assets/mama/sketches.webp" width="1680" height="1101" alt="First sketches" loading="lazy"><figcaption>First sketches.</figcaption></figure>
+        <figure class="fig" style="flex:2.269 1 0"><img src="assets/mama/sketch_final.webp" width="1062" height="468" alt="The chosen direction" loading="lazy"><figcaption>The chosen direction.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — rich to look at, simple to make -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>03 · Complexity without complication</small><h2>One composition, a limited vocabulary</h2></div>
+      <div class="col mt-56">
+        <p>The space had to look rich and complex, and still be simple to build. Standard modules keep every part simple while the whole stays varied.</p>
+      </div>
+      <div class="mm-pair mt-56">
+        <figure>
+          <div class="ph"><img src="assets/mama/render.webp" width="1881" height="759" alt="Final structure, rendered" loading="lazy"></div>
+          <figcaption><b>Visual diversity</b>The whole composition: many sizes, an irregular outline, changing depth.</figcaption>
+        </figure>
+        <figure>
+          <div class="ph panel live"><div data-live="lattice:modules"></div></div>
+          <figcaption><b>Fabrication simplicity</b>The unit parts: CENTER, A, B, Bh, Bv, C, Ch, Cv, D — all counted in cells of one grid.</figcaption>
+        </figure>
+      </div>
+      <div class="col mt-72">
+        <table class="mm-table">
+          <thead><tr><th>Visual complexity</th><th>Fabrication simplicity</th></tr></thead>
+          <tbody>
+            <tr><td>Many sizes</td><td>A limited set of dimensions</td></tr>
+            <tr><td>An irregular silhouette</td><td>An orthogonal grid</td></tr>
+            <tr><td>Changing depth</td><td>One fixed depth per family</td></tr>
+            <tr><td>A rich spatial composition</td><td>Frames that repeat</td></tr>
+            <tr><td>Each part reads differently</td><td>One shared grammar of making</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — the rule: the designer draws, the rule fills -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>04 · From silhouette to structure</small><h2>The designer draws, the rule fills</h2></div>
+      <div class="col mt-56">
+        <p>The modules had to stay consistent while spelling out a target form. I wrote a rule that fills the inside of a drawn curve with one fixed family of modules — the largest first, then each size down until nothing more fits. One rule, many variations, fast enough for the schedule.</p>
+        <p>The first input is a silhouette drawn by hand. In SHAPER the algorithm took part in generating the form; here the designer decides the form, and the algorithm works out how its inside can be built.</p>
+      </div>
+
+      <div class="flow mt-56" style="--cols:5">
+        <div class="fl-col"><small>01 · Input</small>
+          <div class="fl-node"><b>Closed curve</b><span>the silhouette, drawn by hand</span></div>
+          <div class="fl-node"><b>A few numbers</b><span>cell size, the largest module, a depth per family</span></div></div>
+        <div class="fl-col"><small>02 · Grid</small>
+          <div class="fl-node"><b>Cells</b><span>a cell counts only if it lies wholly inside the curve</span></div>
+          <div class="fl-node"><b>Distance field</b><span>how far each cell is from the edge</span></div></div>
+        <div class="fl-col"><small>03 · Fill</small>
+          <div class="fl-node"><b>CENTER, then A</b><span>the largest module in the deepest part; the second as far from it as it fits</span></div>
+          <div class="fl-node"><b>B → D, greedy</b><span>each size until no more fit, then the next size down</span></div></div>
+        <div class="fl-col"><small>04 · Depth</small>
+          <div class="fl-node"><b>One depth per family</b><span>the larger the module, the deeper its box: the flat fill becomes a relief</span></div></div>
+        <div class="fl-col"><small>05 · Frame</small>
+          <div class="fl-node"><b>12 members a module</b><span>two square frames and four posts, all in one timber section</span></div></div>
+      </div>
+
+      <div class="mm-row mt-56">
+        <figure class="fig frame" style="flex:1.667 1 0"><img src="assets/mama/fill2d.webp" width="1170" height="702" alt="2D form test" loading="lazy"><figcaption>2D form test: the logic reacting to sketches.</figcaption></figure>
+        <figure class="fig frame" style="flex:1.442 1 0"><img src="assets/mama/depth.webp" width="822" height="570" alt="Modules coloured by depth" loading="lazy"><figcaption>Modules coloured by depth.</figcaption></figure>
+      </div>
+
+      <div class="col mt-112">
+        <div class="sp-step"><h3>Try it</h3></div>
+        <p class="mt-28">Draw any closed shape and the rule fills it. The variables are the component's own inputs; Cells, Modules, Depth and Frame are the steps above.</p>
+      </div>
+      <figure class="live mt-48">
+        <div data-live="lattice:play"></div>
+        <figcaption>Drag to orbit · Shift-drag or right-drag to pan · Ctrl + scroll, pinch, or − + to zoom. The rule (v6.1) runs here in the browser; a seed gives a different layout than it does in Rhino.</figcaption>
+      </figure>
+
+      <!-- the logic in the order it runs, with the code: closed until asked for -->
+      <details class="mm-more mt-72">
+        <summary><b>View algorithm details</b><i></i><span>1 · One family of modules — 2 · Cells and distance — 3 · Largest first, then greedy — 4 · Where each size looks first — 5 · Depth and members, with the code from module_lattice_v6.py.</span></summary>
+        <div class="col">
+          <p class="mt-48">The rule is kept in OXX OS as Module Lattice. This is its logic in the order it runs: as a diagram, and as the code itself.</p>
+
+          <h4 class="sp-sub mt-72">1 · One family of modules</h4>
+          <p class="mt-20">Everything is counted in cells of one grid. The designer sets only the largest module, the CENTER, as <em>x</em> × <em>y</em> cells. A second large one, A, is derived from it, and the rest of the family never changes. The halves exist lying and standing (h, v), so the fill can follow a curve in both directions.</p>
+          <figure class="live fig mt-40"><div data-live="lattice:modules"></div><figcaption>The family for x = 6, y = 4, to scale, in the order it is placed.</figcaption></figure>
+          <figure class="code mt-40"><pre><code id="codeModules"></code></pre></figure>
+
+          <h4 class="sp-sub mt-72">2 · Cells and distance</h4>
+          <p class="mt-20">A grid is laid over the curve. A cell counts only if all four corners are inside and the curve does not cross it, so no module can stick out of the silhouette. The distance from each cell to the curve is measured once; that field is how the rule knows what is deep inside and what is at the edge.</p>
+
+          <h4 class="sp-sub mt-72">3 · Largest first, then greedy</h4>
+          <p class="mt-20">The CENTER goes into the deepest fifth of the shape. A goes as far from it as it fits and may not touch it. Then each remaining size is placed until no more of it fits, before the next size down begins: B and its halves, C and its halves, and D last, in the gaps that are left.</p>
+          <figure class="code mt-40"><pre><code id="codeGreedy"></code></pre></figure>
+
+          <h4 class="sp-sub mt-72">4 · Where each size looks first</h4>
+          <p class="mt-20">Within one size the search is random, but weighted by the distance field: large modules look deep inside first, the smallest at the edge, the middle sizes in between. <em>gradient_power</em> sets how strict that is. <em>adjacency</em> decides what may touch — nothing forbidden, the same type forbidden, or the whole family — which keeps two equal modules from reading as one.</p>
+          <figure class="live fig mt-40"><div data-live="lattice:bias"></div><figcaption>Search weight of each family against n, the distance from the curve.</figcaption></figure>
+          <figure class="code mt-40"><pre><code id="codeBias"></code></pre></figure>
+
+          <h4 class="sp-sub mt-72">5 · Depth and members</h4>
+          <p class="mt-20">Each family gets one depth, so the flat fill becomes a relief. Every box is then reduced to a single timber section: a square frame on its front and its back face, and four posts through the corners that stand one section proud of the frame.</p>
+          <figure class="code mt-40"><pre><code id="codeMembers"></code></pre><figcaption>From module_lattice_v6.py, the Grasshopper Python component. Comments translated.</figcaption></figure>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 05 — fabrication -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>05 · Fabrication</small><h2>Fewer pieces than modules</h2></div>
+      <div class="col mt-56">
+        <p>Neighbouring modules of the same depth were built as a single piece so that every frame could be laser-cut, then exploded into parts for the workshop. The joint worked out here was used again on later sets.</p>
+      </div>
+      <div class="mm-chain mt-56">
+        <figure>
+          <div class="ph"><img src="assets/mama/depth.webp" width="822" height="570" alt="Individual modules, coloured by depth" loading="lazy"></div>
+          <figcaption><small>01 →</small><b>Individual modules</b></figcaption>
+        </figure>
+        <figure>
+          <div class="ph"><img src="assets/mama/frames.webp" width="1062" height="576" alt="Neighbouring modules of one depth, made as one frame" loading="lazy"></div>
+          <figcaption><small>02 →</small><b>Consolidated frames</b></figcaption>
+        </figure>
+      </div>
+      <figure class="fig mm-dwg mt-56">
+        <img src="assets/mama/making_dwg.webp" width="2400" height="398" alt="Exploded view, frames and the joint" loading="lazy">
+        <figcaption><small>03</small><b>Fabrication drawings</b>Exploded view, frames and the joint.</figcaption>
+      </figure>
+
+      <figure class="live fig colw mt-72"><div data-live="lattice:member"></div><figcaption>Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each.</figcaption></figure>
+
+      <div class="sp-photos two mt-72" style="--r:4 / 3">
+        <div><img src="assets/mama/shop2.webp" width="1911" height="1434" alt="In the workshop" loading="lazy"></div>
+        <div><img src="assets/mama/shop1.webp" width="1149" height="645" alt="In the workshop" loading="lazy"></div>
+      </div>
+      <div class="sp-photos mm-four mt-14">
+        <div><img src="assets/mama/shop5.webp" width="570" height="756" alt="" loading="lazy"></div>
+        <div><img src="assets/mama/shop6.webp" width="567" height="756" alt="" loading="lazy"></div>
+        <div><img src="assets/mama/shop7.webp" width="570" height="756" alt="" loading="lazy"></div>
+        <div><img src="assets/mama/shop8.webp" width="570" height="756" alt="" loading="lazy"></div>
+      </div>
+      <div class="col mt-72">
+        <p>Textures and details were developed to hold up under broadcast lighting, and graphic assets were made for the props and goods built into the set.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 — on air, the set, the gallery -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>06 · On air</small><h2>As broadcast</h2></div>
+      <figure class="video mt-56"><iframe src="https://www.youtube-nocookie.com/embed/gYLnMofT0Fw?rel=0" title="MAMA Opening VCR" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></figure>
+
+      <div class="mm-shots two mt-56">
+        <figure><div class="ph"><img src="assets/mama/air_wide.webp" width="2072" height="1166" alt="" loading="lazy"></div><figcaption>As broadcast: the whole set.</figcaption></figure>
+        <figure><div class="ph"><img src="assets/mama/broadcast.webp" width="2037" height="1125" alt="" loading="lazy"></div><figcaption>As broadcast: close.</figcaption></figure>
+      </div>
+      <figure class="fig mt-40"><img src="assets/mama/render_main.webp" width="2400" height="1350" alt="Render of the opening set" loading="lazy"><figcaption>Render of the opening set.</figcaption></figure>
+      <div class="mm-shots two mt-40">
+        <figure><div class="ph"><img src="assets/mama/set_main.webp" width="2048" height="1151" alt="" loading="lazy"></div><figcaption>The same set, built, on the day of the shoot.</figcaption></figure>
+        <figure><div class="ph"><img src="assets/mama/set_tv.webp" width="2048" height="1095" alt="" loading="lazy"></div><figcaption>A second set, made from the same pieces.</figcaption></figure>
+      </div>
+      <div class="mm-shots three mt-40">
+        <figure><div class="ph"><img src="assets/mama/set_detail.webp" width="864" height="1155" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/monitor.webp" width="1785" height="1995" alt="" loading="lazy"></div><figcaption>On the monitor during the shoot.</figcaption></figure>
+        <figure><div class="ph"><img id="shot3" width="1920" height="2560" alt="" loading="lazy"></div></figure>
+      </div>
+
+      <div class="col mt-112">
+        <div class="sp-step"><h3>Gallery</h3></div>
+      </div>
+      <div class="gallery mt-28" id="gallery">
+        <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
+        <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
+        <div class="g-thumbs" id="gThumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 — the same rule, looked at again after the project -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>07 · Revisiting the rule · after the project</small><h2>From flat to spatial</h2></div>
+      <div class="col mt-56">
+        <p>A study made after the project, with the same rule. One flat arrangement of modules is kept as it is; only the relation between a module’s size and its depth changes.</p>
+      </div>
+      <div class="live mm-study mt-56" data-live="lattice:study"></div>
+      <p class="cap">Drawn here by the rule itself: the same placements three times, with only the depth of each family changed.</p>
+      <div class="col mt-72">
+        <p class="sp-statement">Visual complexity and fabrication complexity do not have to grow together.</p>
+      </div>
+
+      <footer class="foot" id="foot"><a class="to-map" href="./" data-back>← Back</a></footer>
+    </div>
+  </section>
+</main>
+
+<script src="back.js"></script>
+<script src="mama.js"></script>
+</body>
+</html>

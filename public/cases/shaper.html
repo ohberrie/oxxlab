@@ -19,9 +19,9 @@
 <body class="page shaper">
 
 <header class="bar">
-  <a href="./">← All works</a>
+  <a href="./" data-back>← Back</a>
   <span>SHAPER</span>
-  <a id="barNext"></a>
+  <i></i>
 </header>
 
 <main class="sp">
@@ -57,12 +57,19 @@
         <p>One Grasshopper definition, driven by numbers. Each new set of values rebuilds the form; nothing is modelled by hand.</p>
       </div>
     </div>
-    <div class="sp-map mt-96" id="map" tabindex="0" aria-label="The whole Grasshopper definition. Scroll sideways to follow it.">
-      <img src="assets/shaper/algorithm-map.svg" width="24747" height="7862" alt="The whole Grasshopper definition, redrawn" draggable="false">
+    <!-- the map is read in this window: drag to move, Ctrl + scroll (or pinch, or the buttons) to zoom. shaper.js -->
+    <div class="sp-mapbox mt-96">
+      <div class="sp-map" id="map" tabindex="0" aria-label="The whole Grasshopper definition. Drag to move; Ctrl + scroll, or the plus and minus keys, to zoom.">
+        <img src="assets/shaper/algorithm-map.svg" width="24747" height="7862" alt="The whole Grasshopper definition, redrawn" draggable="false">
+      </div>
+      <div class="sp-zoom" id="mapZoom" hidden>
+        <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" data-z="fit" class="w" aria-label="Show the whole map" title="Show the whole map">Fit</button>
+      </div>
     </div>
     <div class="in">
-      <p class="cap">The whole Grasshopper definition, left to right: GPT reads the site and sets the five values; a base volume and its surface are built; six style branches (geometric, plane, division, organic, curve, array) each open their variations; one form comes out. Swipe to follow it.</p>
-      <p class="cap" style="margin-top:8px"><a class="more" href="assets/shaper/algorithm-map.svg" target="_blank" rel="noopener">Open the full map →</a></p>
+      <p class="cap">The whole Grasshopper definition, left to right: GPT reads the site and sets the five values; a base volume and its surface are built; six style branches (geometric, plane, division, organic, curve, array) each open their variations; one form comes out. Drag to move; Ctrl + scroll or pinch to zoom in.</p>
     </div>
   </section>
 
@@ -89,7 +96,7 @@
       </div>
 
       <figure class="sp-win mt-56">
-        <div class="sp-winbar"><i></i><i></i><i></i><b>SHAPER — Structure</b></div>
+        <div class="sp-winbar"><i></i><i></i><i></i><b>SHAPER — structure</b></div>
         <div class="body"><img src="assets/shaper/fg_structure.webp" width="2228" height="888" alt="Structure: site photos and a design goal go in; the language model evaluates the site as five values, sets the five values the form should have, and explains them; the values are unpacked into the sliders of one Grasshopper definition; a form on its site comes out with its reasons, and is read again against the goal."></div>
       </figure>
 
@@ -99,7 +106,7 @@
 
       <!-- Step 1 -->
       <div class="col mt-112">
-        <div class="sp-step"><small>Step 1 of 3</small><h3>1. Parameterize : Judgment, as numbers</h3></div>
+        <div class="sp-step"><small>Step 1 of 3</small><h3>Parameterize : Judgment, as numbers</h3></div>
         <p class="mt-28">The first problem was the judgment. How can it be made explicit: how do I quantify tacit visual judgment, so that a computer can understand and work with it?</p>
         <p>Two first attempts failed: optimising a form against its site, and handing a model a pile of references. Both skipped the same step: saying what, exactly, I look at when I judge.</p>
         <p>So I collected more than 500 references I am drawn to, and labelled and categorised all of them by hand. GPT, given design-principle books, described what they share: <em>clean and minimal, with high contrast, point colours, organicism.</em> Five criteria came out — Flexibility, Mass, Density, Variation, Materiality — each scored from 1.0 to 5.0.</p>
@@ -116,8 +123,7 @@
 
       <div class="col mt-48">
         <p><em>Clean and minimal aesthetic, with high contrast, point colours, organicism.</em></p>
-        <p>This seemed to be my taste as a designer. But no single, straight taste showed across such different forms: ‘contrast’ kept returning as the keyword, and contrast is a relationship between forms.</p>
-        <p style="margin-top:30px">Finally, the five parameters were defined as a way to evaluate every type of designs.</p>
+        <p>This seemed to be my taste as a designer. But no single, straight taste showed across such different forms: ‘contrast’ kept returning as the keyword, and contrast is a relationship between forms. Finally, the five parameters were defined as a way to evaluate every type of designs.</p>
       </div>
 
       <h4 class="sp-sub c mt-72">The five parameters</h4>
@@ -185,7 +191,7 @@
 
       <!-- Step 2 -->
       <div class="col mt-224">
-        <div class="sp-step"><small>Step 2 of 3 · The algorithm</small><h3>2. Language as algorithms / parameters</h3></div>
+        <div class="sp-step"><small>Step 2 of 3 · The algorithm</small><h3>Language as algorithms / parameters</h3></div>
         <p class="mt-28">One definition rather than a library of shapes. The algorithm starts from a single point and grows through curves, surfaces and solids. Every form it can produce is a position in the same space, so moving a value moves the form continuously, from static and orderly to organic and deconstructed.</p>
       </div>
 
@@ -206,7 +212,7 @@
 
       <!-- Step 3 -->
       <div class="col mt-112">
-        <div class="sp-step"><small>Step 3 of 3</small><h3>3. GPT chooses, and says why</h3></div>
+        <div class="sp-step"><small>Step 3 of 3</small><h3>GPT chooses, and says why</h3></div>
         <p class="mt-28">GPT sits inside the Grasshopper definition. It receives the photos of a site and a design goal, returns the five values with its reasoning, and those values drive the sliders directly.</p>
         <p>Asked for the most striking form, it uses what the site lacks: where the surroundings read straight, massive and static, it proposes something curved, thin and dynamic.</p>
         <p>To check that the values really steer this space, I laid the forms for one site out against their scores. The form-finding happens between the first four parameters; the fifth, Materiality, accentuates or lessens what is already there.</p>
@@ -218,7 +224,7 @@
       </figure>
 
       <figure class="fig c mt-48">
-        <img src="assets/shaper/pf_board.webp" width="2400" height="1667" alt="Morphological evaluation board for Site 3: fifty-six forms, each with its five values">
+        <img src="assets/shaper/fg_board.webp" width="2400" height="1699" loading="lazy" alt="Morphological evaluation board for Site 3: fifty-six forms, each with its five values">
         <figcaption>Morphological evaluation board for Site 3. Top rows, Mass dominant; downwards, Density rising; bottom rows, Flexibility and Variation at their highest.</figcaption>
       </figure>
     </div>
@@ -280,8 +286,7 @@
       <div class="col mt-56">
         <p>It cannot yet give stable results from run to run, follow intent closely, or handle real material behaviour. What I am after is an AI that gives nuanced feedback because it understands how one particular designer thinks.</p>
         <p>SHAPER holds one designer’s judgment. The next step asks what changes when the judgment changes: the same site, read by designers who set different targets and work with different repertoires of form. OXX Lab takes the question further, and asks whether that judgment can be extracted from built work instead of being written by hand.</p>
-        <!-- Berrie's note on this figure in Figma: "다른 사람들은 다른 알고리즘이 있겠지? 싶은 그래픽" — a graphic still to be drawn; the sketch holds its place. -->
-        <figure class="sp-sketch mt-48"><img src="assets/shaper/fg_next_sketch.webp" width="959" height="623" alt="Sketch: several designers, each with an algorithm of their own" loading="lazy"></figure>
+        <figure class="sp-next mt-48"><img src="assets/shaper/fg_next.webp" width="1756" height="618" alt="Three designers, each with an algorithm of their own: Berrie arrives at Array, Jeff at Division, Frank Gehry at Crumple, each on the same site" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -309,18 +314,18 @@
       <div class="col mt-96">
         <h4 class="sp-sub">Further reading</h4>
         <div class="links mt-20">
-          <a href="https://medium.com/@oh.berrie/can-ai-actually-design-the-future-of-architecture-creative-intelligence-eadc3b40fc55" target="_blank" rel="noopener"><span>Can AI ACTUALLY Design? (1) The Future of Architecture &amp; Creative Intelligence</span><span>↗</span></a>
-          <a href="https://medium.com/@oh.berrie/can-ai-actually-design-2-from-vision-to-execution-5a9dde4a7a93" target="_blank" rel="noopener"><span>Can AI ACTUALLY Design? (2) From Vision to Execution</span><span>↗</span></a>
-          <a href="https://www.youtube.com/watch?v=ULlukKkh3K0" target="_blank" rel="noopener"><span>Video: overall introduction to SHAPER</span><span>↗</span></a>
+          <a href="https://medium.com/@oh.berrie/can-ai-actually-design-the-future-of-architecture-creative-intelligence-eadc3b40fc55" target="_blank" rel="noopener"><span>Can AI ACTUALLY Design? (1) The Future of Architecture &amp; Creative Intelligence</span><span>→</span></a>
+          <a href="https://medium.com/@oh.berrie/can-ai-actually-design-2-from-vision-to-execution-5a9dde4a7a93" target="_blank" rel="noopener"><span>Can AI ACTUALLY Design? (2) From Vision to Execution</span><span>→</span></a>
+          <a href="https://www.youtube.com/watch?v=ULlukKkh3K0" target="_blank" rel="noopener"><span>Video: overall introduction to SHAPER</span><span>→</span></a>
         </div>
       </div>
 
-      <footer class="foot" id="foot"></footer>
+      <footer class="foot" id="foot"><a class="to-map" href="./" data-back>← Back</a></footer>
     </div>
   </section>
 </main>
 
-<script src="data.js"></script>
+<script src="back.js"></script>
 <script src="shaper.js"></script>
 </body>
 </html>
