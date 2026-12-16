@@ -394,7 +394,9 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .st-text small { display: block; font: 600 13px var(--ft); color: var(--soft); margin-bottom: 10px; }
 .st-text b { display: block; font: 800 20px/26px var(--ft); }
 .st-text p { margin: 0; max-width: 680px; font-size: 16px; line-height: 1.6; }
+.band-in.half { max-width: 50%; }
 @media (max-width: 900px) {
+  .band-in.half { max-width: none; }
   .st-text { grid-template-columns: 1fr; gap: 12px; }
   .st-ticks { gap: 2px; margin-right: 6px; } .st-ticks button.act { margin-left: 6px; }
 }
