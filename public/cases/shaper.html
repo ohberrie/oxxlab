@@ -57,11 +57,16 @@
         <p>One Grasshopper definition, driven by numbers. Each new set of values rebuilds the form; nothing is modelled by hand.</p>
       </div>
     </div>
-    <div class="sp-mapwrap mt-96">
-      <div class="sp-map" id="map" tabindex="0" aria-label="The whole Grasshopper definition. Drag to move it; the buttons zoom.">
+    <!-- the map is read in this window: drag to move, Ctrl + scroll (or pinch, or the buttons) to zoom. shaper.js -->
+    <div class="sp-mapbox mt-96">
+      <div class="sp-map" id="map" tabindex="0" aria-label="The whole Grasshopper definition. Drag to move; Ctrl + scroll, or the plus and minus keys, to zoom.">
         <img src="assets/shaper/algorithm-map.svg" width="24747" height="7862" alt="The whole Grasshopper definition, redrawn" draggable="false">
       </div>
-      <div class="sp-zoom" id="mapZoom"><button data-z="-1" aria-label="Zoom out">−</button><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" aria-label="Fit the map to the row">Fit</button></div>
+      <div class="sp-zoom" id="mapZoom" hidden>
+        <button type="button" data-z="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" data-z="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" data-z="fit" class="w" aria-label="Show the whole map" title="Show the whole map">Fit</button>
+      </div>
     </div>
     <div class="in">
       <p class="cap">The whole Grasshopper definition, left to right: GPT reads the site and sets the five values; a base volume and its surface are built; six style branches (geometric, plane, division, organic, curve, array) each open their variations; one form comes out. Drag to move; Ctrl + scroll or pinch to zoom in.</p>

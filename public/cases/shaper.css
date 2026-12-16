@@ -79,14 +79,21 @@ body.shaper {
   .fig.c figcaption { position: relative; left: var(--shift, 0px); }      /* a figure that sits off-centre keeps its caption on the page's centre */
 }
 
-/* the whole Grasshopper definition: across the window, scrolls sideways */
-.sp-mapwrap { position: relative; }
-.sp-map { --h: clamp(300px, 43.4vw, 625px); height: var(--h); overflow: auto; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
+/* the whole Grasshopper definition: across the window. It is read in place — drag to move, Ctrl + scroll / pinch /
+   the buttons to zoom (shaper.js sets the image's size and adds .zoomable). Without the script it scrolls sideways. */
+.sp-mapbox { position: relative; background: #fff; }
+.sp-map { display: flex; height: clamp(300px, 43.4vw, 625px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; outline-offset: -2px; }
 .sp-map::-webkit-scrollbar { display: none; }
-.sp-map img { display: block; height: calc(var(--h) * var(--z, 1)); width: auto; max-width: none; margin: 0 auto; }
+.sp-map img { display: block; flex: none; height: 100%; width: auto; max-width: none; margin: auto; user-select: none; -webkit-user-drag: none; }
+.sp-map.zoomable { overflow: hidden; touch-action: pan-y; }             /* a plain wheel or a vertical swipe still scrolls the page */
+.sp-map.zoomable.zoomed { touch-action: none; }                          /* zoomed in: one finger moves the map, two zoom */
 .sp-zoom { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; }
-.sp-zoom button { min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid #d9d9d9; border-radius: 6px; background: #fff; color: #0a0a0a; font: 400 13px/1 var(--f); cursor: pointer; }
-.sp-zoom button:hover { border-color: #0a0a0a; }
+.sp-zoom[hidden] { display: none; }
+.sp-zoom button { min-width: 32px; height: 32px; padding: 0 9px; font: 400 16px/1 inherit; font-family: inherit; color: #0a0a0a; background: rgba(255,255,255,.92);
+  border: 1px solid rgba(10,10,10,.18); border-radius: 6px; cursor: pointer; }
+.sp-zoom button.w { font-size: 12px; letter-spacing: .02em; }
+.sp-zoom button:hover:not(:disabled) { border-color: rgba(10,10,10,.5); }
+.sp-zoom button:disabled { color: rgba(10,10,10,.28); cursor: default; }
 .sp-map.dragging, .sp-strip.dragging { cursor: grabbing; }
 .sp a.more { color: var(--ink); text-underline-offset: 3px; }
 

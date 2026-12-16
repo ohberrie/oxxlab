@@ -69,35 +69,96 @@
     el.addEventListener("pointercancel", up);
     el.addEventListener("dragstart", e => e.preventDefault());
   }
-  draggable($("#map"));
-
-  /* ----- the logic map zooms: − + Fit, and Ctrl + scroll (which is also what a trackpad pinch sends). The point under the cursor stays put. ----- */
-  {
-    const box = $("#map"), Z = [1, 6];
+  /* ----- the logic map is read in its window: drag to move it, Ctrl (or ⌘) + scroll, a pinch, a double click,
+     the buttons or the + and − keys to zoom. The image is an SVG, so it is given a new size instead of being scaled:
+     it stays sharp. Zoom 1 = the map as high as the window (the starting view, on its middle); "Fit" = the whole map in the window.
+     A plain wheel is left alone, so the page still scrolls past the window. ----- */
+  (() => {
+    const box = $("#map"), img = box.querySelector("img"), ctl = $("#mapZoom");
+    const NW = 24747, NH = 7862.3, R = NW / NH;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const zMin = () => Math.min(1, box.clientWidth / (box.clientHeight * R));
+    const zMax = () => Math.max(4, NH * 1.25 / box.clientHeight);        // a little past the drawing's own size
     let z = 1;
-    const zoom = (to, cx = box.clientWidth / 2, cy = box.clientHeight / 2) => {
-      to = Math.min(Z[1], Math.max(Z[0], to));
-      if (to === z) return;
-      const k = to / z, x = box.scrollLeft + cx, y = box.scrollTop + cy;
-      z = to; box.style.setProperty("--z", z);
-      box.scrollLeft = x * k - cx; box.scrollTop = y * k - cy;
-    };
-    $("#mapZoom").addEventListener("click", e => {
-      const b = e.target.closest("button"); if (!b) return;
-      const d = +b.dataset.z;
-      if (d) zoom(z * (d > 0 ? 1.5 : 1 / 1.5));
-      else { zoom(1); box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; }
-    });
-    const centre = () => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; };   // the frame shows the middle of the map
-    const img = box.querySelector("img");
-    if (img.complete) centre(); else img.addEventListener("load", centre, { once: true });
+    function zoomTo(nz, cx = box.clientWidth / 2, cy = box.clientHeight / 2) {   // (cx, cy): the point of the window that stays put
+      nz = clamp(nz, zMin(), zMax());
+      const r = img.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const px = (b.left + cx - r.left) / r.width, py = (b.top + cy - r.top) / r.height;
+      z = nz;
+      const h = box.clientHeight * z, w = h * R;
+      img.style.height = h + "px"; img.style.width = w + "px";
+      box.scrollLeft = px * w - cx; box.scrollTop = py * h - cy;
+      box.classList.toggle("zoomed", z > 1.001);
+      ctl.querySelector('[data-z="out"]').disabled = z <= zMin() + 1e-3;
+      ctl.querySelector('[data-z="in"]').disabled = z >= zMax() - 1e-3;
+      ctl.querySelector('[data-z="fit"]').disabled = zMin() > .999 ? z <= 1.001 : z <= zMin() + 1e-3;
+    }
+    const at = e => { const b = box.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    const home = () => { zoomTo(1); box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; box.scrollTop = 0; };   // the starting view: as high as the window, on the middle of the map (as the frame shows it)
+    box.classList.add("zoomable"); ctl.hidden = false; home();
+
     box.addEventListener("wheel", e => {
-      if (!e.ctrlKey && !e.metaKey) return;
-      e.preventDefault();
-      const r = box.getBoundingClientRect();
-      zoom(z * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? box.clientHeight : 1, dx = e.deltaX * unit, dy = e.deltaY * unit;
+      if (e.ctrlKey || e.metaKey) {                                        // Ctrl + wheel; a trackpad pinch arrives the same way
+        e.preventDefault();
+        zoomTo(z * Math.exp(-dy * (Math.abs(dy) < 50 ? .01 : .002)), ...at(e));
+      } else if (e.shiftKey || Math.abs(dx) > Math.abs(dy)) {              // sideways (trackpad, or Shift + wheel): move along the map
+        const d = e.shiftKey && !dx ? dy : dx, s0 = box.scrollLeft;
+        box.scrollLeft += d;
+        if (box.scrollLeft !== s0) e.preventDefault();
+      }
     }, { passive: false });
-  }
+
+    // one pointer moves the map, two (touch) zoom it
+    const pts = new Map(); let last = null, pinch = null;
+    const mid = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+    box.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { box.setPointerCapture(e.pointerId); } catch (_) {}
+      if (pts.size === 1) { last = { x: e.clientX, y: e.clientY }; box.classList.add("dragging"); }
+      else if (pts.size === 2) { pinch = { d: mid().d, z }; last = null; }
+    });
+    box.addEventListener("pointermove", e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinch) {
+        const m = mid(), b = box.getBoundingClientRect();
+        zoomTo(pinch.z * m.d / pinch.d, m.x - b.left, m.y - b.top);
+      } else if (pts.size === 1 && last) {
+        box.scrollLeft -= e.clientX - last.x; box.scrollTop -= e.clientY - last.y;
+        last = { x: e.clientX, y: e.clientY };
+      }
+    });
+    const up = e => {
+      pts.delete(e.pointerId); pinch = null;
+      last = pts.size === 1 ? { ...[...pts.values()][0] } : null;
+      if (!pts.size) box.classList.remove("dragging");
+    };
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
+    box.addEventListener("dragstart", e => e.preventDefault());
+    box.addEventListener("dblclick", e => zoomTo(z * (e.shiftKey ? .5 : 2), ...at(e)));
+
+    ctl.addEventListener("click", e => {
+      const k = e.target.closest("button")?.dataset.z;
+      if (k === "in") zoomTo(z * 1.6); else if (k === "out") zoomTo(z / 1.6);
+      else if (k === "fit") { if (zMin() > .999) home(); else zoomTo(zMin()); }
+    });
+    box.addEventListener("keydown", e => {
+      const step = 120, k = e.key;
+      if (k === "+" || k === "=") zoomTo(z * 1.6);
+      else if (k === "-" || k === "_") zoomTo(z / 1.6);
+      else if (k === "0") home();
+      else if (k === "ArrowLeft") box.scrollLeft -= step;
+      else if (k === "ArrowRight") box.scrollLeft += step;
+      else if (k === "ArrowUp" && box.scrollHeight > box.clientHeight + 1) box.scrollTop -= step;
+      else if (k === "ArrowDown" && box.scrollHeight > box.clientHeight + 1) box.scrollTop += step;
+      else return;
+      e.preventDefault();
+    });
+    addEventListener("resize", () => zoomTo(z));
+  })();
 
   /* ----- the analysis strip ----- */
   (() => {
