@@ -1,5 +1,5 @@
 /* MAMA Opening VCR — the page of its own (mama.html). The page is static; this file does four things:
-   1. "Next" in the bar and the foot, from data.js, as on every project page;
+   ("← Back" in the bar and the foot is back.js, as on every project page.)
    2. the code excerpts inside "View algorithm details" (kept here so the page's markup stays readable);
    3. the live figures: live/lattice.js is loaded once and fills every [data-live] place
       (the module family, the simulator, the search weights, two modules' members, the depth study);
@@ -92,15 +92,6 @@
      pictures as the ones shown above the gallery, so they are left out. 003 is shown on the page and not repeated. */
   const GALLERY = [F[1], F[2], ...Array.from({ length: 62 }, (_, i) => F[i + 7])];
   $("#shot3").src = F[3].src;
-
-  /* ----- next project, as on project.html ----- */
-  if (typeof PROJECTS !== "undefined") {
-    const i = Math.max(0, PROJECTS.findIndex(p => p.id === "mama"));
-    const next = PROJECTS[(i + 1) % PROJECTS.length], href = next.href || `project.html?id=${next.id}`;
-    const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = href;
-    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
-      <a class="next" href="${href}"><small>Next</small><b>${esc(next.title)}</b></a>`;
-  }
 
   /* ----- the code excerpts ----- */
   [["#codeModules", MODULES], ["#codeGreedy", GREEDY], ["#codeBias", BIAS], ["#codeMembers", MEMBERS]].forEach(([id, text]) => { $(id).textContent = text; });

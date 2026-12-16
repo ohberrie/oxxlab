@@ -2,7 +2,7 @@
    1. the two rows that scroll sideways (the logic map, the analysis images) can be dragged with the mouse,
       and the analysis row has arrows, a count and a caption for the image at its left edge;
    2. the gallery at the end: one photo at a time, previews underneath (same behaviour as project.js);
-   3. "Next" in the bar and the foot, from data.js, as on every project page. */
+   "← Back" in the bar and the foot is back.js, as on every project page. */
 (() => {
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -49,35 +49,55 @@
   const GALLERY = [
     m("pf_show.webp", 1416, 960, "The show: pegboard of 3D prints, screen and site model."), s(46, "A card for each pavilion."),
     m("pf_models.webp", 1785, 2085, "3D prints on the pegboard."), m("pf_model.webp", 1785, 2334, "Pavilions on the site model."), s(49, "Prints after spraying."),
-    s(47, "The six pavilions on the site model."), s(50), s(51), s(41), s(40), s(42), s(13), s(35), s(7), s(3), s(26), s(25), s(14), s(48),
+    s(3), s(5), s(6), s(7), s(13), s(14), s(15), s(16), s(25), s(26), s(27), s(28), s(29), s(30), s(31), s(32), s(33), s(35), s(36), s(37), s(38), s(39),
+    s(40), s(41), s(42), s(43), s(44), s(47, "The six pavilions on the site model."), s(48), s(50), s(51),
     m("m1_memo.webp", 941, 667, "A memo from ten years earlier: designing AI for people."),
-    s(6), s(27), s(28), s(29), s(30), s(31), s(32), s(33), s(36), s(37), s(38), s(39), s(43), s(44), s(15), s(16), s(5),
   ];
 
-  /* ----- next project, as on project.html ----- */
-  if (typeof PROJECTS !== "undefined") {
-    const i = Math.max(0, PROJECTS.findIndex(p => p.id === "shaper"));
-    const next = PROJECTS[(i + 1) % PROJECTS.length], href = next.href || `project.html?id=${next.id}`;
-    const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = href;
-    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
-      <a class="next" href="${href}"><small>Next</small><b>${esc(next.title)}</b></a>`;
-  }
 
-  /* ----- a row that scrolls sideways can also be dragged with the mouse (touch and trackpad scroll it already) ----- */
+  /* ----- a row that scrolls can also be dragged with the mouse (touch and trackpad scroll it already) ----- */
   function draggable(el) {
-    let down = false, x0 = 0, s0 = 0;
+    let down = false, x0 = 0, y0 = 0, s0 = 0, t0 = 0;
     el.addEventListener("pointerdown", e => {
       if (e.pointerType !== "mouse" || e.button) return;
-      down = true; x0 = e.clientX; s0 = el.scrollLeft;
+      down = true; x0 = e.clientX; y0 = e.clientY; s0 = el.scrollLeft; t0 = el.scrollTop;
       el.setPointerCapture(e.pointerId); el.classList.add("dragging");
     });
-    el.addEventListener("pointermove", e => { if (down) el.scrollLeft = s0 - (e.clientX - x0); });
+    el.addEventListener("pointermove", e => { if (down) { el.scrollLeft = s0 - (e.clientX - x0); el.scrollTop = t0 - (e.clientY - y0); } });
     const up = () => { down = false; el.classList.remove("dragging"); };
     el.addEventListener("pointerup", up);
     el.addEventListener("pointercancel", up);
     el.addEventListener("dragstart", e => e.preventDefault());
   }
   draggable($("#map"));
+
+  /* ----- the logic map zooms: − + Fit, and Ctrl + scroll (which is also what a trackpad pinch sends). The point under the cursor stays put. ----- */
+  {
+    const box = $("#map"), Z = [1, 6];
+    let z = 1;
+    const zoom = (to, cx = box.clientWidth / 2, cy = box.clientHeight / 2) => {
+      to = Math.min(Z[1], Math.max(Z[0], to));
+      if (to === z) return;
+      const k = to / z, x = box.scrollLeft + cx, y = box.scrollTop + cy;
+      z = to; box.style.setProperty("--z", z);
+      box.scrollLeft = x * k - cx; box.scrollTop = y * k - cy;
+    };
+    $("#mapZoom").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      const d = +b.dataset.z;
+      if (d) zoom(z * (d > 0 ? 1.5 : 1 / 1.5));
+      else { zoom(1); box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; }
+    });
+    const centre = () => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; };   // the frame shows the middle of the map
+    const img = box.querySelector("img");
+    if (img.complete) centre(); else img.addEventListener("load", centre, { once: true });
+    box.addEventListener("wheel", e => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const r = box.getBoundingClientRect();
+      zoom(z * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+  }
 
   /* ----- the analysis strip ----- */
   (() => {

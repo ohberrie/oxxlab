@@ -273,6 +273,10 @@
   function run(who) {
     const g = GROUPS.find(x => x.id === who), order = g ? RUNS[who] : WORKS.map(p => p.id);
     board.dataset.for = g ? who : "all";
+    // the address and this tab remember who is reading, so "← Back" on a project page (back.js) returns to the same run
+    try { sessionStorage.setItem("ofz.reader", g ? who : "all"); } catch (e) { /* storage closed */ }
+    if (!STILL) { const u = new URL(location.href); if (g) u.searchParams.set("for", who); else u.searchParams.delete("for");
+      if (u.href !== location.href) history.replaceState(history.state, "", u); }
     readers.classList.toggle("has", !!g);
     readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? who : "all")));
 

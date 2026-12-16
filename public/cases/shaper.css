@@ -80,9 +80,13 @@ body.shaper {
 }
 
 /* the whole Grasshopper definition: across the window, scrolls sideways */
-.sp-map { overflow-x: auto; scrollbar-width: none; cursor: grab; }
+.sp-mapwrap { position: relative; }
+.sp-map { --h: clamp(300px, 43.4vw, 625px); height: var(--h); overflow: auto; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
 .sp-map::-webkit-scrollbar { display: none; }
-.sp-map img { display: block; height: clamp(300px, 43.4vw, 625px); width: auto; max-width: none; margin: 0 auto; }
+.sp-map img { display: block; height: calc(var(--h) * var(--z, 1)); width: auto; max-width: none; margin: 0 auto; }
+.sp-zoom { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 4px; }
+.sp-zoom button { min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid #d9d9d9; border-radius: 6px; background: #fff; color: #0a0a0a; font: 400 13px/1 var(--f); cursor: pointer; }
+.sp-zoom button:hover { border-color: #0a0a0a; }
 .sp-map.dragging, .sp-strip.dragging { cursor: grabbing; }
 .sp a.more { color: var(--ink); text-underline-offset: 3px; }
 
@@ -134,8 +138,8 @@ body.shaper {
 .sp-three figcaption b { display: block; font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 4px; }
 
 /* the graphic still to be drawn for "Next": Berrie's sketch on a quiet ground */
-.sp-sketch { background: #d9d9d9; aspect-ratio: 700 / 443; display: grid; place-items: center; }
-.sp-sketch img { width: 68.4%; height: auto; }
+.sp .sp-next { width: 878px; max-width: calc(100vw - 2 * var(--pad, 24px)); }      /* wider than the text column, as in the frame */
+.sp-next img { display: block; width: 100%; height: auto; }
 
 /* exhibition photos: equal cells */
 .sp-photos { display: grid; gap: 14px; }

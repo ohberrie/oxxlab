@@ -31,17 +31,15 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = n => String(n).padStart(2, "0");
   const id = new URLSearchParams(location.search).get("id") || PROJECTS[0].id;
-  // a work that is not on the map is looked up in archive.data.js; "Next" stays inside the list the work is in
+  // a work that is not on the map is looked up in archive.data.js
   const LIST = typeof ARCHIVE !== "undefined" && ARCHIVE.some(p => p.id === id) ? ARCHIVE : PROJECTS;
   const idx = Math.max(0, LIST.findIndex(p => p.id === id));
   const p = LIST[idx];
-  const next = LIST[(idx + 1) % LIST.length];
   if (p.href) return location.replace(p.href);      // a work with a page of its own (CLUB520): go there
   const years = p.children ? "2025–26" : p.year;
 
   document.title = `${p.title} — Ohfromzero.`;
   $("#barTitle").textContent = p.title;
-  const bn = $("#barNext"); bn.textContent = `Next: ${next.title} →`; bn.href = next.href || `project.html?id=${next.id}`;
 
   if (p.slug || p.big) {                           // only projects with written content have a file
     const s = document.createElement("script");
@@ -197,9 +195,6 @@
       flush();
       return `<section class="sp-sec${sec.open ? " open" : ""}${sec.title ? "" : " bare"}"><div class="in">${html}</div></section>`;
     }).join("");
-
-    $("#foot").innerHTML = `<a class="to-map" href="./">← All works</a>
-      <a class="next" href="${next.href || `project.html?id=${next.id}`}"><small>Next</small><b>${esc(next.title)}</b></a>`;
 
     if (shots.length) gallery(shots);
 
