@@ -201,6 +201,26 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .live input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); border: 0; }
 .live input[type="range"]:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
+/* live/metaball.js (I-LAND2): one section in four steps, the plates from the front, the stack to try */
+.mb-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; }
+.mb-steps figure { margin: 0; }
+.mb-steps figcaption { margin-top: 6px; font-size: 12.5px; }
+.mb-svg { box-shadow: 0 0 0 1px var(--rule); }
+.mb-steps .mb-svg { background: var(--paper); }
+.live .mb-svg + .mb-svg { margin-top: 0; }
+.mb-svg path { fill: none; }
+.mb-svg .ln { stroke-width: 1.4; }
+.mb-svg .faint { stroke: var(--soft); stroke-width: .8; opacity: .55; }
+.mb-svg path.fill { fill: var(--f4); }
+.mb-svg .pt { fill: var(--ink); }
+.mb-svg .pt.far { fill: none; stroke: var(--ink); stroke-width: 1; }
+.mb-svg .cp { fill: var(--ink); }
+.mb-svg text { paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.mb-svg .plate { fill: var(--f2); stroke: none; }
+.mb-svg .axis.dash { stroke: var(--soft); stroke-dasharray: 4 3; }
+.live > div > .mb-svg:only-child { box-shadow: none; }
+[data-live="metaball:play"] { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 0 34px; border-top: 1px solid var(--ink); padding-top: 12px; font-size: 12.5px; line-height: 1.4; }
+
 /* result pages say little: the images carry the page */
 .k-result .sec { padding: 46px 0 64px; }
 .k-result .band { margin: 40px 0; }
@@ -273,6 +293,8 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .sc-key { flex-wrap: wrap; gap: 6px 18px; }
   .sc-key .sc-ends { display: none; }
   [data-live="lattice:play"] { grid-template-columns: minmax(0, 1fr); gap: 22px 0; }
+  [data-live="metaball:play"] { grid-template-columns: minmax(0, 1fr); gap: 22px 0; }
+  .mb-steps { grid-template-columns: minmax(0, 1fr); }
   .lat-stage { aspect-ratio: 4 / 3; }
   .lat-stage.still { aspect-ratio: 5 / 3; }
   .lat-bar { flex-wrap: wrap; gap: 8px 16px; }
@@ -313,7 +335,7 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .proj .pj-band .wide img, .proj .band-in img { box-shadow: 0 0 0 1px var(--rule); }
 .proj .live, .proj .flow { font-family: var(--f); }
 .proj .live figcaption, .proj .code figcaption { font-family: var(--fb); }
-.proj [data-live="lattice:play"] { line-height: 1.4; }
+.proj [data-live="lattice:play"], .proj [data-live="metaball:play"] { line-height: 1.4; }
 .proj .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .proj .g-stage { height: min(720px, 60vw); }
 .proj .foot { margin-top: 0; }
