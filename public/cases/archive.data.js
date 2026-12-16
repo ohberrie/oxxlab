@@ -39,7 +39,7 @@ const ARCHIVE = [
   { id: "wave", title: "The Wave", year: 2024, lane: "make", slug: "53",
     thumb: "22_The_Wave-s.webp",
     caption: "an automata pavilion mock-up in cut plywood", meta: "Side project — Seoul" },
-  { id: "iland2", title: "I-LAND2", year: 2024, lane: "inter", slug: "43",
+  { id: "iland2", title: "I-LAND2", year: 2023, lane: "inter", slug: "43",
     thumb: "24_I-LAND2_set_design-s.webp",
     caption: "set renovation for I-LAND 2", meta: "Professional — broadcast set, Seoul" },
 
