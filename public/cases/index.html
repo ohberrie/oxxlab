@@ -12,10 +12,11 @@
   open the sheet of about.js over this page (list.html#about, #cv, #statement, #contact).  Nothing here leads to the map.
   Positions follow Berrie's Figma frame "12 List — all work, 37 marks" (380:268): no text above the line for all work.
   One layout, four orderings: the reader is the input, and the works are re-threaded on one line in the order
-  curated for that reader.  No reader = every work, in the order they were made: the twelve of the map and the
-  other works of the old site (archive.data.js) — small marks, two levels where a lane gets crowded, titles on hover.
+  curated for that reader.  No reader = every work, newest first, so the latest work stands next to the name (Berrie,
+  2026-12-13): the twelve of the map and the other works of the old site (archive.data.js) — small marks, two levels
+  where a lane gets crowded, titles on hover.  Pointing at "Berrie Oh" turns "About / Details" into one sentence (ONE).
     ?for=future | critical | viral    start with that reader   (a link to send to each group)
-    ?hover=<project id>               show that work's hover state
+    ?hover=<project id>               show that work's hover state  (?hover=root: the sentence under the name)
     ?still=1                          no entrance, no motion (used when the page is captured for Figma)
     ?sheet=1                          the marks on one sheet, large, with what each one draws  (class "marks" on the board)
     ?theme=dark                       black, without touching the stored White / Black choice
@@ -76,7 +77,12 @@
   .root .r-dot { position: absolute; left: 0; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
   .root .r-name { position: absolute; left: 0; top: -22px; font-size: 14px; font-weight: 700; white-space: nowrap; }
   .root .r-sub { position: absolute; left: 0; top: 20px; font-size: 10.5px; color: var(--soft); white-space: nowrap; }
-  .root:hover .r-sub { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  /* pointed at, "About / Details" gives way to one sentence about her; it stays inside the column left of the trunk (x 232) */
+  .root .r-sub { transition: opacity .25s ease; }
+  .root .r-say { position: absolute; left: 0; top: 19px; width: 128px; font-size: 10.5px; line-height: 1.38; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .root:hover .r-sub, .root.hot .r-sub { opacity: 0; }
+  .root:hover .r-say, .root.hot .r-say { opacity: 1; pointer-events: auto; }
+  .root:hover .r-name, .root.hot .r-name { text-decoration: underline; text-underline-offset: 4px; }
   .lane { left: 244px; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .lane small { font: 400 10px var(--m); color: var(--soft); margin-left: 6px; }
   .rest-label { left: 1162px; top: 243px; transition: opacity .4s ease; }
@@ -95,7 +101,14 @@
   .mark svg .s, .cell svg .s { fill: currentColor; stroke: none; }
   .step { left: 28px; top: 4px; font: 500 10px/1 var(--m); color: var(--paper); background: var(--ink); padding: 2px 4px 2px; transition: opacity .3s ease; }
   .title { left: 0; top: 102px; width: 112px; text-align: center; font-size: 12px; line-height: 1.2; font-weight: 700; transition: opacity .3s ease; }
-  .title .wip { font: 400 8px var(--m); color: var(--soft); vertical-align: top; margin-left: 3px; }
+  /* work in progress: "WIP" in a small box (Berrie, 2026-12-15) — beside the name wherever the name shows,
+     and beside the mark where the names are hidden (all work, crowded); run() finds the free side there */
+  .wip { box-sizing: border-box; width: 22px; height: 12px; font: 500 8px/10px var(--m); letter-spacing: .04em; text-align: center; text-indent: .04em;
+         color: var(--ink); background: var(--paper); border: 1px solid var(--ink); }
+  .title .t { position: relative; }
+  .title .wip { position: absolute; left: 100%; top: 1px; margin-left: 5px; }
+  .w > .wip { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+  .board.dense[data-for="all"] .w:not(.hot) > .wip { opacity: 1; pointer-events: auto; }
   .cap { left: -34px; top: 134px; width: 180px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--soft); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
   .shot { left: 28px; bottom: 70px; width: 56px; height: 56px; overflow: hidden; opacity: 0; background: var(--box); box-shadow: var(--shadow-hot); transition: width .45s var(--ease), height .45s var(--ease), opacity .2s ease; pointer-events: none; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -163,7 +176,7 @@
     <svg class="lines" id="lines" viewBox="0 0 1440 900"></svg>
     <div class="endcap" id="endcap"></div>
 
-    <div class="root" id="root"><span class="r-name">Berrie Oh</span><span class="r-dot"></span><span class="r-sub">About / Details</span></div>
+    <div class="root" id="root"><span class="r-name">Berrie Oh</span><span class="r-dot"></span><span class="r-sub">About / Details</span><span class="r-say" id="one"></span></div>
     <div class="label rest-label">Not in this run</div>
 
     <div class="legend">A mark that moves is a work made by a rule.<br>Hover a mark for the work itself.</div>
@@ -182,10 +195,11 @@
   const $ = s => document.querySelector(s), board = $("#board"), svg = $("#lines");
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   // the works of this proposal: OXX : Stage and OXX : LAB are read as one work, OXX
-  const MAP = PROJECTS.filter(p => p.id !== "lab").map(p => (p.id === "stage" ? { ...p, title: "OXX", caption: "stages grown from single formal rules, and the relationships that stay between them" } : p));
-  // … and the other works of the old site come in between, by year (the sort keeps the order inside a year: the map's works first)
+  const MAP = PROJECTS.filter(p => p.id !== "lab").map(p => (p.id === "stage" ? { ...p, title: "OXX", wip: PROJECTS.some(q => q.id === "lab" && q.wip), caption: "stages grown from single formal rules, and the relationships that stay between them" } : p));
+  // … and the other works of the old site come in between, by year, newest first: the latest work is the one next to the name
+  // (the sort keeps the order inside a year: the map's works first)
   const OTHER = typeof ARCHIVE === "undefined" ? [] : ARCHIVE;
-  const WORKS = [...MAP, ...OTHER].map((p, i) => [p, i]).sort((a, b) => a[0].year - b[0].year || a[1] - b[1]).map(a => a[0]);
+  const WORKS = [...MAP, ...OTHER].map((p, i) => [p, i]).sort((a, b) => b[0].year - a[0].year || a[1] - b[1]).map(a => a[0]);
   const P = Object.fromEntries(WORKS.map(p => [p.id, p]));
 
   /* ---------- what is new in this proposal ---------- */
@@ -199,8 +213,8 @@
   // the reading order for each reader — DRAFT orders, to be set by Berrie
   const RUNS = {
     future:   ["shaper", "denoise", "club520", "mama", "saeng", "stage"],        // Berrie's order, 2026-12-14 ("stage" is OXX here: Stage and LAB as one work)
-    critical: ["workingstones", "aa", "saeng", "denoise"],
-    viral:    ["stage", "mama", "mama2026", "hwanseung", "idol", "club520"],
+    critical: ["saeng", "workingstones", "mama", "denoise", "shaper", "club520", "stage"],   // psychological -> material -> computational (the group's own three areas are Social, Psychological, Material); Berrie's seven works, order proposed 2026-12-15
+    viral:    ["denoise", "shaper", "club520", "mama", "mama2026", "stage"],      // the group today: people and intelligent machines in a creative loop, algorithms made visible; then the work made for millions of screens (proposed 2026-12-15)
   };
   const LIVE = MARKS.LIVE;                     // works whose mark moves: the ones made by a rule
 
@@ -223,7 +237,8 @@
       <span class="shot${p.thumb ? " has" : ""}">${p.thumb ? `<img src="${T + p.thumb}" alt="">` : ""}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
-      <span class="title">${p.title}${p.wip ? `<span class="wip">WIP</span>` : ""}</span>
+      <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
+      ${p.wip ? `<span class="wip">WIP</span>` : ""}
       ${p.caption ? `<span class="cap">${p.caption}</span>` : ""}`);
     if (p.href) w.href = p.href; else if (p.slug || p.big) w.href = `project.html?id=${p.id}`;
     w.addEventListener("mouseenter", () => hover(p.id));
@@ -263,6 +278,9 @@
   SHEET.leave = () => { if (history.state && history.state.sheet) history.back(); else { history.replaceState(null, "", location.pathname + location.search); sync(); } };
   addEventListener("popstate", sync); addEventListener("hashchange", sync);
   $("#root").addEventListener("click", () => show("about"));
+  // the one sentence under the name — a DRAFT, shortened from ABOUT.summary in data.js; Berrie's to rewrite
+  const ONE = "I turn aesthetic and formal judgment into explicit systems.";
+  $("#one").textContent = ONE;
   $("#nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
 
   /* ---------- run: order the works for this reader, thread the line through them ---------- */
@@ -291,6 +309,16 @@
       w.classList.toggle("rest", !on);
       w.classList.toggle("up", !!lift[p.id]);
       w.classList.toggle("high", !!high[p.id]);
+      const tag = w.querySelector(":scope > .wip");
+      if (tag && !g && DENSE) {
+        // the box beside the mark: left of it, else right of it, else above it — the first place that touches no mark or stem of its lane
+        const [x, y] = pos[p.id], L = high[p.id] ? 44 : 0, hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+        const taken = WORKS.filter(q => q.id !== p.id && LANE[q.id] === LANE[p.id]).flatMap(q => { const [u, v] = pos[q.id], M = high[q.id] ? 44 : 0;
+          return [[u - 18, v - 46 - M, u + 18, v - 10 - M], ...(M ? [[u - 1, v - 54, u + 1, v - 6]] : [])]; });
+        const spots = [[x - 42, y - 46 - L], [x + 20, y - 46 - L], [x - 11, y - 60 - L]];
+        const at = spots.find(([a, b]) => !taken.some(r => hit([a - 1, b - 1, a + 23, b + 13], r))) || spots[2];
+        tag.style.left = (at[0] - x + 56) + "px"; tag.style.top = (at[1] - y + 90) + "px";
+      }
       if (LIVE.includes(p.id)) breathe(w.querySelector(".mark svg"), on);
       w.classList.toggle("flip", pos[p.id][0] > 1080);
       w.style.transform = `translate(${pos[p.id][0] - 56}px, ${pos[p.id][1] - 90 - (lift[p.id] || 0)}px)`;
@@ -347,7 +375,7 @@
   run(Q.get("for") || "all");
   if (Q.has("sheet")) { $("#call").innerHTML = `marks<i>(</i> works <i>)</i> <i>→</i> ${WORKS.length} drawings<i>: one field, solid parts, white only as a gap or a cut</i>`; $("#say").textContent = "One small drawing of each work’s logic. A mark that moves is a work made by a rule."; }
   requestAnimationFrame(() => requestAnimationFrame(() => board.classList.remove("boot")));
-  if (Q.get("hover")) hover(Q.get("hover"));
+  if (Q.get("hover") === "root") $("#root").classList.add("hot"); else if (Q.get("hover")) hover(Q.get("hover"));
   sync();                                        // a link straight to list.html#cv opens the CV
 })();
 </script>
