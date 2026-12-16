@@ -104,6 +104,7 @@
         { t: "plates", cols: 4, ratio: 1, items: [a("make8", 831, 699), a("make3", 534, 408), a("make4", 417, 408), a("make1", 435, 450), a("make6", 720, 567), a("make2", 588, 525), a("make5", 591, 645), a("film1", 684, 492)] },
         { t: "row", mid: true, items: [a("tech", 1660, 1061, "Technical diagram: a woofer connected to the Arduino board, set off by a touch sensor.")] },
         { t: "row", mid: true, items: [a("ableton", 1692, 911, "The sound session: the frequency is tuned to the vibration of water at 24 Hz.")] },
+        { t: "plates", cols: 4, ratio: 4 / 3, cap: "First Arduino tests before the prototype: a tilt sensor switching an LED and a buzzer, and a pulse sensor read from a fingertip.", items: [a("test1", 1200, 900), a("test2", 1200, 900), a("test3", 1200, 900), a("test4", 1200, 900)] },
       ] },
 
       { title: "The Ritual", blocks: [
