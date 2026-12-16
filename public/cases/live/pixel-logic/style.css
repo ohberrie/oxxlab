@@ -208,12 +208,12 @@ svg text.on { fill: #fff; stroke: none; }
 /* recorded runs, in windows */
 .wins { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 22px; align-items: start; }
 .win { display: flex; flex-direction: column; }
-.winbar { position: relative; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #f7f7f7; border: 1px solid var(--rule); border-radius: 10px 10px 0 0; }
+.winbar { position: relative; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; background: #e3e3e3; border: 1px solid rgba(10, 10, 10, .16); border-radius: 10px 10px 0 0; }
 .winbar i { width: 9px; height: 9px; border-radius: 50%; background: #e5484d; }
 .winbar i:nth-child(2) { background: #d3d3d3; }
 .winbar i:nth-child(3) { background: #d3d3d3; }
-.winbar span { position: absolute; left: 70px; right: 70px; text-align: center; font: 500 11px/1 var(--mono); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.win img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 33px 68px -21px rgba(0, 0, 0, .38), 0 9px 21px -8px rgba(0, 0, 0, .18); }
+.winbar span { position: absolute; left: 70px; right: 70px; text-align: center; font: 500 11px/14px "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .10), 0 16px 40px rgba(0, 0, 0, .18); }
 .win figcaption { padding-top: 14px; }
 .win figcaption b { font: 400 12px/1 var(--mono); border: 1px solid var(--ink); border-radius: 0; padding: 2px 7px; margin-right: 6px; vertical-align: 2px; }
 .win figcaption strong { font-weight: 700; }
