@@ -323,3 +323,29 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .proj .sp-sec .in > .pj-band + .pj-band { margin-top: 8px; }
   .proj .sp-facts { gap: 20px 32px; }
 }
+
+/* ---------- asks: one drawn diagram per question (SAENG research). The drawings are inline SVG, 856 units wide ---------- */
+.asks { --go: #00c93c; }
+.asks > h3 { font: 800 26px/32px var(--ft); letter-spacing: -.005em; margin: 26px 0 40px; }
+.ask { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 64px; padding: 56px 0; border-top: 1px solid var(--rule); }
+.ask:last-child { border-bottom: 1px solid var(--rule); }
+.ask-q { display: flex; flex-direction: column; gap: 10px; }
+.ask-q small { font: 600 13px/18px var(--ft); color: var(--soft); }
+.ask-q b { font: 800 20px/26px var(--ft); }
+.ask-q span { font-size: 14px; line-height: 1.5; color: var(--soft); }
+.ask-d svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--fb); font-size: 14px; }
+.ask-d .ln { fill: none; stroke: var(--ink); stroke-width: 1; }
+.ask-d .hair { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, var(--paper)); stroke-width: 1; }
+.ask-d .go { fill: none; stroke: var(--go); }
+.ask-d .ring { fill: none; stroke: color-mix(in srgb, #5b9ae0 70%, var(--paper)); stroke-width: .75; }
+.ask-d .ink { fill: var(--ink); } .ask-d .paper { fill: var(--paper); } .ask-d .dot { fill: var(--go); }
+.ask-d .pale { fill: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+.ask-d .mint { fill: color-mix(in srgb, var(--go) 15%, var(--paper)); }
+.ask-d text { fill: var(--ink); }
+.ask-d .b { font-weight: 700; } .ask-d .m { font-size: 12px; fill: var(--soft); } .ask-d .mi { font-size: 12px; }
+.ask-d .t { font: 800 20px var(--ft); } .ask-d .g { font: 600 13px var(--ft); fill: var(--go); } .ask-d .l { font: 600 13px var(--ft); fill: var(--soft); }
+.ask-d .on { fill: var(--paper); } .ask-d .tg { fill: var(--go); }
+@media (max-width: 900px) {
+  .ask { grid-template-columns: minmax(0, 1fr); gap: 26px 0; padding: 40px 0; }
+  .ask-d { overflow-x: auto; } .ask-d svg { min-width: 640px; }
+}
