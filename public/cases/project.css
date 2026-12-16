@@ -371,3 +371,30 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .ask { grid-template-columns: minmax(0, 1fr); gap: 26px 0; padding: 40px 0; }
   .ask-d { overflow-x: auto; } .ask-d svg { min-width: 640px; }
 }
+
+/* story: scenes to click through (SAENG plot). The picture takes the 1200; under it the same 280 + 856 split as "asks". */
+.story > h3 { font: 800 26px/32px var(--ft); letter-spacing: -.005em; margin: 26px 0 40px; }
+.st-stage { position: relative; aspect-ratio: 1057 / 508; overflow: hidden; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
+.st-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; box-shadow: none; }
+.st-stage img.on { opacity: 1; }
+.st-half { position: absolute; top: 0; bottom: 0; width: 50%; }
+.st-l { left: 0; cursor: w-resize; } .st-r { right: 0; cursor: e-resize; }
+.st-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13.5px; }
+.st-bar > button { font-weight: 700; padding: 2px 4px; }
+.st-count { font-variant-numeric: tabular-nums; min-width: 4.6em; text-align: center; }
+.st-ticks { flex: 1; display: flex; gap: 4px; margin-right: 14px; }
+.st-ticks button { flex: 1; padding: 9px 0; }
+.st-ticks button::before { content: ""; display: block; height: 2px; background: color-mix(in srgb, var(--ink) 16%, var(--paper)); }
+.st-ticks button.act { margin-left: 12px; }                      /* a wider gap where the next act starts */
+.st-ticks button.done::before { background: color-mix(in srgb, var(--ink) 50%, var(--paper)); }
+.st-ticks button.on::before, .st-ticks button:hover::before { background: var(--ink); }
+.st-texts { display: grid; margin-top: 22px; }
+.st-text { grid-area: 1 / 1; display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start; visibility: hidden; opacity: 0; transition: opacity .35s; }
+.st-text.on { visibility: visible; opacity: 1; }
+.st-text small { display: block; font: 600 13px var(--ft); color: var(--soft); margin-bottom: 10px; }
+.st-text b { display: block; font: 800 20px/26px var(--ft); }
+.st-text p { margin: 0; max-width: 680px; font-size: 16px; line-height: 1.6; }
+@media (max-width: 900px) {
+  .st-text { grid-template-columns: 1fr; gap: 12px; }
+  .st-ticks { gap: 2px; margin-right: 6px; } .st-ticks button.act { margin-left: 6px; }
+}

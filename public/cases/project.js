@@ -26,6 +26,7 @@
                           row {items, cap}                        drawings, equal height, never cropped
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
                           asks {title, items: [{q, note, svg}], cap}   one drawn diagram per question (SAENG research)
+                          story {title, items: [{src, w, h, act, ch, text}], cap}   scenes to click through, the text follows (SAENG plot)
    in the column:         fig {size: col}   (system pages only) */
 (() => {
   const $ = s => document.querySelector(s);
@@ -190,6 +191,7 @@
         else if (b.t === "asks") band(`<div class="asks">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}${b.items.map((r, i) => `<div class="ask">
             <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
             <div class="ask-d">${r.svg}</div></div>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
+        else if (b.t === "story") band(story(b));
         else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
@@ -201,6 +203,7 @@
     }).join("");
 
     if (shots.length) gallery(shots);
+    document.querySelectorAll("[data-story]").forEach(storyBox);
 
     /* live blocks: each source script is loaded once, then asked to fill its places */
     const lives = [...document.querySelectorAll("[data-live]")];
@@ -233,6 +236,44 @@
     return `<figure class="scores">
       <div class="sc-key"><span><i class="o"></i>${esc(b.la)}</span>${b.lb ? `<span><i class="f"></i>${esc(b.lb)}</span>` : ""}<span class="sc-ends">1.0 — 5.0</span></div>
       ${rows}${b.note ? `<figcaption>${esc(b.note)}</figcaption>` : ""}</figure>`;
+  }
+
+  /* A story told in scenes: one picture at a time, its passage underneath. All pictures sit on top of each other and
+     cross-fade; all passages share one grid cell, so the block keeps the height of the longest one and nothing jumps.
+     Step by clicking the left / right half of the picture, the arrows, a tick, or ← → on the keyboard. */
+  function story(b) {
+    const n = b.items.length;
+    return `<div class="story" data-story>${b.title ? `<h3>${esc(b.title)}</h3>` : ""}
+      <div class="st-stage">${b.items.map((o, i) => `<img src="${o.src}" alt="${esc(o.ch)}" width="${o.w}" height="${o.h}"${i ? ` loading="lazy"` : ""} decoding="async">`).join("")}
+        <button class="st-half st-l" data-step="-1" aria-label="Previous scene"></button><button class="st-half st-r" data-step="1" aria-label="Next scene"></button></div>
+      <div class="st-bar"><div class="st-ticks">${b.items.map((o, i) => `<button data-i="${i}"${i && o.act !== b.items[i - 1].act ? ` class="act"` : ""} aria-label="Scene ${i + 1} of ${n}"></button>`).join("")}</div>
+        <button data-step="-1" aria-label="Previous scene">←</button><span class="st-count"></span><button data-step="1" aria-label="Next scene">→</button></div>
+      <div class="st-texts" aria-live="polite">${b.items.map(o => `<div class="st-text"><div><small>${esc(o.act)}</small><b>${esc(o.ch)}</b></div><p>${esc(o.text)}</p></div>`).join("")}</div>
+    </div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`;
+  }
+  function storyBox(box) {
+    const imgs = [...box.querySelectorAll(".st-stage img")], texts = [...box.querySelectorAll(".st-text")], ticks = [...box.querySelectorAll(".st-ticks button")];
+    const count = box.querySelector(".st-count"), n = imgs.length;
+    let at = 0;
+    const show = i => {
+      at = (i + n) % n;
+      imgs.forEach((e, k) => { e.classList.toggle("on", k === at); if (k === (at + 1) % n) e.loading = "eager"; });   // have the next one ready
+      texts.forEach((e, k) => e.classList.toggle("on", k === at));
+      ticks.forEach((e, k) => { e.classList.toggle("on", k === at); e.classList.toggle("done", k < at); });
+      count.textContent = `${pad(at + 1)} / ${pad(n)}`;
+    };
+    box.addEventListener("click", e => {
+      const step = e.target.closest("[data-step]"), tick = e.target.closest("[data-i]");
+      if (step) show(at + +step.dataset.step); else if (tick) show(+tick.dataset.i);
+    });
+    addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const r = box.querySelector(".st-stage").getBoundingClientRect();
+      if (r.top > innerHeight * 0.8 || r.bottom < innerHeight * 0.2) return;   // only while the picture is on screen
+      e.preventDefault();
+      show(at + (e.key === "ArrowRight" ? 1 : -1));
+    });
+    show(0);
   }
 
   /* The gallery: one photo at a time, a row of small previews underneath.
