@@ -33,21 +33,15 @@
           ["Science as religion", "A science that creates life takes the place religion once held."],
           ["Ritual", "People honour each new birth with a ceremony. Its interactions, instruments and objects are what we designed."],
         ] },
-      ] },
-
-      { title: "The ritual", blocks: [
-        { t: "film", src: A + "ritual-film.mp4", poster: A + "ritual-film.webp", cap: "The ritual, performed. Film, 3 min 34 s." },
         { t: "plates", items: [a("ritual", 2163, 1545)] },
         { t: "plates", items: [a("film2", 684, 498), a("film3", 684, 441), a("cover", 1785, 2100)], ratio: 4 / 3 },
         { t: "row", items: [a("strip", 2400, 225, "The sequence of gestures, one instrument at a time.")] },
-        { t: "p", html: "Every interface is geometric, borrows from East Asian ritual, and is shaped for the hand. For a sound both traditional and futuristic we sampled analogue sources and re-sampled them electronically; the frequency is tuned to the vibration of water at 24 Hz, with inaudible 12 Hz and 24,000 Hz added so that the air is felt rather than heard." },
-        { t: "yt", id: "lLoiOt468us" },
       ] },
 
       { title: "How it was made", blocks: [
         { t: "chain", items: [
           ["Research", "From the extinction of the honeybee to the Termibee, and the society that follows."],
-          ["Fiction", "The world written as a science-fiction novel, with GPT-4 and Claude 3.5."],
+          ["Fiction", "The world written as a science-fiction novel, with GPT-4o and Claude 3.5."],
           ["Images", "The plot visualised with Midjourney, Stable Diffusion and Luma AI."],
           ["Interface", "The ritual for a new species: the core social interaction of that world."],
           ["Prototype", "Arduino prototypes, and a film."],
@@ -68,8 +62,8 @@
       ] },
 
       { title: "The Sci-Fi fiction", blocks: [
-        { t: "p", html: "The world was then written as a science-fiction novel. It follows J, who becomes a <em>Vulture</em> — a collector of the genetic information of dying species — to pay for his sick mother’s care, and comes to doubt what “saving” a species means. Each scene was written first, then generated as an image." },
-        { t: "story", title: "The plot, scene by scene", cap: "Fifteen scenes of the novel. Images generated with Midjourney, Stable Diffusion and Luma AI; text translated from the Korean scenario. Click the picture to move on.", items: [
+        { t: "p", html: "The world was then written as a science-fiction novel. It follows J, who becomes a <em>Vulture</em> — a collector of the genetic information of dying species — to pay for his sick mother’s care, and comes to doubt what “saving” a species means. Each scene was written first, then generated as an image with Midjourney, Stable Diffusion and Luma AI." },
+        { t: "story", title: "The plot, scene by scene", items: [
           { ...a("plot-01", 1057, 508), act: "Beginning", ch: "Chapter 1 · Ceremonial Death and a New Planet",
             text: "J wakes from a dream of a Farewell Ceremony he saw as a child. It is still vivid: the vast hall that honoured the white crane, extinct at last, with beauty and solemnity; the people happily picturing humanity’s future on a newly found planet; the white gowns in the air. A priest places the genetic information taken from the body of the last crane into a cylinder and stores it in a huge, transparent, glowing machine. The crowd watches the immaculate gesture in reverence. Young J is among them." },
           { ...a("plot-02", 1057, 508), act: "Beginning", ch: "Chapter 1 · Life of J",
@@ -105,9 +99,17 @@
       ] },
 
       { title: "Prototype", blocks: [
+        { t: "p", html: "Every interface is geometric, borrows from East Asian ritual, and is shaped for the hand. For a sound both traditional and futuristic we sampled analogue sources and re-sampled them electronically; the frequency is tuned to the vibration of water at 24 Hz, with inaudible 12 Hz and 24,000 Hz added so that the air is felt rather than heard." },
         { t: "plates", items: [a("render", 1647, 993, "AI-generated initial renders.")] },
         { t: "plates", cols: 4, ratio: 1, items: [a("make8", 831, 699), a("make3", 534, 408), a("make4", 417, 408), a("make1", 435, 450), a("make6", 720, 567), a("make2", 588, 525), a("make5", 591, 645), a("film1", 684, 492)] },
+        { t: "row", mid: true, items: [a("tech", 1660, 1061, "Technical diagram: a woofer connected to the Arduino board, set off by a touch sensor.")] },
+        { t: "row", mid: true, items: [a("ableton", 1692, 911, "The sound session: the frequency is tuned to the vibration of water at 24 Hz.")] },
+      ] },
+
+      { title: "The Ritual", blocks: [
+        { t: "film", src: A + "ritual-film.mp4", poster: A + "ritual-film.webp", cap: "The ritual, performed. Film, 3 min 34 s." },
         { t: "row", items: [a("story", 1266, 240, "Storyboard for the film.")] },
+        { t: "yt", id: "lLoiOt468us" },
       ] },
 
       { title: "Gallery", blocks: [

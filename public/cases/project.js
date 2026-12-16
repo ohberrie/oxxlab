@@ -23,7 +23,7 @@
                           · live {src, part, cap}                 a diagram drawn by live/<src>.js
    full width:            live {src, part, cap, wide: true}       the same, across the page (a simulation)
    media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
-                          row {items, cap, half}                  drawings, equal height, never cropped; half: on the left half only
+                          row {items, cap, half, mid}             drawings, equal height, never cropped; half: left half only; mid: 70 %, centred
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
                           film {src, poster, cap}                 a film file played on the page
                           asks {title, items: [{q, note, svg}], cap}   one drawn diagram per question (SAENG research)
@@ -188,7 +188,7 @@
         }
         else if (b.t === "fig") { if (b.size === "wide") band(figure(b, "wide")); else run += figure(b, "fig"); }
         else if (b.t === "plates") band(plates(b.items, b));
-        else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
+        else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}${b.mid ? " mid" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "flow") band(flow(b));
         else if (b.t === "asks") band(`<div class="asks">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}${b.items.map((r, i) => `<div class="ask">
             <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
