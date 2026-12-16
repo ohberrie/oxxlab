@@ -140,12 +140,12 @@ const SEGMENTS = [
 /* Media Lab groups → which projects stay lit, and one line on why (shown under the logos).
    logo = the group's own mark, taken from its page on media.mit.edu (mono/lines only draw a stand-in tile when logo is missing). */
 const GROUPS = [
-  { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "Rules as a sketching medium — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
+  { id: "future", name: "Future sketches", logo: "assets/logos/future-sketches.svg", note: "A vocabulary of rules to sketch with — works where the form is written, not drawn.", mono: "FS", lines: ["future", "sketches"],
     members: ["shaper", "denoise", "club520", "mama", "saeng", "stage", "lab"] },
-  { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Psychological, material, computational — a ritual for the body, stone and stage built at full scale, and the rules behind them.", mono: "CM", lines: ["critical", "matter"],
-    members: ["saeng", "workingstones", "mama", "denoise", "shaper", "club520", "stage"] },
-  { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "People and machines in one loop — an algorithm made visible, rules that write form, and work made for millions of screens.", mono: "VC", lines: ["viral", "communications"],
-    members: ["denoise", "shaper", "club520", "mama", "mama2026", "stage"] },
+  { id: "critical", name: "Critical matter", logo: "assets/logos/critical-matter.svg", note: "Where the rule leaves the screen and meets bodies and memory — ritual objects, a pavilion, carved stone, and sets and stages at full size.", mono: "CM", lines: ["critical", "matter"],
+    members: ["shaper", "saeng", "denoise", "workingstones", "mama", "club520", "stage"] },
+  { id: "viral", name: "Viral communications", logo: "assets/logos/viral-communications.svg", note: "Taste as a map others can walk — an agent that says why it chooses, an algorithm made visible, and the relationships these stages keep reaching for.", mono: "VC", lines: ["viral", "communications"],
+    members: ["shaper", "denoise", "club520", "mama", "stage"] },
 ];
 
 /* The five squares, top right — the menu.
