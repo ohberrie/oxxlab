@@ -315,7 +315,7 @@
     const text = () => {
       call.innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
                          : "";
-      say.textContent = g ? g.note : "";
+      say.textContent = g ? g.note : "Click each mark to see the project.";
     };
     if (first || STILL) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }
     first = false;
