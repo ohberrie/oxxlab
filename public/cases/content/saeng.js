@@ -33,6 +33,7 @@
           ["Science as religion", "A science that creates life takes the place religion once held."],
           ["Ritual", "People honour each new birth with a ceremony. Its interactions, instruments and objects are what we designed."],
         ] },
+        { t: "yt", id: "lLoiOt468us" },
         { t: "plates", items: [a("ritual", 2163, 1545)] },
         { t: "plates", items: [a("film2", 684, 498), a("film3", 684, 441), a("cover", 1785, 2100)], ratio: 4 / 3 },
         { t: "row", items: [a("strip", 2400, 225, "The sequence of gestures, one instrument at a time.")] },
@@ -110,7 +111,6 @@
       { title: "The Ritual", blocks: [
         { t: "film", src: A + "ritual-film.mp4", poster: A + "ritual-film.webp", cap: "The ritual, performed. Film, 3 min 34 s." },
         { t: "row", items: [a("story", 1266, 240, "Storyboard for the film.")] },
-        { t: "yt", id: "lLoiOt468us" },
       ] },
 
       { title: "Gallery", blocks: [
