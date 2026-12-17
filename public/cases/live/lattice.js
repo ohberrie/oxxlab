@@ -244,7 +244,7 @@
     return cur;
   }
   const area = poly => Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
-  const BEAN = catmull([[650, 2250], [1100, 2950], [2100, 3150], [3000, 2800], [3550, 2150], [4300, 1950], [5200, 1750], [5450, 1050], [4900, 500], [3900, 450], [3050, 900], [2300, 1250], [1300, 1250], [750, 1650]]);
+  const BEAN_PTS = [[650, 2250], [1100, 2950], [2100, 3150], [3000, 2800], [3550, 2150], [4300, 1950], [5200, 1750], [5450, 1050], [4900, 500], [3900, 450], [3050, 900], [2300, 1250], [1300, 1250], [750, 1650]], BEAN = catmull(BEAN_PTS);
   /* the plain field of the two comparisons under "Order within variation" (12-17): a rectangle, not the set's own outline */
   const FIELD = [[0, 0], [3300, 0], [3300, 2100], [0, 2100]];
 
@@ -382,7 +382,7 @@
   /* ================= part: play ================= */
   function play(el) {
     const P = JSON.parse(JSON.stringify(DEFAULTS));
-    const S = { poly: BEAN, mode: "frame", res: null, upto: 0, drawing: false, stroke: null, note: "" };
+    const S = { pts: BEAN_PTS.map(p => p.slice()), poly: BEAN, mode: "frame", res: null, upto: 0, drawing: false, stroke: null, note: "", grab: -1 };   // pts: the control points of the curve, which can be dragged (12-17)
     const slider = (k, label, min, max, step, unit = "") => `<label class="lat-row"><span>${label}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${k.startsWith("d") && k.length === 2 ? P.depths[+k[1]] : P[k]}"><output data-o="${k}"></output>${unit ? `<em>${unit}</em>` : "<em></em>"}</label>`;
     el.innerHTML = `
       <div class="lat-main">
@@ -481,8 +481,14 @@
           ctx.strokeStyle = ink; ctx.lineWidth = 1.8; path(ctx, V, S.stroke); ctx.stroke();
           ctx.lineWidth = 1; ctx.setLineDash([3, 4]); path(ctx, V, [S.stroke[S.stroke.length - 1], S.stroke[0]]); ctx.stroke(); ctx.setLineDash([]);
         }
-      } else if (S.mode === "cells" || S.mode === "modules") {
-        ctx.strokeStyle = ink; ctx.lineWidth = 1.1; path(ctx, V, S.poly.map(p => [p[0], p[1], 12]), true); ctx.stroke();
+      } else {
+        const flat = S.mode === "cells" || S.mode === "modules", paper = css.getPropertyValue("--paper").trim();
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.globalAlpha = flat || S.grab >= 0 ? 1 : 0.5; path(ctx, V, S.poly.map(p => [p[0], p[1], 12]), true); ctx.stroke(); ctx.globalAlpha = 1;
+        S.pts.forEach((p, i) => {                            // the control points: drag one and the rule fills the new curve
+          const q = V.project([p[0], p[1], 12]); if (!q) return;
+          ctx.beginPath(); ctx.arc(q[0], q[1], i === S.grab || i === S.over ? 6 : 4.5, 0, 7);
+          ctx.fillStyle = i === S.grab ? ink : paper; ctx.fill(); ctx.lineWidth = 1.4; ctx.stroke();
+        });
       }
     };
 
@@ -519,9 +525,9 @@
       else if (b.dataset.act === "in" || b.dataset.act === "out") { V.cam.dist *= b.dataset.act === "in" ? 0.82 : 1.22; V.redraw(); }
       else if (b.dataset.act === "replay") startReplay();
       else if (b.dataset.act === "draw") setDrawing(!S.drawing);
-      else if (b.dataset.act === "reset") { S.poly = BEAN; S.note = ""; S.drawing = false; outputs(); solve(); fly(home()); }
+      else if (b.dataset.act === "reset") { S.pts = BEAN_PTS.map(p => p.slice()); S.poly = BEAN; S.note = ""; S.drawing = false; outputs(); solve(); fly(face()); }
     });
-    const setDrawing = on => { stopReplay(); S.drawing = on; S.stroke = null; S.note = ""; outputs(); build(); fly(on ? front() : home()); };
+    const setDrawing = on => { stopReplay(); S.drawing = on; S.stroke = null; S.note = ""; outputs(); build(); fly(on ? front() : face()); };
     addEventListener("keydown", e => { if (e.key === "Escape" && S.drawing) setDrawing(false); });
 
     /* ----- pointer: orbit · pan (shift or right button, or two fingers) · zoom (ctrl + wheel, or pinch) · draw ----- */
@@ -529,13 +535,27 @@
     const at = e => { const r = top.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const sheetPoint = e => { const p = V.onPlane(...at(e)); return p ? [Math.max(0, Math.min(SHEET.w, p[0])), Math.max(0, Math.min(SHEET.h, p[1]))] : null; };
     let drag = "";
+    const hit = e => {                                     // the control point under the pointer, or -1
+      const [x, y] = at(e); let best = -1, d = e.pointerType === "touch" ? 22 : 11;
+      S.pts.forEach((p, i) => { const q = V.project([p[0], p[1], 12]); if (!q) return; const k = Math.hypot(q[0] - x, q[1] - y); if (k < d) { d = k; best = i; } });
+      return best;
+    };
+    top.addEventListener("pointermove", e => {             // hovering: show which point would be taken
+      if (ptr.size || S.drawing) return;
+      const i = hit(e); if (i === S.over) return;
+      S.over = i; top.style.cursor = i >= 0 ? "grab" : ""; V.redraw();
+    });
     top.addEventListener("contextmenu", e => e.preventDefault());
     top.addEventListener("pointerdown", e => {
       cancelAnimationFrame(anim); stopReplay();
       try { top.setPointerCapture(e.pointerId); } catch (err) {}
       ptr.set(e.pointerId, at(e));
       if (S.drawing) { Object.assign(V.cam, front()); const p = sheetPoint(e); S.stroke = p ? [p] : null; S.note = ""; outputs(); V.redraw(); }
-      else drag = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+      else {
+        S.grab = e.button === 0 && !e.shiftKey && ptr.size === 1 ? hit(e) : -1;
+        drag = S.grab >= 0 ? "pt" : e.button === 2 || e.shiftKey ? "pan" : "orbit";
+        if (S.grab >= 0) V.redraw();
+      }
       e.preventDefault();
     });
     top.addEventListener("pointermove", e => {
@@ -550,6 +570,9 @@
         const d0 = Math.hypot(was[0] - other[0], was[1] - other[1]), d1 = Math.hypot(now[0] - other[0], now[1] - other[1]);
         if (d0 > 0 && d1 > 0) c.dist *= d0 / d1;
         pan(dx / 2, dy / 2);
+      } else if (drag === "pt") {
+        const q = sheetPoint(e);
+        if (q) { S.pts[S.grab] = q; S.poly = catmull(S.pts); cancelAnimationFrame(pending); pending = requestAnimationFrame(solve); }
       } else if (drag === "pan") pan(dx, dy);
       else { c.yaw -= dx * 0.006; c.pitch = Math.max(-1.35, Math.min(1.35, c.pitch + dy * 0.006)); }
       ptr.set(e.pointerId, now);
@@ -557,9 +580,10 @@
     });
     const lift = e => {
       if (!ptr.delete(e.pointerId)) return;
+      if (S.grab >= 0) { S.grab = -1; drag = ""; V.redraw(); }
       if (!S.drawing || !S.stroke) return;
       const raw = S.stroke; S.stroke = null;
-      if (e.type === "pointerup" && raw.length >= 6 && area(raw) > 5e5) { S.poly = tidy(raw); S.drawing = false; S.note = ""; outputs(); solve(); fly(home(), 700); }
+      if (e.type === "pointerup" && raw.length >= 6 && area(raw) > 5e5) { const t = tidy(raw), n = 14; S.pts = Array.from({ length: n }, (_, i) => t[Math.floor(i * t.length / n)].slice(0, 2)); S.poly = catmull(S.pts); S.drawing = false; S.note = ""; outputs(); solve(); fly(face(), 700); }
       else { S.note = "That was too small to fill — draw a larger outline."; outputs(); V.redraw(); }
     };
     top.addEventListener("pointerup", lift); top.addEventListener("pointercancel", lift);
@@ -571,7 +595,7 @@
     let placed = false;
     new ResizeObserver(() => {
       if (!V.resize()) return;
-      if (!placed) { placed = true; Object.assign(V.cam, S.drawing ? front() : home()); }
+      if (!placed) { placed = true; Object.assign(V.cam, S.drawing ? front() : face()); }   // it opens on the elevation; Axo and dragging turn it
       V.redraw();
     }).observe(stage);
     outputs(); solve();
