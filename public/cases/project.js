@@ -9,7 +9,7 @@
    text in a 700 px column, pictures across the 1200, the gallery, and the way on.
    The Figma frames on "Final Project pages" were brought onto this layout first (tools/figma/to-shaper-layout.js).
 
-   PAGE = { kind, caption, meta: [[k, v]], hero: {src, w, h, fit, pos}, links: [[label, url]],
+   PAGE = { kind, top, caption, meta: [[k, v]], hero: {src, w, h, fit, pos}, links: [[label, url]],
             sections: [{ title, blocks: [...] }] }      (or a flat `blocks` list with {t:"sec"} markers)
 
    kind "result" (default) — the outcome is the point: short text, and every image on the same grid of plates.
@@ -26,6 +26,7 @@
                           row {items, cap, half, mid}             drawings, equal height, never cropped; half: left half only; mid: 70 %, centred
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
                           film {src, poster, cap}                 a film file played on the page
+                          anno {box, svg, cap, mid}               an original image with vector labels over it (inline SVG; box = its viewBox)
                           asks {title, items: [{q, note, svg}], cap}   one drawn diagram per question (SAENG research)
                           story {title, items: [{src, w, h, act, ch, text}], cap}   scenes to click through, the text follows (SAENG plot)
    in the column:         fig {size: col}   (system pages only) */
@@ -115,6 +116,7 @@
   function render(page) {
     const system = page.kind === "system";
     document.body.classList.add(system ? "k-system" : "k-result");
+    if (page.top === "shaper") document.body.classList.add("top-shaper");      // the name and the facts on the SHAPER page's own columns
 
     /* ----- top: the picture across the window, then the name with one sentence beside it, then the facts ----- */
     const meta = (page.meta || (p.meta ? [["Info", p.meta]] : [])).slice();
@@ -189,6 +191,7 @@
         else if (b.t === "fig") { if (b.size === "wide") band(figure(b, "wide")); else run += figure(b, "fig"); }
         else if (b.t === "plates") band(plates(b.items, b));
         else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}${b.mid ? " mid" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
+        else if (b.t === "anno") band(`<figure class="anno${b.mid ? " mid" : ""}"><svg viewBox="${b.box}" role="img" aria-label="${esc(b.cap || "")}">${b.svg}</svg>${figcap(b)}</figure>`);   // an original image with labels drawn over it
         else if (b.t === "flow") band(flow(b));
         else if (b.t === "asks") band(`<div class="asks">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}${b.items.map((r, i) => `<div class="ask">
             <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
