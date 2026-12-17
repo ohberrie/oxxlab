@@ -245,6 +245,8 @@
   }
   const area = poly => Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
   const BEAN = catmull([[650, 2250], [1100, 2950], [2100, 3150], [3000, 2800], [3550, 2150], [4300, 1950], [5200, 1750], [5450, 1050], [4900, 500], [3900, 450], [3050, 900], [2300, 1250], [1300, 1250], [750, 1650]]);
+  /* the plain field of the two comparisons under "Order within variation" (12-17): a rectangle, not the set's own outline */
+  const FIELD = [[0, 0], [3300, 0], [3300, 2100], [0, 2100]];
 
   /* ================= a small 3D view: boxes only, WebGL2, drawn when something changes ================= */
   const VS = `#version 300 es
@@ -372,9 +374,9 @@
 
   /* the one view every figure of the lattice is seen in: parallel, from the front left and a little above (12-17) */
   const AXO = { yaw: -0.62, pitch: 0.36 };
-  const outline = (ctx, V, stage) => {                     // the default curve, as a hairline on the plane of the fill
+  const outline = (ctx, V, stage, poly = BEAN) => {                     // the default curve, as a hairline on the plane of the fill
     ctx.strokeStyle = getComputedStyle(stage).getPropertyValue("--ink").trim(); ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
-    path(ctx, V, BEAN, true); ctx.stroke(); ctx.globalAlpha = 1;
+    path(ctx, V, poly, true); ctx.stroke(); ctx.globalAlpha = 1;
   };
 
   /* ================= part: play ================= */
@@ -589,21 +591,21 @@
   /* ================= part: study — one flat arrangement, three relations between size and depth, still =================
      The same placements each time (default curve, default seed); only the depth of each family changes. */
   function study(el) {
-    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(BEAN, P);
+    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(FIELD, P);
     const SETS = [
-      ["Uniform depth", "Every module has the same depth.", [300, 300, 300, 300, 300]],
-      ["Scale-dependent depth", "The larger the module, the deeper: the rule as built.", DEFAULTS.depths.slice()],
-      ["Reversed depth", "The smaller the module, the deeper.", DEFAULTS.depths.slice().reverse()],
+      ["Uniform depth", "Every module has the same depth.", [300, 300, 300, 300, 300], "d = 300"],
+      ["Scale-dependent depth", "The larger the module, the deeper: the rule as built.", DEFAULTS.depths.slice(), "d = 600, 450, 300, 200, 100"],
+      ["Reversed depth", "The smaller the module, the deeper.", DEFAULTS.depths.slice().reverse(), "d = 100, 200, 300, 450, 600"],
     ];
     let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
-    BEAN.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
-    el.innerHTML = SETS.map(([t, cap]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}</figcaption></figure>`).join("");
+    FIELD.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
+    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}<code>${line}</code></figcaption></figure>`).join("");
     [...el.querySelectorAll(".lat-stage")].forEach((stage, i) => {
       const V = View(stage);
       V.setBoxes(boxes(res, { ...P, depths: SETS[i][2], gap: 34 }, "depth", res.placements.length));
       V.radius = Math.hypot(c - a, d - b) / 2 + 500;
-      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 0.9, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
-      V.onDraw = ctx => outline(ctx, V, stage);
+      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 1.16, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
+      V.onDraw = ctx => outline(ctx, V, stage, FIELD);
     });
   }
 
@@ -625,10 +627,10 @@
      A  one size, repeated on the grid.   B  every size, wherever it happens to fit.   C  the rule as built:
      large modules deep inside, small ones at the edge. A and B are drawn here for the comparison only. */
   function hierarchy(el) {
-    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(BEAN, P), u = res.unit;
+    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(FIELD, P), u = res.unit;
     const inSet = new Set(res.cells.map(([i, j]) => i + "," + j));
     let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
-    BEAN.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
+    FIELD.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
     const i0 = Math.floor(a / u), i1 = Math.ceil(c / u), j0 = Math.floor(b / u), j1 = Math.ceil(d / u);
     const fits = (i, j, w, h, used) => { for (let p = 0; p < w; p++) for (let q = 0; q < h; q++) { const k = (i + p) + "," + (j + q); if (!inSet.has(k) || (used && used.has(k))) return false; } return true; };
     const uniform = [];
@@ -643,19 +645,19 @@
       }
     });
     const SETS = [
-      ["Uniform repetition", "One size, repeated: a pattern.", uniform],
-      ["Random variation", "Every size, wherever it fits: no order.", random],
-      ["Hierarchical composition", "Large inside, small at the edge: the set.", res.placements],
+      ["Uniform repetition", "One size, repeated: a pattern.", uniform, "modules = [('C', 2, 2)]"],
+      ["Random variation", "Every size, wherever it fits: no order.", random, "shuffle(cells), shuffle(modules)"],
+      ["Hierarchical composition", "Large inside, small at the edge: the set.", res.placements, "largest first, cells by weight(n)"],
     ];
     /* drawn like the simulator (12-17): the same parallel view, every module a thin slab in its family's grey */
     const flat = { ...P, depths: [24, 24, 24, 24, 24], gap: 34 };
-    el.innerHTML = SETS.map(([t, cap]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}</figcaption></figure>`).join("");
+    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}<code>${line}</code></figcaption></figure>`).join("");
     [...el.querySelectorAll(".lat-stage")].forEach((stage, n) => {
       const V = View(stage), list = SETS[n][2];
       V.setBoxes(boxes({ unit: u, placements: list, cells: [] }, flat, "depth", list.length));
       V.radius = Math.hypot(c - a, d - b) / 2 + 500;
-      V.onDraw = ctx => outline(ctx, V, stage);
-      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 0.9, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
+      V.onDraw = ctx => outline(ctx, V, stage, FIELD);
+      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 1.16, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
     });
   }
 

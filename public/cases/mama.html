@@ -119,13 +119,51 @@
         <div class="sp-step"><small>Order × Variation</small><h3>Order within variation</h3></div>
         <p class="mt-28">The frames repeat on one grid; what changes is their size and their depth. The large frames gather in the body of the form and the small ones step out towards its edge, so the eye goes to the centre first and the outline stays light.</p>
       </div>
-      <div class="live mm-study mt-48" data-live="lattice:hierarchy"></div>
-      <p class="cap">Scale: the same outline, filled three ways. A comparison made after the project.</p>
+      <!-- the logic beside the form (12-17, her collage): the rule and its lines down the left, the three forms on the right -->
+      <div class="mm-side mt-56">
+        <div class="lg">
+          <ol class="lg-flow" aria-label="Where the hierarchy is decided in the rule">
+            <li>Take the next size, largest first</li>
+            <li class="on"><small>The hierarchy is decided here</small>Order the empty cells</li>
+            <li>Try each cell: fits? place it</li>
+            <li>No cell left: the next smaller size</li>
+          </ol>
+          <figure class="code"><pre><code># n: 0 at the outline, 1 deep inside
+def weight(c):
+    n = dist_field.get(c, 0) / max_dist
+    if fam == 'B':   base = n
+    elif fam == 'D': base = 1.0 - n
+    else:            base = 4.0 * n * (1.0 - n)
+    return max(base, 0.001) ** gp</code></pre></figure>
+        </div>
+        <div>
+          <div class="live mm-study" data-live="lattice:hierarchy"></div>
+          <p class="cap">Scale: the same field, filled three ways. A comparison made after the project.</p>
+        </div>
+      </div>
       <div class="col mt-72">
         <p>Depth follows scale: the larger the frame, the deeper it stands, so the hierarchy already there in the elevation is the one that light and a moving camera pick out.</p>
       </div>
-      <div class="live mm-study mt-48" data-live="lattice:study"></div>
-      <p class="cap">Depth: one arrangement, three relations between size and depth. A comparison made after the project.</p>
+      <div class="mm-side mt-56">
+        <div class="lg">
+          <ol class="lg-flow" aria-label="Where depth is given in the rule">
+            <li>The flat fill: every module has a family</li>
+            <li class="on"><small>Depth is given here</small>Look up the depth of the family</li>
+            <li>Extrude the module by that depth</li>
+          </ol>
+          <figure class="code"><pre><code># depths_map (mm), set by the designer:
+# CENTER 600, A 450, B 300, C 200, D 100
+def solidify(result, depths_map, unit):
+    for org, w, h, mtype, rect in placements:
+        d = depths_map[family_of(mtype)]
+        boxes.append(rg.Box(plane, …,
+            rg.Interval(-d / 2.0, d / 2.0)))</code></pre></figure>
+        </div>
+        <div>
+          <div class="live mm-study" data-live="lattice:study"></div>
+          <p class="cap">Depth: one arrangement, three relations between size and depth. A comparison made after the project.</p>
+        </div>
+      </div>
     </div>
   </section>
 
