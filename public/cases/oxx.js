@@ -76,4 +76,64 @@
     if (!el.hasAttribute("viewBox")) el.setAttribute("viewBox", name.startsWith("v-") ? "-150 -30 300 60" : name.startsWith("n-") ? "-70 -36 140 72" : name === "s-out" ? "-60 -40 130 86" : "-60 -50 120 100");
     el.classList.add("ox-svg"); el.innerHTML = f();
   });
+  /* —— the composer of section 03: a form as a sentence ——
+     primitive (noun) · relation (syntax) · one or two operations (verbs) · function (adverb).
+     Nine elements; the relation places them, each operation changes them by the function's value at that position. */
+  const comp = document.getElementById("composer");
+  if (comp) {
+    const N = 9, out = document.getElementById("oxOut"), blocks = document.getElementById("oxBlocks"), words = document.getElementById("oxWords");
+    const S = { p: "rect", r: "repetition", o: ["rotation"], f: "linear" };
+    const PRESET = { mama: ["rect", "concentricity", ["scale"], "linear"], izna: ["triangle", "convergence", ["rotation"], "linear"],
+      yeonjun: ["rect", "repetition", ["fold"], "constant"], jihoon: ["circle", "concentricity", ["omission"], "linear"] };
+    const V = { constant: () => .5, linear: t => t, power: t => t * t * t, sine: t => Math.sin(t * 2 * Math.PI), alternating: (t, i) => i % 2, random: (t, i) => [.1, .8, .35, 1, .2, .6, 0, .9, .45][i % 9] };
+    const shape = p => p === "triangle" ? mv(ngon(3, 30), 0, 5) : p === "polygon" ? ngon(6, 27) : p === "circle" ? ngon(48, 25) : p === "line" ? [[-17, 24], [17, -24]] : rect(34, 48);
+    const cut = (pts, keep) => {                       // omission: only the first part of the outline is drawn
+      const seg = pts.map((a, i) => [a, pts[(i + 1) % pts.length]]), len = seg.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]));
+      let left = keep * len.reduce((x, y) => x + y, 0); const res = [pts[0]];
+      for (let i = 0; i < seg.length && left > 0; i++) { const [a, b] = seg[i], k = Math.min(1, left / len[i]); res.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); left -= len[i]; }
+      return res; };
+    const crease = (pts, closed) => {                 // fold: a point is added where an edge crosses the fold line (y = 0)
+      const res = []; pts.forEach((a, i) => { res.push(a); const b = pts[(i + 1) % pts.length]; if ((closed || i < pts.length - 1) && a[1] * b[1] < 0) { const k = a[1] / (a[1] - b[1]); res.push([a[0] + (b[0] - a[0]) * k, 0]); } });
+      return res; };
+    const draw = () => {
+      let s = ""; const has = o => S.o.includes(o), open = S.p === "line";
+      for (let i = 0; i < N; i++) {
+        const t = i / (N - 1), v = V[S.f](t, i); let pts = shape(S.p), x = 0, y = 0, k = 1, closed = !open;
+        if (S.r === "repetition") x = -128 + 256 * t;
+        else if (S.r === "convergence") { x = -130 + 250 * (1 - Math.pow(1 - t, 1.7)); y = 26 * t; k = 1 - .82 * t; }
+        else k = 1.5 - 1.32 * t;
+        if (has("fold")) pts = crease(pts, !open).map(([px, py]) => py < 0 ? [px + (-py) * 1.1 * v, py * (1 - .35 * Math.abs(v))] : [px, py]);
+        if (has("omission") && !open) { pts = cut(pts, 1 - .78 * Math.abs(v)); closed = false; }
+        if (has("omission") && open) pts = [pts[0], [pts[0][0] + (pts[1][0] - pts[0][0]) * (1 - .78 * Math.abs(v)), pts[0][1] + (pts[1][1] - pts[0][1]) * (1 - .78 * Math.abs(v))]];
+        if (has("scale")) k *= S.f === "sine" ? 1 + .45 * v : 1.15 - .8 * v;
+        if (has("rotation")) pts = rot(pts, (S.f === "sine" || S.f === "alternating" ? 50 : 100) * D * v);
+        if (has("offset")) { if (S.r === "concentricity") x += 60 * (v - .5); else y += -46 * (v - (S.f === "sine" ? 0 : .5)); }
+        s += P(mv(sc(pts, k), x, y), closed);
+      }
+      out.innerHTML = s;
+    };
+    const NAME = { rect: ["Rectangle", "rectangles"], triangle: ["Triangle", "triangles"], circle: ["Circle", "circles"], line: ["Line", "lines"], polygon: ["Polygon", "polygons"],
+      repetition: ["Repetition", "set in a row"], convergence: ["Convergence", "drawn toward one point"], concentricity: ["Concentricity", "set on one centre"],
+      rotation: ["Rotation", "turned"], scale: ["Scale", "resized"], offset: ["Offset", "shifted"], fold: ["Fold", "folded"], omission: ["Omission", "left open"],
+      constant: ["Constant", "by the same amount"], linear: ["Linear", "a little more each time"], power: ["Power", "slowly, then sharply"], sine: ["Sine", "in a wave"], alternating: ["Alternating", "every other one"], random: ["Random", "without a pattern"] };
+    const say = () => {
+      const b = (cls, role, v) => `<span class="${cls}"><small>${role}</small>${NAME[v][0]}</span>`;
+      blocks.innerHTML = b("p", "Primitive", S.p) + b("r", "Relation", S.r) + S.o.map(o => b("o", "Operation", o)).join("") + b("f", "Function", S.f);
+      words.textContent = `Nine ${NAME[S.p][1]}, ${NAME[S.r][1]}` + (S.o.length ? `, each ${S.o.map(o => NAME[o][1]).join(" and ")} ${NAME[S.f][1]}.` : ".");
+      comp.parentNode.querySelectorAll(".ox-gram.pick button").forEach(el => el.setAttribute("aria-pressed", el.dataset.k === "o" ? S.o.includes(el.dataset.v) : S[el.dataset.k] === el.dataset.v));
+      draw();
+    };
+    comp.parentNode.querySelector(".ox-gram.pick").addEventListener("click", e => {
+      const el = e.target.closest("button[data-k]"); if (!el) return; const { k, v } = el.dataset;
+      if (k === "o") { S.o = S.o.includes(v) ? S.o.filter(o => o !== v) : [...S.o, v].slice(-2); } else S[k] = v;
+      say();
+    });
+    comp.querySelector(".try").addEventListener("click", e => {
+      const el = e.target.closest("button[data-preset]"); if (!el) return;
+      const pick = a => a[Math.floor(Math.random() * a.length)], ops = ["rotation", "scale", "offset", "fold", "omission"];
+      const [p, r, o, f] = PRESET[el.dataset.preset] || [pick(["rect", "triangle", "circle", "line", "polygon"]), pick(["repetition", "convergence", "concentricity"]), [...new Set([pick(ops), pick(ops)])], pick(Object.keys(V))];
+      Object.assign(S, { p, r, o: [...o], f }); say();
+    });
+    say();
+  }
 })();
