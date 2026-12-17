@@ -77,9 +77,10 @@
 .sp .dn-sets { gap: 24px; }
 .dn-sets img { display: block; width: 100%; aspect-ratio: 384 / 224; object-fit: contain; }
 .dn-sets figcaption { color: var(--soft); font-size: 13px; line-height: 20px; }
-.dn-build { display: grid; grid-template-columns: minmax(0, 784fr) minmax(0, 392fr); grid-template-rows: 367fr 197fr; gap: 24px; aspect-ratio: 1200 / 588; }
+.dn-build { display: grid; grid-template-columns: minmax(0, 559fr) minmax(0, 279fr) minmax(0, 314fr); grid-template-rows: 257fr 138fr; gap: 24px; aspect-ratio: 1200 / 419; }
 .dn-build img { display: block; width: 100%; height: 100%; object-fit: cover; min-height: 0; }
 .dn-build .a { grid-row: 1 / 3; }
+.dn-build .d { grid-column: 3; grid-row: 1 / 3; }
 
 /* 04, 05 — photographs */
 .dn-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -114,5 +115,6 @@
   .dn-build { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 12px; aspect-ratio: auto; }
   .dn-build .a { grid-row: auto; grid-column: 1 / 3; aspect-ratio: 4 / 3; }
   .dn-build .b, .dn-build .c { aspect-ratio: 1; }
+  .dn-build .d { grid-column: 1 / 3; grid-row: auto; aspect-ratio: 4 / 3; }
   .dn-two { grid-template-columns: 1fr; gap: 32px; }
 }

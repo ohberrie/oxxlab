@@ -403,6 +403,19 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .st-ticks { gap: 2px; margin-right: 6px; } .st-ticks button.act { margin-left: 6px; }
 }
 .video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+/* anno: an original image with labels drawn over it as vectors (Working Stones: site map, axonometric) */
+.anno svg { display: block; width: 100%; height: auto; font-family: var(--fb); box-shadow: 0 0 0 1px var(--rule); }
+.anno.mid { max-width: 70%; margin-inline: auto; }
+.anno.mid figcaption { max-width: none; text-align: center; }
+@media (max-width: 900px) { .anno.mid { max-width: none; } }
+/* top: "shaper" — the title block on the SHAPER page's columns: the name (500) with its sentence beside it (700), four facts under them */
+@media (min-width: 901px) {
+  .proj.top-shaper .sp-title { display: grid; grid-template-columns: 500px minmax(0, 700px); gap: 0; align-items: end; }
+  .proj.top-shaper .sp-title > div { min-width: 0; }
+  .proj.top-shaper .sp-lead { margin-left: 0; }
+  .proj.top-shaper .sp-facts { display: grid; grid-template-columns: 180px 320px 260px minmax(0, 1fr); gap: 0; }
+  .proj.top-shaper .sp-facts > div { max-width: none; }
+}
 
 /* Details: what was written about a stage, closed under its photographs until asked for */
 .pj-details { margin-top: 28px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }

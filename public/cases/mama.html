@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAMA Opening VCR — Ohfromzero.</title>
-<!-- MAMA Opening VCR as a page of its own. Built from the Figma frame "Project — MAMA Opening VCR (proposal 12-14:
-     feedback structure, SHAPER layout)" (file KcpP40BxIPbiCqJnpLPuGh, node 577:129), which Berrie chose on 2026-12-14.
-     Layout: the SHAPER page's (shaper.css); what this page adds is in mama.css. Behaviour: mama.js (the gallery, the
-     live figures of live/lattice.js, "Next").
-     Left out of the frame because they were empty slots or notes to Berrie: the reference / line-extraction boxes of 02
-     (the three relationships stay, as text), the fabrication-drawing box of 05 (the exploded view carries that label).
-     The three depth pictures of 07 are drawn by the rule itself (live/lattice.js, part "study").
-     The map and the list open this page (href in data.js); content/mama.js is the older page, kept. -->
+<title>MAMA 2025 Hong Kong — Opening VCR — Ohfromzero.</title>
+<!-- MAMA Opening VCR as a page of its own. Layout: the SHAPER page's (shaper.css); what this page adds is in mama.css.
+     Behaviour: mama.js (the flowchart, the live figures of live/lattice.js, the gallery); "← Back" is back.js.
+     Since 2026-12-17 the page follows the Figma frame "Project — MAMA Opening VCR (12-15: aesthetic first, trimmed)"
+     (file KcpP40BxIPbiCqJnpLPuGh, node 664:129) as Berrie edited it, and was published from it on her word:
+       00 hero, title, facts, the film · 01 design intention · 02 from references to relationships (her title and
+       paragraph, her traced mood board, the table reference / extraction) · 03 designing through contrast ·
+       04 making the form possible (the simulator first, then the details, then the text) · 05 from model to set ·
+       06 on air.
+     Not from the frame: the red memo rows (notes to Berrie), and what she asked for on 12-17: the title block in
+     the form of the SHAPER / AIAA pages (eyebrow, name, lead on the name's last line), the finished drawings of
+     the table in 02, the flowchart inside "View algorithm details", the simulator and the studies in parallel view.
+     The version before: _layouts/mama-before-flowchart.html. content/mama.js is the older page, kept. -->
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,303 +29,258 @@
 
 <header class="bar">
   <a href="./" data-back>← Back</a>
-  <span>MAMA Opening VCR</span>
+  <span>MAMA 2025 Hong Kong</span>
   <i></i>
 </header>
 
 <main class="sp">
 
-  <!-- 00 — as broadcast, then the name, one sentence, the facts and the schedule -->
+  <!-- 00 — as broadcast, large; then the name, one sentence and the facts, and the film -->
   <figure class="sp-hero"><img src="assets/mama/air_wide.webp" width="2072" height="1166" alt="The opening set as broadcast"></figure>
 
   <div class="in">
     <header class="sp-title">
       <div>
-        <h1>MAMA Opening VCR</h1>
+        <p class="sp-eyebrow">Opening VCR set design</p>
+        <h1>MAMA 2025 Hong Kong</h1>
       </div>
-      <p class="sp-lead">An expressive spatial composition designed for rapid modular fabrication.</p>
+      <p class="sp-lead">A contemporary interpretation of Korean spatial aesthetics.</p>
     </header>
     <div class="sp-facts">
-      <div><small>Type</small>Professional — built</div>
+      <div><small>Type</small>Production design — built</div>
       <div><small>Client</small>CJ ENM / Mnet</div>
       <div><small>Role</small>Main designer, team of two</div>
       <div><small>Year</small>2025 (winter)</div>
       <div><small>Location</small>Seoul, South Korea</div>
       <div><small>Tools</small>Rhino 8 · Grasshopper · Python</div>
     </div>
-    <div class="mm-sched">
-      <h4 class="sp-sub">Schedule</h4>
-      <div><small>Design</small><b>Approx. 2 days</b></div>
-      <div><small>Fabrication</small><b>Approx. 1 week</b></div>
-    </div>
+    <figure class="video mt-72"><iframe src="https://www.youtube-nocookie.com/embed/gYLnMofT0Fw?rel=0" title="MAMA Opening VCR" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></figure>
   </div>
 
-  <!-- Overview — the challenge, and what computation was for -->
-  <section class="sp-sec">
+  <!-- 01 — design intention: the aesthetic question, then the mood board -->
+  <section class="sp-sec plain">
     <div class="in">
-      <div class="sp-head"><h2>Overview</h2></div>
+      <div class="sp-head"><small>01 · Design intention</small><h2>Korean, yet contemporary</h2></div>
       <div class="col mt-56">
-        <p class="sp-statement">The challenge was to achieve visual richness without introducing unnecessary fabrication complexity.</p>
-        <p class="mt-40">Designed for the MAMA Awards opening VCR, the set had to convey a distinctly Korean yet contemporary aesthetic within an exceptionally compressed production schedule: approximately two days for design and one week for fabrication.</p>
-        <p>Rather than using computation to determine the aesthetic direction, I used it to translate an intuitive formal composition into a modular construction system. A custom Grasshopper and Python algorithm converted hand-drawn silhouettes into arrangements of standardized frames, assigning dimensions and depths while simplifying the transition from design to fabrication.</p>
+        <p class="sp-statement">How can a space feel Korean, without directly reproducing traditional forms?</p>
+        <p class="mt-40">For the opening VCR of the MAMA Awards, I had a chance to explore a contemporary spatial language inspired by the proportions, layering and rhythm found in traditional Korean aesthetics.</p>
       </div>
+      <figure class="fig mt-72"><img src="assets/mama/mood.webp" width="1593" height="936" alt="Mood board" loading="lazy"><figcaption>Mood board: where tradition meets the new cool. The references first collected.</figcaption></figure>
     </div>
   </section>
 
-  <!-- 01 — the brief: two problems -->
+  <!-- 02 — from references to relationships: Berrie's title and paragraph, her traced mood board, then the table.
+       The three drawings of the table and the text of row 03 are Claude's (12-17, "finish the graphic"). -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>01 · The brief</small><h2>Two problems, given at once</h2></div>
+      <div class="sp-head"><small>02 · From references to relationships</small><h2>What makes a form felt in an intended way?</h2></div>
       <div class="col mt-56">
-        <p>How can a large broadcast set balance cultural identity, speed and visual impact inside an extreme production timeline? Rather than quoting tradition as decoration, the set reconstructs its proportional systems, spatial layering and structural rhythm in a language made for the camera.</p>
+        <p>Traditional yet contemporary. The wording itself already has an oddity. Where does ‘traditional’ come from, and where does ‘contemporary’ feeling come from? What drew me was less the shape itself, but a relationship with other visual aspects. I started from how to combine these relationships that are spot on the references, and how to reunite them in a visually compelling way, into a buildable set.</p>
       </div>
-      <div class="mm-two mt-56">
-        <div>
-          <small>Aesthetic problem</small>
-          <p class="sp-statement">What form do I want to make?</p>
-          <dl>
-            <dt>Starting point</dt><dd>Korean yet contemporary</dd>
-            <dt>Approach</dt><dd>Reading references, intuitive judgment</dd>
-            <dt>Result</dt><dd>The silhouette and the formal language of the space</dd>
-            <dt>Method</dt><dd>Human judgment</dd>
-          </dl>
+      <figure class="fig mm-traced mt-56"><img src="assets/mama/mood_traced.webp" width="1199" height="531" alt="The mood board, traced: lines and colours drawn out of the references" loading="lazy"></figure>
+
+      <div class="mm-x mm-rx mt-72">
+        <div class="mm-x-head"><span></span><small class="two">Reference</small><small>Extraction</small></div>
+        <div class="mm-x-row">
+          <div class="mm-x-name"><small>01</small><b>Nested framed patterns</b><span>Frames inside and across frames: depth, and a place for the eye to rest. A few sizes of one figure: order, and rhythm forming a pattern.</span></div>
+          <div class="crop" style="--w:294.1%;--x:-110.6%;--y:-4.6%"><img src="assets/mama/mood.webp" alt="A timber installation of frames" loading="lazy"></div>
+          <div class="crop" style="--w:684.9%;--x:-115.1%;--y:-418.0%"><img src="assets/mama/mood.webp" alt="A window lattice" loading="lazy"></div>
+          <div class="mm-x-draw"><svg class="iso" viewBox="-78.7 -81.6 227.1 170.3" role="img" aria-label="Timber frames of a few sizes, set against and inside each other"><g class="sh"><polygon class="s" points="6.5,-6.1 7.3,-6.8 9,-7.8 65.5,24.8 64.7,25.5 62.9,26.5"/><polygon class="s" points="-16.6,15.4 -15.8,14.7 -14.1,13.7 42.4,46.3 41.6,47 39.8,48"/><polygon class="s" points="-13.7,16.7 12.3,-7.5 14,-8.5 15.8,-7.5 -10.2,16.7 -11.9,17.7"/><polygon class="s" points="36.5,45.7 62.5,21.5 64.3,20.5 66,21.5 40,45.7 38.3,46.7"/><polygon class="s" points="-16,6.9 -15.2,6.2 -13.5,5.2 43,37.8 42.2,38.5 40.4,39.5"/><polygon class="s" points="-39.1,28.4 -38.3,27.7 -36.6,26.7 19.8,59.3 19.1,60 17.3,61"/><polygon class="s" points="-36.2,29.7 -10.2,5.5 -8.5,4.5 -6.8,5.5 -32.7,29.7 -34.5,30.7"/><polygon class="s" points="14,58.7 40,34.5 41.7,33.5 43.5,34.5 17.5,58.7 15.8,59.7"/><polygon class="s" points="-15.1,11.3 -14.3,10.5 16.2,-7.1 17.9,-6.1 17.1,-5.3 -13.4,12.3"/><polygon class="s" points="-36.6,31.3 -35.8,30.5 -5.3,12.9 -3.6,13.9 -4.4,14.7 -34.9,32.3"/><polygon class="s" points="31.7,38.3 32.5,37.5 62.9,19.9 64.7,20.9 63.9,21.7 33.4,39.3"/><polygon class="s" points="10.1,58.3 10.9,57.5 41.4,39.9 43.2,40.9 42.4,41.7 11.9,59.3"/><polygon class="s" points="6.6,11 7.4,10.3 9.1,9.3 39.6,26.9 38.8,27.6 37,28.6"/><polygon class="s" points="-4.6,21.4 -3.8,20.6 -2.1,19.6 28.4,37.2 27.6,38 25.9,39"/><polygon class="s" points="-1.6,22.6 12.4,9.6 14.1,8.6 15.8,9.6 1.8,22.6 0.1,23.6"/><polygon class="s" points="22.6,36.6 36.6,23.6 38.4,22.6 40.1,23.6 26.1,36.6 24.3,37.6"/><polygon class="s" points="-2.1,16 -1.3,15.3 0.4,14.3 30.9,31.9 30.1,32.6 28.4,33.6"/><polygon class="s" points="-13.3,26.4 -12.5,25.6 -10.7,24.6 19.8,42.2 19,43 17.2,44"/><polygon class="s" points="-10.3,27.6 3.7,14.6 5.5,13.6 7.2,14.6 -6.8,27.6 -8.6,28.6"/><polygon class="s" points="13.9,41.6 28,28.6 29.7,27.6 31.4,28.6 17.4,41.6 15.7,42.6"/><polygon class="s" points="-1.2,20.3 -0.4,19.6 16.3,10 18,11 17.2,11.7 0.6,21.3"/><polygon class="s" points="-10.7,29.2 -9.9,28.5 6.7,18.9 8.4,19.9 7.6,20.6 -9,30.2"/><polygon class="s" points="19.6,32.3 20.4,31.6 37,22 38.8,23 38,23.7 21.4,33.3"/><polygon class="s" points="10.1,41.2 10.9,40.5 27.5,30.9 29.2,31.9 28.4,32.6 11.8,42.2"/><polygon class="s" points="53.2,26.9 54,26.2 55.8,25.2 86.3,42.8 85.5,43.5 83.7,44.5"/><polygon class="s" points="42.1,37.3 42.9,36.6 44.6,35.6 75.1,53.2 74.3,53.9 72.6,54.9"/><polygon class="s" points="45,38.6 59.1,25.5 60.8,24.5 62.5,25.5 48.5,38.6 46.8,39.6"/><polygon class="s" points="69.3,52.6 83.3,39.5 85,38.5 86.8,39.5 72.7,52.6 71,53.6"/><polygon class="s" points="41.1,33.9 41.9,33.2 43.6,32.2 74.1,49.8 73.3,50.5 71.6,51.5"/><polygon class="s" points="30,44.3 30.8,43.6 32.5,42.6 63,60.2 62.2,60.9 60.4,61.9"/><polygon class="s" points="32.9,45.6 46.9,32.5 48.7,31.5 50.4,32.5 36.4,45.6 34.6,46.6"/><polygon class="s" points="57.2,59.6 71.2,46.5 72.9,45.5 74.6,46.5 60.6,59.6 58.9,60.6"/><polygon class="s" points="42.1,38.3 42.9,37.5 62.9,25.9 64.7,26.9 63.9,27.7 43.8,39.3"/><polygon class="s" points="32.5,47.2 33.3,46.4 53.4,34.8 55.1,35.8 54.3,36.6 34.2,48.2"/><polygon class="s" points="62.8,50.3 63.6,49.5 83.7,37.9 85.5,38.9 84.7,39.7 64.6,51.3"/><polygon class="s" points="53.3,59.2 54.1,58.4 74.2,46.8 75.9,47.8 75.1,48.6 55,60.2"/><polygon class="s" points="43,37 43.8,36.3 45.6,35.3 84.7,57.9 83.9,58.6 82.2,59.6"/><polygon class="s" points="27.9,51.1 28.7,50.4 30.4,49.4 69.6,72 68.8,72.7 67,73.7"/><polygon class="s" points="30.8,52.4 48.8,35.6 50.6,34.6 52.3,35.6 34.3,52.4 32.6,53.4"/><polygon class="s" points="63.7,71.4 81.7,54.6 83.5,53.6 85.2,54.6 67.2,71.4 65.5,72.4"/><polygon class="s" points="27.4,46 28.2,45.3 30,44.3 69.1,66.9 68.3,67.6 66.6,68.6"/><polygon class="s" points="12.3,60.1 13.1,59.4 14.8,58.4 54,81 53.2,81.7 51.4,82.7"/><polygon class="s" points="15.2,61.4 33.3,44.6 35,43.6 36.7,44.6 18.7,61.4 17,62.4"/><polygon class="s" points="48.2,80.4 66.2,63.6 67.9,62.6 69.6,63.6 51.6,80.4 49.9,81.4"/><polygon class="s" points="28.4,50.4 29.2,49.6 52.7,36 54.5,37 53.7,37.8 30.1,51.4"/><polygon class="s" points="14.8,63 15.6,62.2 39.2,48.6 40.9,49.6 40.1,50.4 16.6,64"/><polygon class="s" points="57.8,67.4 58.6,66.6 82.2,53 83.9,54 83.1,54.8 59.5,68.4"/><polygon class="s" points="44.3,80 45.1,79.2 68.6,65.6 70.4,66.6 69.6,67.4 46,81"/><polygon class="s" points="43,50.7 43.8,50 45.5,49 63.9,59.6 63.1,60.3 61.4,61.3"/><polygon class="s" points="37.4,55.9 38.2,55.2 40,54.2 58.3,64.8 57.5,65.5 55.8,66.5"/><polygon class="s" points="40.4,57.2 48.8,49.3 50.6,48.3 52.3,49.3 43.8,57.2 42.1,58.2"/><polygon class="s" points="52.5,64.2 60.9,56.3 62.7,55.3 64.4,56.3 56,64.2 54.2,65.2"/><polygon class="s" points="38.7,53.2 39.5,52.5 41.2,51.5 59.6,62.1 58.8,62.8 57,63.8"/><polygon class="s" points="33.1,58.4 33.9,57.7 35.6,56.7 54,67.3 53.2,68 51.5,69"/><polygon class="s" points="36,59.7 44.5,51.8 46.2,50.8 48,51.8 39.5,59.7 37.8,60.7"/><polygon class="s" points="48.2,66.7 56.6,58.8 58.3,57.8 60.1,58.8 51.6,66.7 49.9,67.7"/><polygon class="s" points="39.6,57.6 40.4,56.8 52.7,49.7 54.4,50.7 53.6,51.5 41.3,58.6"/><polygon class="s" points="35.6,61.3 36.4,60.5 48.7,53.4 50.5,54.4 49.7,55.2 37.4,62.3"/><polygon class="s" points="48.3,62.6 49.1,61.8 61.4,54.7 63.1,55.7 62.3,56.5 50,63.6"/><polygon class="s" points="44.3,66.3 45.1,65.5 57.4,58.4 59.1,59.4 58.3,60.2 46,67.3"/><polygon class="s" points="76.6,43.4 77.4,42.7 79.2,41.7 101,54.3 100.2,55 98.4,56"/><polygon class="s" points="69.5,50.1 70.3,49.4 72,48.4 93.8,61 93,61.7 91.3,62.7"/><polygon class="s" points="72.4,51.4 82.4,42 84.2,41 85.9,42 75.9,51.4 74.1,52.4"/><polygon class="s" points="88,60.4 98,51 99.8,50 101.5,51 91.5,60.4 89.7,61.4"/><polygon class="s" points="69.7,47.4 70.5,46.7 72.2,45.7 94.1,58.3 93.3,59 91.5,60"/><polygon class="s" points="62.5,54.1 63.3,53.4 65.1,52.4 86.9,65 86.1,65.7 84.4,66.7"/><polygon class="s" points="65.5,55.4 75.5,46 77.2,45 79,46 68.9,55.4 67.2,56.4"/><polygon class="s" points="81.1,64.4 91.1,55 92.8,54 94.6,55 84.5,64.4 82.8,65.4"/><polygon class="s" points="70.6,51.8 71.4,51 86.3,42.4 88.1,43.4 87.3,44.2 72.4,52.8"/><polygon class="s" points="65.1,57 65.9,56.2 80.7,47.6 82.5,48.6 81.7,49.4 66.8,58"/><polygon class="s" points="82.8,58.8 83.6,58 98.4,49.4 100.2,50.4 99.4,51.2 84.5,59.8"/><polygon class="s" points="77.2,64 78,63.2 92.9,54.6 94.6,55.6 93.8,56.4 78.9,65"/><polygon class="s" points="72.5,60 73.3,59.3 75,58.3 96.8,70.9 96,71.6 94.3,72.6"/><polygon class="s" points="65.3,66.7 66.1,66 67.8,65 89.7,77.6 88.9,78.3 87.1,79.3"/><polygon class="s" points="68.2,68 78.3,58.6 80,57.6 81.7,58.6 71.7,68 70,69"/><polygon class="s" points="83.8,77 93.9,67.6 95.6,66.6 97.3,67.6 87.3,77 85.6,78"/><polygon class="s" points="67.3,63 68.1,62.3 69.8,61.3 91.6,73.9 90.8,74.6 89.1,75.6"/><polygon class="s" points="60.1,69.7 60.9,69 62.6,68 84.5,80.6 83.7,81.3 81.9,82.3"/><polygon class="s" points="63.1,71 73.1,61.6 74.8,60.6 76.6,61.6 66.5,71 64.8,72"/><polygon class="s" points="78.6,80 88.7,70.6 90.4,69.6 92.1,70.6 82.1,80 80.4,81"/><polygon class="s" points="68.2,67.4 69,66.6 82.2,59 83.9,60 83.1,60.8 69.9,68.4"/><polygon class="s" points="62.6,72.6 63.4,71.8 76.6,64.2 78.3,65.2 77.5,66 64.4,73.6"/><polygon class="s" points="80.3,74.4 81.1,73.6 94.3,66 96,67 95.2,67.8 82.1,75.4"/><polygon class="s" points="74.8,79.6 75.6,78.8 88.7,71.2 90.4,72.2 89.7,73 76.5,80.6"/><polygon class="s" points="-7.9,30.6 -7.1,29.9 -5.4,28.9 16.5,41.5 15.7,42.2 13.9,43.2"/><polygon class="s" points="-15.1,37.3 -14.3,36.6 -12.5,35.6 9.3,48.2 8.5,48.9 6.8,49.9"/><polygon class="s" points="-12.1,38.6 -2.1,29.2 -0.3,28.2 1.4,29.2 -8.7,38.6 -10.4,39.6"/><polygon class="s" points="3.5,47.6 13.5,38.2 15.2,37.2 17,38.2 6.9,47.6 5.2,48.6"/><polygon class="s" points="-14.8,34.6 -14,33.9 -12.3,32.9 9.5,45.5 8.7,46.2 7,47.2"/><polygon class="s" points="-22,41.3 -21.2,40.6 -19.5,39.6 2.4,52.2 1.6,52.9 -0.2,53.9"/><polygon class="s" points="-19,42.6 -9,33.2 -7.3,32.2 -5.5,33.2 -15.6,42.6 -17.3,43.6"/><polygon class="s" points="-3.5,51.6 6.6,42.2 8.3,41.2 10,42.2 0,51.6 -1.7,52.6"/><polygon class="s" points="-13.9,39 -13.1,38.2 1.8,29.6 3.5,30.6 2.7,31.4 -12.2,40"/><polygon class="s" points="-19.5,44.2 -18.7,43.4 -3.8,34.8 -2,35.8 -2.8,36.6 -17.7,45.2"/><polygon class="s" points="-1.8,46 -1,45.2 13.9,36.6 15.7,37.6 14.9,38.4 0,47"/><polygon class="s" points="-7.3,51.2 -6.5,50.4 8.3,41.8 10.1,42.8 9.3,43.6 -5.6,52.2"/></g><g class="o"><polygon points="9,-9.8 65.5,22.8 65.5,24.8 63.7,25.8 7.3,-6.8 7.3,-8.8"/><polygon points="9,-67.8 65.5,-35.2 65.5,-33.2 63.7,-32.2 7.3,-64.8 7.3,-66.8"/><polygon points="13,-70.1 14.7,-69.1 14.7,-3.9 13,-2.9 11.3,-3.9 11.3,-69.1"/><polygon points="63.2,-41.1 65,-40.1 65,25.1 63.2,26.1 61.5,25.1 61.5,-40.1"/><polygon points="-13.5,3.2 43,35.8 43,37.8 41.2,38.8 -15.2,6.2 -15.2,4.2"/><polygon points="-13.5,-54.8 43,-22.2 43,-20.2 41.2,-19.2 -15.2,-51.8 -15.2,-53.8"/><polygon points="-9.5,-57.1 -7.8,-56.1 -7.8,9.1 -9.5,10.1 -11.3,9.1 -11.3,-56.1"/><polygon points="40.7,-28.1 42.4,-27.1 42.4,38.1 40.7,39.1 39,38.1 39,-27.1"/><polygon points="17,-11.8 18.7,-10.8 18.7,-8.8 -11.8,8.8 -13.5,7.8 -13.5,5.8"/><polygon points="17,-65.8 18.7,-64.8 18.7,-62.8 -11.8,-45.2 -13.5,-46.2 -13.5,-48.2"/><polygon points="63.7,15.2 65.5,16.2 65.5,18.2 35,35.8 33.3,34.8 33.3,32.8"/><polygon points="63.7,-38.8 65.5,-37.8 65.5,-35.8 35,-18.2 33.3,-19.2 33.3,-21.2"/><polygon points="15.1,-13.3 45.6,4.3 45.6,6.3 43.8,7.3 13.3,-10.3 13.3,-12.3"/><polygon points="15.1,-41.3 45.6,-23.7 45.6,-21.7 43.8,-20.7 13.3,-38.3 13.3,-40.3"/><polygon points="19.1,-43.6 20.8,-42.6 20.8,-7.4 19.1,-6.4 17.3,-7.4 17.3,-42.6"/><polygon points="43.3,-29.6 45,-28.6 45,6.6 43.3,7.6 41.6,6.6 41.6,-28.6"/><polygon points="6.4,-8.3 36.9,9.3 36.9,11.3 35.2,12.3 4.7,-5.3 4.7,-7.3"/><polygon points="6.4,-36.3 36.9,-18.7 36.9,-16.7 35.2,-15.7 4.7,-33.3 4.7,-35.3"/><polygon points="10.4,-38.6 12.1,-37.6 12.1,-2.4 10.4,-1.4 8.7,-2.4 8.7,-37.6"/><polygon points="34.6,-24.6 36.4,-23.6 36.4,11.6 34.6,12.6 32.9,11.6 32.9,-23.6"/><polygon points="23,-15.3 24.8,-14.3 24.8,-12.3 8.1,-2.7 6.4,-3.7 6.4,-5.7"/><polygon points="23,-39.3 24.8,-38.3 24.8,-36.3 8.1,-26.7 6.4,-27.7 6.4,-29.7"/><polygon points="43.8,-3.3 45.6,-2.3 45.6,-0.3 28.9,9.3 27.2,8.3 27.2,6.3"/><polygon points="43.8,-27.3 45.6,-26.3 45.6,-24.3 28.9,-14.7 27.2,-15.7 27.2,-17.7"/><polygon points="55.8,23.2 86.3,40.8 86.3,42.8 84.5,43.8 54,26.2 54,24.2"/><polygon points="55.8,-4.8 86.3,12.8 86.3,14.8 84.5,15.8 54,-1.8 54,-3.8"/><polygon points="59.8,-7.1 61.5,-6.1 61.5,29.1 59.8,30.1 58,29.1 58,-6.1"/><polygon points="84,6.9 85.7,7.9 85.7,43.1 84,44.1 82.3,43.1 82.3,7.9"/><polygon points="43.6,30.2 74.1,47.8 74.1,49.8 72.4,50.8 41.9,33.2 41.9,31.2"/><polygon points="43.6,2.2 74.1,19.8 74.1,21.8 72.4,22.8 41.9,5.2 41.9,3.2"/><polygon points="47.6,-0.1 49.4,0.9 49.4,36.1 47.6,37.1 45.9,36.1 45.9,0.9"/><polygon points="71.9,13.9 73.6,14.9 73.6,50.1 71.9,51.1 70.1,50.1 70.1,14.9"/><polygon points="63.7,21.2 65.5,22.2 65.5,24.2 45.4,35.8 43.6,34.8 43.6,32.8"/><polygon points="63.7,-2.8 65.5,-1.8 65.5,0.2 45.4,11.8 43.6,10.8 43.6,8.8"/><polygon points="84.5,33.2 86.3,34.2 86.3,36.2 66.2,47.8 64.4,46.8 64.4,44.8"/><polygon points="84.5,9.2 86.3,10.2 86.3,12.2 66.2,23.8 64.4,22.8 64.4,20.8"/><polygon points="57.5,-7.8 96.6,14.8 96.6,16.8 94.9,17.8 55.8,-4.8 55.8,-6.8"/><polygon points="57.5,-45.8 96.6,-23.2 96.6,-21.2 94.9,-20.2 55.8,-42.8 55.8,-44.8"/><polygon points="61.5,-48.1 63.2,-47.1 63.2,-1.9 61.5,-0.9 59.8,-1.9 59.8,-47.1"/><polygon points="94.4,-29.1 96.1,-28.1 96.1,17.1 94.4,18.1 92.7,17.1 92.7,-28.1"/><polygon points="41.9,1.2 81.1,23.8 81.1,25.8 79.3,26.8 40.2,4.2 40.2,2.2"/><polygon points="41.9,-36.8 81.1,-14.2 81.1,-12.2 79.3,-11.2 40.2,-33.8 40.2,-35.8"/><polygon points="45.9,-39.1 47.6,-38.1 47.6,7.1 45.9,8.1 44.2,7.1 44.2,-38.1"/><polygon points="78.8,-20.1 80.5,-19.1 80.5,26.1 78.8,27.1 77.1,26.1 77.1,-19.1"/><polygon points="65.5,-9.8 67.2,-8.8 67.2,-6.8 43.6,6.8 41.9,5.8 41.9,3.8"/><polygon points="65.5,-43.8 67.2,-42.8 67.2,-40.8 43.6,-27.2 41.9,-28.2 41.9,-30.2"/><polygon points="94.9,7.2 96.6,8.2 96.6,10.2 73.1,23.8 71.4,22.8 71.4,20.8"/><polygon points="94.9,-26.8 96.6,-25.8 96.6,-23.8 73.1,-10.2 71.4,-11.2 71.4,-13.2"/><polygon points="62.3,-10.5 80.6,0.1 80.6,2.1 78.9,3.1 60.5,-7.5 60.5,-9.5"/><polygon points="62.3,-24.5 80.6,-13.9 80.6,-11.9 78.9,-10.9 60.5,-21.5 60.5,-23.5"/><polygon points="66.3,-26.8 68,-25.8 68,-4.6 66.3,-3.6 64.5,-4.6 64.5,-25.8"/><polygon points="78.4,-19.8 80.1,-18.8 80.1,2.4 78.4,3.4 76.6,2.4 76.6,-18.8"/><polygon points="57.9,-8 76.3,2.6 76.3,4.6 74.6,5.6 56.2,-5 56.2,-7"/><polygon points="57.9,-22 76.3,-11.4 76.3,-9.4 74.6,-8.4 56.2,-19 56.2,-21"/><polygon points="61.9,-24.3 63.7,-23.3 63.7,-2.1 61.9,-1.1 60.2,-2.1 60.2,-23.3"/><polygon points="74,-17.3 75.8,-16.3 75.8,4.9 74,5.9 72.3,4.9 72.3,-16.3"/><polygon points="70.2,-12.5 72,-11.5 72,-9.5 59.7,-2.5 57.9,-3.5 57.9,-5.5"/><polygon points="70.2,-22.5 72,-21.5 72,-19.5 59.7,-12.5 57.9,-13.5 57.9,-15.5"/><polygon points="78.9,-7.5 80.6,-6.5 80.6,-4.5 68.3,2.5 66.6,1.5 66.6,-0.5"/><polygon points="78.9,-17.5 80.6,-16.5 80.6,-14.5 68.3,-7.5 66.6,-8.5 66.6,-10.5"/><polygon points="79.2,39.7 101,52.3 101,54.3 99.2,55.3 77.4,42.7 77.4,40.7"/><polygon points="79.2,21.7 101,34.3 101,36.3 99.2,37.3 77.4,24.7 77.4,22.7"/><polygon points="83.1,19.4 84.9,20.4 84.9,45.6 83.1,46.6 81.4,45.6 81.4,20.4"/><polygon points="98.7,28.4 100.5,29.4 100.5,54.6 98.7,55.6 97,54.6 97,29.4"/><polygon points="72.2,43.7 94.1,56.3 94.1,58.3 92.3,59.3 70.5,46.7 70.5,44.7"/><polygon points="72.2,25.7 94.1,38.3 94.1,40.3 92.3,41.3 70.5,28.7 70.5,26.7"/><polygon points="76.2,23.4 77.9,24.4 77.9,49.6 76.2,50.6 74.5,49.6 74.5,24.4"/><polygon points="91.8,32.4 93.5,33.4 93.5,58.6 91.8,59.6 90.1,58.6 90.1,33.4"/><polygon points="87.1,37.7 88.9,38.7 88.9,40.7 74,49.3 72.2,48.3 72.2,46.3"/><polygon points="87.1,23.7 88.9,24.7 88.9,26.7 74,35.3 72.2,34.3 72.2,32.3"/><polygon points="99.2,44.7 101,45.7 101,47.7 86.1,56.3 84.4,55.3 84.4,53.3"/><polygon points="99.2,30.7 101,31.7 101,33.7 86.1,42.3 84.4,41.3 84.4,39.3"/><polygon points="86.9,15.2 108.8,27.8 108.8,29.8 107,30.8 85.2,18.2 85.2,16.2"/><polygon points="86.9,-2.8 108.8,9.8 108.8,11.8 107,12.8 85.2,0.2 85.2,-1.8"/><polygon points="90.9,-5.1 92.7,-4.1 92.7,21.1 90.9,22.1 89.2,21.1 89.2,-4.1"/><polygon points="106.5,3.9 108.3,4.9 108.3,30.1 106.5,31.1 104.8,30.1 104.8,4.9"/><polygon points="81.8,18.2 103.6,30.8 103.6,32.8 101.8,33.8 80,21.2 80,19.2"/><polygon points="81.8,0.2 103.6,12.8 103.6,14.8 101.8,15.8 80,3.2 80,1.2"/><polygon points="85.7,-2.1 87.5,-1.1 87.5,24.1 85.7,25.1 84,24.1 84,-1.1"/><polygon points="101.3,6.9 103.1,7.9 103.1,33.1 101.3,34.1 99.6,33.1 99.6,7.9"/><polygon points="94.9,13.2 96.6,14.2 96.6,16.2 83.5,23.8 81.8,22.8 81.8,20.8"/><polygon points="94.9,-0.8 96.6,0.2 96.6,2.2 83.5,9.8 81.8,8.8 81.8,6.8"/><polygon points="107,20.2 108.8,21.2 108.8,23.2 95.6,30.8 93.9,29.8 93.9,27.8"/><polygon points="107,6.2 108.8,7.2 108.8,9.2 95.6,16.8 93.9,15.8 93.9,13.8"/><polygon points="18.5,-55.3 40.4,-42.7 40.4,-40.7 38.6,-39.7 16.8,-52.3 16.8,-54.3"/><polygon points="18.5,-73.3 40.4,-60.7 40.4,-58.7 38.6,-57.7 16.8,-70.3 16.8,-72.3"/><polygon points="22.5,-75.6 24.2,-74.6 24.2,-49.4 22.5,-48.4 20.8,-49.4 20.8,-74.6"/><polygon points="38.1,-66.6 39.8,-65.6 39.8,-40.4 38.1,-39.4 36.4,-40.4 36.4,-65.6"/><polygon points="11.6,-51.3 33.4,-38.7 33.4,-36.7 31.7,-35.7 9.9,-48.3 9.9,-50.3"/><polygon points="11.6,-69.3 33.4,-56.7 33.4,-54.7 31.7,-53.7 9.9,-66.3 9.9,-68.3"/><polygon points="15.6,-71.6 17.3,-70.6 17.3,-45.4 15.6,-44.4 13.9,-45.4 13.9,-70.6"/><polygon points="31.2,-62.6 32.9,-61.6 32.9,-36.4 31.2,-35.4 29.4,-36.4 29.4,-61.6"/><polygon points="26.5,-57.3 28.2,-56.3 28.2,-54.3 13.3,-45.7 11.6,-46.7 11.6,-48.7"/><polygon points="26.5,-71.3 28.2,-70.3 28.2,-68.3 13.3,-59.7 11.6,-60.7 11.6,-62.7"/><polygon points="38.6,-50.3 40.4,-49.3 40.4,-47.3 25.5,-38.7 23.7,-39.7 23.7,-41.7"/><polygon points="38.6,-64.3 40.4,-63.3 40.4,-61.3 25.5,-52.7 23.7,-53.7 23.7,-55.7"/></g><g class="b"><polygon class="t" points="13,-70.1 14.7,-69.1 13,-68.1 11.3,-69.1"/><polygon class="f" points="11.3,-69.1 13,-68.1 13,-2.9 11.3,-3.9"/><polygon class="d" points="14.7,-69.1 13,-68.1 13,-2.9 14.7,-3.9"/><polygon class="t" points="9,-9.8 65.5,22.8 63.7,23.8 7.3,-8.8"/><polygon class="f" points="7.3,-8.8 63.7,23.8 63.7,25.8 7.3,-6.8"/><polygon class="d" points="65.5,22.8 63.7,23.8 63.7,25.8 65.5,24.8"/><polygon class="t" points="9,-67.8 65.5,-35.2 63.7,-34.2 7.3,-66.8"/><polygon class="f" points="7.3,-66.8 63.7,-34.2 63.7,-32.2 7.3,-64.8"/><polygon class="d" points="65.5,-35.2 63.7,-34.2 63.7,-32.2 65.5,-33.2"/><polygon class="t" points="-9.5,-57.1 -7.8,-56.1 -9.5,-55.1 -11.3,-56.1"/><polygon class="f" points="-11.3,-56.1 -9.5,-55.1 -9.5,10.1 -11.3,9.1"/><polygon class="d" points="-7.8,-56.1 -9.5,-55.1 -9.5,10.1 -7.8,9.1"/><polygon class="t" points="63.2,-41.1 65,-40.1 63.2,-39.1 61.5,-40.1"/><polygon class="f" points="61.5,-40.1 63.2,-39.1 63.2,26.1 61.5,25.1"/><polygon class="d" points="65,-40.1 63.2,-39.1 63.2,26.1 65,25.1"/><polygon class="t" points="-13.5,3.2 43,35.8 41.2,36.8 -15.2,4.2"/><polygon class="f" points="-15.2,4.2 41.2,36.8 41.2,38.8 -15.2,6.2"/><polygon class="d" points="43,35.8 41.2,36.8 41.2,38.8 43,37.8"/><polygon class="t" points="17,-11.8 18.7,-10.8 -11.8,6.8 -13.5,5.8"/><polygon class="f" points="-13.5,5.8 -11.8,6.8 -11.8,8.8 -13.5,7.8"/><polygon class="d" points="18.7,-10.8 -11.8,6.8 -11.8,8.8 18.7,-8.8"/><polygon class="t" points="17,-65.8 18.7,-64.8 -11.8,-47.2 -13.5,-48.2"/><polygon class="f" points="-13.5,-48.2 -11.8,-47.2 -11.8,-45.2 -13.5,-46.2"/><polygon class="d" points="18.7,-64.8 -11.8,-47.2 -11.8,-45.2 18.7,-62.8"/><polygon class="t" points="19.1,-43.6 20.8,-42.6 19.1,-41.6 17.3,-42.6"/><polygon class="f" points="17.3,-42.6 19.1,-41.6 19.1,-6.4 17.3,-7.4"/><polygon class="d" points="20.8,-42.6 19.1,-41.6 19.1,-6.4 20.8,-7.4"/><polygon class="t" points="-13.5,-54.8 43,-22.2 41.2,-21.2 -15.2,-53.8"/><polygon class="f" points="-15.2,-53.8 41.2,-21.2 41.2,-19.2 -15.2,-51.8"/><polygon class="d" points="43,-22.2 41.2,-21.2 41.2,-19.2 43,-20.2"/><polygon class="t" points="40.7,-28.1 42.4,-27.1 40.7,-26.1 39,-27.1"/><polygon class="f" points="39,-27.1 40.7,-26.1 40.7,39.1 39,38.1"/><polygon class="d" points="42.4,-27.1 40.7,-26.1 40.7,39.1 42.4,38.1"/><polygon class="t" points="63.7,15.2 65.5,16.2 35,33.8 33.3,32.8"/><polygon class="f" points="33.3,32.8 35,33.8 35,35.8 33.3,34.8"/><polygon class="d" points="65.5,16.2 35,33.8 35,35.8 65.5,18.2"/><polygon class="t" points="63.7,-38.8 65.5,-37.8 35,-20.2 33.3,-21.2"/><polygon class="f" points="33.3,-21.2 35,-20.2 35,-18.2 33.3,-19.2"/><polygon class="d" points="65.5,-37.8 35,-20.2 35,-18.2 65.5,-35.8"/><polygon class="t" points="15.1,-13.3 45.6,4.3 43.8,5.3 13.3,-12.3"/><polygon class="f" points="13.3,-12.3 43.8,5.3 43.8,7.3 13.3,-10.3"/><polygon class="d" points="45.6,4.3 43.8,5.3 43.8,7.3 45.6,6.3"/><polygon class="t" points="15.1,-41.3 45.6,-23.7 43.8,-22.7 13.3,-40.3"/><polygon class="f" points="13.3,-40.3 43.8,-22.7 43.8,-20.7 13.3,-38.3"/><polygon class="d" points="45.6,-23.7 43.8,-22.7 43.8,-20.7 45.6,-21.7"/><polygon class="t" points="10.4,-38.6 12.1,-37.6 10.4,-36.6 8.7,-37.6"/><polygon class="f" points="8.7,-37.6 10.4,-36.6 10.4,-1.4 8.7,-2.4"/><polygon class="d" points="12.1,-37.6 10.4,-36.6 10.4,-1.4 12.1,-2.4"/><polygon class="t" points="43.3,-29.6 45,-28.6 43.3,-27.6 41.6,-28.6"/><polygon class="f" points="41.6,-28.6 43.3,-27.6 43.3,7.6 41.6,6.6"/><polygon class="d" points="45,-28.6 43.3,-27.6 43.3,7.6 45,6.6"/><polygon class="t" points="6.4,-8.3 36.9,9.3 35.2,10.3 4.7,-7.3"/><polygon class="f" points="4.7,-7.3 35.2,10.3 35.2,12.3 4.7,-5.3"/><polygon class="d" points="36.9,9.3 35.2,10.3 35.2,12.3 36.9,11.3"/><polygon class="t" points="23,-15.3 24.8,-14.3 8.1,-4.7 6.4,-5.7"/><polygon class="f" points="6.4,-5.7 8.1,-4.7 8.1,-2.7 6.4,-3.7"/><polygon class="d" points="24.8,-14.3 8.1,-4.7 8.1,-2.7 24.8,-12.3"/><polygon class="t" points="23,-39.3 24.8,-38.3 8.1,-28.7 6.4,-29.7"/><polygon class="f" points="6.4,-29.7 8.1,-28.7 8.1,-26.7 6.4,-27.7"/><polygon class="d" points="24.8,-38.3 8.1,-28.7 8.1,-26.7 24.8,-36.3"/><polygon class="t" points="43.8,-3.3 45.6,-2.3 28.9,7.3 27.2,6.3"/><polygon class="f" points="27.2,6.3 28.9,7.3 28.9,9.3 27.2,8.3"/><polygon class="d" points="45.6,-2.3 28.9,7.3 28.9,9.3 45.6,-0.3"/><polygon class="t" points="43.8,-27.3 45.6,-26.3 28.9,-16.7 27.2,-17.7"/><polygon class="f" points="27.2,-17.7 28.9,-16.7 28.9,-14.7 27.2,-15.7"/><polygon class="d" points="45.6,-26.3 28.9,-16.7 28.9,-14.7 45.6,-24.3"/><polygon class="t" points="34.6,-24.6 36.4,-23.6 34.6,-22.6 32.9,-23.6"/><polygon class="f" points="32.9,-23.6 34.6,-22.6 34.6,12.6 32.9,11.6"/><polygon class="d" points="36.4,-23.6 34.6,-22.6 34.6,12.6 36.4,11.6"/><polygon class="t" points="6.4,-36.3 36.9,-18.7 35.2,-17.7 4.7,-35.3"/><polygon class="f" points="4.7,-35.3 35.2,-17.7 35.2,-15.7 4.7,-33.3"/><polygon class="d" points="36.9,-18.7 35.2,-17.7 35.2,-15.7 36.9,-16.7"/><polygon class="t" points="61.5,-48.1 63.2,-47.1 61.5,-46.1 59.8,-47.1"/><polygon class="f" points="59.8,-47.1 61.5,-46.1 61.5,-0.9 59.8,-1.9"/><polygon class="d" points="63.2,-47.1 61.5,-46.1 61.5,-0.9 63.2,-1.9"/><polygon class="t" points="59.8,-7.1 61.5,-6.1 59.8,-5.1 58,-6.1"/><polygon class="f" points="58,-6.1 59.8,-5.1 59.8,30.1 58,29.1"/><polygon class="d" points="61.5,-6.1 59.8,-5.1 59.8,30.1 61.5,29.1"/><polygon class="t" points="22.5,-75.6 24.2,-74.6 22.5,-73.6 20.8,-74.6"/><polygon class="f" points="20.8,-74.6 22.5,-73.6 22.5,-48.4 20.8,-49.4"/><polygon class="d" points="24.2,-74.6 22.5,-73.6 22.5,-48.4 24.2,-49.4"/><polygon class="t" points="55.8,23.2 86.3,40.8 84.5,41.8 54,24.2"/><polygon class="f" points="54,24.2 84.5,41.8 84.5,43.8 54,26.2"/><polygon class="d" points="86.3,40.8 84.5,41.8 84.5,43.8 86.3,42.8"/><polygon class="t" points="55.8,-4.8 86.3,12.8 84.5,13.8 54,-3.8"/><polygon class="f" points="54,-3.8 84.5,13.8 84.5,15.8 54,-1.8"/><polygon class="d" points="86.3,12.8 84.5,13.8 84.5,15.8 86.3,14.8"/><polygon class="t" points="84,6.9 85.7,7.9 84,8.9 82.3,7.9"/><polygon class="f" points="82.3,7.9 84,8.9 84,44.1 82.3,43.1"/><polygon class="d" points="85.7,7.9 84,8.9 84,44.1 85.7,43.1"/><polygon class="t" points="43.6,30.2 74.1,47.8 72.4,48.8 41.9,31.2"/><polygon class="f" points="41.9,31.2 72.4,48.8 72.4,50.8 41.9,33.2"/><polygon class="d" points="74.1,47.8 72.4,48.8 72.4,50.8 74.1,49.8"/><polygon class="t" points="43.6,2.2 74.1,19.8 72.4,20.8 41.9,3.2"/><polygon class="f" points="41.9,3.2 72.4,20.8 72.4,22.8 41.9,5.2"/><polygon class="d" points="74.1,19.8 72.4,20.8 72.4,22.8 74.1,21.8"/><polygon class="t" points="47.6,-0.1 49.4,0.9 47.6,1.9 45.9,0.9"/><polygon class="f" points="45.9,0.9 47.6,1.9 47.6,37.1 45.9,36.1"/><polygon class="d" points="49.4,0.9 47.6,1.9 47.6,37.1 49.4,36.1"/><polygon class="t" points="63.7,21.2 65.5,22.2 45.4,33.8 43.6,32.8"/><polygon class="f" points="43.6,32.8 45.4,33.8 45.4,35.8 43.6,34.8"/><polygon class="d" points="65.5,22.2 45.4,33.8 45.4,35.8 65.5,24.2"/><polygon class="t" points="71.9,13.9 73.6,14.9 71.9,15.9 70.1,14.9"/><polygon class="f" points="70.1,14.9 71.9,15.9 71.9,51.1 70.1,50.1"/><polygon class="d" points="73.6,14.9 71.9,15.9 71.9,51.1 73.6,50.1"/><polygon class="t" points="63.7,-2.8 65.5,-1.8 45.4,9.8 43.6,8.8"/><polygon class="f" points="43.6,8.8 45.4,9.8 45.4,11.8 43.6,10.8"/><polygon class="d" points="65.5,-1.8 45.4,9.8 45.4,11.8 65.5,0.2"/><polygon class="t" points="84.5,33.2 86.3,34.2 66.2,45.8 64.4,44.8"/><polygon class="f" points="64.4,44.8 66.2,45.8 66.2,47.8 64.4,46.8"/><polygon class="d" points="86.3,34.2 66.2,45.8 66.2,47.8 86.3,36.2"/><polygon class="t" points="83.1,19.4 84.9,20.4 83.1,21.4 81.4,20.4"/><polygon class="f" points="81.4,20.4 83.1,21.4 83.1,46.6 81.4,45.6"/><polygon class="d" points="84.9,20.4 83.1,21.4 83.1,46.6 84.9,45.6"/><polygon class="t" points="84.5,9.2 86.3,10.2 66.2,21.8 64.4,20.8"/><polygon class="f" points="64.4,20.8 66.2,21.8 66.2,23.8 64.4,22.8"/><polygon class="d" points="86.3,10.2 66.2,21.8 66.2,23.8 86.3,12.2"/><polygon class="t" points="57.5,-7.8 96.6,14.8 94.9,15.8 55.8,-6.8"/><polygon class="f" points="55.8,-6.8 94.9,15.8 94.9,17.8 55.8,-4.8"/><polygon class="d" points="96.6,14.8 94.9,15.8 94.9,17.8 96.6,16.8"/><polygon class="t" points="57.5,-45.8 96.6,-23.2 94.9,-22.2 55.8,-44.8"/><polygon class="f" points="55.8,-44.8 94.9,-22.2 94.9,-20.2 55.8,-42.8"/><polygon class="d" points="96.6,-23.2 94.9,-22.2 94.9,-20.2 96.6,-21.2"/><polygon class="t" points="94.4,-29.1 96.1,-28.1 94.4,-27.1 92.7,-28.1"/><polygon class="f" points="92.7,-28.1 94.4,-27.1 94.4,18.1 92.7,17.1"/><polygon class="d" points="96.1,-28.1 94.4,-27.1 94.4,18.1 96.1,17.1"/><polygon class="t" points="41.9,1.2 81.1,23.8 79.3,24.8 40.2,2.2"/><polygon class="f" points="40.2,2.2 79.3,24.8 79.3,26.8 40.2,4.2"/><polygon class="d" points="81.1,23.8 79.3,24.8 79.3,26.8 81.1,25.8"/><polygon class="t" points="41.9,-36.8 81.1,-14.2 79.3,-13.2 40.2,-35.8"/><polygon class="f" points="40.2,-35.8 79.3,-13.2 79.3,-11.2 40.2,-33.8"/><polygon class="d" points="81.1,-14.2 79.3,-13.2 79.3,-11.2 81.1,-12.2"/><polygon class="t" points="45.9,-39.1 47.6,-38.1 45.9,-37.1 44.2,-38.1"/><polygon class="f" points="44.2,-38.1 45.9,-37.1 45.9,8.1 44.2,7.1"/><polygon class="d" points="47.6,-38.1 45.9,-37.1 45.9,8.1 47.6,7.1"/><polygon class="t" points="65.5,-9.8 67.2,-8.8 43.6,4.8 41.9,3.8"/><polygon class="f" points="41.9,3.8 43.6,4.8 43.6,6.8 41.9,5.8"/><polygon class="d" points="67.2,-8.8 43.6,4.8 43.6,6.8 67.2,-6.8"/><polygon class="t" points="78.8,-20.1 80.5,-19.1 78.8,-18.1 77.1,-19.1"/><polygon class="f" points="77.1,-19.1 78.8,-18.1 78.8,27.1 77.1,26.1"/><polygon class="d" points="80.5,-19.1 78.8,-18.1 78.8,27.1 80.5,26.1"/><polygon class="t" points="65.5,-43.8 67.2,-42.8 43.6,-29.2 41.9,-30.2"/><polygon class="f" points="41.9,-30.2 43.6,-29.2 43.6,-27.2 41.9,-28.2"/><polygon class="d" points="67.2,-42.8 43.6,-29.2 43.6,-27.2 67.2,-40.8"/><polygon class="t" points="94.9,7.2 96.6,8.2 73.1,21.8 71.4,20.8"/><polygon class="f" points="71.4,20.8 73.1,21.8 73.1,23.8 71.4,22.8"/><polygon class="d" points="96.6,8.2 73.1,21.8 73.1,23.8 96.6,10.2"/><polygon class="t" points="94.9,-26.8 96.6,-25.8 73.1,-12.2 71.4,-13.2"/><polygon class="f" points="71.4,-13.2 73.1,-12.2 73.1,-10.2 71.4,-11.2"/><polygon class="d" points="96.6,-25.8 73.1,-12.2 73.1,-10.2 96.6,-23.8"/><polygon class="t" points="62.3,-10.5 80.6,0.1 78.9,1.1 60.5,-9.5"/><polygon class="f" points="60.5,-9.5 78.9,1.1 78.9,3.1 60.5,-7.5"/><polygon class="d" points="80.6,0.1 78.9,1.1 78.9,3.1 80.6,2.1"/><polygon class="t" points="62.3,-24.5 80.6,-13.9 78.9,-12.9 60.5,-23.5"/><polygon class="f" points="60.5,-23.5 78.9,-12.9 78.9,-10.9 60.5,-21.5"/><polygon class="d" points="80.6,-13.9 78.9,-12.9 78.9,-10.9 80.6,-11.9"/><polygon class="t" points="66.3,-26.8 68,-25.8 66.3,-24.8 64.5,-25.8"/><polygon class="f" points="64.5,-25.8 66.3,-24.8 66.3,-3.6 64.5,-4.6"/><polygon class="d" points="68,-25.8 66.3,-24.8 66.3,-3.6 68,-4.6"/><polygon class="t" points="78.4,-19.8 80.1,-18.8 78.4,-17.8 76.6,-18.8"/><polygon class="f" points="76.6,-18.8 78.4,-17.8 78.4,3.4 76.6,2.4"/><polygon class="d" points="80.1,-18.8 78.4,-17.8 78.4,3.4 80.1,2.4"/><polygon class="t" points="57.9,-8 76.3,2.6 74.6,3.6 56.2,-7"/><polygon class="f" points="56.2,-7 74.6,3.6 74.6,5.6 56.2,-5"/><polygon class="d" points="76.3,2.6 74.6,3.6 74.6,5.6 76.3,4.6"/><polygon class="t" points="57.9,-22 76.3,-11.4 74.6,-10.4 56.2,-21"/><polygon class="f" points="56.2,-21 74.6,-10.4 74.6,-8.4 56.2,-19"/><polygon class="d" points="76.3,-11.4 74.6,-10.4 74.6,-8.4 76.3,-9.4"/><polygon class="t" points="61.9,-24.3 63.7,-23.3 61.9,-22.3 60.2,-23.3"/><polygon class="f" points="60.2,-23.3 61.9,-22.3 61.9,-1.1 60.2,-2.1"/><polygon class="d" points="63.7,-23.3 61.9,-22.3 61.9,-1.1 63.7,-2.1"/><polygon class="t" points="70.2,-12.5 72,-11.5 59.7,-4.5 57.9,-5.5"/><polygon class="f" points="57.9,-5.5 59.7,-4.5 59.7,-2.5 57.9,-3.5"/><polygon class="d" points="72,-11.5 59.7,-4.5 59.7,-2.5 72,-9.5"/><polygon class="t" points="70.2,-22.5 72,-21.5 59.7,-14.5 57.9,-15.5"/><polygon class="f" points="57.9,-15.5 59.7,-14.5 59.7,-12.5 57.9,-13.5"/><polygon class="d" points="72,-21.5 59.7,-14.5 59.7,-12.5 72,-19.5"/><polygon class="t" points="78.9,-7.5 80.6,-6.5 68.3,0.5 66.6,-0.5"/><polygon class="f" points="66.6,-0.5 68.3,0.5 68.3,2.5 66.6,1.5"/><polygon class="d" points="80.6,-6.5 68.3,0.5 68.3,2.5 80.6,-4.5"/><polygon class="t" points="78.9,-17.5 80.6,-16.5 68.3,-9.5 66.6,-10.5"/><polygon class="f" points="66.6,-10.5 68.3,-9.5 68.3,-7.5 66.6,-8.5"/><polygon class="d" points="80.6,-16.5 68.3,-9.5 68.3,-7.5 80.6,-14.5"/><polygon class="t" points="74,-17.3 75.8,-16.3 74,-15.3 72.3,-16.3"/><polygon class="f" points="72.3,-16.3 74,-15.3 74,5.9 72.3,4.9"/><polygon class="d" points="75.8,-16.3 74,-15.3 74,5.9 75.8,4.9"/><polygon class="t" points="79.2,39.7 101,52.3 99.2,53.3 77.4,40.7"/><polygon class="f" points="77.4,40.7 99.2,53.3 99.2,55.3 77.4,42.7"/><polygon class="d" points="101,52.3 99.2,53.3 99.2,55.3 101,54.3"/><polygon class="t" points="79.2,21.7 101,34.3 99.2,35.3 77.4,22.7"/><polygon class="f" points="77.4,22.7 99.2,35.3 99.2,37.3 77.4,24.7"/><polygon class="d" points="101,34.3 99.2,35.3 99.2,37.3 101,36.3"/><polygon class="t" points="76.2,23.4 77.9,24.4 76.2,25.4 74.5,24.4"/><polygon class="f" points="74.5,24.4 76.2,25.4 76.2,50.6 74.5,49.6"/><polygon class="d" points="77.9,24.4 76.2,25.4 76.2,50.6 77.9,49.6"/><polygon class="t" points="98.7,28.4 100.5,29.4 98.7,30.4 97,29.4"/><polygon class="f" points="97,29.4 98.7,30.4 98.7,55.6 97,54.6"/><polygon class="d" points="100.5,29.4 98.7,30.4 98.7,55.6 100.5,54.6"/><polygon class="t" points="72.2,43.7 94.1,56.3 92.3,57.3 70.5,44.7"/><polygon class="f" points="70.5,44.7 92.3,57.3 92.3,59.3 70.5,46.7"/><polygon class="d" points="94.1,56.3 92.3,57.3 92.3,59.3 94.1,58.3"/><polygon class="t" points="87.1,37.7 88.9,38.7 74,47.3 72.2,46.3"/><polygon class="f" points="72.2,46.3 74,47.3 74,49.3 72.2,48.3"/><polygon class="d" points="88.9,38.7 74,47.3 74,49.3 88.9,40.7"/><polygon class="t" points="87.1,23.7 88.9,24.7 74,33.3 72.2,32.3"/><polygon class="f" points="72.2,32.3 74,33.3 74,35.3 72.2,34.3"/><polygon class="d" points="88.9,24.7 74,33.3 74,35.3 88.9,26.7"/><polygon class="t" points="99.2,44.7 101,45.7 86.1,54.3 84.4,53.3"/><polygon class="f" points="84.4,53.3 86.1,54.3 86.1,56.3 84.4,55.3"/><polygon class="d" points="101,45.7 86.1,54.3 86.1,56.3 101,47.7"/><polygon class="t" points="99.2,30.7 101,31.7 86.1,40.3 84.4,39.3"/><polygon class="f" points="84.4,39.3 86.1,40.3 86.1,42.3 84.4,41.3"/><polygon class="d" points="101,31.7 86.1,40.3 86.1,42.3 101,33.7"/><polygon class="t" points="91.8,32.4 93.5,33.4 91.8,34.4 90.1,33.4"/><polygon class="f" points="90.1,33.4 91.8,34.4 91.8,59.6 90.1,58.6"/><polygon class="d" points="93.5,33.4 91.8,34.4 91.8,59.6 93.5,58.6"/><polygon class="t" points="72.2,25.7 94.1,38.3 92.3,39.3 70.5,26.7"/><polygon class="f" points="70.5,26.7 92.3,39.3 92.3,41.3 70.5,28.7"/><polygon class="d" points="94.1,38.3 92.3,39.3 92.3,41.3 94.1,40.3"/><polygon class="t" points="90.9,-5.1 92.7,-4.1 90.9,-3.1 89.2,-4.1"/><polygon class="f" points="89.2,-4.1 90.9,-3.1 90.9,22.1 89.2,21.1"/><polygon class="d" points="92.7,-4.1 90.9,-3.1 90.9,22.1 92.7,21.1"/><polygon class="t" points="86.9,15.2 108.8,27.8 107,28.8 85.2,16.2"/><polygon class="f" points="85.2,16.2 107,28.8 107,30.8 85.2,18.2"/><polygon class="d" points="108.8,27.8 107,28.8 107,30.8 108.8,29.8"/><polygon class="t" points="86.9,-2.8 108.8,9.8 107,10.8 85.2,-1.8"/><polygon class="f" points="85.2,-1.8 107,10.8 107,12.8 85.2,0.2"/><polygon class="d" points="108.8,9.8 107,10.8 107,12.8 108.8,11.8"/><polygon class="t" points="85.7,-2.1 87.5,-1.1 85.7,-0.1 84,-1.1"/><polygon class="f" points="84,-1.1 85.7,-0.1 85.7,25.1 84,24.1"/><polygon class="d" points="87.5,-1.1 85.7,-0.1 85.7,25.1 87.5,24.1"/><polygon class="t" points="106.5,3.9 108.3,4.9 106.5,5.9 104.8,4.9"/><polygon class="f" points="104.8,4.9 106.5,5.9 106.5,31.1 104.8,30.1"/><polygon class="d" points="108.3,4.9 106.5,5.9 106.5,31.1 108.3,30.1"/><polygon class="t" points="81.8,18.2 103.6,30.8 101.8,31.8 80,19.2"/><polygon class="f" points="80,19.2 101.8,31.8 101.8,33.8 80,21.2"/><polygon class="d" points="103.6,30.8 101.8,31.8 101.8,33.8 103.6,32.8"/><polygon class="t" points="94.9,13.2 96.6,14.2 83.5,21.8 81.8,20.8"/><polygon class="f" points="81.8,20.8 83.5,21.8 83.5,23.8 81.8,22.8"/><polygon class="d" points="96.6,14.2 83.5,21.8 83.5,23.8 96.6,16.2"/><polygon class="t" points="94.9,-0.8 96.6,0.2 83.5,7.8 81.8,6.8"/><polygon class="f" points="81.8,6.8 83.5,7.8 83.5,9.8 81.8,8.8"/><polygon class="d" points="96.6,0.2 83.5,7.8 83.5,9.8 96.6,2.2"/><polygon class="t" points="107,20.2 108.8,21.2 95.6,28.8 93.9,27.8"/><polygon class="f" points="93.9,27.8 95.6,28.8 95.6,30.8 93.9,29.8"/><polygon class="d" points="108.8,21.2 95.6,28.8 95.6,30.8 108.8,23.2"/><polygon class="t" points="107,6.2 108.8,7.2 95.6,14.8 93.9,13.8"/><polygon class="f" points="93.9,13.8 95.6,14.8 95.6,16.8 93.9,15.8"/><polygon class="d" points="108.8,7.2 95.6,14.8 95.6,16.8 108.8,9.2"/><polygon class="t" points="101.3,6.9 103.1,7.9 101.3,8.9 99.6,7.9"/><polygon class="f" points="99.6,7.9 101.3,8.9 101.3,34.1 99.6,33.1"/><polygon class="d" points="103.1,7.9 101.3,8.9 101.3,34.1 103.1,33.1"/><polygon class="t" points="81.8,0.2 103.6,12.8 101.8,13.8 80,1.2"/><polygon class="f" points="80,1.2 101.8,13.8 101.8,15.8 80,3.2"/><polygon class="d" points="103.6,12.8 101.8,13.8 101.8,15.8 103.6,14.8"/><polygon class="t" points="18.5,-55.3 40.4,-42.7 38.6,-41.7 16.8,-54.3"/><polygon class="f" points="16.8,-54.3 38.6,-41.7 38.6,-39.7 16.8,-52.3"/><polygon class="d" points="40.4,-42.7 38.6,-41.7 38.6,-39.7 40.4,-40.7"/><polygon class="t" points="18.5,-73.3 40.4,-60.7 38.6,-59.7 16.8,-72.3"/><polygon class="f" points="16.8,-72.3 38.6,-59.7 38.6,-57.7 16.8,-70.3"/><polygon class="d" points="40.4,-60.7 38.6,-59.7 38.6,-57.7 40.4,-58.7"/><polygon class="t" points="15.6,-71.6 17.3,-70.6 15.6,-69.6 13.9,-70.6"/><polygon class="f" points="13.9,-70.6 15.6,-69.6 15.6,-44.4 13.9,-45.4"/><polygon class="d" points="17.3,-70.6 15.6,-69.6 15.6,-44.4 17.3,-45.4"/><polygon class="t" points="38.1,-66.6 39.8,-65.6 38.1,-64.6 36.4,-65.6"/><polygon class="f" points="36.4,-65.6 38.1,-64.6 38.1,-39.4 36.4,-40.4"/><polygon class="d" points="39.8,-65.6 38.1,-64.6 38.1,-39.4 39.8,-40.4"/><polygon class="t" points="11.6,-51.3 33.4,-38.7 31.7,-37.7 9.9,-50.3"/><polygon class="f" points="9.9,-50.3 31.7,-37.7 31.7,-35.7 9.9,-48.3"/><polygon class="d" points="33.4,-38.7 31.7,-37.7 31.7,-35.7 33.4,-36.7"/><polygon class="t" points="26.5,-57.3 28.2,-56.3 13.3,-47.7 11.6,-48.7"/><polygon class="f" points="11.6,-48.7 13.3,-47.7 13.3,-45.7 11.6,-46.7"/><polygon class="d" points="28.2,-56.3 13.3,-47.7 13.3,-45.7 28.2,-54.3"/><polygon class="t" points="26.5,-71.3 28.2,-70.3 13.3,-61.7 11.6,-62.7"/><polygon class="f" points="11.6,-62.7 13.3,-61.7 13.3,-59.7 11.6,-60.7"/><polygon class="d" points="28.2,-70.3 13.3,-61.7 13.3,-59.7 28.2,-68.3"/><polygon class="t" points="38.6,-50.3 40.4,-49.3 25.5,-40.7 23.7,-41.7"/><polygon class="f" points="23.7,-41.7 25.5,-40.7 25.5,-38.7 23.7,-39.7"/><polygon class="d" points="40.4,-49.3 25.5,-40.7 25.5,-38.7 40.4,-47.3"/><polygon class="t" points="38.6,-64.3 40.4,-63.3 25.5,-54.7 23.7,-55.7"/><polygon class="f" points="23.7,-55.7 25.5,-54.7 25.5,-52.7 23.7,-53.7"/><polygon class="d" points="40.4,-63.3 25.5,-54.7 25.5,-52.7 40.4,-61.3"/><polygon class="t" points="31.2,-62.6 32.9,-61.6 31.2,-60.6 29.4,-61.6"/><polygon class="f" points="29.4,-61.6 31.2,-60.6 31.2,-35.4 29.4,-36.4"/><polygon class="d" points="32.9,-61.6 31.2,-60.6 31.2,-35.4 32.9,-36.4"/><polygon class="t" points="11.6,-69.3 33.4,-56.7 31.7,-55.7 9.9,-68.3"/><polygon class="f" points="9.9,-68.3 31.7,-55.7 31.7,-53.7 9.9,-66.3"/><polygon class="d" points="33.4,-56.7 31.7,-55.7 31.7,-53.7 33.4,-54.7"/></g></svg></div>
         </div>
-        <div>
-          <small>Fabrication problem</small>
-          <p class="sp-statement">How can it be built this fast?</p>
-          <dl>
-            <dt>Starting point</dt><dd>About two days of design, about one week of fabrication</dd>
-            <dt>Approach</dt><dd>Rule-based decomposition into modules</dd>
-            <dt>Result</dt><dd>A frame system that can be fabricated</dd>
-            <dt>Method</dt><dd>Computation</dd>
-          </dl>
+        <div class="mm-x-row">
+          <div class="mm-x-name"><small>02</small><b>Spatial layering</b><span>Planes set one behind another: relief, and light that changes.</span></div>
+          <div class="crop" style="--w:568.2%;--x:-214.2%;--y:-211.4%"><img src="assets/mama/mood.webp" alt="Hanging layers of a landscape" loading="lazy"></div>
+          <div class="crop" style="--w:375%;--x:-275%;--y:-20.8%"><img src="assets/mama/mood.webp" alt="A cut-out seen through layered contours" loading="lazy"></div>
+          <div class="mm-x-draw"><svg class="iso" viewBox="-95.2 -62 218.7 164" role="img" aria-label="Four sheets one behind another, each opened wider than the last"><polyline class="dash" points="0,-56 -64.1,-19"/><polyline class="dash" points="62.4,-20 -1.7,17"/><polyline class="dash" points="62.4,36 -1.7,73"/><g class="sh"><polygon class="s" points="-1.7,1 0,0 62.4,36 92.4,59 90.7,60 28.3,24"/><polygon class="s" points="-13.4,20 -11.7,19 8.3,30.5 20.1,39.5 18.3,40.5 -1.6,29"/><polygon class="s" points="-22.5,13 -20.8,12 41.6,48 50.7,55 49,56 -13.4,20"/><polygon class="s" points="-1.6,29 0.2,28 62.5,64 71.6,71 69.9,72 7.6,36"/><polygon class="s" points="29,44.5 30.8,43.5 50.7,55 62.5,64 60.8,65 40.9,53.5"/><polygon class="s" points="-37.4,29.5 -35.7,28.5 -23.5,35.5 -5.3,49.5 -7,50.5 -19.1,43.5"/><polygon class="s" points="-43.3,25 -41.6,24 20.8,60 26.7,64.5 25,65.5 -37.4,29.5"/><polygon class="s" points="-19.1,43.5 -17.4,42.5 44.9,78.5 50.9,83 49.1,84 -13.2,48"/><polygon class="s" points="12.8,58.5 14.6,57.5 26.7,64.5 44.9,78.5 43.2,79.5 31.1,72.5"/><polygon class="s" points="-61.4,39.1 -59.7,38.1 -54.5,41.1 -29.8,59.9 -31.5,60.9 -36.7,57.9"/><polygon class="s" points="-64.1,37 -62.4,36 0,72 2.7,74.1 1,75.1 -61.4,39.1"/><polygon class="s" points="-36.7,57.9 -35,56.9 27.4,92.9 30.1,95 28.3,96 -34,60"/><polygon class="s" points="-4.2,72.1 -2.5,71.1 2.7,74.1 27.4,92.9 25.7,93.9 20.5,90.9"/></g><g class="o"><polygon points="0,-56 62.4,-20 62.4,36 60.6,37 -1.7,1 -1.7,-55"/><polygon points="-20.8,-44 41.6,-8 41.6,48 39.8,49 -22.5,13 -22.5,-43"/><polygon points="-41.6,-32 20.8,4 20.8,60 19.1,61 -43.3,25 -43.3,-31"/><polygon points="-62.4,-20 0,16 0,72 -1.7,73 -64.1,37 -64.1,-19"/></g><g class="b"><polygon class="t" points="0,-56 62.4,-20 60.6,-19 -1.7,-55"/><polygon class="f" points="-1.7,-55 60.6,-19 60.6,37 -1.7,1"/><polygon class="d" points="62.4,-20 60.6,-19 60.6,37 62.4,36"/><polygon class="t" points="-20.8,-27 -0.9,-15.5 -2.6,-14.5 -22.5,-26"/><polygon class="f" points="-22.5,-26 -2.6,-14.5 -2.6,7.5 -22.5,-4"/><polygon class="d" points="-0.9,-15.5 -2.6,-14.5 -2.6,7.5 -0.9,6.5"/><polygon class="t" points="-20.8,-5 41.6,31 39.8,32 -22.5,-4"/><polygon class="f" points="-22.5,-4 39.8,32 39.8,49 -22.5,13"/><polygon class="d" points="41.6,31 39.8,32 39.8,49 41.6,48"/><polygon class="t" points="-20.8,-44 41.6,-8 39.8,-7 -22.5,-43"/><polygon class="f" points="-22.5,-43 39.8,-7 39.8,10 -22.5,-26"/><polygon class="d" points="41.6,-8 39.8,-7 39.8,10 41.6,9"/><polygon class="t" points="21.7,-2.5 41.6,9 39.8,10 19.9,-1.5"/><polygon class="f" points="19.9,-1.5 39.8,10 39.8,32 19.9,20.5"/><polygon class="d" points="41.6,9 39.8,10 39.8,32 41.6,31"/><polygon class="t" points="-20.8,-44 41.6,-8 39.8,-7 -22.5,-43"/><polygon class="d" points="41.6,-8 39.8,-7 39.8,49 41.6,48"/><path class="f" fill-rule="evenodd" d="M-22.5 -43L39.8 -7L39.8 49L-22.5 13ZM-2.6 -14.5L19.9 -1.5L19.9 20.5L-2.6 7.5Z"/><polygon points="-22.5,-43 39.8,-7 39.8,49 -22.5,13"/><polygon class="t" points="-41.6,-21 -29.4,-14 -31.2,-13 -43.3,-20"/><polygon class="f" points="-43.3,-20 -31.2,-13 -31.2,21 -43.3,14"/><polygon class="d" points="-29.4,-14 -31.2,-13 -31.2,21 -29.4,20"/><polygon class="t" points="-41.6,13 20.8,49 19.1,50 -43.3,14"/><polygon class="f" points="-43.3,14 19.1,50 19.1,61 -43.3,25"/><polygon class="d" points="20.8,49 19.1,50 19.1,61 20.8,60"/><polygon class="t" points="-41.6,-32 20.8,4 19.1,5 -43.3,-31"/><polygon class="f" points="-43.3,-31 19.1,5 19.1,16 -43.3,-20"/><polygon class="d" points="20.8,4 19.1,5 19.1,16 20.8,15"/><polygon class="t" points="8.7,8 20.8,15 19.1,16 6.9,9"/><polygon class="f" points="6.9,9 19.1,16 19.1,50 6.9,43"/><polygon class="d" points="20.8,15 19.1,16 19.1,50 20.8,49"/><polygon class="t" points="-41.6,-32 20.8,4 19.1,5 -43.3,-31"/><polygon class="d" points="20.8,4 19.1,5 19.1,61 20.8,60"/><path class="f" fill-rule="evenodd" d="M-43.3 -31L19.1 5L19.1 61L-43.3 25ZM-31.2 -13L6.9 9L6.9 43L-31.2 21Z"/><polygon points="-43.3,-31 19.1,5 19.1,61 -43.3,25"/><polygon class="t" points="-62.4,-15 -57.2,-12 -58.9,-11 -64.1,-14"/><polygon class="f" points="-64.1,-14 -58.9,-11 -58.9,35 -64.1,32"/><polygon class="d" points="-57.2,-12 -58.9,-11 -58.9,35 -57.2,34"/><polygon class="t" points="-62.4,31 0,67 -1.7,68 -64.1,32"/><polygon class="f" points="-64.1,32 -1.7,68 -1.7,73 -64.1,37"/><polygon class="d" points="0,67 -1.7,68 -1.7,73 0,72"/><polygon class="t" points="-62.4,-20 0,16 -1.7,17 -64.1,-19"/><polygon class="f" points="-64.1,-19 -1.7,17 -1.7,22 -64.1,-14"/><polygon class="d" points="0,16 -1.7,17 -1.7,22 0,21"/><polygon class="t" points="-5.2,18 0,21 -1.7,22 -6.9,19"/><polygon class="f" points="-6.9,19 -1.7,22 -1.7,68 -6.9,65"/><polygon class="d" points="0,21 -1.7,22 -1.7,68 0,67"/><polygon class="t" points="-62.4,-20 0,16 -1.7,17 -64.1,-19"/><polygon class="d" points="0,16 -1.7,17 -1.7,73 0,72"/><path class="f" fill-rule="evenodd" d="M-64.1 -19L-1.7 17L-1.7 73L-64.1 37ZM-58.9 -11L-6.9 19L-6.9 65L-58.9 35Z"/><polygon points="-64.1,-19 -1.7,17 -1.7,73 -64.1,37"/></g></svg></div>
+        </div>
+        <div class="mm-x-row">
+          <div class="mm-x-name"><small>03</small><b>Contrast</b><span>An organic outline against regular frames, timber against metal: each makes the other easier to read.</span></div>
+          <div class="crop" style="--w:800%;--x:-142.7%;--y:-373.6%"><img src="assets/mama/mood.webp" alt="A cloud pattern" loading="lazy"></div>
+          <div class="crop" style="--w:576.9%;--x:-335.1%;--y:-256.4%"><img src="assets/mama/mood.webp" alt="A timber bracket over a steel frame" loading="lazy"></div>
+          <div class="mm-x-draw"><svg class="iso flat" viewBox="0 0 200 150" role="img" aria-label="A free line beside a straight line; timber beside metal"><path class="pro" d="M42 12c16 2 30 2 40 5 5 11-46 17-48 28-1 10 36 2 46 7 8 6-10 12-16 12"/><path class="pro" d="M118 10L160 62"/><text x="62" y="76">Organic</text><text x="139" y="76">Geometric</text><clipPath id="isoWood"><path d="M38 96c12-5 34-7 52-2 4 12 5 26 1 38-16 5-38 5-52 1-4-12-4-26-1-37Z"/></clipPath><g clip-path="url(#isoWood)"><path class="hair" d="M36 96c10 -3 18 3 28 0s14 -2 26 1"/><path class="hair" d="M36 102.4c10 -2 18 1 28 0s14 -2 26 0"/><path class="hair" d="M36 108.8c10 -1 18 3 28 0s14 -2 26 -1"/><path class="hair" d="M36 115.2c10 -3 18 1 28 0s14 -2 26 1"/><path class="hair" d="M36 121.6c10 -2 18 3 28 0s14 -2 26 0"/><path class="hair" d="M36 128c10 -1 18 1 28 0s14 -2 26 -1"/></g><path class="pro" d="M38 96c12-5 34-7 52-2 4 12 5 26 1 38-16 5-38 5-52 1-4-12-4-26-1-37Z"/><clipPath id="isoMetal"><rect x="112" y="92" width="54" height="40"/></clipPath><rect class="metal" x="112" y="92" width="54" height="40"/><g clip-path="url(#isoMetal)" class="lt"><path class="hair" d="M91 132L113 92"/><path class="hair" d="M98 132L120 92"/><path class="hair" d="M105 132L127 92"/><path class="hair" d="M112 132L134 92"/><path class="hair" d="M119 132L141 92"/><path class="hair" d="M126 132L148 92"/><path class="hair" d="M133 132L155 92"/><path class="hair" d="M140 132L162 92"/><path class="hair" d="M147 132L169 92"/><path class="hair" d="M154 132L176 92"/><path class="hair" d="M161 132L183 92"/><path class="hair" d="M168 132L190 92"/></g><rect class="pro" x="112" y="92" width="54" height="40"/><text x="64" y="146">Timber</text><text x="139" y="146">Metal</text></svg></div>
         </div>
       </div>
-      <div class="col mt-56">
-        <p>Module Lattice is what connects the two. The aesthetic decision was not handed to an algorithm; the algorithm carried a decision already made into something that could be built.</p>
-      </div>
+      <p class="cap">Formal relationships identified in a retrospective analysis of the design.</p>
     </div>
   </section>
 
-  <!-- 02 — the references, and what was read from them -->
+  <!-- 03 — designing through contrast: the sketches, the strategy, then order within variation -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>02 · Reading the references</small><h2>What makes the reference compelling?</h2></div>
+      <div class="sp-head"><small>03 · Designing through contrast</small><h2>Contrast, rather than imitation</h2></div>
       <div class="col mt-56">
-        <p>Mood board: where tradition meets the new cool.</p>
-      </div>
-      <figure class="fig mt-56"><img src="assets/mama/mood.webp" width="1593" height="936" alt="Mood board" loading="lazy"></figure>
-
-      <div class="col mt-96">
-        <div class="sp-step"><small>Retrospective formal analysis</small><h3>Not the squares, but how they relate</h3></div>
-        <p class="mt-28">What drew me was less the rectangle itself than the impression rectangles make together. Three relationships, read from the references, carry into the set.</p>
-      </div>
-      <div class="mm-three mt-48">
-        <div><small>01</small><b>Nested frames</b><span>Spatial depth and visual focus</span></div>
-        <div><small>02</small><b>Hierarchy of scale</b><span>Visual order and rhythm</span></div>
-        <div><small>03</small><b>Variation in depth</b><span>Relief, and light that changes</span></div>
-      </div>
-
-      <div class="mm-row mt-72">
-        <figure class="fig" style="flex:1.526 1 0"><img src="assets/mama/sketches.webp" width="1680" height="1101" alt="First sketches" loading="lazy"><figcaption>First sketches.</figcaption></figure>
-        <figure class="fig" style="flex:2.269 1 0"><img src="assets/mama/sketch_final.webp" width="1062" height="468" alt="The chosen direction" loading="lazy"><figcaption>The chosen direction.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 — rich to look at, simple to make -->
-  <section class="sp-sec">
-    <div class="in">
-      <div class="sp-head"><small>03 · Complexity without complication</small><h2>One composition, a limited vocabulary</h2></div>
-      <div class="col mt-56">
-        <p>The space had to look rich and complex, and still be simple to build. Standard modules keep every part simple while the whole stays varied.</p>
-      </div>
-      <div class="mm-pair mt-56">
-        <figure>
-          <div class="ph"><img src="assets/mama/render.webp" width="1881" height="759" alt="Final structure, rendered" loading="lazy"></div>
-          <figcaption><b>Visual diversity</b>The whole composition: many sizes, an irregular outline, changing depth.</figcaption>
-        </figure>
-        <figure>
-          <div class="ph panel live"><div data-live="lattice:modules"></div></div>
-          <figcaption><b>Fabrication simplicity</b>The unit parts: CENTER, A, B, Bh, Bv, C, Ch, Cv, D — all counted in cells of one grid.</figcaption>
-        </figure>
-      </div>
-      <div class="col mt-72">
-        <table class="mm-table">
-          <thead><tr><th>Visual complexity</th><th>Fabrication simplicity</th></tr></thead>
-          <tbody>
-            <tr><td>Many sizes</td><td>A limited set of dimensions</td></tr>
-            <tr><td>An irregular silhouette</td><td>An orthogonal grid</td></tr>
-            <tr><td>Changing depth</td><td>One fixed depth per family</td></tr>
-            <tr><td>A rich spatial composition</td><td>Frames that repeat</td></tr>
-            <tr><td>Each part reads differently</td><td>One shared grammar of making</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 — the rule: the designer draws, the rule fills -->
-  <section class="sp-sec">
-    <div class="in">
-      <div class="sp-head"><small>04 · From silhouette to structure</small><h2>The designer draws, the rule fills</h2></div>
-      <div class="col mt-56">
-        <p>The modules had to stay consistent while spelling out a target form. I wrote a rule that fills the inside of a drawn curve with one fixed family of modules — the largest first, then each size down until nothing more fits. One rule, many variations, fast enough for the schedule.</p>
-        <p>The first input is a silhouette drawn by hand. In SHAPER the algorithm took part in generating the form; here the designer decides the form, and the algorithm works out how its inside can be built.</p>
-      </div>
-
-      <div class="flow mt-56" style="--cols:5">
-        <div class="fl-col"><small>01 · Input</small>
-          <div class="fl-node"><b>Closed curve</b><span>the silhouette, drawn by hand</span></div>
-          <div class="fl-node"><b>A few numbers</b><span>cell size, the largest module, a depth per family</span></div></div>
-        <div class="fl-col"><small>02 · Grid</small>
-          <div class="fl-node"><b>Cells</b><span>a cell counts only if it lies wholly inside the curve</span></div>
-          <div class="fl-node"><b>Distance field</b><span>how far each cell is from the edge</span></div></div>
-        <div class="fl-col"><small>03 · Fill</small>
-          <div class="fl-node"><b>CENTER, then A</b><span>the largest module in the deepest part; the second as far from it as it fits</span></div>
-          <div class="fl-node"><b>B → D, greedy</b><span>each size until no more fit, then the next size down</span></div></div>
-        <div class="fl-col"><small>04 · Depth</small>
-          <div class="fl-node"><b>One depth per family</b><span>the larger the module, the deeper its box: the flat fill becomes a relief</span></div></div>
-        <div class="fl-col"><small>05 · Frame</small>
-          <div class="fl-node"><b>12 members a module</b><span>two square frames and four posts, all in one timber section</span></div></div>
-      </div>
-
-      <div class="mm-row mt-56">
-        <figure class="fig frame" style="flex:1.667 1 0"><img src="assets/mama/fill2d.webp" width="1170" height="702" alt="2D form test" loading="lazy"><figcaption>2D form test: the logic reacting to sketches.</figcaption></figure>
-        <figure class="fig frame" style="flex:1.442 1 0"><img src="assets/mama/depth.webp" width="822" height="570" alt="Modules coloured by depth" loading="lazy"><figcaption>Modules coloured by depth.</figcaption></figure>
+        <figure class="fig"><img src="assets/mama/sketches.webp" width="1680" height="1101" alt="First sketches" loading="lazy"></figure>
+        <figure class="fig mt-28"><img src="assets/mama/sketch_final.webp" width="1062" height="468" alt="The chosen direction" loading="lazy"><figcaption class="c">The chosen direction.</figcaption></figure>
+        <p class="mt-56">The references suggested a direction built on contrast rather than imitation. I was drawn to the spatial layering and intricate relationships of traditional wooden structures, as well as the precision of contemporary geometric compositions.</p>
+        <p>These qualities were brought together through irregular silhouettes composed of regular rectangular frames, with variations in scale and depth creating a richer spatial expression.</p>
       </div>
 
       <div class="col mt-112">
-        <div class="sp-step"><h3>Try it</h3></div>
-        <p class="mt-28">Draw any closed shape and the rule fills it. The variables are the component's own inputs; Cells, Modules, Depth and Frame are the steps above.</p>
+        <div class="sp-step"><small>Order × Variation</small><h3>Order within variation</h3></div>
+        <p class="mt-28">The frames repeat on one grid; what changes is their size and their depth. The large frames gather in the body of the form and the small ones step out towards its edge, so the eye goes to the centre first and the outline stays light.</p>
+        <p>Depth follows scale: the larger the frame, the deeper it stands, so the hierarchy already there in the elevation is the one that light and a moving camera pick out.</p>
       </div>
-      <figure class="live mt-48">
-        <div data-live="lattice:play"></div>
-        <figcaption>Drag to orbit · Shift-drag or right-drag to pan · Ctrl + scroll, pinch, or − + to zoom. The rule (v6.1) runs here in the browser; a seed gives a different layout than it does in Rhino.</figcaption>
-      </figure>
-
-      <!-- the logic in the order it runs, with the code: closed until asked for -->
-      <details class="mm-more mt-72">
-        <summary><b>View algorithm details</b><i></i><span>1 · One family of modules — 2 · Cells and distance — 3 · Largest first, then greedy — 4 · Where each size looks first — 5 · Depth and members, with the code from module_lattice_v6.py.</span></summary>
-        <div class="col">
-          <p class="mt-48">The rule is kept in OXX OS as Module Lattice. This is its logic in the order it runs: as a diagram, and as the code itself.</p>
-
-          <h4 class="sp-sub mt-72">1 · One family of modules</h4>
-          <p class="mt-20">Everything is counted in cells of one grid. The designer sets only the largest module, the CENTER, as <em>x</em> × <em>y</em> cells. A second large one, A, is derived from it, and the rest of the family never changes. The halves exist lying and standing (h, v), so the fill can follow a curve in both directions.</p>
-          <figure class="live fig mt-40"><div data-live="lattice:modules"></div><figcaption>The family for x = 6, y = 4, to scale, in the order it is placed.</figcaption></figure>
-          <figure class="code mt-40"><pre><code id="codeModules"></code></pre></figure>
-
-          <h4 class="sp-sub mt-72">2 · Cells and distance</h4>
-          <p class="mt-20">A grid is laid over the curve. A cell counts only if all four corners are inside and the curve does not cross it, so no module can stick out of the silhouette. The distance from each cell to the curve is measured once; that field is how the rule knows what is deep inside and what is at the edge.</p>
-
-          <h4 class="sp-sub mt-72">3 · Largest first, then greedy</h4>
-          <p class="mt-20">The CENTER goes into the deepest fifth of the shape. A goes as far from it as it fits and may not touch it. Then each remaining size is placed until no more of it fits, before the next size down begins: B and its halves, C and its halves, and D last, in the gaps that are left.</p>
-          <figure class="code mt-40"><pre><code id="codeGreedy"></code></pre></figure>
-
-          <h4 class="sp-sub mt-72">4 · Where each size looks first</h4>
-          <p class="mt-20">Within one size the search is random, but weighted by the distance field: large modules look deep inside first, the smallest at the edge, the middle sizes in between. <em>gradient_power</em> sets how strict that is. <em>adjacency</em> decides what may touch — nothing forbidden, the same type forbidden, or the whole family — which keeps two equal modules from reading as one.</p>
-          <figure class="live fig mt-40"><div data-live="lattice:bias"></div><figcaption>Search weight of each family against n, the distance from the curve.</figcaption></figure>
-          <figure class="code mt-40"><pre><code id="codeBias"></code></pre></figure>
-
-          <h4 class="sp-sub mt-72">5 · Depth and members</h4>
-          <p class="mt-20">Each family gets one depth, so the flat fill becomes a relief. Every box is then reduced to a single timber section: a square frame on its front and its back face, and four posts through the corners that stand one section proud of the frame.</p>
-          <figure class="code mt-40"><pre><code id="codeMembers"></code></pre><figcaption>From module_lattice_v6.py, the Grasshopper Python component. Comments translated.</figcaption></figure>
+      <!-- the logic beside the form (12-17, her collage): the rule and its lines down the left, the three forms on the right -->
+      <div class="mm-side mt-56">
+        <div class="lg">
+          <ol class="lg-flow" aria-label="Where the hierarchy is decided in the rule">
+            <li>Take the next size, largest first</li>
+            <li class="on"><small>The hierarchy is decided here</small>Order the empty cells</li>
+            <li>Try each cell: fits? place it</li>
+            <li>No cell left: the next smaller size</li>
+          </ol>
+          <figure class="code"><pre><code># n: 0 at the outline, 1 deep inside
+def weight(c):
+    n = dist_field.get(c, 0) / max_dist
+    if fam == 'B':   base = n
+    elif fam == 'D': base = 1.0 - n
+    else:            base = 4.0 * n * (1.0 - n)
+    return max(base, 0.001) ** gp</code></pre></figure>
         </div>
-      </details>
+        <div>
+          <div class="live mm-study" data-live="lattice:hierarchy"></div>
+          <p class="cap">Scale: the same field, filled three ways. A comparison made after the project.</p>
+        </div>
+      </div>
+      <div class="mm-side mt-40">
+        <div class="lg">
+          <ol class="lg-flow" aria-label="Where depth is given in the rule">
+            <li>The flat fill: every module has a family</li>
+            <li class="on"><small>Depth is given here</small>Look up the depth of the family</li>
+            <li>Extrude the module by that depth</li>
+          </ol>
+          <figure class="code"><pre><code># depths_map (mm), set by the designer:
+# CENTER 600, A 450, B 300, C 200, D 100
+def solidify(result, depths_map, unit):
+    for org, w, h, mtype, rect in placements:
+        d = depths_map[family_of(mtype)]
+        boxes.append(rg.Box(plane, …,
+            rg.Interval(-d / 2.0, d / 2.0)))</code></pre></figure>
+        </div>
+        <div>
+          <div class="live mm-study" data-live="lattice:study"></div>
+          <p class="cap">Depth: one arrangement, three relations between size and depth. A comparison made after the project.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 05 — fabrication -->
+  <!-- 04 — how it was made possible: the question, the simulator in a window, the text, then the details (the frame's order) -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>05 · Fabrication</small><h2>Fewer pieces than modules</h2></div>
+      <div class="sp-head"><small>04 · Making the form possible</small><h2>Free composition, standardized parts</h2></div>
       <div class="col mt-56">
-        <p>Neighbouring modules of the same depth were built as a single piece so that every frame could be laser-cut, then exploded into parts for the workshop. The joint worked out here was used again on later sets.</p>
+        <p class="sp-statement">How can a freely composed silhouette be realized through a consistent system of timber frames?</p>
       </div>
-      <div class="mm-chain mt-56">
+
+      <div class="col mt-72">
+        <div class="sp-step"><h3>Try it</h3></div>
+        <p class="mt-20">Move the points of the curve, or draw any closed shape, and the rule fills it.</p>
+      </div>
+      <figure class="live mm-win mt-48">
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Module Lattice — OXX OS</span></div><div data-live="lattice:play"></div></div>
+        <figcaption>Drag a point of the curve to reshape it; the rule fills it again. Elevation, in parallel view. Drag elsewhere to orbit · Shift-drag or right-drag to pan · Ctrl + scroll, pinch, or − + to zoom. The rule (v6.1) runs here in the browser; a seed gives a different layout than it does in Rhino.</figcaption>
+      </figure>
+
+      <div class="col mt-72">
+        <p>I developed a computational method that could accommodate freely drawn silhouettes, while organizing them into a consistent family of timber frames.</p>
+        <p>During the design development, you don’t know when and where it suddenly has to be adjusted to the various change of condition, which makes it hard to keep your design.</p>
+      </div>
+
+      <!-- The rule as a flowchart, the code of each step beside it (Berrie, 12-17). Steps, wires and code: mama.js (FLOW).
+           The version before this, five titled steps with the code under each: _layouts/mama-before-flowchart.html. -->
+      <details class="mm-more mt-72">
+        <summary><b>View algorithm details</b><i></i><span>The rule as a flowchart, in the order it runs, with the code of each step beside it. From module_lattice_v6.py.</span></summary>
+        <div class="col">
+          <p class="mt-48">The rule is kept in OXX OS as Module Lattice. Read the chart downwards: every box is one step of the rule, every diamond a question it asks. Choose a step, and the code that does it appears beside it.</p>
+        </div>
+        <div class="mm-fc mt-56" id="mmFc"></div>
+        <p class="cap">From module_lattice_v6.py, the Grasshopper Python component. Comments translated; “…” marks lines left out.</p>
+        <div class="col">
+          <figure class="fig frame mt-72"><img src="assets/mama/fill2d.webp" width="1170" height="702" alt="2D form test" loading="lazy"><figcaption>2D form test: the logic reacting to sketches.</figcaption></figure>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- 05 — from model to set, short -->
+  <section class="sp-sec">
+    <div class="in">
+      <div class="sp-head"><small>05 · From model to set</small><h2>Fewer pieces than modules</h2></div>
+      <div class="col mt-56">
+        <p>Neighbouring modules of the same depth were built as a single piece, so every frame could be laser-cut and assembled in the workshop. The joint worked out here was used again on later sets.</p>
+      </div>
+      <div class="mm-chain three mt-56">
         <figure>
-          <div class="ph"><img src="assets/mama/depth.webp" width="822" height="570" alt="Individual modules, coloured by depth" loading="lazy"></div>
-          <figcaption><small>01 →</small><b>Individual modules</b></figcaption>
+          <div class="ph"><img src="assets/mama/depth.webp" width="822" height="570" alt="Modules, coloured by depth" loading="lazy"></div>
+          <figcaption><small>01</small><b>Digital geometry</b></figcaption>
         </figure>
         <figure>
           <div class="ph"><img src="assets/mama/frames.webp" width="1062" height="576" alt="Neighbouring modules of one depth, made as one frame" loading="lazy"></div>
-          <figcaption><small>02 →</small><b>Consolidated frames</b></figcaption>
+          <figcaption><small>02</small><b>Fabrication</b></figcaption>
+        </figure>
+        <figure>
+          <div class="ph photo"><img src="assets/mama/shop2.webp" width="1911" height="1434" alt="In the workshop" loading="lazy"></div>
+          <figcaption><small>03</small><b>Physical assembly</b></figcaption>
         </figure>
       </div>
       <figure class="fig mm-dwg mt-56">
         <img src="assets/mama/making_dwg.webp" width="2400" height="398" alt="Exploded view, frames and the joint" loading="lazy">
-        <figcaption><small>03</small><b>Fabrication drawings</b>Exploded view, frames and the joint.</figcaption>
+        <figcaption>Exploded view, frames and the joint.</figcaption>
       </figure>
-
-      <figure class="live fig colw mt-72"><div data-live="lattice:member"></div><figcaption>Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each.</figcaption></figure>
-
-      <div class="sp-photos two mt-72" style="--r:4 / 3">
-        <div><img src="assets/mama/shop2.webp" width="1911" height="1434" alt="In the workshop" loading="lazy"></div>
-        <div><img src="assets/mama/shop1.webp" width="1149" height="645" alt="In the workshop" loading="lazy"></div>
+      <div class="mm-shots two r43 mt-56">
+        <figure><div class="ph"><img src="assets/mama/shop2.webp" width="1911" height="1434" alt="The frames in the workshop, painted" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop1.webp" width="1149" height="645" alt="The frames in the workshop, bare timber" loading="lazy"></div></figure>
       </div>
-      <div class="sp-photos mm-four mt-14">
-        <div><img src="assets/mama/shop5.webp" width="570" height="756" alt="" loading="lazy"></div>
-        <div><img src="assets/mama/shop6.webp" width="567" height="756" alt="" loading="lazy"></div>
-        <div><img src="assets/mama/shop7.webp" width="570" height="756" alt="" loading="lazy"></div>
-        <div><img src="assets/mama/shop8.webp" width="570" height="756" alt="" loading="lazy"></div>
-      </div>
-      <div class="col mt-72">
-        <p>Textures and details were developed to hold up under broadcast lighting, and graphic assets were made for the props and goods built into the set.</p>
+      <div class="mm-shots four mt-14">
+        <figure><div class="ph"><img src="assets/mama/shop5.webp" width="570" height="756" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop6.webp" width="567" height="756" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop7.webp" width="570" height="756" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop8.webp" width="570" height="756" alt="" loading="lazy"></div></figure>
       </div>
     </div>
   </section>
 
-  <!-- 06 — on air, the set, the gallery -->
+  <!-- 06 — on air: the render, the broadcast, a few pictures; the rest behind a line -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>06 · On air</small><h2>As broadcast</h2></div>
-      <figure class="video mt-56"><iframe src="https://www.youtube-nocookie.com/embed/gYLnMofT0Fw?rel=0" title="MAMA Opening VCR" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></figure>
-
-      <div class="mm-shots two mt-56">
-        <figure><div class="ph"><img src="assets/mama/air_wide.webp" width="2072" height="1166" alt="" loading="lazy"></div><figcaption>As broadcast: the whole set.</figcaption></figure>
-        <figure><div class="ph"><img src="assets/mama/broadcast.webp" width="2037" height="1125" alt="" loading="lazy"></div><figcaption>As broadcast: close.</figcaption></figure>
+      <div class="sp-head"><small>06 · On air</small><h2>Completed by the camera</h2></div>
+      <div class="col mt-56">
+        <p>The set was designed to be seen through a lens. Its layers separate as the camera moves, and the frames hold a performer at their own scale.</p>
       </div>
-      <figure class="fig mt-40"><img src="assets/mama/render_main.webp" width="2400" height="1350" alt="Render of the opening set" loading="lazy"><figcaption>Render of the opening set.</figcaption></figure>
-      <div class="mm-shots two mt-40">
-        <figure><div class="ph"><img src="assets/mama/set_main.webp" width="2048" height="1151" alt="" loading="lazy"></div><figcaption>The same set, built, on the day of the shoot.</figcaption></figure>
+    </div>
+    <div class="in">
+      <figure class="mm-bleed mt-56"><img src="assets/mama/render_main.webp" width="2400" height="1350" alt="Render of the opening set" loading="lazy"></figure>
+      <figure class="mm-bleed"><img src="assets/mama/onset.webp" width="2037" height="1149" alt="On set, between the cameras" loading="lazy"></figure>
+      <div class="mm-shots trio mt-14">
+        <figure><div class="ph"><img src="assets/mama/monitor.webp" width="1785" height="1995" alt="On the monitor during the shoot" loading="lazy"></div></figure>
+        <figure><div class="ph"><img id="shot3" width="1920" height="2560" alt="" loading="lazy"></div></figure>
         <figure><div class="ph"><img src="assets/mama/set_tv.webp" width="2048" height="1095" alt="" loading="lazy"></div><figcaption>A second set, made from the same pieces.</figcaption></figure>
       </div>
-      <div class="mm-shots three mt-40">
-        <figure><div class="ph"><img src="assets/mama/set_detail.webp" width="864" height="1155" alt="" loading="lazy"></div></figure>
-        <figure><div class="ph"><img src="assets/mama/monitor.webp" width="1785" height="1995" alt="" loading="lazy"></div><figcaption>On the monitor during the shoot.</figcaption></figure>
-        <figure><div class="ph"><img id="shot3" width="1920" height="2560" alt="" loading="lazy"></div></figure>
-      </div>
 
-      <div class="col mt-112">
-        <div class="sp-step"><h3>Gallery</h3></div>
-      </div>
-      <div class="gallery mt-28" id="gallery">
+      <details class="mm-more mt-72">
+        <summary><b>Archive</b><i></i><span>64 photographs from the workshop and the shoot.</span></summary>
+        <div class="gallery mt-40" id="gallery">
         <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
         <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
         <div class="g-thumbs" id="gThumbs"></div>
       </div>
-    </div>
-  </section>
+      </details>
 
-  <!-- 07 — the same rule, looked at again after the project -->
-  <section class="sp-sec">
-    <div class="in">
-      <div class="sp-head"><small>07 · Revisiting the rule · after the project</small><h2>From flat to spatial</h2></div>
-      <div class="col mt-56">
-        <p>A study made after the project, with the same rule. One flat arrangement of modules is kept as it is; only the relation between a module’s size and its depth changes.</p>
-      </div>
-      <div class="live mm-study mt-56" data-live="lattice:study"></div>
-      <p class="cap">Drawn here by the rule itself: the same placements three times, with only the depth of each family changed.</p>
-      <div class="col mt-72">
-        <p class="sp-statement">Visual complexity and fabrication complexity do not have to grow together.</p>
+      <div class="col mt-112">
+        <p class="sp-statement">A formal language drawn from tradition, reimagined for the camera, and realized through computation.</p>
       </div>
 
-      <footer class="foot" id="foot"><a class="to-map" href="./" data-back>← Back</a></footer>
+      <footer class="foot mt-112" id="foot"><a class="to-map" href="./" data-back>← Back</a></footer>
     </div>
   </section>
 </main>
 
 <script src="back.js"></script>
 <script src="mama.js"></script>
+<!-- the foot module that ties a stage page to OXX; oxx.js draws its diagram -->
+<script src="oxx-link.js"></script>
+<script src="oxx.js"></script>
 </body>
 </html>

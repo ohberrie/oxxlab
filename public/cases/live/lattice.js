@@ -7,6 +7,9 @@
      bias     where each family looks first, by distance to edge    (SVG)
      member   the members of two neighbouring modules               (3D, still)
      play     draw a closed shape, fill it, change the variables    (3D, orbit / pan / zoom)
+     study    one arrangement, three relations of size and depth    (3D, still)
+     scales   one frame at the scales the set uses                  (SVG)
+     hierarchy  one outline filled three ways, in plan              (SVG)
 
    Order of the rule:  closed curve → cells inside → distance to the edge → CENTER → A → B … D, greedy
                        → a depth per family → 8 frame members + 4 posts per module. */
@@ -67,7 +70,12 @@
 
   /* generate_placements: poly is the closed curve as [[x, y] …] in mm. */
   function generate(poly, P) {
-    const unit = P.unit, rnd = mulberry(P.seed), adj = P.adj, gp = P.gp;
+    const unit = P.unit, adj = P.adj, gp = P.gp;
+    const at = (i, j, c) => {                               // a number in (0, 1) that belongs to this seed, this cell and this use
+      let x = Math.imul(P.seed + 1, 374761393) ^ Math.imul(i, 668265263) ^ Math.imul(j, 1274126177) ^ Math.imul(c + 1, 2246822519);
+      x = Math.imul(x ^ (x >>> 15), 2246822519); x = Math.imul(x ^ (x >>> 13), 3266489917);
+      return (((x ^ (x >>> 16)) >>> 0) + 0.5) / 4294967296;
+    };
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     poly.forEach(([x, y]) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; });
     const i0 = Math.floor(minX / unit) - 1, i1 = Math.ceil(maxX / unit) + 1, j0 = Math.floor(minY / unit) - 1, j1 = Math.ceil(maxY / unit) + 1;
@@ -121,7 +129,7 @@
     /* 3 — CENTER: the largest module, somewhere in the deepest fifth of the shape */
     const cx = P.x, cy = P.y;
     const sorted = cells.slice().sort((a, b) => dist[b] - dist[a]);
-    const top = shuffle(sorted.slice(0, Math.max(5, Math.floor(sorted.length / 5))), rnd);
+    const top = sorted.slice(0, Math.max(5, Math.floor(sorted.length / 5))).sort((p, q) => at(i0 + (q % W), j0 + Math.floor(q / W), 0) - at(i0 + (p % W), j0 + Math.floor(p / W), 0));
     let center = null;
     for (const list of [top, sorted]) {
       for (const k of list) {
@@ -149,26 +157,19 @@
       return Math.pow(Math.max(base, 0.001), gp);
     };
     for (const [t, w, h] of others) {
-      const fam = FAM[t], dead = new Uint8Array(N);
-      for (;;) {
-        const cand = [];
-        for (const k of cells) if (!type[k] && !dead[k]) cand.push(k);
-        if (!cand.length) break;
-        const key = new Float64Array(cand.length);
-        for (let m = 0; m < cand.length; m++) key[m] = gp <= 0 ? rnd() : Math.pow(rnd(), 1 / weight(cand[m], fam));
-        let order = null, found = false;
-        for (let n = 0; n < cand.length && !found; n++) {
-          let m;
-          if (n < 8) { m = 0; for (let q = 1; q < key.length; q++) if (key[q] > key[m]) m = q; }      // the next best, without sorting everything
-          else { if (!order) order = Array.from(key.keys()).filter(q => key[q] >= 0).sort((p, q) => key[q] - key[p]); m = order[n - 8]; if (m === undefined) break; }
-          key[m] = -1;
-          const k = cand[m], ci = k % W, cj = Math.floor(k / W), origins = [];
-          for (let di = 0; di < w; di++) for (let dj = 0; dj < h; dj++) origins.push([ci - di, cj - dj]);
-          shuffle(origins, rnd);
-          for (const [oi, oj] of origins) if (placeable(oi, oj, w, h, t)) { commit(oi, oj, w, h, t); found = true; break; }
-          if (!found) dead[k] = 1;
-        }
-        if (!found) break;
+      /* The chance of a cell is tied to the cell itself (seed, place, type), not to the order of a random stream:
+         moving the curve a little changes the fill only where the cells changed, instead of reshuffling all of it (12-17).
+         One pass in the order of the keys is the same search: a cell that fails once can only fail again later. */
+      const fam = FAM[t], key = new Float64Array(N);
+      const cand = cells.filter(k => !type[k]);
+      for (const k of cand) { const r = at(i0 + (k % W), j0 + Math.floor(k / W), t + 1); key[k] = gp <= 0 ? r : Math.pow(r, 1 / weight(k, fam)); }
+      cand.sort((p, q) => key[q] - key[p] || p - q);
+      for (const k of cand) {
+        if (type[k]) continue;
+        const ci = k % W, cj = Math.floor(k / W), origins = [];
+        for (let di = 0; di < w; di++) for (let dj = 0; dj < h; dj++) origins.push([ci - di, cj - dj, at(i0 + ci - di, j0 + cj - dj, 64 + t)]);
+        origins.sort((p, q) => q[2] - p[2]);
+        for (const [oi, oj] of origins) if (placeable(oi, oj, w, h, t)) { commit(oi, oj, w, h, t); break; }
       }
     }
     let occupied = 0;
@@ -182,7 +183,7 @@
 
   /* 6 — solid: every module becomes boxes. mode: cells · modules · depth · frame; `upto` = how many placements are shown. */
   function boxes(res, P, mode, upto) {
-    const out = [], u = res.unit, gap = Math.max(8, u * 0.07);
+    const out = [], u = res.unit, gap = P.gap || Math.max(8, u * 0.07);   // P.gap: a wider joint, for the small still figures
     const box = (cx, cy, cz, sx, sy, sz, tone) => out.push(cx, cy, cz, sx, sy, sz, tone);
     if (mode === "cells" || mode === "modules") {
       const shown = new Set();
@@ -241,7 +242,11 @@
     return cur;
   }
   const area = poly => Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
-  const BEAN = catmull([[650, 2250], [1100, 2950], [2100, 3150], [3000, 2800], [3550, 2150], [4300, 1950], [5200, 1750], [5450, 1050], [4900, 500], [3900, 450], [3050, 900], [2300, 1250], [1300, 1250], [750, 1650]]);
+  const BEAN_PTS = [[650, 2250], [1100, 2950], [2100, 3150], [3000, 2800], [3550, 2150], [4300, 1950], [5200, 1750], [5450, 1050], [4900, 500], [3900, 450], [3050, 900], [2300, 1250], [1300, 1250], [750, 1650]], BEAN = catmull(BEAN_PTS);
+  /* the simulator opens on a circle: the plainest closed curve, for the visitor to pull into a shape (Berrie, 12-17) */
+  const ROUND_PTS = Array.from({ length: 12 }, (_, i) => { const a = Math.PI / 2 - i * Math.PI / 6; return [3000 + 1350 * Math.cos(a), 1800 + 1350 * Math.sin(a)]; });
+  /* the plain field of the two comparisons under "Order within variation" (12-17): a rectangle, not the set's own outline */
+  const FIELD = [[0, 0], [3300, 0], [3300, 2100], [0, 2100]];
 
   /* ================= a small 3D view: boxes only, WebGL2, drawn when something changes ================= */
   const VS = `#version 300 es
@@ -281,7 +286,7 @@
     const gl = glc.getContext("webgl2", { antialias: true, alpha: false });
     const ctx = top.getContext("2d");
     const cam = { yaw: -0.5, pitch: 0.2, dist: 9000, t: [3000, 1800, 0] };
-    const V = { cam, w: 1, h: 1, dpr: 1, count: 0, ok: !!gl, radius: 4000, onDraw: null };
+    const V = { cam, w: 1, h: 1, dpr: 1, count: 0, ok: !!gl, radius: 4000, onDraw: null, ortho: true };   // ortho: parallel projection (every view since 12-17), half the view's height = dist × TAN
     let prog, vao, ibuf, loc = {};
     if (gl) {
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -313,12 +318,17 @@
     };
     V.basis = basis;
     V.project = p => {                                     // world → CSS pixels on the stage
-      const { eye, f, r, u } = basis(), d = [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]], z = dot(d, f);
+      const { eye, f, r, u } = basis(), d = [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]], z = V.ortho ? cam.dist : dot(d, f);
       if (z <= 1) return null;
       return [V.w / 2 + dot(d, r) / (z * TAN) * (V.h / 2), V.h / 2 - dot(d, u) / (z * TAN) * (V.h / 2)];
     };
     V.onPlane = (sx, sy) => {                              // CSS pixels → the point under them on the curve's plane (z = 0)
       const { eye, f, r, u } = basis(), nx = (sx - V.w / 2) / (V.h / 2) * TAN, ny = (V.h / 2 - sy) / (V.h / 2) * TAN;
+      if (V.ortho) {                                       // parallel: the ray starts beside the eye and runs along the view
+        if (Math.abs(f[2]) < 1e-6) return null;
+        const k = cam.dist, o = [0, 1, 2].map(i => eye[i] + (r[i] * nx + u[i] * ny) * k), t = -o[2] / f[2];
+        return [o[0] + f[0] * t, o[1] + f[1] * t];
+      }
       const d = [f[0] + r[0] * nx + u[0] * ny, f[1] + r[1] * nx + u[1] * ny, f[2] + r[2] * nx + u[2] * ny];
       if (Math.abs(d[2]) < 1e-6) return null;
       const t = -eye[2] / d[2];
@@ -329,9 +339,11 @@
     V.draw = () => {
       const css = getComputedStyle(stage), ink = hex(css.getPropertyValue("--ink")), paper = hex(css.getPropertyValue("--paper"));
       if (V.ok) {
-        const { eye, f, r, u } = basis(), near = Math.max(10, cam.dist - V.radius * 2.5), far = cam.dist + V.radius * 2.5, a = V.w / V.h;
+        const { eye, f, r, u } = basis(), near = V.ortho ? cam.dist - V.radius * 2.5 : Math.max(10, cam.dist - V.radius * 2.5), far = cam.dist + V.radius * 2.5, a = V.w / V.h;
         const view = new Float32Array([r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dot(r, eye), -dot(u, eye), dot(f, eye), 1]);
-        const pr = [1 / (TAN * a), 0, 0, 0, 0, 1 / TAN, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
+        const hh = cam.dist * TAN;
+        const pr = V.ortho ? [1 / (hh * a), 0, 0, 0, 0, 1 / hh, 0, 0, 0, 0, -2 / (far - near), 0, 0, 0, -(far + near) / (far - near), 1]
+          : [1 / (TAN * a), 0, 0, 0, 0, 1 / TAN, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
         const vp = new Float32Array(16);
         for (let c = 0; c < 4; c++) for (let rw = 0; rw < 4; rw++) { let s = 0; for (let k = 0; k < 4; k++) s += pr[k * 4 + rw] * view[c * 4 + k]; vp[c * 4 + rw] = s; }
         gl.viewport(0, 0, glc.width, glc.height);
@@ -340,7 +352,7 @@
           gl.useProgram(prog); gl.bindVertexArray(vao);
           gl.uniformMatrix4fv(loc.uVP, false, vp); gl.uniformMatrix4fv(loc.uV, false, view);
           gl.uniform3fv(loc.uInk, ink); gl.uniform3fv(loc.uPaper, paper); gl.uniform3fv(loc.uL, norm([-0.45, 0.8, 0.6]));
-          gl.uniform2f(loc.uFog, cam.dist - V.radius * 0.55, V.radius * 1.1);
+          gl.uniform2f(loc.uFog, cam.dist - V.radius * 0.55, V.radius * (V.ortho ? 2.6 : 1.1));   // in parallel view the far side fades less
           gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, V.count);
         }
       }
@@ -360,38 +372,46 @@
     if (close) ctx.closePath();
   };
 
+  /* the one view every figure of the lattice is seen in: parallel, from the front left and a little above (12-17) */
+  const AXO = { yaw: -0.62, pitch: 0.36 };
+  const outline = (ctx, V, stage, poly = BEAN) => {                     // the default curve, as a hairline on the plane of the fill
+    ctx.strokeStyle = getComputedStyle(stage).getPropertyValue("--ink").trim(); ctx.globalAlpha = 0.45; ctx.lineWidth = 1;
+    path(ctx, V, poly, true); ctx.stroke(); ctx.globalAlpha = 1;
+  };
+
   /* ================= part: play ================= */
   function play(el) {
     const P = JSON.parse(JSON.stringify(DEFAULTS));
-    const S = { poly: BEAN, mode: "frame", res: null, upto: 0, drawing: false, stroke: null, note: "" };
+    const S = { pts: ROUND_PTS.map(p => p.slice()), poly: catmull(ROUND_PTS), mode: "frame", res: null, upto: 0, drawing: false, stroke: null, note: "", grab: -1 };   // pts: the control points of the curve, which can be dragged (12-17)
     const slider = (k, label, min, max, step, unit = "") => `<label class="lat-row"><span>${label}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${k.startsWith("d") && k.length === 2 ? P.depths[+k[1]] : P[k]}"><output data-o="${k}"></output>${unit ? `<em>${unit}</em>` : "<em></em>"}</label>`;
     el.innerHTML = `
       <div class="lat-main">
         <div class="lat-bar">
           <span><button data-act="draw">Draw a shape</button><button data-act="reset">Reset</button></span>
           <span class="lat-seg" role="group" aria-label="What to show">${[["cells", "Cells"], ["modules", "Modules"], ["depth", "Depth"], ["frame", "Frame"]].map(([m, t], i) => `${i ? "<i>/</i>" : ""}<button data-mode="${m}">${t}</button>`).join("")}</span>
-          <span><button data-act="out" aria-label="Zoom out">−</button><button data-act="in" aria-label="Zoom in">+</button></span>
+          <span><span class="lat-seg" role="group" aria-label="View"><button data-view="front">Front</button><i>/</i><button data-view="axo">Axo</button></span><button data-act="out" aria-label="Zoom out">−</button><button data-act="in" aria-label="Zoom in">+</button></span>
         </div>
         <div class="lat-stage">${stageHtml("Module lattice, 3D view")}<div class="lat-note"></div></div>
         <div class="lat-order"><button data-act="replay">▶ Replay the order</button><input type="range" data-k="upto" min="0" max="1" step="1" value="1" aria-label="Modules placed"><output data-o="upto"></output></div>
         <div class="lat-read"></div>
       </div>
       <div class="lat-panel">
-        <small>Grid</small>
+        <div class="lat-group"><small>Grid</small>
         ${slider("unit", "unit_size", 100, 300, 10, "mm")}
         <small>Largest module (CENTER), in cells</small>
-        ${slider("x", "x", 2, 10, 1)}${slider("y", "y", 2, 10, 1)}
-        <small>Search</small>
+        ${slider("x", "x", 2, 10, 1)}${slider("y", "y", 2, 10, 1)}</div>
+        <div class="lat-group"><small>Search</small>
         ${slider("seed", "seed", 0, 99, 1)}
         ${slider("gp", "gradient_power", 0, 4, 0.1)}
-        <div class="lat-row"><span>adjacency</span><span class="lat-seg" data-adj>${[0, 1, 2].map((v, i) => `${i ? "<i>/</i>" : ""}<button data-adj="${v}">${v}</button>`).join("")}</span><output data-o="adj"></output><em></em></div>
-        <small>Depth by family</small>
-        ${FAMILY.map((f, i) => slider("d" + i, f, 50, 900, 50, "mm")).join("")}
-        <small>Timber section</small>
-        ${slider("pipe", "pipe_unit", 15, 60, 5, "mm")}
+        <div class="lat-row"><span>adjacency</span><span class="lat-seg" data-adj>${[0, 1, 2].map((v, i) => `${i ? "<i>/</i>" : ""}<button data-adj="${v}">${v}</button>`).join("")}</span><output data-o="adj"></output><em></em></div></div>
+        <div class="lat-group"><small>Depth by family</small>
+        ${FAMILY.map((f, i) => slider("d" + i, f, 50, 900, 50, "mm")).join("")}</div>
+        <div class="lat-group"><small>Timber section</small>
+        ${slider("pipe", "pipe_unit", 15, 60, 5, "mm")}</div>
       </div>`;
     const $ = s => el.querySelector(s), stage = $(".lat-stage"), top = $(".lat-2d"), note = $(".lat-note");
     const V = View(stage);
+    V.ortho = true;                                        // the simulator is seen in parallel projection (Berrie, 12-17)
     if (!V.ok) { note.textContent = "This view needs WebGL 2, which this browser does not offer."; note.classList.add("on"); }
 
     const bounds = () => {
@@ -399,7 +419,8 @@
       S.poly.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
       return { cx: (a + c) / 2, cy: (b + d) / 2, w: c - a, h: d - b, r: Math.hypot(c - a, d - b) / 2 };
     };
-    const home = () => { const b = bounds(); V.radius = b.r + 500; return { yaw: -0.5, pitch: 0.2, dist: V.fitRect(b.w + 700, b.h + 700), t: [b.cx, b.cy, 0] }; };
+    const home = () => { const b = bounds(); V.radius = b.r + 500; return { ...AXO, dist: V.fitRect(b.w + 200, b.h + 500), t: [b.cx, b.cy, 0] }; };   // the axonometric view
+    const face = () => { const b = bounds(); V.radius = b.r + 500; return { yaw: 0, pitch: 0, dist: V.fitRect(b.w + 500, b.h + 500), t: [b.cx, b.cy, 0] }; };          // the elevation
     const front = () => { V.radius = 4000; return { yaw: 0, pitch: 0, dist: V.fitRect(SHEET.w, SHEET.h) * 1.09, t: [SHEET.w / 2, SHEET.h / 2 - 90, 0] }; };
 
     /* camera moves: straight when asked for less motion */
@@ -460,8 +481,14 @@
           ctx.strokeStyle = ink; ctx.lineWidth = 1.8; path(ctx, V, S.stroke); ctx.stroke();
           ctx.lineWidth = 1; ctx.setLineDash([3, 4]); path(ctx, V, [S.stroke[S.stroke.length - 1], S.stroke[0]]); ctx.stroke(); ctx.setLineDash([]);
         }
-      } else if (S.mode === "cells" || S.mode === "modules") {
-        ctx.strokeStyle = ink; ctx.lineWidth = 1.1; path(ctx, V, S.poly.map(p => [p[0], p[1], 12]), true); ctx.stroke();
+      } else {
+        const flat = S.mode === "cells" || S.mode === "modules", paper = css.getPropertyValue("--paper").trim();
+        ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.globalAlpha = flat || S.grab >= 0 ? 1 : 0.5; path(ctx, V, S.poly.map(p => [p[0], p[1], 12]), true); ctx.stroke(); ctx.globalAlpha = 1;
+        S.pts.forEach((p, i) => {                            // the control points: drag one and the rule fills the new curve
+          const q = V.project([p[0], p[1], 12]); if (!q) return;
+          ctx.beginPath(); ctx.arc(q[0], q[1], i === S.grab || i === S.over ? 6 : 4.5, 0, 7);
+          ctx.fillStyle = i === S.grab ? ink : paper; ctx.fill(); ctx.lineWidth = 1.4; ctx.stroke();
+        });
       }
     };
 
@@ -494,12 +521,13 @@
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.mode) { S.mode = b.dataset.mode; outputs(); build(); }
       else if (b.dataset.adj) { P.adj = +b.dataset.adj; outputs(); solve(); }
+      else if (b.dataset.view) { if (S.drawing) setDrawing(false); fly(b.dataset.view === "front" ? face() : home()); }
       else if (b.dataset.act === "in" || b.dataset.act === "out") { V.cam.dist *= b.dataset.act === "in" ? 0.82 : 1.22; V.redraw(); }
       else if (b.dataset.act === "replay") startReplay();
       else if (b.dataset.act === "draw") setDrawing(!S.drawing);
-      else if (b.dataset.act === "reset") { S.poly = BEAN; S.note = ""; S.drawing = false; outputs(); solve(); fly(home()); }
+      else if (b.dataset.act === "reset") { S.pts = ROUND_PTS.map(p => p.slice()); S.poly = catmull(S.pts); S.note = ""; S.drawing = false; outputs(); solve(); fly(face()); }
     });
-    const setDrawing = on => { stopReplay(); S.drawing = on; S.stroke = null; S.note = ""; outputs(); build(); fly(on ? front() : home()); };
+    const setDrawing = on => { stopReplay(); S.drawing = on; S.stroke = null; S.note = ""; outputs(); build(); fly(on ? front() : face()); };
     addEventListener("keydown", e => { if (e.key === "Escape" && S.drawing) setDrawing(false); });
 
     /* ----- pointer: orbit · pan (shift or right button, or two fingers) · zoom (ctrl + wheel, or pinch) · draw ----- */
@@ -507,13 +535,27 @@
     const at = e => { const r = top.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     const sheetPoint = e => { const p = V.onPlane(...at(e)); return p ? [Math.max(0, Math.min(SHEET.w, p[0])), Math.max(0, Math.min(SHEET.h, p[1]))] : null; };
     let drag = "";
+    const hit = e => {                                     // the control point under the pointer, or -1
+      const [x, y] = at(e); let best = -1, d = e.pointerType === "touch" ? 22 : 11;
+      S.pts.forEach((p, i) => { const q = V.project([p[0], p[1], 12]); if (!q) return; const k = Math.hypot(q[0] - x, q[1] - y); if (k < d) { d = k; best = i; } });
+      return best;
+    };
+    top.addEventListener("pointermove", e => {             // hovering: show which point would be taken
+      if (ptr.size || S.drawing) return;
+      const i = hit(e); if (i === S.over) return;
+      S.over = i; top.style.cursor = i >= 0 ? "grab" : ""; V.redraw();
+    });
     top.addEventListener("contextmenu", e => e.preventDefault());
     top.addEventListener("pointerdown", e => {
       cancelAnimationFrame(anim); stopReplay();
       try { top.setPointerCapture(e.pointerId); } catch (err) {}
       ptr.set(e.pointerId, at(e));
       if (S.drawing) { Object.assign(V.cam, front()); const p = sheetPoint(e); S.stroke = p ? [p] : null; S.note = ""; outputs(); V.redraw(); }
-      else drag = e.button === 2 || e.shiftKey ? "pan" : "orbit";
+      else {
+        S.grab = e.button === 0 && !e.shiftKey && ptr.size === 1 ? hit(e) : -1;
+        drag = S.grab >= 0 ? "pt" : e.button === 2 || e.shiftKey ? "pan" : "orbit";
+        if (S.grab >= 0) V.redraw();
+      }
       e.preventDefault();
     });
     top.addEventListener("pointermove", e => {
@@ -528,6 +570,9 @@
         const d0 = Math.hypot(was[0] - other[0], was[1] - other[1]), d1 = Math.hypot(now[0] - other[0], now[1] - other[1]);
         if (d0 > 0 && d1 > 0) c.dist *= d0 / d1;
         pan(dx / 2, dy / 2);
+      } else if (drag === "pt") {
+        const q = sheetPoint(e);
+        if (q) { S.pts[S.grab] = q; S.poly = catmull(S.pts); cancelAnimationFrame(pending); pending = requestAnimationFrame(solve); }
       } else if (drag === "pan") pan(dx, dy);
       else { c.yaw -= dx * 0.006; c.pitch = Math.max(-1.35, Math.min(1.35, c.pitch + dy * 0.006)); }
       ptr.set(e.pointerId, now);
@@ -535,9 +580,10 @@
     });
     const lift = e => {
       if (!ptr.delete(e.pointerId)) return;
+      if (S.grab >= 0) { S.grab = -1; drag = ""; V.redraw(); }
       if (!S.drawing || !S.stroke) return;
       const raw = S.stroke; S.stroke = null;
-      if (e.type === "pointerup" && raw.length >= 6 && area(raw) > 5e5) { S.poly = tidy(raw); S.drawing = false; S.note = ""; outputs(); solve(); fly(home(), 700); }
+      if (e.type === "pointerup" && raw.length >= 6 && area(raw) > 5e5) { const t = tidy(raw), n = 14; S.pts = Array.from({ length: n }, (_, i) => t[Math.floor(i * t.length / n)].slice(0, 2)); S.poly = catmull(S.pts); S.drawing = false; S.note = ""; outputs(); solve(); fly(face(), 700); }
       else { S.note = "That was too small to fill — draw a larger outline."; outputs(); V.redraw(); }
     };
     top.addEventListener("pointerup", lift); top.addEventListener("pointercancel", lift);
@@ -549,7 +595,7 @@
     let placed = false;
     new ResizeObserver(() => {
       if (!V.resize()) return;
-      if (!placed) { placed = true; Object.assign(V.cam, S.drawing ? front() : home()); }
+      if (!placed) { placed = true; Object.assign(V.cam, S.drawing ? front() : face()); }   // it opens on the elevation; Axo and dragging turn it
       V.redraw();
     }).observe(stage);
     outputs(); solve();
@@ -569,20 +615,73 @@
   /* ================= part: study — one flat arrangement, three relations between size and depth, still =================
      The same placements each time (default curve, default seed); only the depth of each family changes. */
   function study(el) {
-    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(BEAN, P);
+    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(FIELD, P);
     const SETS = [
-      ["Uniform depth", "Every module has the same depth.", [300, 300, 300, 300, 300]],
-      ["Scale-dependent depth", "The larger the module, the deeper: the rule as built.", DEFAULTS.depths.slice()],
-      ["Reversed depth", "The smaller the module, the deeper.", DEFAULTS.depths.slice().reverse()],
+      ["Uniform depth", "Every module has the same depth.", [300, 300, 300, 300, 300], "d = 300"],
+      ["Scale-dependent depth", "The larger the module, the deeper: the rule as built.", DEFAULTS.depths.slice(), "d = 600, 450, 300, 200, 100"],
+      ["Reversed depth", "The smaller the module, the deeper.", DEFAULTS.depths.slice().reverse(), "d = 100, 200, 300, 450, 600"],
     ];
     let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
-    BEAN.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
-    el.innerHTML = SETS.map(([t, cap]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}</figcaption></figure>`).join("");
+    FIELD.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
+    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}<code>${line}</code></figcaption></figure>`).join("");
     [...el.querySelectorAll(".lat-stage")].forEach((stage, i) => {
       const V = View(stage);
-      V.setBoxes(boxes(res, { ...P, depths: SETS[i][2] }, "depth", res.placements.length));
+      V.setBoxes(boxes(res, { ...P, depths: SETS[i][2], gap: 34 }, "depth", res.placements.length));
       V.radius = Math.hypot(c - a, d - b) / 2 + 500;
-      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { yaw: -0.95, pitch: 0.42, dist: V.fitRect(c - a, d - b) * 0.9, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
+      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 1.16, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
+      V.onDraw = ctx => outline(ctx, V, stage, FIELD);
+    });
+  }
+
+  /* ================= part: scales — one frame at the scales the set uses, no names ================= */
+  function scales(el) {
+    const c = 18, gap = 30, list = [[1, 1], [2, 2], [3, 3], [4, 4], [6, 4]], base = 4 + 4 * c, t = 3;
+    let X = 1, g = "";
+    list.forEach(([w, h]) => {
+      const y0 = base - h * c;
+      g += `<rect fill="none" x="${X}" y="${y0}" width="${w * c}" height="${h * c}"/>`;
+      if (w > 1) g += `<rect fill="none" x="${X + t}" y="${y0 + t}" width="${w * c - 2 * t}" height="${h * c - 2 * t}"/>`;
+      g += `<text x="${X}" y="${base + 17}">${w} × ${h}</text>`;
+      X += w * c + gap;
+    });
+    el.innerHTML = `<svg class="lat-svg" viewBox="0 0 ${X - gap + 2} ${base + 24}" role="img" aria-label="One rectangular frame at five scales">${g}</svg>`;
+  }
+
+  /* ================= part: hierarchy — one outline filled three ways, in plan =================
+     A  one size, repeated on the grid.   B  every size, wherever it happens to fit.   C  the rule as built:
+     large modules deep inside, small ones at the edge. A and B are drawn here for the comparison only. */
+  function hierarchy(el) {
+    const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() }, res = generate(FIELD, P), u = res.unit;
+    const inSet = new Set(res.cells.map(([i, j]) => i + "," + j));
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    FIELD.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
+    const i0 = Math.floor(a / u), i1 = Math.ceil(c / u), j0 = Math.floor(b / u), j1 = Math.ceil(d / u);
+    const fits = (i, j, w, h, used) => { for (let p = 0; p < w; p++) for (let q = 0; q < h; q++) { const k = (i + p) + "," + (j + q); if (!inSet.has(k) || (used && used.has(k))) return false; } return true; };
+    const uniform = [];
+    for (let j = j0; j <= j1; j += 2) for (let i = i0; i <= i1; i += 2) if (fits(i, j, 2, 2)) uniform.push({ i, j, w: 2, h: 2, t: 5 });
+    const rnd = mulberry(11), used = new Set(), random = [], sizes = [[0, P.x, P.y], ...moduleSizes(P.x, P.y)];
+    shuffle(res.cells.map(([i, j]) => [i, j]), rnd).forEach(([i, j]) => {
+      if (used.has(i + "," + j)) return;
+      for (const [t, w, h] of shuffle(sizes.slice(), rnd)) {
+        if (!fits(i, j, w, h, used)) continue;
+        for (let p = 0; p < w; p++) for (let q = 0; q < h; q++) used.add((i + p) + "," + (j + q));
+        random.push({ i, j, w, h, t }); break;
+      }
+    });
+    const SETS = [
+      ["Uniform repetition", "One size, repeated: a pattern.", uniform, "modules = [('C', 2, 2)]"],
+      ["Random variation", "Every size, wherever it fits: no order.", random, "shuffle(cells), shuffle(modules)"],
+      ["Hierarchical composition", "Large inside, small at the edge: the set.", res.placements, "largest first, cells by weight(n)"],
+    ];
+    /* drawn like the simulator (12-17): the same parallel view, every module a thin slab in its family's grey */
+    const flat = { ...P, depths: [24, 24, 24, 24, 24], gap: 34 };
+    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}<code>${line}</code></figcaption></figure>`).join("");
+    [...el.querySelectorAll(".lat-stage")].forEach((stage, n) => {
+      const V = View(stage), list = SETS[n][2];
+      V.setBoxes(boxes({ unit: u, placements: list, cells: [] }, flat, "depth", list.length));
+      V.radius = Math.hypot(c - a, d - b) / 2 + 500;
+      V.onDraw = ctx => outline(ctx, V, stage, FIELD);
+      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 1.16, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
     });
   }
 
@@ -622,5 +721,5 @@
   }
 
   window.LIVE = window.LIVE || {};
-  window.LIVE.lattice = { play, member, modules, bias, study, generate, moduleSizes };
+  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, generate, moduleSizes };
 })();
