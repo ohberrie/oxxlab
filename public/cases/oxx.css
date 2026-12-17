@@ -285,3 +285,12 @@
 .ox-card .ops span { font: 700 11px/14px var(--ft); padding: 4px 9px 5px; border-radius: 3px; background: var(--ink); color: var(--paper); }
 @media (max-width: 900px) { .ox-arc-head { grid-template-columns: 1fr; row-gap: 12px; } .ox-card { flex-basis: 248px; } }
 .ox-arc-head { border-top: 0; padding-top: 0; }
+
+/* —— the composer sits in a window, like the other tools on the page —— */
+.sp-win.ox-sim { margin-left: 0; margin-right: 0; border: 1px solid var(--rule); --rule: #dedede; }
+.sp-win.ox-sim .body { padding: 28px 32px 8px; }
+.sp-win.ox-sim .ox-node { border-top: 0; }
+.sp-win.ox-sim .ox-node .top { padding-top: 0; }
+.sp-win.ox-sim .ox-node .pal { border-bottom: 0; }
+@media (max-width: 900px) { .sp-win.ox-sim .body { padding: 16px 14px 4px; } }
+.sp-win.ox-sim + .cap { margin-top: 22px; }
