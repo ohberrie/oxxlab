@@ -7,7 +7,7 @@ window.PAGE = {
   ],
   [
    "Year",
-   "2023"
+   "2024 (July – August), built 2025"
   ],
   [
    "Location",

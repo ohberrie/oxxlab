@@ -242,8 +242,8 @@ const ABOUT = {
         note: "Season 5 (filmed, not yet aired). The Sculpture Room and 12 X-Rooms, where former couples revisit their memories before meeting again; each X-Room gives spatial form to one participant’s remembered story." },
       { when: "Sep – Nov 2026", what: "Idol’s Table (Mnet Plus)", role: "Set Designer", where: "Knownowbetter studio & CJ ENM",
         note: "The centerpiece: a modular table based on the traditional Korean dining table, with four integrated monitors, assembled and struck for each recording." },
-      { when: "2023", what: "Jungdong High School Entrance Design", role: "Designer", where: "Freelance, Seoul",
-        note: "The school’s main entrance, now built, designed in keeping with its existing architecture." },
+      { when: "Jul – Aug 2024", what: "Jungdong High School Entrance Design", role: "Designer", where: "Freelance, Seoul",
+        note: "The school’s main entrance, built in 2025, designed in keeping with its existing architecture." },
     ] },
 
     { title: "Programmes & workshops", items: [

@@ -52,7 +52,7 @@ const ARCHIVE = [
   { id: "ald1", title: "ALD1 Showcase", year: 2025, lane: "comp", slug: "ald1showcase", stage: true,
     thumb: "16_M2_ALD1_showcase_stage-s.webp",
     caption: "M2 showcase stage for ALD1", meta: "CJ ENM / M2 — stage design" },
-  { id: "jungdong", title: "Jungdong High School", year: 2023, lane: "make", slug: "jungdongentrance",
+  { id: "jungdong", title: "Jungdong High School", year: 2024, lane: "make", slug: "jungdongentrance",
     thumb: "23_Jungdong-Highschool_Entrance-s.webp",
     caption: "a gate and fence for Jungdong High School", meta: "Professional — Seoul" },
 
