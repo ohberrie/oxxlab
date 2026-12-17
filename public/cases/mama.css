@@ -76,8 +76,9 @@
 .mm-map span::before { content: "→ "; color: var(--soft); }
 
 /* a picture as wide as the window, between passages of text */
-.mm-bleed { margin-left: 0; margin-right: 0; margin-bottom: 0; }
-.mm-bleed img { display: block; width: 100%; height: auto; max-height: 100vh; object-fit: cover; }
+.mm-bleed { margin-left: 0; margin-right: 0; margin-bottom: 0; }   /* in the column, as in her frame (12-17) */
+.mm-bleed + .mm-bleed { margin-top: 14px; }
+.mm-bleed img { display: block; width: 100%; height: auto; }
 
 /* 03 — the sum, as a line */
 .mm-sum { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; font: 800 26px/32px var(--ft); }
@@ -134,11 +135,13 @@
 .mm-shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); --r: 16 / 9; }
 .mm-shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); --r: 3 / 4; }
 .mm-shots.two.square { --r: 1 / 1; }
+.mm-shots.two.r43 { --r: 4 / 3; }
+.mm-shots.four { grid-template-columns: repeat(4, minmax(0, 1fr)); --r: 3 / 4; }
 /* 06, as in her frame (12-17): the monitor and a portrait as squares, the second set wide, one height */
 .mm-shots.trio { grid-template-columns: 352fr 352fr 593fr; }
 .mm-shots.trio .ph { aspect-ratio: 1; }
 .mm-shots.trio figure:last-child .ph { aspect-ratio: 593 / 352; }
-@media (max-width: 720px) { .mm-shots.trio { grid-template-columns: 1fr 1fr; } .mm-shots.trio figure:last-child { grid-column: 1 / -1; } }
+@media (max-width: 720px) { .mm-shots.four { grid-template-columns: 1fr 1fr; } .mm-shots.trio { grid-template-columns: 1fr 1fr; } .mm-shots.trio figure:last-child { grid-column: 1 / -1; } }
 .mm-shots .ph { aspect-ratio: var(--r); overflow: hidden; }
 .mm-shots .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mama .g-stage { height: min(720px, 60vw); }
@@ -147,6 +150,20 @@
 .mm-study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .mm-study .lat-stage.still { aspect-ratio: 4 / 3; }
 .mm-study figcaption { font-family: var(--fb); }
+.mm-study figcaption code { display: block; margin-top: 8px; font: 12px/1.5 Consolas, "SF Mono", Menlo, ui-monospace, monospace; color: var(--ink); }
+/* 03 (12-17, proposal) — the logic beside the form: the step of the rule on the left, its lines on the right, under the three figures */
+.mm-side { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 32px; align-items: start; }
+.mm-side .lg { display: grid; gap: 22px; }
+.mm-side .code { margin: 0; }
+.mm-side .code pre { font-size: 10.5px; line-height: 1.6; padding: 12px 14px; }
+.mm-side .mm-study figcaption b { font-size: 17px; line-height: 22px; }
+.mm-side .mm-study figcaption code { font-size: 11px; }
+.lg-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; font: 14px/20px var(--f); }
+.lg-flow li { position: relative; border: 1px solid var(--rule); padding: 10px 14px 11px; color: var(--soft); }
+.lg-flow li + li::before { content: ""; position: absolute; left: 22px; top: -23px; height: 22px; border-left: 1px solid var(--ink); }
+.lg-flow li + li::after { content: ""; position: absolute; left: 19px; top: -8px; width: 7px; height: 7px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(45deg); }
+.lg-flow li.on { border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; }
+.lg-flow li.on small { display: block; font: 600 12px/16px var(--ft); letter-spacing: .02em; color: color-mix(in srgb, var(--paper) 70%, var(--ink)); margin-bottom: 4px; }
 
 /* 04 — the rule as a flowchart: the steps in a column, wires drawn by mama.js; the chosen step's code beside it */
 .mm-fc { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 28px; align-items: start; font-family: var(--f); }
@@ -181,7 +198,8 @@
   .mm-sched { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 24px 0 0; }
   .mm-sched .sp-sub { grid-column: 1 / -1; }
   .mm-sched b { font-size: 26px; line-height: 32px; }
-  .mm-pair, .mm-chain, .mm-chain.three, .mm-study, .mm-shots.two { grid-template-columns: 1fr; }
+  .mm-pair, .mm-chain, .mm-chain.three, .mm-study, .mm-shots.two, .mm-side { grid-template-columns: 1fr; }
+  .mm-side .lg { margin-bottom: 28px; }
   .mm-x-head { display: none; }
   .mm-x-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; row-gap: 14px; }
   .mm-x-name { grid-column: 1 / -1; }
@@ -203,3 +221,12 @@
   .fc-flow .fc-code { position: relative; justify-self: stretch; background: var(--paper); padding: 4px 0 10px; }
   .mama .mm-fc + .cap { margin-left: 0; }
 }
+
+/* 04 — the simulator sits in a window, a little smaller than the column, so it reads as one tool (12-17) */
+.mm-win .win { max-width: 1040px; margin: 0 auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); overflow: hidden; box-shadow: 0 18px 50px -24px color-mix(in srgb, var(--ink) 45%, transparent), 0 2px 6px -2px color-mix(in srgb, var(--ink) 18%, transparent); }
+.mm-win .win-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--ink) 4%, var(--paper)); }
+.mm-win .win-bar i { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+.mm-win .win-bar span { position: absolute; left: 0; right: 0; text-align: center; font: 600 12px/38px var(--ft); letter-spacing: .02em; color: var(--soft); pointer-events: none; }
+.mm-win .win > [data-live] { padding: 6px 22px 18px; }
+.mm-win figcaption { max-width: 1040px; margin-left: auto; margin-right: auto; }
+@media (max-width: 720px) { .mm-win .win > [data-live] { padding: 4px 12px 14px; } .mm-win .win-bar span { display: none; } }

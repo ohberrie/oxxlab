@@ -118,18 +118,54 @@
       <div class="col mt-112">
         <div class="sp-step"><small>Order × Variation</small><h3>Order within variation</h3></div>
         <p class="mt-28">The frames repeat on one grid; what changes is their size and their depth. The large frames gather in the body of the form and the small ones step out towards its edge, so the eye goes to the centre first and the outline stays light.</p>
-      </div>
-      <div class="live mm-study mt-48" data-live="lattice:hierarchy"></div>
-      <p class="cap">Scale: the same outline, filled three ways. A comparison made after the project.</p>
-      <div class="col mt-72">
         <p>Depth follows scale: the larger the frame, the deeper it stands, so the hierarchy already there in the elevation is the one that light and a moving camera pick out.</p>
       </div>
-      <div class="live mm-study mt-48" data-live="lattice:study"></div>
-      <p class="cap">Depth: one arrangement, three relations between size and depth. A comparison made after the project.</p>
+      <!-- the logic beside the form (12-17, her collage): the rule and its lines down the left, the three forms on the right -->
+      <div class="mm-side mt-56">
+        <div class="lg">
+          <ol class="lg-flow" aria-label="Where the hierarchy is decided in the rule">
+            <li>Take the next size, largest first</li>
+            <li class="on"><small>The hierarchy is decided here</small>Order the empty cells</li>
+            <li>Try each cell: fits? place it</li>
+            <li>No cell left: the next smaller size</li>
+          </ol>
+          <figure class="code"><pre><code># n: 0 at the outline, 1 deep inside
+def weight(c):
+    n = dist_field.get(c, 0) / max_dist
+    if fam == 'B':   base = n
+    elif fam == 'D': base = 1.0 - n
+    else:            base = 4.0 * n * (1.0 - n)
+    return max(base, 0.001) ** gp</code></pre></figure>
+        </div>
+        <div>
+          <div class="live mm-study" data-live="lattice:hierarchy"></div>
+          <p class="cap">Scale: the same field, filled three ways. A comparison made after the project.</p>
+        </div>
+      </div>
+      <div class="mm-side mt-40">
+        <div class="lg">
+          <ol class="lg-flow" aria-label="Where depth is given in the rule">
+            <li>The flat fill: every module has a family</li>
+            <li class="on"><small>Depth is given here</small>Look up the depth of the family</li>
+            <li>Extrude the module by that depth</li>
+          </ol>
+          <figure class="code"><pre><code># depths_map (mm), set by the designer:
+# CENTER 600, A 450, B 300, C 200, D 100
+def solidify(result, depths_map, unit):
+    for org, w, h, mtype, rect in placements:
+        d = depths_map[family_of(mtype)]
+        boxes.append(rg.Box(plane, …,
+            rg.Interval(-d / 2.0, d / 2.0)))</code></pre></figure>
+        </div>
+        <div>
+          <div class="live mm-study" data-live="lattice:study"></div>
+          <p class="cap">Depth: one arrangement, three relations between size and depth. A comparison made after the project.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 04 — how it was made possible: the question, the simulator, the details, then the text (the frame's order) -->
+  <!-- 04 — how it was made possible: the question, the simulator in a window, the text, then the details (the frame's order) -->
   <section class="sp-sec">
     <div class="in">
       <div class="sp-head"><small>04 · Making the form possible</small><h2>Free composition, standardized parts</h2></div>
@@ -141,10 +177,15 @@
         <div class="sp-step"><h3>Try it</h3></div>
         <p class="mt-20">Draw any closed shape and the rule fills it.</p>
       </div>
-      <figure class="live mt-48">
-        <div data-live="lattice:play"></div>
+      <figure class="live mm-win mt-48">
+        <div class="win"><div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Module Lattice — OXX OS</span></div><div data-live="lattice:play"></div></div>
         <figcaption>Parallel view. Drag to orbit · Shift-drag or right-drag to pan · Ctrl + scroll, pinch, or − + to zoom. The rule (v6.1) runs here in the browser; a seed gives a different layout than it does in Rhino.</figcaption>
       </figure>
+
+      <div class="col mt-72">
+        <p>I developed a computational method that could accommodate freely drawn silhouettes, while organizing them into a consistent family of timber frames.</p>
+        <p>During the design development, you don’t know when and where it suddenly has to be adjusted to the various change of condition, which makes it hard to keep your design.</p>
+      </div>
 
       <!-- The rule as a flowchart, the code of each step beside it (Berrie, 12-17). Steps, wires and code: mama.js (FLOW).
            The version before this, five titled steps with the code under each: _layouts/mama-before-flowchart.html. -->
@@ -160,10 +201,6 @@
         </div>
       </details>
 
-      <div class="col mt-72">
-        <p>I developed a computational method that could accommodate freely drawn silhouettes, while organizing them into a consistent family of timber frames.</p>
-        <p>During the design development, you don’t know when and where it suddenly has to be adjusted to the various change of condition, which makes it hard to keep your design.</p>
-      </div>
     </div>
   </section>
 
@@ -192,6 +229,16 @@
         <img src="assets/mama/making_dwg.webp" width="2400" height="398" alt="Exploded view, frames and the joint" loading="lazy">
         <figcaption>Exploded view, frames and the joint.</figcaption>
       </figure>
+      <div class="mm-shots two r43 mt-56">
+        <figure><div class="ph"><img src="assets/mama/shop2.webp" width="1911" height="1434" alt="The frames in the workshop, painted" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop1.webp" width="1149" height="645" alt="The frames in the workshop, bare timber" loading="lazy"></div></figure>
+      </div>
+      <div class="mm-shots four mt-14">
+        <figure><div class="ph"><img src="assets/mama/shop5.webp" width="570" height="756" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop6.webp" width="567" height="756" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop7.webp" width="570" height="756" alt="" loading="lazy"></div></figure>
+        <figure><div class="ph"><img src="assets/mama/shop8.webp" width="570" height="756" alt="" loading="lazy"></div></figure>
+      </div>
     </div>
   </section>
 
@@ -203,9 +250,9 @@
         <p>The set was designed to be seen through a lens. Its layers separate as the camera moves, and the frames hold a performer at their own scale.</p>
       </div>
     </div>
-    <figure class="mm-bleed mt-56"><img src="assets/mama/render_main.webp" width="2400" height="1350" alt="Render of the opening set" loading="lazy"></figure>
-    <figure class="mm-bleed"><img src="assets/mama/onset.webp" width="2037" height="1149" alt="On set, between the cameras" loading="lazy"></figure>
     <div class="in">
+      <figure class="mm-bleed mt-56"><img src="assets/mama/render_main.webp" width="2400" height="1350" alt="Render of the opening set" loading="lazy"></figure>
+      <figure class="mm-bleed"><img src="assets/mama/onset.webp" width="2037" height="1149" alt="On set, between the cameras" loading="lazy"></figure>
       <div class="mm-shots trio mt-14">
         <figure><div class="ph"><img src="assets/mama/monitor.webp" width="1785" height="1995" alt="On the monitor during the shoot" loading="lazy"></div></figure>
         <figure><div class="ph"><img id="shot3" width="1920" height="2560" alt="" loading="lazy"></div></figure>
