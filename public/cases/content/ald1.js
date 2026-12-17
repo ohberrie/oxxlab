@@ -40,24 +40,6 @@ window.PAGE = {
   },
   {
    "t": "fig",
-   "src": "site/assets/img/ald1showcase/002_6654ec03893c8.webp",
-   "thumb": "site/assets/img/ald1showcase/002_6654ec03893c8-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/ald1showcase/003_8d2b698127c1e.webp",
-   "thumb": "site/assets/img/ald1showcase/003_8d2b698127c1e-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
-  {
-   "t": "fig",
    "src": "site/assets/img/ald1showcase/005_76bc56c7b2af9.webp",
    "thumb": "site/assets/img/ald1showcase/005_76bc56c7b2af9-s.webp",
    "w": 1547,
@@ -208,6 +190,20 @@ window.PAGE = {
      "thumb": "site/assets/img/ald1showcase/025_2b65dcd5e0718-s.webp",
      "w": 1920,
      "h": 1440,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/ald1showcase/002_6654ec03893c8.webp",
+     "thumb": "site/assets/img/ald1showcase/002_6654ec03893c8-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/ald1showcase/003_8d2b698127c1e.webp",
+     "thumb": "site/assets/img/ald1showcase/003_8d2b698127c1e-s.webp",
+     "w": 1920,
+     "h": 2560,
      "cap": ""
     }
    ]

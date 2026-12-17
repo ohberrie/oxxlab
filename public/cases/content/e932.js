@@ -38,15 +38,6 @@ window.PAGE = {
    "html": "Stage design"
   },
   {
-   "t": "fig",
-   "src": "site/assets/img/mcd932/002_398ae3209e4f1.webp",
-   "thumb": "site/assets/img/mcd932/002_398ae3209e4f1-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
-  },
-  {
    "t": "sec",
    "title": "Triangular Frame System"
   },
@@ -57,15 +48,6 @@ window.PAGE = {
   {
    "t": "p",
    "html": "The formal direction was minimal. Two conditions were given: the use of the triangle, and the recurrence of frames. The premise was to compose the space through form and lighting rather than relying on video graphics. The starting point of the project was the question of how a single figure could be repeated and varied under a rule to expand into a spatial system."
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd932/003_b4d356e6725ae.webp",
-   "thumb": "site/assets/img/mcd932/003_b4d356e6725ae-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
   },
   {
    "t": "fig",
@@ -233,6 +215,20 @@ window.PAGE = {
      "w": 1920,
      "h": 1440,
      "cap": ""
+    },
+    {
+     "src": "site/assets/img/mcd932/002_398ae3209e4f1.webp",
+     "thumb": "site/assets/img/mcd932/002_398ae3209e4f1-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/mcd932/003_b4d356e6725ae.webp",
+     "thumb": "site/assets/img/mcd932/003_b4d356e6725ae-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": "Direction"
     }
    ]
   }
