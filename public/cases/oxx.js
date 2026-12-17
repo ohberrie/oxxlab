@@ -39,6 +39,7 @@
     yeonjun: () => { let s = ""; for (let i = 0; i < 6; i++) s += P(mv([[-44, 38], [-36, -14], [-24, -40], [-14, 6]], i * 13, 0), false); return s; },
     jihoon: () => { let s = ""; for (let i = 0; i < 5; i++) s += arc(-6 + i * 7, 2 + i * 1.5, 42 - i * 6, (150 - i * 12) * D, (382 - i * 22) * D); return s; },
     blackhole: () => { let s = ""; for (let i = 0; i < 9; i++) { const a = (-160 + i * 17.5) * D; s += P([[0, 30], [56 * Math.cos(a), 30 + 70 * Math.sin(a)]], false); } return s + P([[-50, 40], [0, 30], [50, 40]], false); },
+    taeyong: () => { const arch = k => { const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, x = -44 + 88 * t, u = Math.abs(2 * t - 1); pts.push([x * k, 40 - (82 * (1 - Math.pow(u, 1.7))) * k]); } return P(pts, false); }; return [1, .8, .62, .46, .32, .2].map(arch).join(""); },
     // primitives
     "p-rect": () => P(rect(56, 56)), "p-tri": () => P(mv(ngon(3, 36), 0, 6)), "p-circle": () => circ(0, 0, 30), "p-line": () => P([[-28, 26], [28, -26]], false), "p-poly": () => P(ngon(6, 32)),
     // relations
@@ -67,13 +68,23 @@
     // research structure: what comes out
     "n-a": () => row("rect", 5, 40, { rf: "linear", ra: 55, step: 22 }), "n-b": () => stack("rect", 5, { dx: 6, dy: 6, k: .95, w: 52 }).replace(/^/, '<g transform="translate(-12 -12)">') + "</g>",
     "n-c": () => row("circle", 5, 54, { sf: "linear", sa: .5, step: 20 }),
+    // the design space: many small forms, each the same vocabulary in another combination (g-0 … g-23)
+    ...Object.fromEntries(Array.from({ length: 24 }, (_, i) => [`g-${i}`, () => {
+      const prim = ["rect", "triangle", "circle", "polygon"][i % 4], f = ["linear", "sine", "power", "alternating", "random"][i % 5], kind = (i * 7 + 3) % 6;
+      if (kind === 0) return row(prim, 5 + i % 3, 36, { rf: f, ra: 40 + (i * 13) % 50, step: 17 });
+      if (kind === 1) return stack(prim === "polygon" ? "rect" : prim, 5, { r: 6 + (i * 5) % 14, k: .84 + (i % 3) * .04, w: 56 });
+      if (kind === 2) return row(prim, 6, 30, { sf: f, sa: .5, rf: "linear", ra: (i * 17) % 60, step: 16 });
+      if (kind === 3) return stack(prim === "polygon" ? "triangle" : prim, 6, { dx: 5 + i % 4, dy: (i % 3) * 3 - 3, k: .9, w: 44 }).replace(/^/, '<g transform="translate(-16 0)">') + "</g>";
+      if (kind === 4) { let o = ""; for (let j = 0; j < 6; j++) o += P(rot(ngon(3 + i % 4, 30 * Math.pow(.84, j)), j * (8 + i % 9) * D)); return o; }
+      let o = ""; for (let j = 0; j < 6; j++) o += arc(j * 3 - 8, 0, 30 - j * 4.4, (-80 + j * (10 + i % 12)) * D, (240 - j * (18 + i % 16)) * D); return o;
+    }])),
     // study 01: one relation (repeat + progressive rotation + scale), four primitives
     "s1-rect": () => stack("rect", 6, { r: 9, k: .9, w: 58 }), "s1-tri": () => stack("triangle", 6, { r: 9, k: .9, w: 62 }),
     "s1-circle": () => stack("circle", 6, { k: .9, dx: 4.5, dy: -1.5, w: 62 }).replace(/^/, '<g transform="translate(-10 4)">') + "</g>", "s1-poly": () => { let s = ""; for (let i = 0; i < 6; i++) s += P(rot(ngon(6, 34 * Math.pow(.9, i)), i * 9 * D)); return s; },
   };
   document.querySelectorAll("svg[data-d]").forEach(el => {
     const name = el.dataset.d, f = DRAW[name]; if (!f) return;
-    if (!el.hasAttribute("viewBox")) el.setAttribute("viewBox", name.startsWith("v-") ? "-150 -30 300 60" : name.startsWith("n-") ? "-70 -36 140 72" : name === "s-out" ? "-60 -40 130 86" : "-60 -50 120 100");
+    if (!el.hasAttribute("viewBox")) el.setAttribute("viewBox", name.startsWith("v-") ? "-150 -30 300 60" : name.startsWith("n-") || name.startsWith("g-") ? "-70 -36 140 72" : name === "s-out" ? "-60 -40 130 86" : "-60 -50 120 100");
     el.classList.add("ox-svg"); el.innerHTML = f();
   });
   /* —— the composer of section 03: a form as a sentence, built as a chain of nodes ——
@@ -86,7 +97,7 @@
       wires = document.getElementById("oxWires"), graph = document.getElementById("oxGraph"), pal = document.getElementById("oxPal");
     const MAX = 6;
     const S = { p: "rect", chain: [{ k: "r", v: "repetition" }, { k: "o", v: "rotation", f: "linear" }] };
-    const PRESET = { mama: ["rect", [["r", "concentricity"], ["o", "scale", "linear"]]], izna: ["triangle", [["r", "convergence"], ["o", "rotation", "linear"]]],
+    const PRESET = { taeyong: ["triangle", [["r", "concentricity"], ["o", "scale", "linear"]]], izna: ["triangle", [["r", "convergence"], ["o", "rotation", "linear"]]],
       yeonjun: ["rect", [["o", "fold", "constant"], ["r", "repetition"], ["o", "offset", "alternating"]]], jihoon: ["circle", [["r", "concentricity"], ["o", "omission", "linear"]]] };
     const V = { constant: () => .5, linear: t => t, power: t => t * t * t, sine: t => Math.sin(t * 2 * Math.PI), alternating: (t, i) => i % 2, random: (t, i) => [.1, .8, .35, 1, .2, .6, 0, .9, .45][i % 9] };
     const shape = p => p === "triangle" ? mv(ngon(3, 30), 0, 5) : p === "polygon" ? ngon(6, 27) : p === "circle" ? ngon(48, 25) : p === "line" ? [[-17, 24], [17, -24]] : rect(34, 48);
