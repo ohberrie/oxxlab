@@ -44,24 +44,6 @@ window.PAGE = {
   },
   {
    "t": "fig",
-   "src": "site/assets/img/MCountdown904/002_c9d283b55faed.webp",
-   "thumb": "site/assets/img/MCountdown904/002_c9d283b55faed-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/MCountdown904/003_b92fa7cdd86a4.webp",
-   "thumb": "site/assets/img/MCountdown904/003_b92fa7cdd86a4-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
-  {
-   "t": "fig",
    "src": "site/assets/img/MCountdown904/005_57ff8d8f86584.webp",
    "thumb": "site/assets/img/MCountdown904/005_57ff8d8f86584-s.webp",
    "w": 1920,
@@ -364,6 +346,20 @@ window.PAGE = {
     {
      "src": "site/assets/img/MCountdown904/047_faa68c4228b10.webp",
      "thumb": "site/assets/img/MCountdown904/047_faa68c4228b10-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/MCountdown904/002_c9d283b55faed.webp",
+     "thumb": "site/assets/img/MCountdown904/002_c9d283b55faed-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/MCountdown904/003_b92fa7cdd86a4.webp",
+     "thumb": "site/assets/img/MCountdown904/003_b92fa7cdd86a4-s.webp",
      "w": 1920,
      "h": 2560,
      "cap": ""
