@@ -111,7 +111,7 @@
     });
     arcEl.innerHTML = A.map(([id, artist, song, img, given, obs, ops], i) =>
       `<a class="ox-card" href="project.html?id=${id}"><div class="top"><span>No. ${String(i + 1).padStart(2, "0")}</span><i>E.${id.slice(1)}</i></div>` +
-      `<div class="ph"><img src="assets/thumbs/${img}" alt="${artist}, ${song}: the stage" loading="lazy"></div><h4>${artist}<span>${song}</span></h4>` +
+      `<div class="ph"><img src="assets/thumbs/${img}" alt="${artist}, ${song}: the stage" loading="lazy"><img class="bw" src="assets/oxx/stage/${id}.webp" alt="${artist}, ${song}: the set drawn in black and white" loading="lazy"></div><h4>${artist}<span>${song}</span></h4>` +
       `<div class="gi"><small>Given intention</small><b>${given}</b></div>` +
       `<div class="obs">${obs.map(([q, r, d, ref]) => `<div><svg data-d="${d}"></svg><p style="margin:0"><b>${q}</b><span>${r}</span><em>${ref}</em></p></div>`).join("")}</div>` +
       `<div class="ops"><small>OXX candidates</small><div>${ops.map(o => `<span>${o}</span>`).join("")}</div></div></a>`).join("");

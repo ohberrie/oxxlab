@@ -294,3 +294,21 @@
 .sp-win.ox-sim .ox-node .pal { border-bottom: 0; }
 @media (max-width: 900px) { .sp-win.ox-sim .body { padding: 16px 14px 4px; } }
 .sp-win.ox-sim + .cap { margin-top: 22px; }
+
+/* —— 12-17, after her edit of the Figma frame: 03 first, Overview with the ring and her first sheet, no 01, 02 without a heading —— */
+.ox-ring { margin-left: 0; margin-right: 0; } .ox-ring img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+:root[data-theme="dark"] .ox-ring img { filter: invert(1); mix-blend-mode: screen; }
+.ox-sketch img { display: block; width: 100%; height: auto; }
+.ox-sketch .cap { text-align: center; margin-top: 14px; }
+#observing .in > .col:first-child { margin-top: 0; }
+/* archive cards: the photo gives way to the black-and-white drawing of the set on hover or focus */
+.ox-card .ph { position: relative; }
+.ox-card .ph .bw { position: absolute; inset: 0; object-fit: contain; background: #fff; opacity: 0; transition: opacity .25s; }
+.ox-card:hover .ph .bw, .ox-card:focus-visible .ph .bw { opacity: 1; }
+
+/* Overview pictures, sizes from her frame (12-17 evening): ring 962 wide, sheet 640 wide, both centred */
+.ox-ring { margin: 0 auto; max-width: 962px; }
+.ox-sketch { margin: 56px auto 0; max-width: 640px; }
+.ox-sketch .cap { margin-top: 8px; font-size: 13px; }
+.sp figure.ox-ring { margin: 0 auto; }
+.sp figure.ox-sketch { margin: 56px auto 0; }
