@@ -24,33 +24,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "Drawing the Eye to a Vanishing Point",
+ "oxx": "Perspective Convergence · Layering · Directionality",
  "blocks": [
-  {
-   "t": "p",
-   "html": "Blackhole - IVE"
-  },
-  {
-   "t": "p",
-   "html": "CJ ENM music program stage design"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd917/002_cb3c782e561cf.webp",
-   "thumb": "site/assets/img/mcd917/002_cb3c782e561cf-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd917/003_b82ddc4b1a6c0.webp",
-   "thumb": "site/assets/img/mcd917/003_b82ddc4b1a6c0-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd917/004_12de9e98b5720.webp",
@@ -77,6 +53,48 @@ window.PAGE = {
    "h": 1440,
    "cap": "",
    "size": "wide"
+  },
+  {
+   "t": "fig",
+   "src": "site/assets/img/mcd917/002_cb3c782e561cf.webp",
+   "thumb": "site/assets/img/mcd917/002_cb3c782e561cf-s.webp",
+   "w": 1920,
+   "h": 1080,
+   "cap": "",
+   "size": "wide"
+  },
+  {
+   "t": "fig",
+   "src": "site/assets/img/mcd917/003_b82ddc4b1a6c0.webp",
+   "thumb": "site/assets/img/mcd917/003_b82ddc4b1a6c0-s.webp",
+   "w": 1920,
+   "h": 1080,
+   "cap": "",
+   "size": "wide"
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The central objective was to create a space that visually drew the audience toward its interior, evoking the depth and gravitational pull of a black hole. The intro also required a camera shot along a floor extension reaching toward the foreground."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I used converging directions as the organizing principle. Linear lighting, divided planes, and truss elements were arranged along a shared depth axis, creating different degrees of spatial convergence depending on the camera position."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The composition evolved through several changes involving truss and LED configurations. In the final arrangement, two physically separated LED surfaces appeared to overlap from the frontal camera position, reducing some of the depth emphasized in the earlier proposal. This revealed a difference between the geometry of the physical set and its camera-mediated appearance."
   }
  ],
  "links": []

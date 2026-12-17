@@ -28,33 +28,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "A Rave Inside a Ruin",
+ "oxx": "Fragmentation · Disrupted Enclosure · Structural Displacement",
  "blocks": [
-  {
-   "t": "p",
-   "html": "Collapsed Club - MEOVV"
-  },
-  {
-   "t": "p",
-   "html": "Stage design"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/74/002_3d88eb0a77dd5.webp",
-   "thumb": "site/assets/img/74/002_3d88eb0a77dd5-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/74/003_d8d8cb2c221c7.webp",
-   "thumb": "site/assets/img/74/003_d8d8cb2c221c7-s.webp",
-   "w": 1920,
-   "h": 1440,
-   "cap": "",
-   "size": "wide"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/74/004_71ae6908847cf.webp",
@@ -147,8 +123,46 @@ window.PAGE = {
      "w": 1920,
      "h": 1080,
      "cap": ""
+    },
+    {
+     "src": "site/assets/img/74/002_3d88eb0a77dd5.webp",
+     "thumb": "site/assets/img/74/002_3d88eb0a77dd5-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/74/003_d8d8cb2c221c7.webp",
+     "thumb": "site/assets/img/74/003_d8d8cb2c221c7-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The stage imagined a rave taking place inside an abandoned concrete building. It needed to communicate two contrasting conditions simultaneously: the stillness of a deteriorating structure and the energy of an active club."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I explored broken wall sections, exposed structural edges, and tilted overhead trusses. By preserving parts of the original architectural geometry, the fragmented elements could remain recognizable as the remains of a building rather than unrelated abstract objects."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The composition concentrated its visual weight on the sides and overhead, preserving the central floor for choreography. Concrete-textured surfaces, mesh, cables, and lighting elements reinforced the contrast between an abandoned architectural shell and an active performance environment."
   }
  ],
  "links": []

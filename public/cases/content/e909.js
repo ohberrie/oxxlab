@@ -24,33 +24,9 @@ window.PAGE = {
   "w": 1280,
   "h": 829
  },
+ "subtitle": "A Ring on Level Ground",
+ "oxx": "Enclosure · Octagonal Geometry · Spatial Hierarchy",
  "blocks": [
-  {
-   "t": "p",
-   "html": "MCountdown E.909 stage"
-  },
-  {
-   "t": "p",
-   "html": "CJ ENM music program stage design"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd909/002_7a034b8f6d1fb.webp",
-   "thumb": "site/assets/img/mcd909/002_7a034b8f6d1fb-s.webp",
-   "w": 1792,
-   "h": 1008,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd909/003_9c34cbcd22961.webp",
-   "thumb": "site/assets/img/mcd909/003_9c34cbcd22961-s.webp",
-   "w": 1920,
-   "h": 1303,
-   "cap": "",
-   "size": "wide"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd909/004_26f0bfd053433.webp",
@@ -416,8 +392,46 @@ window.PAGE = {
      "w": 1920,
      "h": 2560,
      "cap": ""
+    },
+    {
+     "src": "site/assets/img/mcd909/002_7a034b8f6d1fb.webp",
+     "thumb": "site/assets/img/mcd909/002_7a034b8f6d1fb-s.webp",
+     "w": 1792,
+     "h": 1008,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/mcd909/003_9c34cbcd22961.webp",
+     "thumb": "site/assets/img/mcd909/003_9c34cbcd22961-s.webp",
+     "w": 1920,
+     "h": 1303,
+     "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The stage was conceived as an indoor fighting arena, with a staircase entrance leading into a face-off. A conventional raised ring would establish the setting clearly, but its elevated boundary could interfere with the choreography and wide formations of the performers."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "Instead of raising the ring, I explored defining its boundary through geometry. An octagonal floor marking established the performance area, while a corresponding illuminated outline overhead extended the same shape into three dimensions."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The octagonal geometry allowed the arena to remain visually recognizable without introducing a physical obstacle across the floor. Staircases and graffiti reinforced the setting, while more complex sculptural elements were concentrated above the performers. Several variations of the central overhead structure were explored through modeling."
   }
  ],
  "links": []

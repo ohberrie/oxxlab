@@ -28,33 +28,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "Where the Floor Folds into the Wall",
+ "oxx": "Layering · Folding · Axis Reorientation",
  "blocks": [
-  {
-   "t": "p",
-   "html": "Rectangular room -Yeonjoon"
-  },
-  {
-   "t": "p",
-   "html": "Stage design"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/75/002_da5797ca1a95b.webp",
-   "thumb": "site/assets/img/75/002_da5797ca1a95b-s.webp",
-   "w": 1920,
-   "h": 1440,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/75/003_1171c35a73555.webp",
-   "thumb": "site/assets/img/75/003_1171c35a73555-s.webp",
-   "w": 1920,
-   "h": 1440,
-   "cap": "",
-   "size": "wide"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/75/004_d63e87cf1ed53.webp",
@@ -196,8 +172,46 @@ window.PAGE = {
      "w": 1920,
      "h": 1440,
      "cap": ""
+    },
+    {
+     "src": "site/assets/img/75/002_da5797ca1a95b.webp",
+     "thumb": "site/assets/img/75/002_da5797ca1a95b-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/75/003_1171c35a73555.webp",
+     "thumb": "site/assets/img/75/003_1171c35a73555-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The design explored whether the floor and surrounding walls could be read as parts of one continuous formal composition. Rather than treating each surface independently, I used the edges of the room as points where the direction of the geometry could change."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "Repeated orthogonal and diagonal frames extended across multiple surfaces. At each corner, the organizing axis changed direction. Voids in the floor were composed in relation to solid forms on the walls, suggesting that parts of the surface had folded upward into the surrounding space."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The early studies emphasized the relationship between repeated frames, directional changes, and folded surfaces. The final design softened some of the stronger contrasts present in the initial proposal. The relationship between negative space on the floor and the corresponding wall geometry remained the clearest expression of the folding logic."
   }
  ],
  "links": []

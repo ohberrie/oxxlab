@@ -429,3 +429,19 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .pj-details h3 { margin-top: 32px; }
 .pj-details h3:first-child { margin-top: 0; }
 .k-photos .g-stage { height: min(54vh, 56vw); }      /* the photo, its previews and the Details line on one screen */
+.proj .sp-sub { margin: 14px 0 0; font-size: 20px; line-height: 28px; font-weight: 600; }      /* the line under the name: what the design did (content: subtitle) */
+.pj-details .pj-oxx { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 20px; color: var(--soft); }   /* content: oxx — a later reading, apart from the account above */
+.pj-details .pj-oxx small { display: block; font-size: 11px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+/* a stage page: no picture across the top. The name and the facts close up, and the gallery takes the room. */
+.proj.no-hero .sp-title { padding-top: 56px; }
+.proj.no-hero .sp-title h1 { font-size: 48px; line-height: 50px; }
+.proj.no-hero .sp-facts { margin-top: 28px; padding-bottom: 28px; }
+.proj.no-hero .sp-sec > .in:first-child { border-top: 0; padding-top: 40px; }
+.proj.no-hero .g-stage { height: min(76vh, 62vw); }
+@media (max-width: 760px) {
+  .proj.no-hero .sp-title { padding-top: 32px; }
+  .proj.no-hero .sp-title h1 { font-size: 36px; line-height: 38px; }
+  .proj.no-hero .sp-facts { margin-top: 20px; padding-bottom: 20px; }
+  .proj.no-hero .sp-sec > .in:first-child { padding-top: 24px; }
+  .proj.no-hero .g-stage { height: min(70vh, 120vw); }
+}

@@ -24,33 +24,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "Tracing a Bounce",
+ "oxx": "Linear Continuity · Trajectory · Rhythmic Connection",
  "blocks": [
-  {
-   "t": "p",
-   "html": "Lovely Court- KickFlip"
-  },
-  {
-   "t": "p",
-   "html": "CJ ENM music program stage design"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/70/003_9519ad36ebc3e.webp",
-   "thumb": "site/assets/img/70/003_9519ad36ebc3e-s.webp",
-   "w": 1920,
-   "h": 1440,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/70/002_7128cb320f8f3.webp",
-   "thumb": "site/assets/img/70/002_7128cb320f8f3-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/70/004_59c799664f69a.webp",
@@ -199,8 +175,46 @@ window.PAGE = {
      "w": 1920,
      "h": 2560,
      "cap": ""
+    },
+    {
+     "src": "site/assets/img/70/002_7128cb320f8f3.webp",
+     "thumb": "site/assets/img/70/002_7128cb320f8f3-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/70/003_9519ad36ebc3e.webp",
+     "thumb": "site/assets/img/70/003_9519ad36ebc3e-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The stage reinterpreted a street basketball court as a playful, slightly surreal setting for a confession of love. The basketball hoop became an early object of formal exploration."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "My initial proposal investigated overlapping and accumulating basketball hoops into an impossible court. Following further development, the composition shifted toward connecting separate scenic elements through continuous curves inspired by the movement of a bouncing ball."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The final spatial arrangement developed from the art director's sketch. Curved lines extended between the major set pieces, creating a continuous visual trajectory across otherwise disconnected objects. The earlier interest in repeated hoops evolved into a linear rhythm distributed throughout the stage."
   }
  ],
  "links": []

@@ -28,33 +28,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "Arcs Drawn from a Clock Face",
+ "oxx": "Radial Layering · Circular Repetition · Axis Variation",
  "blocks": [
-  {
-   "t": "p",
-   "html": "Circular Clock - Park Ji hoon"
-  },
-  {
-   "t": "p",
-   "html": "Music program stage design"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/71/002_b32dfe2866baa.webp",
-   "thumb": "site/assets/img/71/002_b32dfe2866baa-s.webp",
-   "w": 1920,
-   "h": 1440,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/71/003_192feb7a92c4e.webp",
-   "thumb": "site/assets/img/71/003_192feb7a92c4e-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/71/004_2e2c35553f46d.webp",
@@ -217,8 +193,46 @@ window.PAGE = {
      "w": 1920,
      "h": 1440,
      "cap": ""
+    },
+    {
+     "src": "site/assets/img/71/002_b32dfe2866baa.webp",
+     "thumb": "site/assets/img/71/002_b32dfe2866baa-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/71/003_192feb7a92c4e.webp",
+     "thumb": "site/assets/img/71/003_192feb7a92c4e-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The stage explored the idea of a time loop through a central clock and the visual flow of time around it. Symmetry and the infinity symbol were among the references guiding the spatial composition."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I expanded the circular geometry of a clock into layered arches and arcs. The composition maintained an overall bilateral relationship while allowing the endpoints and distribution of individual arcs to vary."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "An early proposal also considered a radial lighting pattern extending from the clock across the floor. The final design placed greater emphasis on the clock and foreground arches. Metallic surfaces, painted wood grain, and warmer colors altered the material character of the initial studies."
   }
  ],
  "links": []
