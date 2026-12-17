@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Berrie Oh</title>
+<!--
+  About, as a page of its own: "Two Worlds" (direction B of the About review, 2026-12-13).
+  A short editorial page about the person, not a CV: one sentence, two pictures set against each other
+  (systems: a rule and everything it can make, in hairlines / forms: one of them built, solid), a short biography,
+  a small background, contact.  The two pictures are one drawing made by the script at the end of this file:
+  the same arch, as a field of 25 and as one at the size of a stage.  about.html?v=photo shows the first version (two pictures).
+  The contrast is visual, not a filing system: no work is assigned to one side.
+  No marks, no cards, no rounded corners here; the list (list.html) already carries the rule-made marks.
+  CV and Statement stay where they are: the sheets of about.js over the list (list.html#cv, #statement).
+-->
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { background-image: none; }                              /* plain paper: the grid belongs to the list */
+  .ab { --w: 1200px; --pad: max(28px, calc((100vw - var(--w)) / 2)); --rule: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .ab a { text-decoration: none; }
+  .ab a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* the bar: the same two corners as the list */
+  .ab-bar { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 28px 0; font-size: 13px; }
+  .ab-bar .home { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+  .ab-bar nav { display: flex; gap: 22px; }
+  .ab-bar nav .on { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* 01 — who */
+  .ab-id { padding: 132px var(--pad) 120px; text-align: center; }
+  .ab-id .name { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin: 0; }
+  .ab-id h1 { font-size: clamp(38px, 5vw, 68px); line-height: 1.06; letter-spacing: -.032em; font-weight: 400; margin: 34px auto 0; max-width: 15em; text-wrap: balance; }
+  .ab-id .where { font-size: 13px; color: var(--soft); margin: 34px 0 0; letter-spacing: .01em; }
+
+  /* 02 — two worlds */
+  .ab-two { padding: 0 var(--pad); }
+  .ab-two .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--rule); padding-top: 28px; }
+  .ab-two h2 { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 22px; text-align: center; }
+  .ab-two figure { margin: 0; }
+  .ab-two .pic { aspect-ratio: 1 / 1; overflow: hidden; position: relative; }
+  .ab-two .pic svg { display: block; width: 100%; height: 100%; }
+  .ab-two .pic svg .hair { fill: none; stroke: var(--ink); stroke-width: 1.1; }
+  .ab-two .pic svg .pick { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+  .ab-two .pic svg .axis { fill: none; stroke: var(--soft); stroke-width: 1; }
+  .ab-two .pic svg .solid { fill: none; stroke: var(--ink); stroke-linejoin: miter; }
+  .ab-two .pic svg .ink { fill: var(--ink); }
+  .ab-two .pic .lab { position: absolute; font-size: 10px; line-height: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .ab-two .pic .lab.v { transform-origin: 0 0; transform: rotate(-90deg); }
+  body:not(.photo) .ab-two .pic img { display: none; }
+  .photo .ab-two .pic img { display: block; } .photo .ab-two .pic svg, .photo .ab-two .pic .lab { display: none; }
+  .ab-two .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  :root[data-theme="dark"] .ab-two .sys img { filter: invert(1); }    /* black on white ↔ white on black: it is a drawing */
+  .ab-two .form img { object-position: 50% 50%; }
+  .ab-two figcaption { display: flex; justify-content: space-between; gap: 20px; font-size: 13px; line-height: 20px; margin-top: 14px; }
+  .ab-two figcaption span:last-child { color: var(--soft); text-align: right; }
+  .ab-axis { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; align-items: center; margin-top: 56px; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); }
+  .ab-axis span:first-child { text-align: right; }
+  .ab-axis i { font-style: normal; display: block; width: 120px; height: 1px; background: var(--ink); position: relative; }
+  .ab-axis i::before, .ab-axis i::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; border-top: 1px solid var(--ink); }
+  .ab-axis i::before { left: 0; border-left: 1px solid var(--ink); transform: rotate(-45deg); }
+  .ab-axis i::after { right: 0; border-right: 1px solid var(--ink); transform: rotate(45deg); }
+  .ab-turn { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.22; letter-spacing: -.022em; font-weight: 400; text-align: center; margin: 44px auto 0; text-wrap: balance; }
+
+  /* 03 / 04 — biography, background */
+  .ab-text { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 132px var(--pad) 0; border-top: 1px solid var(--rule); padding-top: 28px; }
+  .ab-text h2 { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 30px; }
+  .ab-bio p { font-size: 17px; line-height: 1.6; margin: 0 0 18px; max-width: 540px; }
+  .ab-bio p.last { font-size: 22px; line-height: 1.32; letter-spacing: -.015em; margin-top: 34px; max-width: 480px; }
+  .ab-bg { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: start; }
+  .ab-bg h2 { grid-column: 1 / -1; }
+  .ab-bg h3 { font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin: 0 0 12px; }
+  .ab-bg ul { list-style: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.45; }
+  .ab-bg li { margin-bottom: 12px; }
+  .ab-bg li small { display: block; font-size: 12px; color: var(--soft); }
+  .ab-bg .more { grid-column: 1 / -1; display: flex; gap: 28px; font-size: 13px; margin-top: 22px; }
+
+  /* contact */
+  .ab-end { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin: 132px var(--pad) 0; border-top: 1px solid var(--rule); padding: 28px 0 96px; font-size: 13px; }
+  .ab-end .mail { font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.02em; }
+  .ab-end div { display: flex; gap: 28px; color: var(--soft); }
+  .ab-end div a { color: var(--ink); }
+
+  @media (max-width: 820px) {
+    .ab-bar { padding: 18px 20px 0; } .ab-bar nav { gap: 14px; }
+    .ab { --pad: 20px; }
+    .ab-id { padding-top: 84px; padding-bottom: 76px; }
+    .ab-two .pair, .ab-text { grid-template-columns: 1fr; }
+    .ab-two .pair { gap: 44px; }
+    .ab-axis { margin-top: 40px; gap: 14px; letter-spacing: .14em; } .ab-axis i { width: 56px; }
+    .ab-text { margin-top: 84px; gap: 64px; }
+    .ab-end { margin-top: 84px; flex-direction: column; padding-bottom: 88px; }
+  }
+</style>
+</head>
+<body>
+<main class="ab">
+  <header class="ab-bar">
+    <a class="home" href="./">Ohfromzero.</a>
+    <nav><a class="on" href="about.html">About</a><a href="./#cv">CV</a><a href="./#statement">Statement</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <!-- 01 — identity: the name small, the sentence large -->
+  <section class="ab-id">
+    <p class="name">Berrie Oh</p>
+    <h1>Designer working between systems and forms.</h1>
+    <p class="where">Designer &amp; researcher · Seoul, South Korea</p>
+  </section>
+
+  <!-- 02 — two worlds, set against each other: a drawing in black and white, a photograph in colour -->
+  <section class="ab-two">
+    <div class="pair">
+      <figure class="sys">
+        <h2>Systems</h2>
+        <div class="pic" id="dSys"><img src="assets/about/systems.webp" width="1205" height="1205" alt="A family of forms growing out of one rule: from a point to curves, surfaces and solids"></div>
+        <figcaption><span>Making systems.</span><span>A rule, and everything it can make</span></figcaption>
+      </figure>
+      <figure class="form">
+        <h2>Forms</h2>
+        <div class="pic" id="dForm"><img src="site/assets/img/71/009_f3905f060b066.webp" width="1920" height="1440" alt="A built stage: arches of metal and light around a clock face, a performer at its centre, the audience in front"></div>
+        <figcaption><span>Making spaces.</span><span>One of them, built</span></figcaption>
+      </figure>
+    </div>
+    <div class="ab-axis"><span>Abstract</span><i></i><span>Material</span></div>
+    <p class="ab-turn">Making reveals principles.<br>Principles open new possibilities for making.</p>
+  </section>
+
+  <!-- 03 biography / 04 background -->
+  <section class="ab-text">
+    <div class="ab-bio">
+      <h2>Biography</h2>
+      <p>I am a designer and independent researcher working across computational design, spatial environments, and physical making.</p>
+      <p>My practice moves between creating forms and understanding the principles behind them. I design objects, installations, and performance spaces, while developing computational systems that turn intuitive design decisions into explicit, explorable possibilities.</p>
+      <p>Through OXX Lab, I investigate how formal relationships shape our experience and how understanding them can open up new ways of creating.</p>
+      <p class="last">I am interested not only in what can be made, but in discovering new ways to make it.</p>
+    </div>
+    <div class="ab-bg">
+      <h2>Background</h2>
+      <div>
+        <h3>Education</h3>
+        <ul>
+          <li>Hongik University<small>BFA Industrial Design (Spatial Design), Seoul</small></li>
+          <li>Architectural Association<small>Exchange, London, 2023</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Experience</h3>
+        <ul>
+          <li>Production design<small>Knownowbetter studio &amp; CJ ENM, 2023 –</small></li>
+          <li>Independent design and research<small>SHAPER, Denoise, TYPE 520</small></li>
+          <li>OXX Lab<small>2026 –</small></li>
+        </ul>
+      </div>
+      <p class="more"><a href="./#cv">Full CV →</a><a href="./#statement">Research statement →</a></p>
+    </div>
+  </section>
+
+  <footer class="ab-end" id="contact">
+    <a class="mail" href="mailto:oh.berrie@gmail.com">oh.berrie@gmail.com</a>
+    <div><a href="./">All works</a><a href="./#cv">CV</a><a href="./#statement">Statement</a></div>
+  </footer>
+</main>
+<script>
+/* Systems / Forms as one drawing.  The rule: an arch of width w and height 0.75 w, its corners rounded by r = k · w / 2,
+   repeated n times, each 0.81 of the one before, on one base line.
+   Systems: the field of the rule, n = 1…5 across, k = 0…1 upwards, in hairlines.  Forms: one of them (n 4, k 1), solid,
+   at the size of a stage, with the ground and a person.  Labels are HTML over the drawings. */
+(() => {
+  if (/[?&]v=photo/.test(location.search)) { document.body.classList.add("photo"); return; }
+  const STEP = 0.81, PICK = { n: 4, k: 1 };
+  const arch = (cx, base, w, k) => {                    // one arch, as a path open at the base
+    const h = w * 0.75, r = k * w / 2, x0 = cx - w / 2, x1 = cx + w / 2, top = base - h;
+    return r < 0.01 ? `M${x0} ${base}V${top}H${x1}V${base}`
+      : `M${x0} ${base}V${top + r}A${r} ${r} 0 0 1 ${x0 + r} ${top}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${top + r}V${base}`;
+  };
+  const f = v => +v.toFixed(2);
+  const fix = d => d.replace(/-?\d+\.\d+/g, m => f(+m));
+  const svg = body => `<svg viewBox="0 0 600 600" role="img" aria-hidden="true">${body}</svg>`;
+  const lab = (x, y, text, v) => `<span class="lab${v ? " v" : ""}" style="left:${f(x / 6)}%;top:${f(y / 6)}%">${text}</span>`;
+
+  /* systems: 5 × 5 */
+  const X0 = 86, Y0 = 34, C = 98, W = 62;
+  let s = "";
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) {
+    const n = i + 1, k = j / 4, cx = X0 + C * i + C / 2, base = Y0 + C * (4 - j) + C / 2 + W * 0.375;
+    const on = n === PICK.n && k === PICK.k;
+    for (let m = 0; m < n; m++) s += `<path class="${on ? "pick" : "hair"}" d="${fix(arch(cx, base, W * STEP ** m, k))}"/>`;
+    if (on) s += `<circle class="ink" cx="${cx}" cy="${f(base + 13)}" r="3"/>`;
+  }
+  const ax = Y0 + C * 5 + 14, ay = X0 - 22;
+  s += `<path class="axis" d="M${ay} ${Y0 + 10}V${ax}H${X0 + C * 5 - 10}"/>`;
+  for (let i = 0; i < 5; i++) s += `<path class="axis" d="M${X0 + C * i + C / 2} ${ax}v5M${ay} ${Y0 + C * i + C / 2}h-5"/>`;
+  document.getElementById("dSys").insertAdjacentHTML("beforeend",
+    svg(s) + lab(X0 + 18, ax + 14, "Repetition 1 — 5") + lab(ay - 22, ax - 16, "Curvature 0 — 1", true));
+
+  /* forms: the picked one, built */
+  const BASE = 508, BIG = 452, T = 24;
+  let g = "";
+  for (let m = PICK.n - 1; m >= 0; m--) g += `<path class="solid" stroke-width="${f(T * STEP ** m)}" d="${fix(arch(300, BASE, BIG * STEP ** m, PICK.k))}"/>`;
+  g += `<path class="ink" d="M14 ${BASE}H586V${BASE + 3}H14Z"/>`;
+  const ph = 56, px = 300;                                // a person: head, body
+  g += `<circle class="ink" cx="${px}" cy="${BASE - ph + 6}" r="6"/><path class="ink" d="M${px - 9} ${BASE - ph + 16}H${px + 9}L${px + 5} ${BASE}H${px - 5}Z"/>`;
+  document.getElementById("dForm").insertAdjacentHTML("beforeend",
+    svg(g) + lab(14, BASE + 16, "Repetition 4 · Curvature 1") );
+})();
+</script>
+</body>
+</html>
