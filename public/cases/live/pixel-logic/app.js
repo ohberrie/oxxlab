@@ -258,8 +258,7 @@
     c2.beginPath();
     pathFigure(r).forEach(function (poly) {
       poly.forEach(function (pt, n) { var q = P([pt[0], pt[1], 0]); if (n) c2.lineTo(q[0], q[1]); else c2.moveTo(q[0], q[1]); });
-      c2.closePath();
-    });
+    });                                                // no closePath: fill closes each piece itself, and closing thousands of them one by one is what made turning the view slow
     c2.fillStyle = C.floor; c2.fill(); c2.restore();
     c2.strokeStyle = C.zinc; c2.lineWidth = 1; c2.setLineDash([2, 5]);
     r.paths.forEach(function (pts) { trace(c2, P, pts.map(function (q) { return [q[0], q[1], 0]; })); c2.stroke(); });
@@ -437,14 +436,14 @@
     stopPlay(); params.tilt = p.tilt; params.bigCount = p.bigCount; params.smallCount = p.smallCount; params.seed = p.seed; state.stage = -1; run();
   });
 
-  var drag = null;
+  var drag = null, turning = 0;
   cv.addEventListener('pointerdown', function (ev) { drag = { x: ev.clientX, y: ev.clientY }; cv.setPointerCapture(ev.pointerId); });
   cv.addEventListener('pointermove', function (ev) {
     if (!drag) return;
     cam.yaw += (ev.clientX - drag.x) * 0.008;
     cam.pitch = Math.max(0, Math.min(1.5708, cam.pitch + (ev.clientY - drag.y) * 0.006));
     drag = { x: ev.clientX, y: ev.clientY };
-    draw();
+    if (!turning) turning = requestAnimationFrame(function () { turning = 0; draw(); });   // one drawing per frame, however many moves the mouse reports
   });
   cv.addEventListener('pointerup', function () { drag = null; });
   cv.addEventListener('pointercancel', function () { drag = null; });
