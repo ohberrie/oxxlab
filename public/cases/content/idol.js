@@ -40,7 +40,7 @@
           a("09b-set-finished-crop", 478, 874, "The finished wall behind the table."),
           a("01-modules-shelf", ...S, "The band continues on the next wall."),
         ] },
-        { t: "links", items: [["MAMA Opening VCR — how the rule works", "project.html?id=mama", "here"]] },
+        { t: "links", items: [["MAMA 2025 Hong Kong — how the rule works", "project.html?id=mama", "here"]] },
       ] },
 
       { title: "A table that comes apart", blocks: [

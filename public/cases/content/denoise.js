@@ -33,7 +33,7 @@
           ["Reading", "SHAPER’s five values, applied to a real site for the first time: what does this art fair look like, and what would stand out in it?"],
           ["Rule", "Voxelise a volume into 1 m and 2 m cubes, and decide how each one is filled — AI images appear by denoising, pixel by pixel."],
           ["Constraint", "A small budget, no structural engineer, parts that could not be sourced in Korea."],
-          ["Built", "Zinc-pipe cube frames in ten sets and two bridges, assembled on site and carrying the screens."],
+          ["Built", "Galvanized steel pipe cube frames in ten sets and two bridges, assembled on site and carrying the screens."],
         ] },
       ] },
 
@@ -99,7 +99,7 @@
           a("sets_b", 1206, 735, "Parts per set."),
           a("joints", 1170, 720, "How the sets meet, and the joint."),
         ] },
-        { t: "p", html: "The structure uses 1.8 mm zinc pipe as its basic module, fixed with L- and bracket joints and screws. The budget pushed the final build towards lighter material, which meant continuous adjustment and reinforcement on site. Without a structural engineer I had to secure the stability myself while keeping the design — and after countless revisions it stood safely, with its language intact." },
+        { t: "p", html: "The structure uses 40 × 40 mm galvanized steel square pipe, 1.8 mm thick, as its basic module, fixed with L- and bracket joints and screws. The budget pushed the final build towards lighter material, which meant continuous adjustment and reinforcement on site. Without a structural engineer I had to secure the stability myself while keeping the design — and after countless revisions it stood safely, with its language intact." },
         { t: "plates", items: [a("build1", 570, 750), a("build2", 573, 750), a("build3", 567, 750)] },
       ] },
 
