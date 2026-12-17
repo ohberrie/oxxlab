@@ -47,14 +47,11 @@
     </div>
   </div>
 
-  <!-- 03 — a formal grammar -->
+  <!-- interactive preview: the composer, first and without a number (2026-12-17). The reading order below is
+       01 question · 02 stage archive · 03 observation · 04 grammar · 05 engine · 06 experiments. -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>03 · A formal grammar</small><h2>From forms to the rules that construct them.</h2></div>
-      <div class="col mt-56">
-        <p>One algorithm per stage would be an archive. Separating the operations the stages share lets them combine in ways no stage used. A form is then read like a sentence: it has a vocabulary, and a grammar that says how the words go together.</p>
-      </div>
-
+      <div class="sp-head"><small>Interactive preview</small><h2>Sentence composer</h2></div>
       <!-- the composer (node version, 2026-12-17): the blocks sit small at the bottom; a click adds one to the chain, the chain is read left to right
            like a sentence, and its order can be changed (drag, or the arrows on a node). oxx.js evaluates the chain and draws the form. -->
       <figure class="sp-win ox-sim mt-72">
@@ -79,39 +76,37 @@
         </div>
       </figure>
       <p class="cap">Click a block to add it to the chain; drag a node, or use its arrows, to change the order. The order is part of the meaning: turning before repeating is not repeating before turning. A 2D diagram of the rules, not engine output.</p>
-
-      <p class="ox-formula mt-96">G<sub>i</sub> = T<sub>i</sub> ( D<sub>i</sub> ( P<sub>i</sub> ) )<small>Each element is a primitive P, modified in itself by D (fold, omission), then placed by T (rotation, scale, offset).</small></p>
     </div>
   </section>
 
   <!-- Overview — where it started (her first sheet), the question, the structure of the research -->
   <section class="sp-sec open">
     <div class="in">
-      <div class="sp-head"><h2>Overview</h2></div>
+      <div class="sp-head"><small>01 · The question</small><h2>Overview</h2></div>
       <figure class="ox-ring"><img src="assets/oxx/overview_ring.webp" width="885" height="606" alt="A ring of forms from the engine, each labelled with the rule change that produced it"></figure>
-      <figure class="ox-sketch"><img src="assets/oxx/overview_sketch.webp" width="2400" height="1800" loading="lazy" alt="Handwritten sheet titled OXX Lab V1.0: the first outline of the framework"><figcaption class="cap">My initial starting point for OXX framework.</figcaption></figure>
+      <figure class="ox-sketch"><img src="assets/oxx/overview_sketch.webp" width="2400" height="1800" loading="lazy" alt="Handwritten sheet titled OXX Lab V1.0: the first outline of the framework"></figure>
       <div class="col mt-40">
         <p class="sp-statement">How can the relationships that give a form its character become reusable building blocks for creating new forms?</p>
         <p class="mt-40">Drawing from my stage design practice, OXX identifies these relationships, encodes them, and recombines them into new forms. It runs on two axes: <b>perceptual studies</b>, still collecting and comparing data, and <b>formal studies</b>, which already have a computational prototype.</p>
       </div>
 
       <div class="ox-flow mt-96">
-        <div class="lv">01 — Stage archive<small>Briefs · References · Designed forms</small></div>
+        <div class="lv">Stage archive<small>Briefs · References · Designed forms</small></div>
         <div class="marks">
           <div><svg data-d="taeyong"></svg></div><div><svg data-d="izna"></svg></div><div><svg data-d="yeonjun"></svg></div><div><svg data-d="jihoon"></svg></div><div><svg data-d="blackhole"></svg></div>
         </div>
         <svg class="join" viewBox="0 0 820 56" preserveAspectRatio="none"><path d="M76 0V20L410 56M243 0V20L410 56M410 0V56M577 0V20L410 56M744 0V20L410 56"/></svg>
-        <div class="lv mt-14">02 — Observation</div>
+        <div class="lv mt-14">Observation</div>
         <svg class="join" viewBox="0 0 820 56" preserveAspectRatio="none"><path d="M410 8V28M191 56V28H629V56"/></svg>
         <div class="two">
           <div><b>Perceptual Studies</b><span>Human · AI · Image measures</span><em>How do we perceive and judge a form?</em></div>
           <div><b>Formal Decomposition</b><span>Relations · Operators · Rules</span><em>What constructs it, and how can it be recombined?</em></div>
         </div>
         <svg class="join" viewBox="0 0 820 56" preserveAspectRatio="none"><path d="M191 0V20L410 44V56M629 0V20L410 44"/></svg>
-        <div class="lv mt-14">03 — Generative engine<small>Library · Grammar · Field</small></div>
+        <div class="lv mt-14">Generative engine<small>Library · Grammar · Field</small></div>
         <svg class="join" viewBox="0 0 820 56" preserveAspectRatio="none"><path d="M410 8V56M190 56V30H630V56"/></svg>
         <div class="out"><svg data-d="n-a"></svg><svg data-d="n-b"></svg><svg data-d="n-c"></svg></div>
-        <div class="lv mt-20">04 — New design space</div>
+        <div class="lv mt-20">New design space</div>
         <svg class="join fan" viewBox="0 0 820 40" preserveAspectRatio="none"><path d="M410 4V16M410 16L150 40M410 16L280 40M410 16V40M410 16L540 40M410 16L670 40"/></svg>
         <div class="more a"><svg data-d="g-0"></svg><svg data-d="g-1"></svg><svg data-d="g-2"></svg><svg data-d="g-3"></svg><svg data-d="g-4"></svg></div>
         <div class="more b"><svg data-d="g-5"></svg><svg data-d="g-6"></svg><svg data-d="g-7"></svg><svg data-d="g-8"></svg><svg data-d="g-9"></svg><svg data-d="g-10"></svg><svg data-d="g-11"></svg><svg data-d="g-12"></svg></div>
@@ -125,7 +120,7 @@
   <section class="sp-sec ox-arc-sec" id="archive">
     <div class="in">
       <div class="ox-arc-head">
-        <div><small>Stage archive</small><h3>Eleven stages, read as records</h3></div>
+        <div><small>02 · Stage archive</small><h3>Eleven stages, read as records</h3></div>
         <p>Each card holds what was given, what its references were observed to do, and the operations that became candidates for OXX.</p>
         <div class="nav"><span id="oxArcN">01 / 11</span><button type="button" id="oxArcPrev" aria-label="Previous card">←</button><button type="button" id="oxArcNext" aria-label="Next card">→</button></div>
       </div>
@@ -134,9 +129,10 @@
     <div class="in"><p class="cap">Perceived quality ← formal relation, as observed in the references of each brief (reference ids in grey). Whether the operations carry the given intention is still to be compared.</p></div>
   </section>
 
-  <!-- observing form: how the references were read as data (no heading; it continues from the archive) -->
+  <!-- 03 — observation: how the references were read as data -->
   <section class="sp-sec" id="observing">
     <div class="in">
+      <div class="sp-head"><small>03 · Observation</small><h2>Reading the references as data.</h2></div>
       <div class="col mt-56">
         <p>Before any rule is written, the references behind each stage are read as data. Every image is labelled with one fixed vocabulary: what is perceived, which formal relations are present, and which relation seems to produce which quality. The brief it came from is shown only after the label is saved.</p>
       </div>
@@ -182,10 +178,22 @@
     </div>
   </section>
 
-  <!-- 04 — the engine -->
+  <!-- 04 — a grammar of form -->
+  <section class="sp-sec" id="grammar">
+    <div class="in">
+      <div class="sp-head"><small>04 · A grammar of form</small><h2>From forms to the rules that construct them.</h2></div>
+      <div class="col mt-56">
+        <p>One algorithm per stage would be an archive. Separating the operations the stages share lets them combine in ways no stage used. A form is then read like a sentence: it has a vocabulary, and a grammar that says how the words go together.</p>
+      </div>
+
+      <p class="ox-formula mt-96">G<sub>i</sub> = T<sub>i</sub> ( D<sub>i</sub> ( P<sub>i</sub> ) )<small>Each element is a primitive P, modified in itself by D (fold, omission), then placed by T (rotation, scale, offset).</small></p>
+    </div>
+  </section>
+
+  <!-- 05 — the engine -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>04 · The engine</small><h2>Exploring rules, not just parameters.</h2><p class="sp-note">Rhino 8 / Grasshopper, one shared Python core.</p></div>
+      <div class="sp-head"><small>05 · The engine</small><h2>Exploring rules, not just parameters.</h2><p class="sp-note">Rhino 8 / Grasshopper, one shared Python core.</p></div>
       <div class="col mt-56">
         <p>Parametric modelling searches for values inside a defined algorithm. The engine also searches across changes to the rules themselves.</p>
       </div>
@@ -214,10 +222,10 @@
     </div>
   </section>
 
-  <!-- 05 — experiments -->
+  <!-- 06 — experiments -->
   <section class="sp-sec">
     <div class="in">
-      <div class="sp-head"><small>05 · Experiments</small><h2>How far can a relationship travel?</h2></div>
+      <div class="sp-head"><small>06 · Experiments</small><h2>How far can a relationship travel?</h2></div>
       <div class="col mt-56">
         <p>Three studies, each holding one thing still and changing another.</p>
       </div>
@@ -237,7 +245,7 @@
         </div>
         <div class="ox-study">
           <div><p class="ox-label">Study 03</p><h3>From spatial form to physical object<span class="ox-tag">Ongoing</span></h3><p class="q">Can the fold and the repetition found in the YEONJUN stage work in sheet material, at the scale of a light?</p></div>
-          <div><div class="slot">Ongoing experiment · model and plan to come</div></div>
+          <div><div class="slot">In development</div></div>
         </div>
       </div>
     </div>

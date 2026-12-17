@@ -42,7 +42,9 @@
   .nav a { text-decoration: none; }
   .nav a:hover, .word:hover { text-decoration: underline; text-underline-offset: 4px; }
   .copy { left: 0; right: 0; bottom: 22px; text-align: center; font-size: 10px; color: var(--soft); }
-  .legend { right: 48px; bottom: 52px; font: 10px/1.5 var(--m); color: var(--soft); text-align: right; }
+  /* a direct way to the four main works, under the map (2026-12-17) */
+  .picks { left: 96px; bottom: 52px; display: flex; align-items: baseline; gap: 22px; font-size: 12px; font-weight: 700; }
+  .picks a { text-decoration: none; } .picks a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
   /* input: who is reading */
   .label { font: 500 10px/1 var(--m); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
@@ -78,10 +80,7 @@
   .root .r-name { position: absolute; left: 0; top: -22px; font-size: 14px; font-weight: 700; white-space: nowrap; }
   .root .r-sub { position: absolute; left: 0; top: 20px; font-size: 10.5px; color: var(--soft); white-space: nowrap; }
   /* pointed at, "About / Details" gives way to one sentence about her; it stays inside the column left of the trunk (x 232) */
-  .root .r-sub { transition: opacity .25s ease; }
-  .root .r-say { position: absolute; left: 0; top: 19px; width: 128px; font-size: 10.5px; line-height: 1.38; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-  .root:hover .r-sub, .root.hot .r-sub { opacity: 0; }
-  .root:hover .r-say, .root.hot .r-say { opacity: 1; pointer-events: auto; }
+  .root .r-say { position: absolute; left: 0; top: 19px; width: 128px; font-size: 10.5px; line-height: 1.38; }   /* always shown (2026-12-17): a first-time reader should not have to hover to learn who this is */
   .root:hover .r-name, .root.hot .r-name { text-decoration: underline; text-underline-offset: 4px; }
   .lane { left: 244px; font-size: 13px; font-weight: 700; white-space: nowrap; }
   .lane small { font: 400 10px var(--m); color: var(--soft); margin-left: 6px; }
@@ -107,6 +106,7 @@
          color: var(--ink); background: var(--paper); border: 1px solid var(--ink); }
   .title .t { position: relative; }
   .title .wip { position: absolute; left: 100%; top: 1px; margin-left: 5px; }
+  .w > .wip::before { content: attr(data-t); }         /* the word once in the text of the page: this second box is drawn, not written */
   .w > .wip { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
   .board.dense[data-for="all"] .w:not(.hot) > .wip { opacity: 1; pointer-events: auto; }
   .cap { left: -34px; top: 134px; width: 180px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--soft); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
@@ -146,7 +146,7 @@
 
   /* ?sheet: the marks, large */
   .board.marks .readers, .board.marks .in-label, .board.marks svg.lines, .board.marks .endcap, .board.marks .root,
-  .board.marks .rest-label, .board.marks .lane, .board.marks .year, .board.marks .w, .board.marks .legend { display: none; }
+  .board.marks .rest-label, .board.marks .lane, .board.marks .year, .board.marks .w, .board.marks .picks { display: none; }
   .board.marks .call { top: 84px; } .board.marks .say { top: 106px; font-size: 22px; }
   .cell { width: 112px; }
   .cell svg { width: 64px; height: 64px; }
@@ -158,6 +158,50 @@
   .cell p { margin: 2px 0 0; font-size: 10px; line-height: 1.25; color: var(--soft); }
   .cell span { display: block; margin-top: 5px; font: 500 8px/1 var(--m); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
   .cell span.mv { color: var(--ink); }
+
+  /* ---------- phones (2026-12-17): the same works as a list — the 1440 board scaled to a phone was 27% and unreadable.
+     Intro, four selected works, the research-group filter, then every work as mark + name + year. The board is not drawn. ---------- */
+  .m { display: none; }
+  @media (max-width: 820px) {
+    html, body { height: auto; }
+    body { overflow: auto; }
+    .fit { display: none; }
+    .m { display: block; padding: 0 20px 28px; }
+    .m a { text-decoration: none; }
+    .m-top { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 16px; border-bottom: 1px solid var(--ink); }
+    .m-top .m-word { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+    .m-top nav, .m-foot nav { display: flex; gap: 18px; font-size: 13px; }
+    .m-intro { padding: 44px 0 40px; }
+    .m-intro h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+    .m-intro p { margin: 0; max-width: 20em; font-size: 17px; line-height: 1.38; font-weight: 500; letter-spacing: -.01em; }
+    .m-intro a { display: inline-block; margin-top: 14px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+    .m h2.label { margin: 0 0 14px; font-weight: 500; }
+    .m-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-bottom: 48px; }
+    .m-picks a { display: block; }
+    .m-picks img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--box); }
+    .m-picks b { display: block; margin-top: 8px; font-size: 14px; line-height: 1.2; }
+    .m-picks span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.35; color: var(--soft); }
+    .m-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+    .m-filter button { padding: 8px 12px; font: inherit; font-size: 13px; line-height: 1; color: var(--ink); background: none; border: 1px solid var(--line-light); border-radius: 0; cursor: pointer; }
+    .m-filter button.on { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .m-note { margin: 14px 0 0; font-size: 14px; line-height: 1.4; min-height: 0; }
+    .m-note:empty { display: none; }
+    .m-index { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+    .m-index li { border-bottom: 1px solid var(--line-light); }
+    .m-index .m-row { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 6px 0; }
+    .m-index svg { flex: none; width: 40px; height: 40px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
+    .m-index svg .s { fill: currentColor; stroke: none; }
+    .m-index .m-n { flex: none; width: 18px; font: 500 10px/1 var(--m); color: var(--soft); }
+    .m-index .m-t { flex: 1; min-width: 0; font-size: 15px; line-height: 1.2; font-weight: 700; }
+    .m-index .m-t small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.3; font-weight: 400; color: var(--soft); }
+    .m-index .m-t .wip { display: inline-block; margin-left: 7px; vertical-align: 2px; }
+    .m-index .m-y { flex: none; font: 500 10px/1 var(--m); letter-spacing: .06em; color: var(--soft); }
+    .m-index div.m-row .m-t { color: var(--soft); }
+    .m-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 22px; }
+    .m-foot small { font-size: 10px; color: var(--soft); }
+    /* White / Black: at the end of the page, not floating over the list */
+    body > .theme { position: static; margin: 0 20px 28px; }
+  }
   .board.boot .w, .board.boot .mark, .board.boot .year, .board.boot .endcap, .board.boot .reader::after { transition: none; }
   body.still *, body.still *::after { transition: none !important; animation: none !important; }
 </style>
@@ -168,7 +212,7 @@
     <a class="word" href="./">Ohfromzero.</a>
     <nav class="nav" id="nav"><a href="about.html">About</a><a href="#cv">CV</a><a href="#statement">Statement</a><a href="#contact">Contact</a></nav>
 
-    <div class="label in-label">Reader</div>
+    <div class="label in-label">Explore by research group</div>
     <div class="readers" id="readers"></div>
     <div class="call swap" id="call"></div>
     <p class="say swap" id="say"></p>
@@ -176,13 +220,22 @@
     <svg class="lines" id="lines" viewBox="0 0 1440 900"></svg>
     <div class="endcap" id="endcap"></div>
 
-    <div class="root" id="root"><span class="r-name">Berrie Oh</span><span class="r-dot"></span><span class="r-sub">About / Details</span><span class="r-say" id="one"></span></div>
+    <div class="root" id="root"><span class="r-name">Berrie Oh</span><span class="r-dot"></span><span class="r-say" id="one"></span></div>
     <div class="label rest-label">Not in this run</div>
 
-    <div class="legend">A mark that moves is a work made by a rule.<br>Hover a mark for the work itself.</div>
-    <footer class="copy">copyright@oxxlab2026</footer>
+    <div class="picks"><span class="label">Selected works</span><a href="shaper.html">SHAPER</a><a href="oxx.html">OXX</a><a href="denoise.html">DENOISE</a><a href="mama.html">MAMA</a></div>
+    <footer class="copy">© 2026 Berrie Oh</footer>
   </div>
 </main>
+
+<div class="m" id="m">
+  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
+  <section class="m-intro"><h1>Berrie Oh</h1><p id="m-one"></p><a href="about.html">About</a></section>
+  <section><h2 class="label">Selected works</h2><div class="m-picks" id="m-picks"></div></section>
+  <section><h2 class="label">Explore by research group</h2><div class="m-filter" id="m-filter"></div><p class="m-note" id="m-note"></p>
+    <ol class="m-index" id="m-index"></ol></section>
+  <footer class="m-foot"><nav><a href="#cv">CV</a><a href="#statement">Statement</a><a href="#contact">Contact</a></nav><small>© 2026 Berrie Oh</small></footer>
+</div>
 
 <script src="data.js"></script>
 <script src="archive.data.js"></script>
@@ -233,15 +286,16 @@
   [...new Set(WORKS.map(p => p.year))].forEach(y => { years[y] = el("div", "label year", y); board.appendChild(years[y]); });
 
   const W = {};
+  const link = p => p.href || (p.slug || p.big ? `project.html?id=${p.id}` : "");     // "" = a work without a page of its own yet: it says "Coming soon"
   WORKS.forEach(p => {
     const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
       <span class="shot${p.thumb ? " has" : ""}">${p.thumb ? `<img src="${T + p.thumb}" alt="">` : ""}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
-      ${p.wip ? `<span class="wip">WIP</span>` : ""}
-      ${p.caption ? `<span class="cap">${p.caption}</span>` : ""}`);
-    if (p.href) w.href = p.href; else if (p.slug || p.big) w.href = `project.html?id=${p.id}`;
+      ${p.wip ? `<span class="wip" data-t="WIP"></span>` : ""}
+      ${p.caption || !link(p) ? `<span class="cap">${link(p) ? p.caption : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>` : ""}`);
+    if (link(p)) w.href = link(p);
     w.addEventListener("mouseenter", () => hover(p.id));
     w.addEventListener("mouseleave", () => hover(null));
     board.appendChild(w); W[p.id] = w;
@@ -280,9 +334,27 @@
   addEventListener("popstate", sync); addEventListener("hashchange", sync);
   $("#root").addEventListener("click", () => { location.href = "about.html"; });   // About is a page of its own (about.html); #about still opens the old sheet
   // the one sentence under the name — a DRAFT, shortened from ABOUT.summary in data.js; Berrie's to rewrite
-  const ONE = "I turn aesthetic and formal judgment into explicit systems.";
+  const ONE = "I explore how computational rules shape the objects and spaces we experience.";   // DRAFT from outside feedback (2026-12-17); Berrie's to rewrite
   $("#one").textContent = ONE;
   $("#nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
+
+  /* ---------- phones: the list (see .m in the style sheet) ---------- */
+  const calm = STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#m-one").textContent = ONE;
+  $("#m-picks").innerHTML = ["shaper", "stage", "denoise", "mama"].map(id => { const p = P[id];
+    return `<a href="${link(p)}"><img src="${T + p.thumb}" alt="" loading="lazy"><b>${p.title}</b><span>${p.caption || ""}</span></a>`; }).join("");
+  $("#m-filter").innerHTML = `<button data-for="all">All works</button>` + GROUPS.map(g => `<button data-for="${g.id}">${g.name}</button>`).join("");
+  $("#m-filter").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.dataset.for); });
+  $("#m").addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
+  function list(g, order) {
+    document.querySelectorAll("#m-filter button").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? g.id : "all")));
+    $("#m-note").textContent = g ? g.note : "";
+    $("#m-index").innerHTML = order.map((id, i) => { const p = P[id], to = link(p);
+      return `<li><${to ? `a href="${to}"` : "div"} class="m-row">${g ? `<span class="m-n">${String(i + 1).padStart(2, "0")}</span>` : ""}
+        <svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg>
+        <span class="m-t">${p.title}${p.wip ? `<span class="wip">WIP</span>` : ""}${to ? "" : `<small>Coming soon</small>`}</span>
+        <span class="m-y">${p.year}</span></${to ? "a" : "div"}></li>`; }).join("");
+  }
 
   /* ---------- run: order the works for this reader, thread the line through them ---------- */
   const X0 = 400, STEP = 112, REST0 = 1180, RESTSTEP = 32, RESTCOLS = 7, RESTROW = 34;
@@ -298,6 +370,7 @@
       if (u.href !== location.href) history.replaceState(history.state, "", u); }
     readers.classList.toggle("has", !!g);
     readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? who : "all")));
+    list(g, order);
 
     const pos = {}, restN = {}, lift = {}, high = {}, before = {};
     order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + i * YEARSTEP, laneY(id)];
@@ -332,7 +405,7 @@
     // (crowded, it changes lane at a work instead — going down at the one it leaves, going up at the one it reaches — so it never crosses a mark)
     for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? `H${x1}` : !g && DENSE ? (y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
     pathEl.setAttribute("d", d);
-    const len = pathEl.getTotalLength(), last = pos[order[order.length - 1]];
+    const len = pathEl.getTotalLength() || 0, last = pos[order[order.length - 1]];
     endcap.style.transform = `translate(${last[0]}px, ${last[1]}px)`;
     if (!STILL) {
       pathEl.style.transition = "none"; pathEl.style.strokeDasharray = len; pathEl.style.strokeDashoffset = len;
@@ -343,7 +416,7 @@
     const call = $("#call"), say = $("#say");
     const text = () => {
       call.innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
-                         : "Click each mark to see the project.";
+                         : "Hover a mark to preview the work, click to open it. <i>A mark that moves is a work made by a rule.</i>";
       say.textContent = g ? g.note : "";
     };
     if (first || STILL) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }

@@ -32,7 +32,7 @@ const PROJECTS = [
 
   /* href = a page of its own, opened instead of project.html.
      CLUB520 is one work on one page (type520/): the typeface grown from the mark, with its simulator first, then the identity. */
-  { id: "club520", title: "CLUB520", year: 2025, x: 1580, y: 1030,
+  { id: "club520", title: "TYPE 520", year: 2025, x: 1580, y: 1030,
     thumb: "club520-s.webp", href: "../type520/",
     caption: "an identity for a pickleball club, and the typeface grown from its three numerals",
     meta: "Club 520 — brand identity, typeface, generator" },

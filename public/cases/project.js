@@ -122,6 +122,7 @@
     /* ----- top: the picture across the window, then the name with one sentence beside it, then the facts ----- */
     const meta = (page.meta || (p.meta ? [["Info", p.meta]] : [])).slice();
     if (!meta.some(([k]) => k === "Year")) meta.push(["Year", years]);
+    for (let i = meta.length; i--;) if (!meta[i][1] || meta[i][1] === "—") meta.splice(i, 1);   // a fact without a value is not shown (Flow has no year)
     const fact = k => (meta.find(m => m[0] === k) || [])[1];
     const eyebrow = fact("Role") || (fact("Type") || "").split(" — ")[0] || (p.wip ? "Work in progress" : "");   // the small line above the name
     const hero = page.hero || (p.thumb ? { src: T + p.thumb } : null);

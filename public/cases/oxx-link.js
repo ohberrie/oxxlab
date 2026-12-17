@@ -40,7 +40,7 @@
   el.innerHTML =
     `<div class="dg"><svg data-d="${me.d}"></svg></div>` +
     `<div><small>Formal study / OXX</small><h3>Repetition × ${me.rel}</h3>` +
-    `<a class="go" href="oxx.html#archive">Explore this relationship in OXX ↗</a></div>` +
+    `<a class="go" href="oxx.html?stage=${me.key}#archive">Explore this relationship in OXX ↗</a></div>` +
     `<div><small>Related formal studies</small><ul>` +
     STAGES.filter(s => s !== me).map(s => `<li><a href="${s.href}"><b>${s.name}</b><span>${s.rel}</span></a></li>`).join("") +
     `</ul></div>`;
