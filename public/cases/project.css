@@ -445,3 +445,6 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .proj.no-hero .sp-sec > .in:first-child { padding-top: 24px; }
   .proj.no-hero .g-stage { height: min(70vh, 120vw); }
 }
+
+/* a page with no facts (Flow) shows no empty row */
+.sp-facts:empty { display: none; }

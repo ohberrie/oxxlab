@@ -110,7 +110,7 @@
       "a-sym": () => [1, .7, .4].map(k => arc(0, 20, 40 * k, Math.PI, 2 * Math.PI)).join("") + P([[0, -30], [0, 36]], false),
     });
     arcEl.innerHTML = A.map(([id, artist, song, img, given, obs, ops], i) =>
-      `<a class="ox-card" href="project.html?id=${id}"><div class="top"><span>No. ${String(i + 1).padStart(2, "0")}</span><i>E.${id.slice(1)}</i></div>` +
+      `<a class="ox-card" id="card-${id}" href="project.html?id=${id}"><div class="top"><span>No. ${String(i + 1).padStart(2, "0")}</span><i>E.${id.slice(1)}</i></div>` +
       `<div class="ph"><img src="assets/thumbs/${img}" alt="${artist}, ${song}: the stage" loading="lazy"><img class="bw" src="assets/oxx/stage/${id}.webp" alt="${artist}, ${song}: the set drawn in black and white" loading="lazy"></div><h4>${artist}<span>${song}</span></h4>` +
       `<div class="gi"><small>Given intention</small><b>${given}</b></div>` +
       `<div class="obs">${obs.map(([q, r, d, ref]) => `<div><svg data-d="${d}"></svg><p style="margin:0"><b>${q}</b><span>${r}</span><em>${ref}</em></p></div>`).join("")}</div>` +
@@ -120,6 +120,11 @@
     document.getElementById("oxArcPrev").addEventListener("click", () => arcEl.scrollBy({ left: -step() * 2, behavior: "smooth" }));
     document.getElementById("oxArcNext").addEventListener("click", () => arcEl.scrollBy({ left: step() * 2, behavior: "smooth" }));
     arcEl.addEventListener("scroll", upd, { passive: true }); upd();
+    /* oxx.html?stage=e938#archive — the way in from a stage page (oxx-link.js): that stage's card is brought to the front and marked */
+    const want = new URLSearchParams(location.search).get("stage"), at = A.findIndex(a => a[0] === want);
+    if (at >= 0) { const card = arcEl.children[at]; card.classList.add("sel");
+      const go = () => { arcEl.scrollLeft += card.getBoundingClientRect().left - arcEl.getBoundingClientRect().left - parseFloat(getComputedStyle(arcEl).paddingLeft || 0); upd(); };
+      go(); addEventListener("load", go); }
   }
 
   document.querySelectorAll("svg[data-d]").forEach(el => {

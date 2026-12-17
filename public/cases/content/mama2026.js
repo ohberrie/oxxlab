@@ -23,7 +23,7 @@
     sections: [
       { title: "", blocks: [
         { t: "lead", text: "Production design for the opening VCR of the 2026 MAMA Awards: a set built in a studio, for one camera." },
-        { t: "p", html: "No rule runs this set. It is a dressed room: a place the film’s story needs, built and filled by hand." },
+        { t: "p", html: "The set is a dressed room: a place the film’s story needs, built and filled by hand." },
       ] },
 
       { title: "Opening VCR — K-POP DNA Lab", blocks: [
