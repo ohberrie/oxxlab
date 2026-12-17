@@ -59,7 +59,7 @@
       <div class="ox-flow mt-96">
         <div class="lv">01 — Stage archive<small>Briefs · References · Designed forms</small></div>
         <div class="marks">
-          <div><svg data-d="mama"></svg></div><div><svg data-d="izna"></svg></div><div><svg data-d="yeonjun"></svg></div><div><svg data-d="jihoon"></svg></div><div><svg data-d="blackhole"></svg></div>
+          <div><svg data-d="taeyong"></svg></div><div><svg data-d="izna"></svg></div><div><svg data-d="yeonjun"></svg></div><div><svg data-d="jihoon"></svg></div><div><svg data-d="blackhole"></svg></div>
         </div>
         <svg class="join" viewBox="0 0 820 56" preserveAspectRatio="none"><path d="M76 0V20L410 56M243 0V20L410 56M410 0V56M577 0V20L410 56M744 0V20L410 56"/></svg>
         <div class="lv mt-14">02 — Observation</div>
@@ -73,6 +73,10 @@
         <svg class="join" viewBox="0 0 820 56" preserveAspectRatio="none"><path d="M410 8V56M190 56V30H630V56"/></svg>
         <div class="out"><svg data-d="n-a"></svg><svg data-d="n-b"></svg><svg data-d="n-c"></svg></div>
         <div class="lv mt-20">04 — New design space</div>
+        <svg class="join fan" viewBox="0 0 820 40" preserveAspectRatio="none"><path d="M410 4V16M410 16L150 40M410 16L280 40M410 16V40M410 16L540 40M410 16L670 40"/></svg>
+        <div class="more a"><svg data-d="g-0"></svg><svg data-d="g-1"></svg><svg data-d="g-2"></svg><svg data-d="g-3"></svg><svg data-d="g-4"></svg></div>
+        <div class="more b"><svg data-d="g-5"></svg><svg data-d="g-6"></svg><svg data-d="g-7"></svg><svg data-d="g-8"></svg><svg data-d="g-9"></svg><svg data-d="g-10"></svg><svg data-d="g-11"></svg><svg data-d="g-12"></svg></div>
+        <div class="more c"><svg data-d="g-13"></svg><svg data-d="g-14"></svg><svg data-d="g-15"></svg><svg data-d="g-16"></svg><svg data-d="g-17"></svg><svg data-d="g-18"></svg><svg data-d="g-19"></svg><svg data-d="g-20"></svg><svg data-d="g-21"></svg><svg data-d="g-22"></svg><svg data-d="g-23"></svg></div>
       </div>
       <div class="ox-vs mt-112">
         <div>
@@ -101,7 +105,7 @@
       </div>
 
       <div class="ox-cases mt-72">
-        <a href="mama.html"><div class="ph"><img src="assets/thumbs/05_MAMA_2026_Opening_VCR_set-s.webp" alt="MAMA opening VCR set"></div><div class="dg"><svg data-d="mama"></svg></div><b>MAMA Opening ↗</b><span>Nesting / Scale</span></a>
+        <a href="project.html?id=e929"><div class="ph"><img src="assets/thumbs/09_Snake_-_NCT_Taeyong-s.webp" alt="TAEYONG — WYLD stage"></div><div class="dg"><svg data-d="taeyong"></svg></div><b>TAEYONG ↗</b><span>Nesting / Scale</span></a>
         <a href="project.html?id=e932"><div class="ph"><img src="assets/thumbs/02_Triangular_Metronome_-_IZNA-s.webp" alt="izna — Metronome stage"></div><div class="dg"><svg data-d="izna"></svg></div><b>izna ↗</b><span>Progressive rotation</span></a>
         <a href="project.html?id=e938"><div class="ph"><img src="assets/thumbs/03_Rectangular_room_-Yeonjoon-s.webp" alt="YEONJUN — Ice Cream stage"></div><div class="dg"><svg data-d="yeonjun"></svg></div><b>YEONJUN ↗</b><span>Axis variation / Fold</span></a>
         <a href="project.html?id=e926"><div class="ph"><img src="assets/thumbs/04_Circular_Clock_-_Park_Ji_hoon-s.webp" alt="PARK JIHOON — Bodyelse stage"></div><div class="dg"><svg data-d="jihoon"></svg></div><b>PARK JIHOON ↗</b><span>Omission / Closure</span></a>
@@ -126,6 +130,20 @@
   </section>
 
   <!-- 02 — observing form -->
+  <!-- the stage archive (2026-12-17): one vertical card per stage, read like a record. Filled by oxx.js from the Stage map frames in Figma.
+       The directors' reference images are not shown; only their ids. -->
+  <section class="sp-sec ox-arc-sec" id="archive">
+    <div class="in">
+      <div class="ox-arc-head">
+        <div><small>Stage archive</small><h3>Eleven stages, read as records</h3></div>
+        <p>Each card holds what was given, what its references were observed to do, and the operations that became candidates for OXX.</p>
+        <div class="nav"><span id="oxArcN">01 / 11</span><button type="button" id="oxArcPrev" aria-label="Previous card">←</button><button type="button" id="oxArcNext" aria-label="Next card">→</button></div>
+      </div>
+    </div>
+    <div class="ox-arc" id="oxArc" tabindex="0" aria-label="Stage archive cards"></div>
+    <div class="in"><p class="cap">Perceived quality ← formal relation, as observed in the references of each brief (reference ids in grey). Whether the operations carry the given intention is still to be compared.</p></div>
+  </section>
+
   <section class="sp-sec" id="observing">
     <div class="in">
       <div class="sp-head"><small>02 · Observing form</small><h2>What do we see, and what produces it?</h2></div>
@@ -184,13 +202,16 @@
 
       <!-- the composer (node version, 2026-12-17): the blocks sit small at the bottom; a click adds one to the chain, the chain is read left to right
            like a sentence, and its order can be changed (drag, or the arrows on a node). oxx.js evaluates the chain and draws the form. -->
-      <div class="ox-node mt-72" id="composer">
+      <figure class="sp-win ox-sim mt-72">
+        <div class="sp-winbar"><i></i><i></i><i></i><b>OXX — sentence composer</b></div>
+        <div class="body">
+      <div class="ox-node" id="composer">
         <div class="top">
           <div class="out"><svg id="oxOut" role="img" aria-label="The form the chain describes"></svg></div>
           <div class="say">
             <small>The sentence</small>
             <p class="words" id="oxWords" aria-live="polite"></p>
-            <div class="try"><span>From the stages</span><button type="button" data-preset="mama">MAMA</button><button type="button" data-preset="izna">izna</button><button type="button" data-preset="yeonjun">YEONJUN</button><button type="button" data-preset="jihoon">PARK JIHOON</button><button type="button" data-preset="swap">Swap the order ⇄</button><button type="button" data-preset="clear">Clear</button></div>
+            <div class="try"><span>From the stages</span><button type="button" data-preset="taeyong">TAEYONG</button><button type="button" data-preset="izna">izna</button><button type="button" data-preset="yeonjun">YEONJUN</button><button type="button" data-preset="jihoon">PARK JIHOON</button><button type="button" data-preset="swap">Swap the order ⇄</button><button type="button" data-preset="clear">Clear</button></div>
           </div>
         </div>
         <div class="graph" id="oxGraph"><svg class="wires" id="oxWires" aria-hidden="true"></svg><div class="nodes" id="oxChain"></div></div>
@@ -200,6 +221,8 @@
           <div class="grp"><b>Operation</b><div><button type="button" data-k="o" data-v="rotation" title="Rotation"><svg data-d="o-rot"></svg><span>Rotation</span></button><button type="button" data-k="o" data-v="scale" title="Scale"><svg data-d="o-scale"></svg><span>Scale</span></button><button type="button" data-k="o" data-v="offset" title="Offset"><svg data-d="o-offset"></svg><span>Offset</span></button><button type="button" data-k="o" data-v="fold" title="Fold"><svg data-d="o-fold"></svg><span>Fold</span></button><button type="button" data-k="o" data-v="omission" title="Omission"><svg data-d="o-omit"></svg><span>Omission</span></button></div></div>
         </div>
       </div>
+        </div>
+      </figure>
       <p class="cap">Click a block to add it to the chain; drag a node, or use its arrows, to change the order. The order is part of the meaning: turning before repeating is not repeating before turning. A 2D diagram of the rules, not engine output.</p>
 
       <p class="ox-formula mt-96">G<sub>i</sub> = T<sub>i</sub> ( D<sub>i</sub> ( P<sub>i</sub> ) )<small>Each element is a primitive P, modified in itself by D (fold, omission), then placed by T (rotation, scale, offset).</small></p>

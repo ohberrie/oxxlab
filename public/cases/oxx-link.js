@@ -4,7 +4,7 @@
    the line drawing is one of oxx.js's (load oxx.js after this file). Pages that are not in STAGES get nothing. */
 (() => {
   const STAGES = [
-    { key: "mama", href: "mama.html", name: "MAMA Opening", rel: "Nesting / Scale", d: "mama" },
+    { key: "e929", href: "project.html?id=e929", name: "TAEYONG", rel: "Nesting / Scale", d: "taeyong" },
     { key: "e932", href: "project.html?id=e932", name: "izna", rel: "Progressive rotation", d: "izna" },
     { key: "e938", href: "project.html?id=e938", name: "YEONJUN", rel: "Axis variation / Fold", d: "yeonjun" },
     { key: "e926", href: "project.html?id=e926", name: "PARK JIHOON", rel: "Omission / Closure", d: "jihoon" },
