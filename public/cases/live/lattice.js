@@ -18,6 +18,7 @@
   const TYPES = ["CENTER", "A", "B", "Bh", "Bv", "C", "Ch", "Cv", "D"];
   const FAM = [0, 1, 2, 2, 2, 3, 3, 3, 4];                 // type → family
   const FAMILY = ["CENTER", "A", "B", "C", "D"];
+  const TIMBER = 0.5;                                      // the frames are drawn in a middle grey, not black (Berrie, 12-18)
   const TONE = [0.12, 0.34, 0.54, 0.72, 0.86];             // share of paper in each family's grey (CSS: --f0 … --f4)
   const SHEET = { w: 6000, h: 3600 };                      // the drawing sheet, mm
   const DEFAULTS = { unit: 150, x: 6, y: 4, seed: 3, adj: 1, gp: 1, depths: [600, 450, 300, 200, 100], pipe: 30 };
@@ -69,7 +70,9 @@
   }
 
   /* generate_placements: poly is the closed curve as [[x, y] …] in mm. */
-  function generate(poly, P) {
+  /* keep: the placements of the fill before a small change of the curve. Those that still lie inside stay where they are,
+     in their order, and the rule fills only what is left: the cells the curve gave or took (12-18). */
+  function generate(poly, P, keep) {
     const unit = P.unit, adj = P.adj, gp = P.gp;
     const at = (i, j, c) => {                               // a number in (0, 1) that belongs to this seed, this cell and this use
       let x = Math.imul(P.seed + 1, 374761393) ^ Math.imul(i, 668265263) ^ Math.imul(j, 1274126177) ^ Math.imul(c + 1, 2246822519);
@@ -126,34 +129,37 @@
       placements.push({ i: i0 + oi, j: j0 + oj, w, h, t });
     };
 
-    /* 3 — CENTER: the largest module, somewhere in the deepest fifth of the shape */
+    /* How deep a cell is, 0 at the outline and 1 from `reach` inwards. Measured in millimetres, not against the deepest
+       cell of the shape, so pulling the curve somewhere else does not change it here (12-18). */
+    const reach = 6 * unit, deep = k => Math.min(1, dist[k] / reach);
+    const pick = (list, c, weigh) => {                      // the weighted draw, with each candidate's own number
+      let best = null, bk = -1;
+      for (const [oi, oj] of list) { const k = Math.pow(at(i0 + oi, j0 + oj, c), 1 / Math.max(weigh(oi, oj), 1e-6)); if (k > bk) { bk = k; best = [oi, oj]; } }
+      return best;
+    };
+    /* 3 — CENTER: the largest module, at random where the shape is deep enough to hold it */
     const cx = P.x, cy = P.y;
-    const sorted = cells.slice().sort((a, b) => dist[b] - dist[a]);
-    const top = sorted.slice(0, Math.max(5, Math.floor(sorted.length / 5))).sort((p, q) => at(i0 + (q % W), j0 + Math.floor(q / W), 0) - at(i0 + (p % W), j0 + Math.floor(p / W), 0));
-    let center = null;
-    for (const list of [top, sorted]) {
-      for (const k of list) {
-        const oi = (k % W) - Math.floor(cx / 2), oj = Math.floor(k / W) - Math.floor(cy / 2);
-        if (placeable(oi, oj, cx, cy, 0)) { center = [oi, oj]; commit(oi, oj, cx, cy, 0); break; }
-      }
-      if (center) break;
+    const spots = (w, h, t, ok) => { const out = []; for (let oj = 0; oj + h <= H; oj++) for (let oi = 0; oi + w <= W; oi++) if (placeable(oi, oj, w, h, t) && (!ok || ok(oi, oj))) out.push([oi, oj]); return out; };
+    const shallowest = (oi, oj, w, h) => { let m = 1; for (let dj = 0; dj < h; dj++) for (let di = 0; di < w; di++) m = Math.min(m, deep((oj + dj) * W + oi + di)); return m; };
+    let center = null, hasA = false;
+    for (const q of keep || []) {
+      const oi = q.i - i0, oj = q.j - j0;
+      if (!free(oi, oj, q.w, q.h)) continue;
+      commit(oi, oj, q.w, q.h, q.t);
+      if (q.t === 0) center = [oi, oj]; else if (q.t === 1) hasA = true;
     }
-    /* 4 — A: one second-largest module, as far from the CENTER as it fits, never touching it */
+    if (!center) { center = placements.length ? null : pick(spots(cx, cy, 0), 0, (oi, oj) => Math.pow(shallowest(oi, oj, cx, cy), 4)); if (center) commit(center[0], center[1], cx, cy, 0); }
+    /* 4 — A: one second-largest module, away from the CENTER and never touching it */
     const sizes = moduleSizes(cx, cy), aMod = sizes.find(m => m[0] === 1), others = sizes.filter(m => m[0] !== 1);
-    if (aMod && center) {
-      const s = aMod[1];
-      let best = null, bestD = -1;
-      for (let oi = 0; oi + s <= W; oi++) for (let oj = 0; oj + s <= H; oj++) {
-        if (!placeable(oi, oj, s, s, 1) || ring(oi, oj, s, s, n => n === 0)) continue;
-        const d = Math.hypot(oi + s / 2 - (center[0] + cx / 2), oj + s / 2 - (center[1] + cy / 2));
-        if (d > bestD + 1e-9) { bestD = d; best = [oi, oj]; }
-      }
+    if (aMod && center && !hasA) {
+      const s = aMod[1], away = (oi, oj) => Math.hypot(oi + s / 2 - (center[0] + cx / 2), oj + s / 2 - (center[1] + cy / 2));
+      const best = pick(spots(s, s, 1, (oi, oj) => !ring(oi, oj, s, s, n => n === 0)), 1, (oi, oj) => Math.pow(away(oi, oj) / 12, 6));
       if (best) commit(best[0], best[1], s, s, 1);
     }
     /* 5 — B … D: each size is placed until no more fit, then the next size down.
            Where it looks first depends on the family: B deep inside, D at the edge, C in between. */
     const weight = (k, fam) => {
-      const n = dist[k] / maxDist, base = fam === 2 ? n : fam === 4 ? 1 - n : 4 * n * (1 - n);
+      const n = deep(k), base = fam === 2 ? n : fam === 4 ? 1 - n : 4 * n * (1 - n);
       return Math.pow(Math.max(base, 0.001), gp);
     };
     for (const [t, w, h] of others) {
@@ -203,11 +209,11 @@
       const ax = x0 + inset, bx = x0 + w - inset, ay = y0 + inset, by = y0 + h - inset;
       for (const s of [1, -1]) {
         const z = s * d / 2;
-        box((ax + bx) / 2, ay, z, bx - ax + 2 * pipe, pipe, pipe, 0.05); box((ax + bx) / 2, by, z, bx - ax + 2 * pipe, pipe, pipe, 0.05);
-        box(ax, (ay + by) / 2, z, pipe, by - ay + 2 * pipe, pipe, 0.05); box(bx, (ay + by) / 2, z, pipe, by - ay + 2 * pipe, pipe, 0.05);
+        box((ax + bx) / 2, ay, z, bx - ax + 2 * pipe, pipe, pipe, TIMBER); box((ax + bx) / 2, by, z, bx - ax + 2 * pipe, pipe, pipe, TIMBER);
+        box(ax, (ay + by) / 2, z, pipe, by - ay + 2 * pipe, pipe, TIMBER); box(bx, (ay + by) / 2, z, pipe, by - ay + 2 * pipe, pipe, TIMBER);
       }
       const post = d + 3 * pipe;
-      box(ax, ay, 0, pipe, pipe, post, 0.05); box(bx, ay, 0, pipe, pipe, post, 0.05); box(ax, by, 0, pipe, pipe, post, 0.05); box(bx, by, 0, pipe, pipe, post, 0.05);
+      box(ax, ay, 0, pipe, pipe, post, TIMBER); box(bx, ay, 0, pipe, pipe, post, TIMBER); box(ax, by, 0, pipe, pipe, post, TIMBER); box(bx, by, 0, pipe, pipe, post, TIMBER);
     });
     return new Float32Array(out);
   }
@@ -352,7 +358,7 @@
           gl.useProgram(prog); gl.bindVertexArray(vao);
           gl.uniformMatrix4fv(loc.uVP, false, vp); gl.uniformMatrix4fv(loc.uV, false, view);
           gl.uniform3fv(loc.uInk, ink); gl.uniform3fv(loc.uPaper, paper); gl.uniform3fv(loc.uL, norm([-0.45, 0.8, 0.6]));
-          gl.uniform2f(loc.uFog, cam.dist - V.radius * 0.55, V.radius * (V.ortho ? 2.6 : 1.1));   // in parallel view the far side fades less
+          gl.uniform2f(loc.uFog, cam.dist - V.radius * 0.55, V.clear ? 1e9 : V.radius * (V.ortho ? 2.6 : 1.1));   // in parallel view the far side fades less
           gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, V.count);
         }
       }
@@ -391,7 +397,7 @@
           <span class="lat-seg" role="group" aria-label="What to show">${[["cells", "Cells"], ["modules", "Modules"], ["depth", "Depth"], ["frame", "Frame"]].map(([m, t], i) => `${i ? "<i>/</i>" : ""}<button data-mode="${m}">${t}</button>`).join("")}</span>
           <span><span class="lat-seg" role="group" aria-label="View"><button data-view="front">Front</button><i>/</i><button data-view="axo">Axo</button></span><button data-act="out" aria-label="Zoom out">−</button><button data-act="in" aria-label="Zoom in">+</button></span>
         </div>
-        <div class="lat-stage">${stageHtml("Module lattice, 3D view")}<div class="lat-note"></div></div>
+        <div class="lat-stage">${stageHtml("Module lattice, 3D view")}<div class="lat-note"></div><div class="lat-hint" aria-hidden="true"><span><svg viewBox="0 0 16 16"><path d="M2.5 9.5a5.5 3 0 1 0 2-3.2M2 4.5l2.4 1.9L6.3 4"/></svg>Drag to rotate</span><span><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M8 2 6.3 3.8M8 2l1.7 1.8M8 14l-1.7-1.8M8 14l1.7-1.8M2 8l1.8-1.7M2 8l1.8 1.7M14 8l-1.8-1.7M14 8l-1.8 1.7"/></svg>Shift-drag to pan</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/></svg>Drag a point to reshape</span></div></div>
         <div class="lat-order"><button data-act="replay">▶ Replay the order</button><input type="range" data-k="upto" min="0" max="1" step="1" value="1" aria-label="Modules placed"><output data-o="upto"></output></div>
         <div class="lat-read"></div>
       </div>
@@ -412,6 +418,7 @@
     const $ = s => el.querySelector(s), stage = $(".lat-stage"), top = $(".lat-2d"), note = $(".lat-note");
     const V = View(stage);
     V.ortho = true;                                        // the simulator is seen in parallel projection (Berrie, 12-17)
+    V.clear = true;                                        // and without the haze over what stands further back (12-18)
     if (!V.ok) { note.textContent = "This view needs WebGL 2, which this browser does not offer."; note.classList.add("on"); }
 
     const bounds = () => {
@@ -460,9 +467,9 @@
       note.classList.toggle("on", !!note.textContent);
     };
     const build = () => { V.setBoxes(S.drawing ? new Float32Array(0) : boxes(S.res, P, S.mode, S.upto)); read(); V.redraw(); };
-    const solve = () => {                                  // run the rule again
+    const solve = held => {                                // run the rule again; held: the curve only moved a little, keep what still fits
       stopReplay();
-      S.res = generate(S.poly, P);
+      S.res = generate(S.poly, P, held === true ? S.res.placements : null);
       const k = $('[data-k="upto"]'); k.max = S.res.placements.length; k.value = S.upto = S.res.placements.length;
       build();
     };
@@ -572,7 +579,7 @@
         pan(dx / 2, dy / 2);
       } else if (drag === "pt") {
         const q = sheetPoint(e);
-        if (q) { S.pts[S.grab] = q; S.poly = catmull(S.pts); cancelAnimationFrame(pending); pending = requestAnimationFrame(solve); }
+        if (q) { S.pts[S.grab] = q; S.poly = catmull(S.pts); cancelAnimationFrame(pending); pending = requestAnimationFrame(() => solve(true)); }
       } else if (drag === "pan") pan(dx, dy);
       else { c.yaw -= dx * 0.006; c.pitch = Math.max(-1.35, Math.min(1.35, c.pitch + dy * 0.006)); }
       ptr.set(e.pointerId, now);
