@@ -62,3 +62,10 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01s !important; animation-duration: .01s !important; }
 }
+
+/* Phones: the toggle moves into the page's top bar, right of "← Back", where it no longer sits on the text.
+   White with "difference" reads on the paper bar in both themes and on the black bar of TYPE 520. */
+@media (max-width: 900px) {
+  body:has(> header.bar) .theme { left: auto; right: 18px; bottom: auto; top: 0; height: 50px; align-items: center; color: #fff; mix-blend-mode: difference; }
+  body:has(> header.bar) .theme button::after { background: #fff; }
+}

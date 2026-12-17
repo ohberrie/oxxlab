@@ -3,7 +3,7 @@ window.PAGE = {
  "meta": [
   [
    "Type",
-   "Academic (AAAVS)"
+   "Academic (AAVS)"
   ],
   [
    "Year",
