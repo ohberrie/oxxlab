@@ -305,3 +305,8 @@
 .ox-card .ph { position: relative; }
 .ox-card .ph .bw { position: absolute; inset: 0; object-fit: contain; background: #fff; opacity: 0; transition: opacity .25s; }
 .ox-card:hover .ph .bw, .ox-card:focus-visible .ph .bw { opacity: 1; }
+
+/* Overview pictures, sizes from her frame (12-17 evening): ring 962 wide, sheet 640 wide, both centred */
+.ox-ring { margin: 0 auto; max-width: 962px; }
+.ox-sketch { margin: 56px auto 0; max-width: 640px; }
+.ox-sketch .cap { margin-top: 8px; font-size: 13px; }
