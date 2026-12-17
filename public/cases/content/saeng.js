@@ -114,7 +114,8 @@
       ] },
 
       { title: "Gallery", blocks: [
-        { t: "gallery", items: [s(2), s(3), ...Array.from({ length: 63 }, (_, i) => s(i + 5))] },
+        { t: "plates", cols: 4, ratio: 3 / 4, cap: "The exhibition: Whispers of Tomorrow.", items: [s(45), s(43), s(44), s(46)] },
+        { t: "gallery", items: [s(2), s(3), ...Array.from({ length: 63 }, (_, i) => i + 5).filter(n => n < 43 || n > 46).map(n => s(n))] },
       ] },
     ],
 

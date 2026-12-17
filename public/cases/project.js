@@ -25,6 +25,7 @@
    media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
                           row {items, cap, half, mid}             drawings, equal height, never cropped; half: left half only; mid: 70 %, centred
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
+                          layout: "gallery" (and every stage page): photographs only, the text behind "Details" under them
                           film {src, poster, cap}                 a film file played on the page
                           asks {title, items: [{q, note, svg}], cap}   one drawn diagram per question (SAENG research)
                           story {title, items: [{src, w, h, act, ch, text}], cap}   scenes to click through, the text follows (SAENG plot)
@@ -136,21 +137,45 @@
 
     /* ----- sections ----- */
     let sections = toSections(page).slice();
-    // what comes before the first titled section, and a section called Overview, are one part: "Overview", its statement first
-    const open = [];
-    while (sections.length && !sections[0].title) open.push(...sections.shift().blocks);
-    if (sections.length && /^(project )?overview$/i.test(sections[0].title.trim())) open.push(...sections.shift().blocks);
-    if (open.length) sections.unshift({ title: "Overview", open: true, blocks: [...open.filter(b => b.t === "lead"), ...open.filter(b => b.t !== "lead")] });
-    if (p.children) {
-      const grid = { title: "Stages", blocks: [{ t: "plates", cols: 4, ratio: 3 / 2, items: p.children.map(c => ({ src: T + c.thumb, w: 16, h: 10.4, cap: c.title })) }] };
-      sections.splice(open.length ? 1 : 0, 0, grid);        // after the overview, if the page has one
-    }
-    // every loose collection of photos ends up in one flip-through gallery at the bottom
     const shots = [];
-    sections = sections
-      .map(sec => ({ ...sec, blocks: sec.blocks.filter(b => b.t !== "gallery" || (shots.push(...b.items), false)) }))
-      .filter(sec => sec.blocks.length);
-    if (shots.length) sections.push({ title: "Gallery", label: "Photographs", blocks: [{ t: "gallery", items: shots }] });
+    /* a stage page (archive.data.js: stage) or layout "gallery": the photographs only, to flip through, as on the old site.
+       What was written about it waits under the gallery, behind "Details". A photo keeps its own caption,
+       or takes the heading it stood under, as a note below it. */
+    const photosOnly = p.stage || page.layout === "gallery";
+    if (photosOnly) {
+      document.body.classList.add("k-photos");
+      const text = [], rest = [];
+      sections.forEach(sec => {
+        if (sec.title) text.push({ t: "h", text: sec.title });
+        sec.blocks.forEach(b => {
+          if (b.t === "fig") shots.push({ ...b, cap: b.cap || sec.title || "" });
+          else if (b.t === "gallery" || b.t === "plates" || b.t === "row") shots.push(...b.items);
+          else if (["p", "lead", "quote", "h"].includes(b.t)) text.push(b);
+          else rest.push(b);
+        });
+      });
+      const said = text.filter((b, i) => b.t !== "h" || (text[i + 1] && text[i + 1].t !== "h"));      // no heading over nothing
+      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
+    } else {
+      // what comes before the first titled section, and a section called Overview, are one part: "Overview", its statement first
+      const open = [];
+      while (sections.length && !sections[0].title) open.push(...sections.shift().blocks);
+      if (sections.length && /^(project )?overview$/i.test(sections[0].title.trim())) open.push(...sections.shift().blocks);
+      if (open.length) sections.unshift({ title: "Overview", open: true, blocks: [...open.filter(b => b.t === "lead"), ...open.filter(b => b.t !== "lead")] });
+      if (p.children) {
+        const grid = { title: "Stages", blocks: [{ t: "plates", cols: 4, ratio: 3 / 2, items: p.children.map(c => ({ src: T + c.thumb, w: 16, h: 10.4, cap: c.title })) }] };
+        sections.splice(open.length ? 1 : 0, 0, grid);        // after the overview, if the page has one
+      }
+      // every loose collection of photos ends up in one flip-through gallery at the bottom
+      sections = sections
+        .map(sec => ({ ...sec, blocks: sec.blocks.filter(b => b.t !== "gallery" || (shots.push(...b.items), false)) }))
+        .filter(sec => sec.blocks.length);
+      if (shots.length) {                                // a page may put something above it: blocks of its own section called Gallery
+        const last = sections[sections.length - 1];
+        if (last && last.title === "Gallery") { last.label = "Photographs"; last.blocks.push({ t: "gallery", items: shots }); }
+        else sections.push({ title: "Gallery", label: "Photographs", blocks: [{ t: "gallery", items: shots }] });
+      }
+    }
     if ((page.links || []).length) sections.push({ title: "Further reading", blocks: [{ t: "links", items: page.links }] });
 
     let n = 0;
@@ -194,6 +219,8 @@
             <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
             <div class="ask-d">${r.svg}</div></div>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "story") band(story(b));
+        else if (b.t === "details") { flush(); html += `<details class="pj-details"><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
+            d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}</div></details>`; }
         else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
