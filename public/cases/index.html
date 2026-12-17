@@ -166,7 +166,7 @@
 <main class="fit">
   <div class="board boot" id="board" data-for="all">
     <a class="word" href="./">Ohfromzero.</a>
-    <nav class="nav" id="nav"><a href="#about">About</a><a href="#cv">CV</a><a href="#statement">Statement</a><a href="#contact">Contact</a></nav>
+    <nav class="nav" id="nav"><a href="about.html">About</a><a href="#cv">CV</a><a href="#statement">Statement</a><a href="#contact">Contact</a></nav>
 
     <div class="label in-label">Reader</div>
     <div class="readers" id="readers"></div>
@@ -278,7 +278,7 @@
   SHEET.back = "← All works";
   SHEET.leave = () => { if (history.state && history.state.sheet) history.back(); else { history.replaceState(null, "", location.pathname + location.search); sync(); } };
   addEventListener("popstate", sync); addEventListener("hashchange", sync);
-  $("#root").addEventListener("click", () => show("about"));
+  $("#root").addEventListener("click", () => { location.href = "about.html"; });   // About is a page of its own (about.html); #about still opens the old sheet
   // the one sentence under the name — a DRAFT, shortened from ABOUT.summary in data.js; Berrie's to rewrite
   const ONE = "I turn aesthetic and formal judgment into explicit systems.";
   $("#one").textContent = ONE;
