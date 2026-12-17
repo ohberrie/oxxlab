@@ -1,6 +1,6 @@
 /* MAMA Opening VCR — the page of its own (mama.html). The page is static; this file does four things:
-   ("← Back" in the bar and the foot is back.js, as on every project page.)
-   2. the code excerpts inside "View algorithm details" (kept here so the page's markup stays readable);
+   1. ("← Back" in the bar and the foot is back.js, as on every project page.)
+   2. the flowchart inside "View algorithm details": the steps, the wires, and the code of the step that is chosen;
    3. the live figures: live/lattice.js is loaded once and fills every [data-live] place
       (the module family, the simulator, the search weights, two modules' members, the depth study);
    4. the gallery at the end of "On air": one photo at a time, previews underneath (same behaviour as project.js). */
@@ -13,8 +13,23 @@
   const F = {};
   LIST.split(" ").forEach(e => { const [f, w, h] = e.split(","); F[+f.slice(0, 3)] = { src: SITE + f + ".webp", thumb: SITE + f + "-s.webp", w: +w, h: +h, cap: "" }; });
 
-  /* ----- excerpts from module_lattice_v6.py (comments translated from Korean and re-aligned, nothing else changed) ----- */
-  const MODULES = `def generate_module_sizes(max_x, max_y):
+  /* ----- the rule as a flowchart: one entry a step, in the order it runs -----
+     kind: term (start / end) · proc (a step) · ask (a question).  phase: the small label of the step it opens.
+     code: excerpt from module_lattice_v6.py (comments translated from Korean, "…" where lines are left out, nothing else
+     changed).  live: a figure of live/lattice.js shown with the code.  Wires between the steps: WIRES below. */
+  const FLOW = [
+    { id: "in", kind: "term", phase: "01 · Input", title: "A closed curve, a few numbers", text: "The silhouette drawn by hand; cell size, the largest module, a depth per family.",
+      code: `Inputs:
+    frame          : Curve   (closed planar curve)
+    unit_size      : float   (size of one grid cell, default 150)
+    x, y           : int     (cells of the largest module, CENTER)
+    seed           : int
+    adjacency      : int     (0 = nothing forbidden, 1 = same type, 2 = same family)
+    gradient_power : float   (0 = off; larger sorts large modules inwards, small ones to the edge)
+    depths         : float x 5   ([CENTER, A, B, C, D])
+    pipe_unit      : float   (timber section, e.g. 30)` },
+    { id: "family", kind: "proc", title: "Derive the module family", text: "A comes from the CENTER; B to D never change. Sorted largest first.",
+      code: `def generate_module_sizes(max_x, max_y):
     modules = []
     max_dim = max(max_x, max_y)
 
@@ -32,44 +47,87 @@
     modules.append(('D', 1, 1))
 
     modules.sort(key=lambda m: (-m[1] * m[2], -min(m[1], m[2])))
-    return modules`;
-  const GREEDY = `    # ----- B to D: greedy, until nothing fits -----
+    return modules` },
+    { id: "grid", kind: "proc", phase: "02 · Grid", title: "Lay a grid over the curve", text: "One cell is unit_size square. Every cell of the curve's bounding box is asked the next question.",
+      code: `    bbox = frame.GetBoundingBox(True)
+    i0 = int(math.floor(bbox.Min.X / unit)) - 1
+    i1 = int(math.ceil(bbox.Max.X / unit)) + 1
+    j0 = int(math.floor(bbox.Min.Y / unit)) - 1
+    j1 = int(math.ceil(bbox.Max.Y / unit)) + 1
+
+    for i in range(i0, i1):
+        for j in range(j0, j1):
+            if is_cell_inside(frame, i, j, unit):
+                …` },
+    { id: "inside", kind: "ask", title: "Is the cell wholly inside?", no: "left out",
+      code: `def is_cell_inside(crv, i, j, unit, tol=0.001):
+    corners = [
+        rg.Point3d(i * unit, j * unit, 0),
+        rg.Point3d((i + 1) * unit, j * unit, 0),
+        rg.Point3d((i + 1) * unit, (j + 1) * unit, 0),
+        rg.Point3d(i * unit, (j + 1) * unit, 0)
+    ]
+    for c in corners:                      # all four corners inside the curve
+        if crv.Contains(c, rg.Plane.WorldXY, tol) != rg.PointContainment.Inside:
+            return False
+    plane = rg.Plane(rg.Point3d(i * unit, j * unit, 0), rg.Vector3d.ZAxis)
+    cell_crv = rg.Rectangle3d(plane, unit, unit).ToNurbsCurve()
+    ix = rg.Intersect.Intersection.CurveCurve(crv, cell_crv, tol, tol)
+    return not (ix and ix.Count > 0)       # and the curve does not cross the cell` },
+    { id: "dist", kind: "proc", title: "Measure its distance to the edge", text: "Once for every cell that counts. This field tells the rule what is deep inside and what is at the edge.",
+      code: `                active.add((i, j))
+                center_pt = rg.Point3d((i + 0.5) * unit, (j + 0.5) * unit, 0)
+                dist_field[(i, j)] = dist_to_boundary(frame, center_pt)
+    …
+    max_dist = max(dist_field.values()) if dist_field else 1.0` },
+    { id: "center", kind: "proc", phase: "03 · Fill", title: "Place the CENTER", text: "The largest module, somewhere in the deepest fifth of the shape.",
+      code: `    # ----- CENTER -----
+    sorted_cells = sorted(active, key=lambda c: dist_field.get(c, 0), reverse=True)
+    num_candidates = max(5, len(sorted_cells) // 5)
+    top_candidates = sorted_cells[:num_candidates]
+    rng.shuffle(top_candidates)
+
+    for c in top_candidates:
+        oi, oj = c[0] - cx // 2, c[1] - cy // 2
+        if is_placeable((oi, oj), cx, cy, active, occupied,
+                        'CENTER', cell_to_type, adj_mode):
+            center_origin = (oi, oj)
+            commit(center_origin, cx, cy, 'CENTER')
+            break` },
+    { id: "a", kind: "proc", title: "Place A", text: "The second largest: far from the CENTER, and never touching it.",
+      code: `    # ----- module A -----
+    if a_module and center_origin:
+        a_name, a_w, a_h = a_module
+        valid_placements = []
+        for c in sorted(active):
+            for org in sorted(candidate_origins(c, a_w, a_h)):
+                if is_placeable_separated(org, a_w, a_h, active, occupied,
+                                          a_name, cell_to_type, adj_mode,
+                                          ['CENTER']):
+                    d = distance_between_modules(org, a_w, a_h,
+                                                 center_origin, cx, cy)
+                    valid_placements.append((d, org))
+        if valid_placements:
+            valid_placements.sort(key=lambda v: (-v[0], v[1]))
+            top_n = min(5, len(valid_placements))
+            selected = rng.choice(valid_placements[:top_n])
+            commit(selected[1], a_w, a_h, a_name)` },
+    { id: "size", kind: "proc", title: "Take the next size down", text: "B and its halves, C and its halves, D last.",
+      code: `    # ----- B to D: greedy, until nothing fits -----
     for mtype, w, h in other_modules:
         fam = family_of(mtype)
-        dead = set()
-
-        while True:
+        dead = set()` },
+    { id: "order", kind: "proc", title: "Order the empty cells", text: "Random, but weighted by distance: B looks deep inside first, D at the edge, C in between.", live: "bias",
+      cap: "Search weight of each family against n, the distance from the curve.",
+      code: `        while True:
             empty_cells = [c for c in active
                            if c not in occupied and c not in dead]
-            if not empty_cells:
-                break
-
+            …
             ordered = biased_cell_order(empty_cells, fam, gp,
                                         dist_field, max_dist, rng)
-            found = False
-            for c in ordered:
-                origins = candidate_origins(c, w, h)
-                rng.shuffle(origins)
-                placed_here = False
-                for org in origins:
-                    if is_placeable(org, w, h, active, occupied,
-                                    mtype, cell_to_type, adj_mode):
-                        commit(org, w, h, mtype)
-                        placed_here = True
-                        found = True
-                        break
-                if placed_here:
-                    break
-                dead.add(c)
 
-            if not found:
-                break`;
-  const BIAS = `def biased_cell_order(cells, fam, gp, dist_field, max_dist, rng):
-    cells = list(cells)
-    if gp <= 0:
-        rng.shuffle(cells)
-        return cells
-
+def biased_cell_order(cells, fam, gp, dist_field, max_dist, rng):
+    …
     def weight(c):
         n = dist_field.get(c, 0) / max_dist
         if fam == 'B':
@@ -82,19 +140,166 @@
 
     keyed = [(rng.random() ** (1.0 / weight(c)), c) for c in cells]
     keyed.sort(key=lambda t: -t[0])
-    return [c for _, c in keyed]`;
-  const MEMBERS = `    ext = 1.0 * pipe_unit           # sides run out to the module's edge
+    return [c for _, c in keyed]` },
+    { id: "fits", kind: "ask", title: "Does it fit at any cell?",
+      code: `            found = False
+            for c in ordered:
+                origins = candidate_origins(c, w, h)
+                rng.shuffle(origins)
+                placed_here = False
+                for org in origins:
+                    if is_placeable(org, w, h, active, occupied,
+                                    mtype, cell_to_type, adj_mode):
+                        …
+                if placed_here:
+                    break
+                dead.add(c)
+
+def is_placeable(origin, w, h, active, occupied, module_type,
+                 cell_to_type, adj_mode):
+    covered = cells_covered(origin[0], origin[1], w, h)
+    for c in covered:                      # every cell inside the curve, and free
+        if c not in active or c in occupied:
+            return False
+    if has_banned_neighbor(covered, module_type, cell_to_type, adj_mode):
+        return False                       # adjacency: the same type or family may not touch
+    return True` },
+    { id: "commit", kind: "proc", title: "Place the module", text: "Its cells are taken; then the same size looks again.",
+      code: `                        commit(org, w, h, mtype)
+                        placed_here = True
+                        found = True
+                        break
+
+    def commit(org, w, h, mtype):
+        covered = cells_covered(org[0], org[1], w, h)
+        occupied.update(covered)
+        for cc in covered:
+            cell_to_type[cc] = mtype
+        placements.append((org, w, h, mtype,
+                           make_rect(org[0], org[1], w, h, unit)))` },
+    { id: "left", kind: "ask", title: "Is a smaller size left?",
+      code: `            if not found:
+                break                      # no more of this size fit: on to the next in other_modules` },
+    { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box: the flat fill becomes a relief.",
+      code: `def solidify(result, depths_map, unit):
+    boxes = []
+    depth_assigned = []
+    for org, w, h, mtype, rect in result['placements']:
+        d = max(depths_map[family_of(mtype)], 1.0)
+        plane = rg.Plane(rg.Point3d(org[0] * unit, org[1] * unit, 0),
+                         rg.Vector3d.ZAxis)
+        boxes.append(rg.Box(plane,
+                            rg.Interval(0, w * unit),
+                            rg.Interval(0, h * unit),
+                            rg.Interval(-d / 2.0, d / 2.0)))
+        depth_assigned.append(d)
+    return boxes, depth_assigned` },
+    { id: "frame", kind: "proc", phase: "05 · Frame", title: "Turn each box into timber", text: "A square frame on the front and the back face, four posts through the corners: 12 members in one section.", live: "member",
+      cap: "Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each.",
+      code: `def build_module_structure(rect, depth, pipe_unit):
+    ext = 1.0 * pipe_unit           # sides run out to the module's edge
     protrude = 1.0 * pipe_unit      # how far a post stands proud of the frame
     half_frame = depth / 2.0        # height of the frame's centre line
-    half_post = half_frame + pipe_unit / 2.0 + protrude   # half a post's length`;
+    half_post = half_frame + pipe_unit / 2.0 + protrude   # half a post's length
+    …
+    # ----- front and back frame -----
+    for k in range(4):
+        …
+        base_from = p0 - u * ext
+        base_to = p1 + u * ext
+        for s in (1.0, -1.0):
+            mv = n * (s * half_frame)
+            ln = rg.Line(base_from + mv, base_to + mv)
+            …
+    # ----- depth posts (standing proud of the frame) -----
+    for p in corners:
+        d_line = rg.Line(p - n * half_post, p + n * half_post)
+        …` },
+    { id: "out", kind: "term", title: "The set, as timber members", text: "Frames and posts, a branch per module, ready to be cut.",
+      code: `Outputs:
+    boxes        : DataTree[Box]    massing, a branch per family
+    depth_boxes  : DataTree[Box]    a branch per depth, shallow to deep
+    frame_pipes  : DataTree[Box]    front and back frame members, a branch per module
+    depth_pipes  : DataTree[Box]    depth posts, a branch per module
+    …` },
+  ];
+  /* from, to, label, route.  route: "" straight down · "back1" / "back2" up the left side (inner / outer lane) ·
+     "by" down the right side, past the step in between */
+  const WIRES = [
+    ["in", "family"], ["family", "grid"], ["grid", "inside"], ["inside", "dist", "yes"], ["dist", "center"], ["center", "a"], ["a", "size"],
+    ["size", "order"], ["order", "fits"], ["fits", "commit", "yes"], ["commit", "order", "", "back1"], ["fits", "left", "no", "by"],
+    ["left", "size", "yes", "back2"], ["left", "depth", "no"], ["depth", "frame"], ["frame", "out"],
+  ];
 
   /* 004 and 006 of the old export are the broadcast frames and the shoot photographs stacked in pairs: the same
      pictures as the ones shown above the gallery, so they are left out. 003 is shown on the page and not repeated. */
   const GALLERY = [F[1], F[2], ...Array.from({ length: 62 }, (_, i) => F[i + 7])];
   $("#shot3").src = F[3].src;
 
-  /* ----- the code excerpts ----- */
-  [["#codeModules", MODULES], ["#codeGreedy", GREEDY], ["#codeBias", BIAS], ["#codeMembers", MEMBERS]].forEach(([id, text]) => { $(id).textContent = text; });
+  /* ----- the flowchart: the steps in a column, the wires over them; a step that is chosen shows its code beside it ----- */
+  (() => {
+    const box = $("#mmFc"); if (!box) return;
+    const label = s => { let i = FLOW.indexOf(s); while (!FLOW[i].phase) i--; return FLOW[i].phase; };   // a step belongs to the phase opened above it
+    box.innerHTML = `<svg class="fc-wires" aria-hidden="true"></svg>
+      <div class="fc-flow">${FLOW.map(s => `<button class="fc-node ${s.kind}" data-n="${s.id}" aria-controls="fc-${s.id}">${s.phase ? `<small>${esc(s.phase)}</small>` : ""}<b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ""}</button>`).join("")}</div>
+      <div class="fc-side">${FLOW.map(s => `<div class="fc-code" id="fc-${s.id}" hidden>
+        <div class="fc-code-head"><small>${esc(label(s))}</small><b>${esc(s.title)}</b></div>
+        <figure class="code"><pre><code>${esc(s.code)}</code></pre></figure>${s.live ? `<figure class="live fig"><div data-live="lattice:${s.live}"></div><figcaption>${esc(s.cap)}</figcaption></figure>` : ""}
+      </div>`).join("")}</div>`;
+    const svg = box.firstChild, flowBox = box.querySelector(".fc-flow"), side = box.querySelector(".fc-side");
+    const node = id => box.querySelector(`[data-n="${id}"]`), panel = id => box.querySelector(`#fc-${id}`);
+    const narrow = matchMedia("(max-width: 900px)");
+    let on = FLOW[0].id;
+    const draw = () => {
+      const o = box.getBoundingClientRect(); if (!o.width) return;
+      const R = {};
+      FLOW.forEach(s => { const r = node(s.id).getBoundingClientRect(); R[s.id] = { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top, ask: s.kind === "ask", no: s.no, on: s.id === on }; });
+      const f = n => n.toFixed(1), line = pts => `<path class="w" d="M${pts.map(p => f(p[0]) + " " + f(p[1])).join("L")}"/>`;
+      const head = (x, y, dir) => { const a = 4.5, b = 8; return `<path class="h" d="M${f(x)} ${f(y)}L${dir === "d" ? `${f(x - a)} ${f(y - b)}L${f(x + a)} ${f(y - b)}` : `${f(x - b)} ${f(y - a)}L${f(x - b)} ${f(y + a)}`}Z"/>`; };
+      const text = (x, y, t, anchor = "start") => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}">${t}</text>`;
+      let g = "";
+      FLOW.forEach(s => {                                  // the diamonds, and the way out of a "no" that ends there
+        const r = R[s.id]; if (!r.ask) return;
+        g += `<path class="ask${r.on ? " on" : ""}" d="M${f(r.x)} ${f(r.t)}L${f(r.r)} ${f(r.y)}L${f(r.x)} ${f(r.b)}L${f(r.l)} ${f(r.y)}Z"/>`;
+        if (r.no) g += line([[r.l, r.y], [r.l - 26, r.y]]) + `<path class="w" d="M${f(r.l - 26)} ${f(r.y - 5)}V${f(r.y + 5)}"/>` + text(r.l - 2, r.y - 8, "no", "end") + text(r.l - 2, r.y + 17, r.no, "end");
+      });
+      WIRES.forEach(([a, b, label, route]) => {
+        const p = R[a], q = R[b];
+        if (!route) { g += line([[p.x, p.b], [q.x, q.t]]) + head(q.x, q.t, "d") + (label ? text(p.x + 9, p.b + 15, label) : ""); return; }
+        if (route === "by") {
+          const x = p.r + 24, y = q.t - 16;
+          g += line([[p.r, p.y], [x, p.y], [x, y], [q.x, y], [q.x, q.t]]) + head(q.x, q.t, "d") + text(p.r + 5, p.y - 8, label);
+          return;
+        }
+        const x = Math.min(p.l, q.l) - (route === "back2" ? 44 : 22);
+        g += line([[p.l, p.y], [x, p.y], [x, q.y], [q.l, q.y]]) + head(q.l, q.y, "r") + (label ? text(p.l - 2, p.y - 8, label, "end") : "");
+      });
+      svg.setAttribute("viewBox", `0 0 ${f(o.width)} ${f(o.height)}`);
+      svg.innerHTML = g;
+    };
+    /* the code of the chosen step: beside the step on a wide page (never running past the end of the chart),
+       straight under the step on a narrow one */
+    const place = () => {
+      const p = panel(on), n = node(on);
+      if (narrow.matches) { if (p.previousElementSibling !== n) n.after(p); p.style.top = ""; box.style.minHeight = ""; draw(); return; }
+      if (p.parentNode !== side) side.append(p);
+      box.style.minHeight = p.offsetHeight + "px";
+      p.style.top = Math.max(0, Math.min(n.offsetTop, flowBox.offsetHeight - p.offsetHeight)) + "px";
+      draw();
+    };
+    const choose = id => {
+      panel(on).hidden = true; node(on).classList.remove("on"); node(on).setAttribute("aria-expanded", "false");
+      on = id;
+      panel(on).hidden = false; node(on).classList.add("on"); node(on).setAttribute("aria-expanded", "true");
+      place();
+    };
+    box.addEventListener("click", e => { const n = e.target.closest(".fc-node"); if (n) choose(n.dataset.n); });
+    new ResizeObserver(place).observe(flowBox);            // also when the details open
+    FLOW.forEach(s => s.live && new ResizeObserver(() => s.id === on && place()).observe(panel(s.id)));   // a live figure gets its height late
+    box.closest("details").addEventListener("toggle", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    choose(on);
+  })();
 
   /* ----- live figures: the script is loaded once, then asked to fill its places ----- */
   const lives = [...document.querySelectorAll("[data-live]")];
