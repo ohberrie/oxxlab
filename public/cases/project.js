@@ -156,6 +156,8 @@
           else rest.push(b);
         });
       });
+      /* a stage page is its photographs: no picture across the top, the gallery larger (2026-12-17). One with no photographs yet keeps its picture. */
+      if (p.stage && shots.length) { const h = $("#hero .sp-hero"); if (h) h.remove(); document.body.classList.add("no-hero"); }
       const said = text.filter((b, i) => b.t !== "h" || (text[i + 1] && text[i + 1].t !== "h"));      // no heading over nothing
       sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
     } else {
