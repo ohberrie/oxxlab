@@ -237,3 +237,8 @@
 .ox-node .pal button[aria-pressed="true"] { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .ox-node button:focus-visible, .ox-node select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (max-width: 900px) { .ox-node .top { grid-template-columns: 1fr; row-gap: 22px; } .ox-node .nodes { gap: 30px 34px; } .ox-node .nd { min-width: 96px; } .ox-node .nd .ctl { opacity: 1; } .ox-node .pal button { width: 56px; } }
+
+/* —— the title is her OXX logo (Drive: oxx/2.svg), drawn inline so it follows the theme —— */
+.sp-title h1 .ox-logo { display: block; width: 400px; max-width: 100%; height: auto; margin: 16px 0 -4px -1px; }
+.sp-title h1 .ox-logo rect { fill: var(--ink); stroke: var(--paper); stroke-width: 1.94; }
+@media (max-width: 900px) { .sp-title h1 .ox-logo { width: 280px; } }
