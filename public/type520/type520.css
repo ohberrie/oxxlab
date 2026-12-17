@@ -384,3 +384,4 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
   .sp-last { margin-top: 72px; font-size: 28px; line-height: 36px; }
   .foot { grid-template-columns: 1fr; row-gap: 26px; margin-top: 80px; }
 }
+@media (max-width: 900px) { body:has(> header.bar) .theme { height: 41px; right: 16px; } }   /* this page's bar is lower */

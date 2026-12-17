@@ -4,10 +4,6 @@ window.PAGE = {
   [
    "Year",
    "—"
-  ],
-  [
-   "Note",
-   "Only this picture was on the old site."
   ]
  ],
  "hero": {
