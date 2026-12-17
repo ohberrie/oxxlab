@@ -231,7 +231,7 @@ const ABOUT = {
 
     { title: "Professional practice", items: [
       { when: "Aug 2025 – Oct 2026", what: "Mnet M Countdown — K-pop Stage Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
-        note: "About 15 stages in 14 months for Mnet’s weekly K-pop music programme: the main stage set, pre-recording stages, and comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
+        note: "13 stages in 14 months for Mnet’s weekly K-pop music programme: the main stage set, pre-recording stages, and comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
         links: [["Project", "stage"]] },
       { when: "2025, 2026", what: "MAMA Awards 2025 & 2026 — Opening VCR Set Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
         note: "MAMA 2025 Hong Kong: six VCR sets, and the main opening set built from a module-packing rule. MAMA 2026 Osaka: the ‘K-POP DNA Lab’ opening VCR set.",
@@ -242,7 +242,7 @@ const ABOUT = {
         note: "Season 5 (filmed, not yet aired). The Sculpture Room and 12 X-Rooms, where former couples revisit their memories before meeting again; each X-Room gives spatial form to one participant’s remembered story." },
       { when: "Sep – Nov 2026", what: "Idol’s Table (Mnet Plus)", role: "Set Designer", where: "Knownowbetter studio & CJ ENM",
         note: "The centerpiece: a modular table based on the traditional Korean dining table, with four integrated monitors, assembled and struck for each recording." },
-      { when: "Jul – Aug 2024", what: "Jungdong High School Entrance Design", role: "Designer", where: "Freelance, Seoul",
+      { when: "2023", what: "Jungdong High School Entrance Design", role: "Designer", where: "Freelance, Seoul",
         note: "The school’s main entrance, now built, designed in keeping with its existing architecture." },
     ] },
 

@@ -3,11 +3,11 @@ window.PAGE = {
  "meta": [
   [
    "Type",
-   "Professional (on progress ~25.02.05)"
+   "Professional — built"
   ],
   [
    "Year",
-   "2025"
+   "2023"
   ],
   [
    "Location",
