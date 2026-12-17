@@ -9,7 +9,7 @@
    A mark that moves (LIVE) is a work made by a rule; it moves the way the rule runs. All motion is SMIL inside the
    mark, so one svg.pauseAnimations() holds a mark still, and svg(id, true) leaves the motion out altogether.
    Every loop starts on the finished drawing, so a mark held at time 0 is complete.
-   OXX : Stage and OXX : LAB share one mark (stage). hwanseung and mama2026 are production design: no rule, no motion.
+   OXX : Stage and OXX : LAB share one mark (stage). hwanseung, mama2026 and mamazb1 are production design: no rule, no motion.
 
    MARKS.svg(id, still)  → inner SVG markup for a 0 0 56 56 viewBox
    MARKS.DRAWS[id]       → what the mark draws, in a few words
@@ -147,6 +147,8 @@ window.MARKS = (() => {
   const wave = () => { const top = x => 24 - 12 * Math.sin((x - 4) / 48 * 2 * Math.PI);
     return solid(Array.from({ length: 8 }, (_, i) => 5 + i * 6).map(x => poly([[x, top(x)], [x + 4, top(x + 4)], [x + 4, 52], [x, 52]])).join("")); };
   /* I-LAND2 — metaballs: spheres that merge as they grow */
+  /* MAMA 2025 — ZEROBASEONE VCR — production design, no rule: the tins on the set's table, stacked */
+  const mamazb1 = () => solid(rect(6, 38, 12, 14) + rect(22, 38, 12, 14) + rect(38, 38, 12, 14) + rect(14, 21, 12, 14) + rect(30, 21, 12, 14) + rect(22, 4, 12, 14));
   const iland2 = () => solid(disc(22, 32, 16) + disc(38, 18, 10)) + solid(disc(46, 42, 5));
   /* Jungdong High School — a gate folded from two triangular planes */
   const jungdong = () => solid(poly([[4, 44], [29, 44], [39, 12]]) + poly([[31.2, 44], [52, 44], [41, 13]]));
@@ -186,14 +188,14 @@ window.MARKS = (() => {
   const soda = () => solid(rect(16, 4, 24, 48) + disc(24, 41, 5) + disc(33, 30, 4) + disc(25, 20, 3) + disc(32, 11, 2), CUT);
 
   const DRAW = { shaper, denoise, mama, stage, club520: type520, saeng,     // CLUB520 and TYPE 520 are one work now: it shows the typeface's mark; the club's own (club520, above) is kept but not shown
-    aa, workingstones, idol, hwanseung, mama2026,
+    aa, workingstones, idol, hwanseung, mama2026, mamazb1,
     flow, postcovid, youtube, hub, herbology, artbasel, broadgate, coquimbo, wave, iland2, jungdong,
     e904, e909, ald1, e912, e917, e920, e923, e926, e929, e932, e938, e944, e949, soda };
   const DRAWS = {
     shaper: "five criteria, scored, give a shape", denoise: "cube frames of three sizes, left as the noise clears", mama: "one family of modules packed into a shape, largest first",
     stage: "one figure, repeated; then varied: plane, point, line", club520: "four pieces to a letter, then a dot and a slit taken out",
     saeng: "the ritual’s water, answering a touch", aa: "straight timber laid into a ring, hung from a tree", workingstones: "coursed blocks, one bay left open",
-    idol: "a round table in four modules; one comes out", hwanseung: "twelve X-rooms around one sculpture room", mama2026: "a laboratory shelf, its boards stopping at a strand of DNA",
+    idol: "a round table in four modules; one comes out", hwanseung: "twelve X-rooms around one sculpture room", mama2026: "a laboratory shelf, its boards stopping at a strand of DNA", mamazb1: "tins stacked on the set’s table",
     flow: "one ceiling coming down into its piers", postcovid: "two seats, a screen between them", youtube: "the loop of the algorithm, one person inside it", hub: "one round room, four others docking onto it",
     herbology: "arches set one inside the next", artbasel: "where hands touch a fair’s furniture, as dots", broadgate: "terraces in a ring around an arena", coquimbo: "city blocks either side of the old rail belt",
     wave: "plywood ribs, their tops cut to one wave", iland2: "spheres that merge as they grow", jungdong: "a gate folded from two triangular planes",
