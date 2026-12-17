@@ -310,3 +310,5 @@
 .ox-ring { margin: 0 auto; max-width: 962px; }
 .ox-sketch { margin: 56px auto 0; max-width: 640px; }
 .ox-sketch .cap { margin-top: 8px; font-size: 13px; }
+.sp figure.ox-ring { margin: 0 auto; }
+.sp figure.ox-sketch { margin: 56px auto 0; }
