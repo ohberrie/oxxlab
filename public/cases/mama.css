@@ -134,6 +134,11 @@
 .mm-shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); --r: 16 / 9; }
 .mm-shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); --r: 3 / 4; }
 .mm-shots.two.square { --r: 1 / 1; }
+/* 06, as in her frame (12-17): the monitor and a portrait as squares, the second set wide, one height */
+.mm-shots.trio { grid-template-columns: 352fr 352fr 593fr; }
+.mm-shots.trio .ph { aspect-ratio: 1; }
+.mm-shots.trio figure:last-child .ph { aspect-ratio: 593 / 352; }
+@media (max-width: 720px) { .mm-shots.trio { grid-template-columns: 1fr 1fr; } .mm-shots.trio figure:last-child { grid-column: 1 / -1; } }
 .mm-shots .ph { aspect-ratio: var(--r); overflow: hidden; }
 .mm-shots .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mama .g-stage { height: min(720px, 60vw); }
