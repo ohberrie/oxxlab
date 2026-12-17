@@ -36,10 +36,6 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Exploring New Possibilities in Design Process Using AI"
-  },
-  {
-   "t": "sec",
    "title": "Overview"
   },
   {
