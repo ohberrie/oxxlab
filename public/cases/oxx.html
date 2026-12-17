@@ -179,29 +179,25 @@
     <div class="in">
       <div class="sp-head"><small>03 · A formal grammar</small><h2>From forms to the rules that construct them.</h2></div>
       <div class="col mt-56">
-        <p>One algorithm per stage would be an archive. Separating the operations the stages share lets them combine in ways no stage used.</p>
+        <p>One algorithm per stage would be an archive. Separating the operations the stages share lets them combine in ways no stage used. A form is then read like a sentence: it has a vocabulary, and a grammar that says how the words go together.</p>
       </div>
 
-      <div class="ox-gram mt-72">
-        <div class="r"><b>Primitive<small>The element that is repeated.</small></b><div class="g">
-          <div><svg data-d="p-rect"></svg>Rectangle</div><div><svg data-d="p-tri"></svg>Triangle</div><div><svg data-d="p-circle"></svg>Circle</div><div><svg data-d="p-line"></svg>Line</div><div><svg data-d="p-poly"></svg>Polygon</div></div></div>
-        <div class="r"><b>Relation<small>How the elements stand to each other.</small></b><div class="g">
-          <div><svg data-d="r-rep"></svg>Repetition</div><div><svg data-d="r-conv"></svg>Convergence</div><div><svg data-d="r-conc"></svg>Concentricity</div></div></div>
-        <div class="r"><b>Operation<small>What is done to each element.</small></b><div class="g">
-          <div><svg data-d="o-rot"></svg>Rotation</div><div><svg data-d="o-scale"></svg>Scale</div><div><svg data-d="o-offset"></svg>Offset</div><div><svg data-d="o-fold"></svg>Fold</div><div><svg data-d="o-omit"></svg>Omission</div></div></div>
-        <div class="r"><b>Function<small>How an operation changes from one element to the next.</small></b><div class="g">
-          <div><svg data-d="f-constant"></svg>Constant</div><div><svg data-d="f-linear"></svg>Linear</div><div><svg data-d="f-power"></svg>Power</div><div><svg data-d="f-sine"></svg>Sine</div><div><svg data-d="f-alt"></svg>Alternating</div><div><svg data-d="f-random"></svg>Random</div></div></div>
+      <!-- the composer: the four rows are a palette of blocks; the chosen blocks make a sentence, and oxx.js draws what it says -->
+      <div class="ox-comp mt-72" id="composer">
+        <div class="say">
+          <div class="blocks" id="oxBlocks" aria-live="polite"></div>
+          <p class="words" id="oxWords"></p>
+          <div class="try"><span>Sentences from the stages</span><button type="button" data-preset="mama">MAMA</button><button type="button" data-preset="izna">izna</button><button type="button" data-preset="yeonjun">YEONJUN</button><button type="button" data-preset="jihoon">PARK JIHOON</button><button type="button" data-preset="shuffle">Shuffle ↻</button></div>
+        </div>
+        <div class="out"><svg id="oxOut" viewBox="-170 -80 340 160" role="img" aria-label="The form the sentence describes"></svg></div>
       </div>
-
-      <div class="col mt-112">
-        <div class="sp-step"><small>Attribute × Variation function</small><h3>Not a value, but how the value changes</h3></div>
+      <div class="ox-gram pick">
+        <div class="r"><b>Primitive<small>The noun: the element that is repeated.</small></b><div class="g"><button type="button" data-k="p" data-v="rect"><svg data-d="p-rect"></svg>Rectangle</button><button type="button" data-k="p" data-v="triangle"><svg data-d="p-tri"></svg>Triangle</button><button type="button" data-k="p" data-v="circle"><svg data-d="p-circle"></svg>Circle</button><button type="button" data-k="p" data-v="line"><svg data-d="p-line"></svg>Line</button><button type="button" data-k="p" data-v="polygon"><svg data-d="p-poly"></svg>Polygon</button></div></div>
+        <div class="r"><b>Relation<small>The syntax: how the elements stand to each other.</small></b><div class="g"><button type="button" data-k="r" data-v="repetition"><svg data-d="r-rep"></svg>Repetition</button><button type="button" data-k="r" data-v="convergence"><svg data-d="r-conv"></svg>Convergence</button><button type="button" data-k="r" data-v="concentricity"><svg data-d="r-conc"></svg>Concentricity</button></div></div>
+        <div class="r"><b>Operation<small>The verb: what is done to each element. One or two.</small></b><div class="g"><button type="button" data-k="o" data-v="rotation"><svg data-d="o-rot"></svg>Rotation</button><button type="button" data-k="o" data-v="scale"><svg data-d="o-scale"></svg>Scale</button><button type="button" data-k="o" data-v="offset"><svg data-d="o-offset"></svg>Offset</button><button type="button" data-k="o" data-v="fold"><svg data-d="o-fold"></svg>Fold</button><button type="button" data-k="o" data-v="omission"><svg data-d="o-omit"></svg>Omission</button></div></div>
+        <div class="r"><b>Function<small>The adverb: how the operation changes from one element to the next.</small></b><div class="g"><button type="button" data-k="f" data-v="constant"><svg data-d="f-constant"></svg>Constant</button><button type="button" data-k="f" data-v="linear"><svg data-d="f-linear"></svg>Linear</button><button type="button" data-k="f" data-v="power"><svg data-d="f-power"></svg>Power</button><button type="button" data-k="f" data-v="sine"><svg data-d="f-sine"></svg>Sine</button><button type="button" data-k="f" data-v="alternating"><svg data-d="f-alt"></svg>Alternating</button><button type="button" data-k="f" data-v="random"><svg data-d="f-random"></svg>Random</button></div></div>
       </div>
-      <div class="fig mid ox-fn mt-48">
-        <div class="r"><b>Constant</b><svg data-d="v-constant"></svg></div>
-        <div class="r"><b>Linear</b><svg data-d="v-linear"></svg></div>
-        <div class="r"><b>Sine</b><svg data-d="v-sine"></svg></div>
-      </div>
-      <div class="col"><p class="cap">The same repetition, with three different functions applied to its rotation.</p></div>
+      <p class="cap">Choose a block in each row. The drawing is a 2D diagram of the rule, not engine output; a selection of the core concepts, not the whole code.</p>
 
       <p class="ox-formula mt-96">G<sub>i</sub> = T<sub>i</sub> ( D<sub>i</sub> ( P<sub>i</sub> ) )<small>Each element is a primitive P, modified in itself by D (fold, omission), then placed by T (rotation, scale, offset).</small></p>
     </div>

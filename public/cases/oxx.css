@@ -170,3 +170,27 @@
   .ox-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ox-two { grid-template-columns: 1fr; row-gap: 40px; }
   .ox-read { grid-template-columns: 1fr; }
 }
+
+/* —— 03 as a composer (2026-12-17): the grammar rows are blocks to pick, the sentence and its form stand above them —— */
+.ox-comp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 48px; align-items: stretch; border-top: 1px solid var(--ink); padding: 32px 0 36px; }
+.ox-comp .say { display: flex; flex-direction: column; }
+.ox-comp .blocks { display: flex; flex-wrap: wrap; gap: 8px; }
+.ox-comp .blocks span { display: inline-flex; flex-direction: column; gap: 3px; padding: 9px 16px 11px; border: 1px solid var(--ink); border-radius: 4px; font: 800 20px/24px var(--ft); background: var(--paper); }
+.ox-comp .blocks span small { font: 600 10px/13px var(--ft); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.ox-comp .blocks span.o { background: var(--ink); color: var(--paper); } .ox-comp .blocks span.o small { color: inherit; opacity: .6; }
+.ox-comp .blocks span.f { border-style: dashed; }
+.ox-comp .words { font: 400 19px/28px var(--fb); margin-top: 24px; max-width: 420px; }
+.ox-comp .try { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font: 600 13px/20px var(--ft); }
+.ox-comp .try span { color: var(--soft); width: 100%; }
+.ox-comp .try button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ox-comp .try button:focus-visible, .ox-gram.pick button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ox-comp .out { background: color-mix(in srgb, var(--ink) 5%, transparent); display: grid; place-items: center; padding: 4% 5%; min-height: 300px; }
+.ox-comp .out svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ox-comp .out svg * { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ox-gram.pick { border-top-color: var(--rule); }
+.ox-gram.pick button { all: unset; box-sizing: border-box; cursor: pointer; display: block; text-align: center; font: 600 13px/18px var(--ft); padding: 10px 8px 10px; border: 1px solid transparent; border-radius: 4px; }
+.ox-gram.pick button svg { margin-bottom: 10px; }
+.ox-gram.pick button:hover { border-color: var(--rule); }
+.ox-gram.pick button[aria-pressed="true"] { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); font-weight: 800; }
+.ox-gram.pick .g { gap: 8px 16px; }
+@media (max-width: 900px) { .ox-comp { grid-template-columns: 1fr; row-gap: 28px; } .ox-comp .out { min-height: 200px; } .ox-comp .blocks span { font-size: 16px; padding: 7px 12px 9px; } }
