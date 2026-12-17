@@ -182,22 +182,25 @@
         <p>One algorithm per stage would be an archive. Separating the operations the stages share lets them combine in ways no stage used. A form is then read like a sentence: it has a vocabulary, and a grammar that says how the words go together.</p>
       </div>
 
-      <!-- the composer: the four rows are a palette of blocks; the chosen blocks make a sentence, and oxx.js draws what it says -->
-      <div class="ox-comp mt-72" id="composer">
-        <div class="say">
-          <div class="blocks" id="oxBlocks" aria-live="polite"></div>
-          <p class="words" id="oxWords"></p>
-          <div class="try"><span>Sentences from the stages</span><button type="button" data-preset="mama">MAMA</button><button type="button" data-preset="izna">izna</button><button type="button" data-preset="yeonjun">YEONJUN</button><button type="button" data-preset="jihoon">PARK JIHOON</button><button type="button" data-preset="shuffle">Shuffle ↻</button></div>
+      <!-- the composer (node version, 2026-12-17): the blocks sit small at the bottom; a click adds one to the chain, the chain is read left to right
+           like a sentence, and its order can be changed (drag, or the arrows on a node). oxx.js evaluates the chain and draws the form. -->
+      <div class="ox-node mt-72" id="composer">
+        <div class="top">
+          <div class="out"><svg id="oxOut" role="img" aria-label="The form the chain describes"></svg></div>
+          <div class="say">
+            <small>The sentence</small>
+            <p class="words" id="oxWords" aria-live="polite"></p>
+            <div class="try"><span>From the stages</span><button type="button" data-preset="mama">MAMA</button><button type="button" data-preset="izna">izna</button><button type="button" data-preset="yeonjun">YEONJUN</button><button type="button" data-preset="jihoon">PARK JIHOON</button><button type="button" data-preset="swap">Swap the order ⇄</button><button type="button" data-preset="clear">Clear</button></div>
+          </div>
         </div>
-        <div class="out"><svg id="oxOut" viewBox="-170 -80 340 160" role="img" aria-label="The form the sentence describes"></svg></div>
+        <div class="graph" id="oxGraph"><svg class="wires" id="oxWires" aria-hidden="true"></svg><div class="nodes" id="oxChain"></div></div>
+        <div class="pal" id="oxPal">
+          <div class="grp"><b>Primitive</b><div><button type="button" data-k="p" data-v="rect" title="Rectangle"><svg data-d="p-rect"></svg><span>Rectangle</span></button><button type="button" data-k="p" data-v="triangle" title="Triangle"><svg data-d="p-tri"></svg><span>Triangle</span></button><button type="button" data-k="p" data-v="circle" title="Circle"><svg data-d="p-circle"></svg><span>Circle</span></button><button type="button" data-k="p" data-v="line" title="Line"><svg data-d="p-line"></svg><span>Line</span></button><button type="button" data-k="p" data-v="polygon" title="Polygon"><svg data-d="p-poly"></svg><span>Polygon</span></button></div></div>
+          <div class="grp"><b>Relation</b><div><button type="button" data-k="r" data-v="repetition" title="Repetition"><svg data-d="r-rep"></svg><span>Repetition</span></button><button type="button" data-k="r" data-v="convergence" title="Convergence"><svg data-d="r-conv"></svg><span>Convergence</span></button><button type="button" data-k="r" data-v="concentricity" title="Concentricity"><svg data-d="r-conc"></svg><span>Concentricity</span></button></div></div>
+          <div class="grp"><b>Operation</b><div><button type="button" data-k="o" data-v="rotation" title="Rotation"><svg data-d="o-rot"></svg><span>Rotation</span></button><button type="button" data-k="o" data-v="scale" title="Scale"><svg data-d="o-scale"></svg><span>Scale</span></button><button type="button" data-k="o" data-v="offset" title="Offset"><svg data-d="o-offset"></svg><span>Offset</span></button><button type="button" data-k="o" data-v="fold" title="Fold"><svg data-d="o-fold"></svg><span>Fold</span></button><button type="button" data-k="o" data-v="omission" title="Omission"><svg data-d="o-omit"></svg><span>Omission</span></button></div></div>
+        </div>
       </div>
-      <div class="ox-gram pick">
-        <div class="r"><b>Primitive<small>The noun: the element that is repeated.</small></b><div class="g"><button type="button" data-k="p" data-v="rect"><svg data-d="p-rect"></svg>Rectangle</button><button type="button" data-k="p" data-v="triangle"><svg data-d="p-tri"></svg>Triangle</button><button type="button" data-k="p" data-v="circle"><svg data-d="p-circle"></svg>Circle</button><button type="button" data-k="p" data-v="line"><svg data-d="p-line"></svg>Line</button><button type="button" data-k="p" data-v="polygon"><svg data-d="p-poly"></svg>Polygon</button></div></div>
-        <div class="r"><b>Relation<small>The syntax: how the elements stand to each other.</small></b><div class="g"><button type="button" data-k="r" data-v="repetition"><svg data-d="r-rep"></svg>Repetition</button><button type="button" data-k="r" data-v="convergence"><svg data-d="r-conv"></svg>Convergence</button><button type="button" data-k="r" data-v="concentricity"><svg data-d="r-conc"></svg>Concentricity</button></div></div>
-        <div class="r"><b>Operation<small>The verb: what is done to each element. One or two.</small></b><div class="g"><button type="button" data-k="o" data-v="rotation"><svg data-d="o-rot"></svg>Rotation</button><button type="button" data-k="o" data-v="scale"><svg data-d="o-scale"></svg>Scale</button><button type="button" data-k="o" data-v="offset"><svg data-d="o-offset"></svg>Offset</button><button type="button" data-k="o" data-v="fold"><svg data-d="o-fold"></svg>Fold</button><button type="button" data-k="o" data-v="omission"><svg data-d="o-omit"></svg>Omission</button></div></div>
-        <div class="r"><b>Function<small>The adverb: how the operation changes from one element to the next.</small></b><div class="g"><button type="button" data-k="f" data-v="constant"><svg data-d="f-constant"></svg>Constant</button><button type="button" data-k="f" data-v="linear"><svg data-d="f-linear"></svg>Linear</button><button type="button" data-k="f" data-v="power"><svg data-d="f-power"></svg>Power</button><button type="button" data-k="f" data-v="sine"><svg data-d="f-sine"></svg>Sine</button><button type="button" data-k="f" data-v="alternating"><svg data-d="f-alt"></svg>Alternating</button><button type="button" data-k="f" data-v="random"><svg data-d="f-random"></svg>Random</button></div></div>
-      </div>
-      <p class="cap">Choose a block in each row. The drawing is a 2D diagram of the rule, not engine output; a selection of the core concepts, not the whole code.</p>
+      <p class="cap">Click a block to add it to the chain; drag a node, or use its arrows, to change the order. The order is part of the meaning: turning before repeating is not repeating before turning. A 2D diagram of the rules, not engine output.</p>
 
       <p class="ox-formula mt-96">G<sub>i</sub> = T<sub>i</sub> ( D<sub>i</sub> ( P<sub>i</sub> ) )<small>Each element is a primitive P, modified in itself by D (fold, omission), then placed by T (rotation, scale, offset).</small></p>
     </div>
