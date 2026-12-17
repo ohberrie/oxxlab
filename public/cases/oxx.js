@@ -82,6 +82,46 @@
     "s1-rect": () => stack("rect", 6, { r: 9, k: .9, w: 58 }), "s1-tri": () => stack("triangle", 6, { r: 9, k: .9, w: 62 }),
     "s1-circle": () => stack("circle", 6, { k: .9, dx: 4.5, dy: -1.5, w: 62 }).replace(/^/, '<g transform="translate(-10 4)">') + "</g>", "s1-poly": () => { let s = ""; for (let i = 0; i < 6; i++) s += P(rot(ngon(6, 34 * Math.pow(.9, i)), i * 9 * D)); return s; },
   };
+  /* —— the stage archive: one card per stage. Text from the "Stage map" frames in Figma (Final Project pages).
+     Each observation: [perceived quality, formal relation, glyph, reference ids]. —— */
+  const arcEl = document.getElementById("oxArc");
+  if (arcEl) {
+    const A = [
+      ["e904", "MONSTA X", "N THE FRONT", "14_MCountdown_E_904_stage-s.webp", "Graffiti trailer · Exposed steel", [["Identity · Continuity", "Graphic wrap", "a-wrap", "01_005 / 009"], ["Focus · Reveal", "Framed opening", "a-frame", "01_011 / 013"], ["Density · Rhythm", "Repeated scaffolding bays", "a-bays", "01_023 / 024"]], ["Layer", "Frame", "Repeat"]],
+      ["e909", "BABYMONSTER", "WE GO UP", "15_MCountdown_E_909_stage-s.webp", "Underground arena · Marked floor", [["Focus · Enclosure", "Marked performance zone", "a-zone", "02_011 / 014"], ["Depth · Rhythm", "Serial structural bays", "a-bays", "02_006 / 017"], ["Focus · Contrast", "Illuminated threshold", "a-frame", "02_031 / 033"]], ["Bound", "Repeat", "Frame"]],
+      ["e912", "ALD1", "Freak Alarm", "11_MCountdown_E_912_stage-s.webp", "Escape room · Distorted scale", [["Disorientation · Emphasis", "Scale mismatch", "a-scale", "03_056 / 057"], ["Instability · Direction", "Tilted or suspended stair", "a-tilt", "03_022 / 026"], ["Tension · Fragmentation", "Displaced surface fragments", "a-frag", "03_037 / 041"]], ["Scale", "Tilt", "Split"]],
+      ["e917", "IVE", "BLACKHOLE", "08_Blackhole_-_IVE-s.webp", "Powerful sparkle · Radiating lines", [["Depth · Directionality", "Convergence · Alignment", "r-conv", "04_003 / 007"], ["Rhythm · Order", "Repetition · Alignment", "a-bays", "04_016 / 019"], ["Dynamism", "Orientation variation", "o-rot", "04_005 / 012"]], ["Repeat", "Align", "Rotate"]],
+      ["e920", "ALL(H)OURS", "DEAD MAN WALKING", "e920-s.webp", "Secret auction · Caged displays", [["Focus · Hierarchy", "Axial framing", "a-frame", "05_003 / 004"], ["Enclosure · Tension", "Cubic frame and infill", "a-zone", "05_009 / 012"], ["Density · Entanglement", "Overlapping strands", "a-strand", "05_010 / 011"]], ["Enclose", "Intersect", "Isolate"]],
+      ["e923", "KickFlip", "눈에 거슬리고 싶어", "13_Lovely_Court-_KickFlip-s.webp", "Street court · Love confession", [["Clarity · Direction", "Court-line geometry", "a-zone", "06_007 / 008"], ["Rhythm · Progression", "Stepped bands", "a-step", "06_023 / 028"], ["Recognition · Playfulness", "Heart-shaped contour", "a-wrap", "06_037 / 040"]], ["Outline", "Repeat", "Substitute"]],
+      ["e926", "PARK JIHOON", "Bodyelse", "04_Circular_Clock_-_Park_Ji_hoon-s.webp", "Time loop · Infinity", [["Rhythm · Fluidity", "Repetition · Curvature", "jihoon", "07_015 / 016"], ["Balance · Enclosure", "Symmetry · Framing", "a-sym", "07_012 / 034"], ["Depth · Focus", "Layering · Hierarchy", "r-conc", "07_021 / 020"]], ["Repeat", "Rotate", "Scale"]],
+      ["e929", "TAEYONG", "WYLD", "09_Snake_-_NCT_Taeyong-s.webp", "Wild instinct · Bone and fang", [["Rhythm · Fluidity", "Repetition · Curvature", "taeyong", "08_005 / 009"], ["Balance · Enclosure", "Symmetry · Curvature", "a-sym", "08_010 / 014"], ["Focus · Tension", "Convergence · Contrast", "r-conv", "08_019 / 020"]], ["Repeat", "Rotate", "Scale"]],
+      ["e932", "izna", "Metronome", "02_Triangular_Metronome_-_IZNA-s.webp", "Futuristic · Pendulum motion", [["Depth · Directionality", "Sequential repetition · Nested contours", "izna", "09_008 / 009"], ["Rhythm · Dynamism", "Repetition · Orientation variation", "o-rot", "09_007 / 011"], ["Fluidity", "Continuous curvature", "a-wrap", "09_002 / 004"]], ["Repeat", "Rotate", "Scale"]],
+      ["e938", "YEONJUN", "Ice Cream", "03_Rectangular_room_-Yeonjoon-s.webp", "Minimal · Layered transparency", [["Depth", "Layering · Framing", "o-scale", "10_017 / 020"], ["Focus", "Contrast · Framing", "a-frame", "10_003 / 016"], ["Tension · Dynamism", "Orientation variation", "a-tilt", "10_019 / 004"]], ["Repeat", "Scale", "Rotate"]],
+      ["e949", "MEOVV", "GO HARD", "01_Collapsed_Club_-_MEOVV-s.webp", "Concrete ruins · Cyberpunk rave", [["Instability · Roughness", "Broken perimeter", "a-frag", "13_010 / 011"], ["Depth · Mass", "Openings in thick planes", "a-frame", "13_018 / 020"], ["Emphasis · Contrast", "Lettering on a dark field", "a-zone", "13_029 / 032"]], ["Subtract", "Layer", "Illuminate"]],
+    ];
+    Object.assign(DRAW, {
+      "a-frame": () => P(rect(84, 70)) + P(rect(40, 46)), "a-bays": () => [-36, -18, 0, 18, 36].map(x => P([[x, -34], [x, 34]], false)).join("") + P([[-36, -34], [36, -34]], false),
+      "a-wrap": () => { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push([-42 + 84 * t, 22 * Math.sin(t * 3 * Math.PI)]); } return P(pts, false) + P(mv(pts, 0, 14), false); },
+      "a-zone": () => P(rect(88, 64)) + circ(0, 0, 18) + P([[0, -32], [0, 32]], false), "a-scale": () => P(mv(rect(64, 64), -10, 0)) + P(mv(rect(16, 16), 36, 24)),
+      "a-tilt": () => [0, 1, 2, 3].map(i => P(rot(mv(rect(16, 62), -30 + i * 20, 0), (i * 9 - 6) * D, -30 + i * 20, 0))).join(""),
+      "a-frag": () => P([[-40, -30], [-4, -34], [-10, 2], [-38, 8]]) + P([[6, -26], [40, -20], [34, 10], [4, 4]]) + P([[-22, 16], [20, 14], [26, 36], [-28, 34]]),
+      "a-strand": () => [0, 1, 2, 3].map(i => { const pts = []; for (let j = 0; j <= 30; j++) { const t = j / 30; pts.push([-42 + 84 * t, (16 + i * 4) * Math.sin(t * (2 + i) * Math.PI + i)]); } return P(pts, false); }).join(""),
+      "a-step": () => [0, 1, 2, 3, 4].map(i => P(mv(rect(84 - i * 14, 10), 0, 28 - i * 14))).join(""),
+      "a-sym": () => [1, .7, .4].map(k => arc(0, 20, 40 * k, Math.PI, 2 * Math.PI)).join("") + P([[0, -30], [0, 36]], false),
+    });
+    arcEl.innerHTML = A.map(([id, artist, song, img, given, obs, ops], i) =>
+      `<a class="ox-card" href="project.html?id=${id}"><div class="top"><span>No. ${String(i + 1).padStart(2, "0")}</span><i>E.${id.slice(1)}</i></div>` +
+      `<div class="ph"><img src="assets/thumbs/${img}" alt="${artist}, ${song}: the stage" loading="lazy"></div><h4>${artist}<span>${song}</span></h4>` +
+      `<div class="gi"><small>Given intention</small><b>${given}</b></div>` +
+      `<div class="obs">${obs.map(([q, r, d, ref]) => `<div><svg data-d="${d}"></svg><p style="margin:0"><b>${q}</b><span>${r}</span><em>${ref}</em></p></div>`).join("")}</div>` +
+      `<div class="ops"><small>OXX candidates</small><div>${ops.map(o => `<span>${o}</span>`).join("")}</div></div></a>`).join("");
+    const n = document.getElementById("oxArcN"), step = () => (arcEl.querySelector(".ox-card").offsetWidth + 16);
+    const upd = () => { n.textContent = `${String(Math.min(A.length, Math.round(arcEl.scrollLeft / step()) + 1)).padStart(2, "0")} / ${A.length}`; };
+    document.getElementById("oxArcPrev").addEventListener("click", () => arcEl.scrollBy({ left: -step() * 2, behavior: "smooth" }));
+    document.getElementById("oxArcNext").addEventListener("click", () => arcEl.scrollBy({ left: step() * 2, behavior: "smooth" }));
+    arcEl.addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
   document.querySelectorAll("svg[data-d]").forEach(el => {
     const name = el.dataset.d, f = DRAW[name]; if (!f) return;
     if (!el.hasAttribute("viewBox")) el.setAttribute("viewBox", name.startsWith("v-") ? "-150 -30 300 60" : name.startsWith("n-") || name.startsWith("g-") ? "-70 -36 140 72" : name === "s-out" ? "-60 -40 130 86" : "-60 -50 120 100");
