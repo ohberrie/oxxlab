@@ -245,6 +245,8 @@
   }
   const area = poly => Math.abs(poly.reduce((s, p, i) => { const q = poly[(i + 1) % poly.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2);
   const BEAN_PTS = [[650, 2250], [1100, 2950], [2100, 3150], [3000, 2800], [3550, 2150], [4300, 1950], [5200, 1750], [5450, 1050], [4900, 500], [3900, 450], [3050, 900], [2300, 1250], [1300, 1250], [750, 1650]], BEAN = catmull(BEAN_PTS);
+  /* the simulator opens on a circle: the plainest closed curve, for the visitor to pull into a shape (Berrie, 12-17) */
+  const ROUND_PTS = Array.from({ length: 12 }, (_, i) => { const a = Math.PI / 2 - i * Math.PI / 6; return [3000 + 1350 * Math.cos(a), 1800 + 1350 * Math.sin(a)]; });
   /* the plain field of the two comparisons under "Order within variation" (12-17): a rectangle, not the set's own outline */
   const FIELD = [[0, 0], [3300, 0], [3300, 2100], [0, 2100]];
 
@@ -382,7 +384,7 @@
   /* ================= part: play ================= */
   function play(el) {
     const P = JSON.parse(JSON.stringify(DEFAULTS));
-    const S = { pts: BEAN_PTS.map(p => p.slice()), poly: BEAN, mode: "frame", res: null, upto: 0, drawing: false, stroke: null, note: "", grab: -1 };   // pts: the control points of the curve, which can be dragged (12-17)
+    const S = { pts: ROUND_PTS.map(p => p.slice()), poly: catmull(ROUND_PTS), mode: "frame", res: null, upto: 0, drawing: false, stroke: null, note: "", grab: -1 };   // pts: the control points of the curve, which can be dragged (12-17)
     const slider = (k, label, min, max, step, unit = "") => `<label class="lat-row"><span>${label}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${k.startsWith("d") && k.length === 2 ? P.depths[+k[1]] : P[k]}"><output data-o="${k}"></output>${unit ? `<em>${unit}</em>` : "<em></em>"}</label>`;
     el.innerHTML = `
       <div class="lat-main">
@@ -525,7 +527,7 @@
       else if (b.dataset.act === "in" || b.dataset.act === "out") { V.cam.dist *= b.dataset.act === "in" ? 0.82 : 1.22; V.redraw(); }
       else if (b.dataset.act === "replay") startReplay();
       else if (b.dataset.act === "draw") setDrawing(!S.drawing);
-      else if (b.dataset.act === "reset") { S.pts = BEAN_PTS.map(p => p.slice()); S.poly = BEAN; S.note = ""; S.drawing = false; outputs(); solve(); fly(face()); }
+      else if (b.dataset.act === "reset") { S.pts = ROUND_PTS.map(p => p.slice()); S.poly = catmull(S.pts); S.note = ""; S.drawing = false; outputs(); solve(); fly(face()); }
     });
     const setDrawing = on => { stopReplay(); S.drawing = on; S.stroke = null; S.note = ""; outputs(); build(); fly(on ? front() : face()); };
     addEventListener("keydown", e => { if (e.key === "Escape" && S.drawing) setDrawing(false); });
