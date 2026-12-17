@@ -195,7 +195,7 @@
   const $ = s => document.querySelector(s), board = $("#board"), svg = $("#lines");
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   // the works of this proposal: OXX : Stage and OXX : LAB are read as one work, OXX — dated 2026, the year it is still being made (Berrie, 2026-12-16), so it stands at the front of all work
-  const MAP = PROJECTS.filter(p => p.id !== "lab").map(p => (p.id === "stage" ? { ...p, title: "OXX", year: 2026, wip: PROJECTS.some(q => q.id === "lab" && q.wip), caption: "stages grown from single formal rules, and the relationships that stay between them" } : p));
+  const MAP = PROJECTS.filter(p => p.id !== "lab").map(p => (p.id === "stage" ? { ...p, title: "OXX", href: "oxx.html", year: 2026, wip: PROJECTS.some(q => q.id === "lab" && q.wip), caption: "stages grown from single formal rules, and the relationships that stay between them" } : p));
   // … and the other works of the old site come in between, by year, newest first: the latest work is the one next to the name
   // (inside a year: the map's works first, then the other works from the latest back — archive.data.js lists them oldest first,
   //  so the weekly stages run E.949 … E.912; Berrie, 2026-12-16)
