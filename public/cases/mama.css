@@ -34,17 +34,19 @@
 .mm-rx .mm-x-row { padding-bottom: 14px; }
 .mm-x-draw .solid rect { fill: var(--paper); }
 .mm-x-draw .thin path { stroke-width: .7; stroke-dasharray: 2 3; }
-/* 02 (12-17) — the Extraction drawings as isometrics: one heavy profile, hairlines inside, a shaded side and a cast shadow */
+/* 02 (12-17) — the Extraction drawings as isometrics: a heavier profile, hairlines inside, a cast shadow; 03 is a flat diagram */
 .mm-x-draw svg.iso { width: 86%; height: auto; overflow: visible; }
-.mm-x-draw .iso polygon, .mm-x-draw .iso polyline, .mm-x-draw .iso path { fill: none; stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mm-x-draw .iso polygon, .mm-x-draw .iso polyline, .mm-x-draw .iso path, .mm-x-draw .iso rect { fill: none; stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .mm-x-draw .iso .s { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); stroke: none; }
-.mm-x-draw .iso .o polygon { stroke-width: 3.2; }
-.mm-x-draw .iso .o.in polygon { stroke-width: 2.2; }
-.mm-x-draw .iso .t { fill: var(--paper); }
-.mm-x-draw .iso .f { fill: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
-.mm-x-draw .iso .d { fill: color-mix(in srgb, var(--ink) 34%, var(--paper)); }
+.mm-x-draw .iso .o polygon { stroke-width: 2.6; }
+.mm-x-draw .iso .t, .mm-x-draw .iso .f, .mm-x-draw .iso .d { fill: var(--paper); }
 .mm-x-draw .iso .dash { stroke-width: .7; stroke-dasharray: 2 3; }
-.mm-x-draw .iso .man circle, .mm-x-draw .iso .man path { fill: var(--ink); stroke: none; }
+.mm-x-draw .iso.flat { width: 78%; }
+.mm-x-draw .iso .pro { stroke-width: 1.6; }
+.mm-x-draw .iso .hair { stroke-width: .6; }
+.mm-x-draw .iso .metal { fill: var(--ink); stroke: none; }
+.mm-x-draw .iso .lt .hair { stroke: color-mix(in srgb, var(--paper) 55%, var(--ink)); }
+.mm-x-draw .iso text { font: 600 7.5px/1 var(--ft, sans-serif); letter-spacing: .02em; fill: var(--soft, #777); text-anchor: middle; }
 .mama .mm-rx + .cap { margin-top: 14px; }
 .mama .mm-traced img { display: block; width: 100%; height: auto; }
 
