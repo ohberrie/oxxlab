@@ -43,7 +43,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "E.932 Triangular Metronome — IZNA"
+   "title": "izna — Metronome"
   },
   {
    "t": "fig",
