@@ -194,3 +194,46 @@
 .ox-gram.pick button[aria-pressed="true"] { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); font-weight: 800; }
 .ox-gram.pick .g { gap: 8px 16px; }
 @media (max-width: 900px) { .ox-comp { grid-template-columns: 1fr; row-gap: 28px; } .ox-comp .out { min-height: 200px; } .ox-comp .blocks span { font-size: 16px; padding: 7px 12px 9px; } }
+
+/* —— 03 as a node chain (2026-12-17, proposal): result and sentence on top, the chain of nodes with wires, the blocks small at the bottom —— */
+.ox-node { border-top: 1px solid var(--ink); }
+.ox-node .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 40px; padding: 28px 0; }
+.ox-node .out { background: color-mix(in srgb, var(--ink) 5%, transparent); display: grid; place-items: center; padding: 28px; aspect-ratio: 16 / 8; }
+.ox-node .out svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ox-node .out svg * { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ox-node .say { display: flex; flex-direction: column; }
+.ox-node .say small, .ox-node .pal b { font: 600 11px/16px var(--ft); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.ox-node .words { font: 400 21px/31px var(--fb); margin-top: 12px; }
+.ox-node .words i { font-style: normal; color: var(--soft); }
+.ox-node .try { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font: 600 13px/20px var(--ft); }
+.ox-node .try span { color: var(--soft); width: 100%; }
+.ox-node .try button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ox-node .graph { position: relative; border: 1px solid var(--rule); padding: 30px 28px; min-height: 150px;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.2px); background-size: 18px 18px; }
+.ox-node .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ox-node .wires path { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.ox-node .nodes { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 30px 46px; }
+.ox-node .nd { display: block; width: auto; grid-template-columns: none; position: relative; min-width: 118px; background: var(--paper); border: 1px solid var(--ink); border-radius: 6px; padding: 8px 12px 10px; cursor: grab; user-select: none; }
+.ox-node .nd::before, .ox-node .nd::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); }
+.ox-node .nd::before { left: -5px; } .ox-node .nd::after { right: -5px; }
+.ox-node .nd.p::before, .ox-node .nd.end::after { display: none; }
+.ox-node .nd small { display: block; font: 600 10px/14px var(--ft); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.ox-node .nd b { display: block; font: 800 17px/22px var(--ft); }
+.ox-node .nd.o { background: var(--ink); color: var(--paper); } .ox-node .nd.o small { color: inherit; opacity: .6; }
+.ox-node .nd.end { border-style: dashed; cursor: default; }
+.ox-node .nd.p { cursor: default; }
+.ox-node .nd.drag { opacity: .35; } .ox-node .nd.over { box-shadow: -4px 0 0 var(--ink); }
+.ox-node .nd select { all: unset; display: block; margin-top: 5px; padding: 1px 16px 2px 0; font: 600 12px/16px var(--ft); cursor: pointer; border-bottom: 1px solid currentColor;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 6px top 7px / 4px 4px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 2px top 7px / 4px 4px no-repeat; }
+.ox-node .nd select option { color: #0a0a0a; background: #fff; }
+.ox-node .nd .ctl { position: absolute; left: 0; right: 0; top: -22px; display: flex; justify-content: center; gap: 2px; opacity: 0; transition: opacity .15s; }
+.ox-node .nd:hover .ctl, .ox-node .nd:focus-within .ctl { opacity: 1; }
+.ox-node .nd .ctl button { all: unset; cursor: pointer; width: 20px; height: 18px; text-align: center; font: 600 12px/18px var(--ft); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; }
+.ox-node .pal { display: flex; flex-wrap: wrap; gap: 18px 44px; padding: 22px 0 26px; border-bottom: 1px solid var(--rule); }
+.ox-node .pal .grp > div { display: flex; gap: 4px; margin-top: 8px; }
+.ox-node .pal button { all: unset; box-sizing: border-box; cursor: pointer; width: 66px; padding: 6px 4px 6px; text-align: center; border: 1px solid transparent; border-radius: 4px; font: 600 10.5px/14px var(--ft); }
+.ox-node .pal button svg { width: 34px; margin: 0 auto 5px; }
+.ox-node .pal button:hover { border-color: var(--ink); }
+.ox-node .pal button[aria-pressed="true"] { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.ox-node button:focus-visible, .ox-node select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 900px) { .ox-node .top { grid-template-columns: 1fr; row-gap: 22px; } .ox-node .nodes { gap: 30px 34px; } .ox-node .nd { min-width: 96px; } .ox-node .nd .ctl { opacity: 1; } .ox-node .pal button { width: 56px; } }
