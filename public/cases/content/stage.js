@@ -35,7 +35,7 @@ window.PAGE = {
  "blocks": [
   {
    "t": "lead",
-   "text": "Ten commissioned stages became a year-long test ground for translating formal intuition into spatial systems."
+   "text": "Thirteen commissioned stages became a year-long test ground for translating formal intuition into spatial systems."
   },
   {
    "t": "p",

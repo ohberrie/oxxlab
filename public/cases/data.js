@@ -231,7 +231,7 @@ const ABOUT = {
 
     { title: "Professional practice", items: [
       { when: "Aug 2025 – Oct 2026", what: "Mnet M Countdown — K-pop Stage Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
-        note: "About 15 stages in 14 months for Mnet’s weekly K-pop music programme: the main stage set, pre-recording stages, and comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
+        note: "13 stages in 14 months for Mnet’s weekly K-pop music programme: the main stage set, pre-recording stages, and comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
         links: [["Project", "stage"]] },
       { when: "2025, 2026", what: "MAMA Awards 2025 & 2026 — Opening VCR Set Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
         note: "MAMA 2025 Hong Kong: six VCR sets, and the main opening set built from a module-packing rule. MAMA 2026 Osaka: the ‘K-POP DNA Lab’ opening VCR set.",
