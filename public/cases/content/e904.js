@@ -25,7 +25,7 @@ window.PAGE = {
   "h": 842
  },
  "subtitle": "Building an X from Two Lines",
- "oxx": "Intersection · Scale Variation · Hierarchy",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -362,7 +362,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -370,19 +370,39 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I reduced the X to its simplest relationship: two intersecting lines. By varying their length, scale, and angle, I explored how the same crossing principle could operate across an entire stage, from large structural diagonals to smaller braces within scaffolding."
+   "html": "<b>Hard</b> — The trailer had to open and work as the entrance in the intro."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — The image of a steel-framed construction site came first in the space."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "The crossing motif was incorporated into steel structures, scaffolding, and linear lighting. As additional scenic elements were introduced, the composition became denser. The process revealed how increasing visual information could weaken the clarity of an initially dominant formal relationship."
+   "html": "To treat the X not as a large letter to reproduce but as its minimal unit, two lines crossing, and to organize the whole stage from that relationship."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I reduced the X to its simplest relationship: two intersecting lines. By varying their length, scale, and angle, I explored how the same crossing principle could operate across an entire stage, from large structural diagonals to smaller braces within scaffolding. The crossing motif was incorporated into steel structures, scaffolding, and linear lighting."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "As additional scenic elements were introduced, the composition became denser. The process revealed how increasing visual information could weaken the clarity of an initially dominant formal relationship. Where the crossing structure was directly exposed, the X still read clearly."
   }
  ],
  "links": []

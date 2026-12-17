@@ -25,7 +25,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "One Room in Fragments",
- "oxx": "Enclosure · Subdivision · Displacement",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -187,7 +187,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -195,19 +195,39 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I explored dividing the walls into rectangular panels and displacing selected surfaces at different depths. By preserving the outer boundaries of the room, the interior could become fragmented without losing its identity as an enclosed space."
+   "html": "<b>Hard</b> — Two physical actions had to work: the tape releasing at the start and the door opening at the end. The door had to read as a real exit, not as a graphic element."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — The space had to stay recognizable as one room while appearing fragmented."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "An early proposal considered assigning variable projection depths to the panels and positioning doors or objects within the resulting composition. The final direction favored a more unified, monochromatic room. Offset panels and illuminated edges retained elements of the original fragmentation logic, although the proposed generative system was not fully implemented."
+   "html": "To keep one spatial envelope while dividing and shifting the surfaces inside it, so that the room reads as whole and as fragmented at once."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I explored dividing the walls into rectangular panels and displacing selected surfaces at different depths. By preserving the outer boundaries of the room, the interior could become fragmented without losing its identity as an enclosed space. An early proposal considered assigning variable projection depths to the panels and positioning doors or objects within the resulting composition."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "The final direction favored a more unified, monochromatic room. Offset panels and illuminated edges retained elements of the original fragmentation logic, although the proposed generative system was not fully implemented."
   }
  ],
  "links": []

@@ -25,7 +25,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "A Display Case with a Low Ceiling",
- "oxx": "Enclosure · Compression · Rectilinear Repetition",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -264,7 +264,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -272,7 +272,27 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
+  },
+  {
+   "t": "p",
+   "html": "<b>Hard</b> — The budget was adjusted during production. The character of the space had to hold in a close shot of one performer as well as in the full view."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — The impression of a low ceiling and an enclosed space came first."
+  },
+  {
+   "t": "sec",
+   "title": "Formal Intention"
+  },
+  {
+   "t": "p",
+   "html": "A closed space made by a low horizontal frame and vertical bars, read not only as confinement but as a display case for people and objects."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
   },
   {
    "t": "p",
@@ -280,7 +300,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Decisions & Outcome"
   },
   {
    "t": "p",

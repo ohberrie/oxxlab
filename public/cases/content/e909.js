@@ -25,7 +25,7 @@ window.PAGE = {
   "h": 829
  },
  "subtitle": "A Ring on Level Ground",
- "oxx": "Enclosure · Octagonal Geometry · Spatial Hierarchy",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -411,27 +411,47 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
-   "html": "The stage was conceived as an indoor fighting arena, with a staircase entrance leading into a face-off. A conventional raised ring would establish the setting clearly, but its elevated boundary could interfere with the choreography and wide formations of the performers."
+   "html": "The stage was conceived as an indoor fighting arena, with a staircase entrance leading into a face-off."
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "Instead of raising the ring, I explored defining its boundary through geometry. An octagonal floor marking established the performance area, while a corresponding illuminated outline overhead extended the same shape into three dimensions."
+   "html": "<b>Hard</b> — Many dancers move widely from side to side, so the floor had to stay open for the choreography."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — The setting should read clearly as a ring. A conventional raised ring would establish the setting clearly, but its elevated boundary could interfere with the choreography and wide formations of the performers."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "The octagonal geometry allowed the arena to remain visually recognizable without introducing a physical obstacle across the floor. Staircases and graffiti reinforced the setting, while more complex sculptural elements were concentrated above the performers. Several variations of the central overhead structure were explored through modeling."
+   "html": "To make the audience read the whole space as a fighting arena without building a physical step."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "Instead of raising the ring, I explored defining its boundary through geometry. An octagonal floor marking established the performance area, while a corresponding illuminated outline overhead extended the same shape into three dimensions. Staircases and graffiti reinforced the setting, while more complex sculptural elements were concentrated above the performers. Several variations of the central overhead structure were explored through modeling."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "The floor was left open for the performance, and the space between the two outlines, one on the floor and one overhead, reads as the ring. The octagonal geometry allowed the arena to remain visually recognizable without introducing a physical obstacle across the floor."
   }
  ],
  "links": []

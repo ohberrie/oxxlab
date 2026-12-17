@@ -29,7 +29,7 @@ window.PAGE = {
   "h": 960
  },
  "subtitle": "Encoding Motion Through Repetition",
- "oxx": "Sequential Layering · Progressive Rotation · Spatial Rhythm",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -188,27 +188,47 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
-   "html": "The original references proposed two visual directions: futuristic metallic forms and a set inspired by the movement of a metronome and its pendulum. Because the more organic metallic approach presented production difficulties, the director suggested developing the second direction. I interpreted the metronome through cold, regular motion rather than a literal reproduction of the object."
+   "html": "The original references proposed two visual directions: futuristic metallic forms and a set inspired by the movement of a metronome and its pendulum. Because the more organic metallic approach presented production difficulties, the director suggested developing the second direction. Two formal conditions came with it: the use of the triangle, and the recurrence of frames."
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I collected references involving radiating lines, repeated frames, spatial layering, and progressive movement. Sketches explored several ways of translating rhythmic motion into static geometry, including nested triangles, inclined linear elements, and fan-like arrangements. Repetition became the shared principle, while changes in orientation, scale, and spacing created different senses of movement."
+   "html": "<b>Hard</b> — Form and electric lighting, not video graphics, had to compose the space."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — Two requests from the direction: to use system lighting and electric equipment heavily, and to switch off the main stage so that this structure alone stands out."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "Early models explored combinations of triangular structures, suspended elements, and linear lighting. The developed composition used nested illuminated triangular frames as its primary spatial structure, supported by larger inclined frames and distributed linear elements. The resulting stage transformed the regular motion of a pendulum into a spatial sequence that could be experienced from different camera positions."
+   "html": "To express the periodic motion and rhythm of a metronome through a structure that does not move. I interpreted the metronome through cold, regular motion rather than a literal reproduction of the object."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I collected references involving radiating lines, repeated frames, spatial layering, and progressive movement. Sketches explored several ways of translating rhythmic motion into static geometry, including nested triangles, inclined linear elements, and fan-like arrangements. Repetition became the shared principle, while changes in orientation, scale, and spacing created different senses of movement. Line lighting follows the skeleton of the frames, and pixel modules and art panels on the floor and sides extend the same order."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "Early models explored combinations of triangular structures, suspended elements, and linear lighting. The developed composition used nested illuminated triangular frames as its primary spatial structure, supported by larger inclined frames and distributed linear elements. The resulting stage transformed the regular motion of a pendulum into a spatial sequence that could be experienced from different camera positions. Form and lighting were organized under one generative principle rather than as separate design elements."
   }
  ],
  "links": []
