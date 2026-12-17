@@ -26,10 +26,6 @@ window.PAGE = {
  },
  "blocks": [
   {
-   "t": "p",
-   "html": "THE CIRCLE : Maeda Hookepark"
-  },
-  {
    "t": "fig",
    "src": "site/assets/img/maedahooke/002_e023ce337dcfa.webp",
    "thumb": "site/assets/img/maedahooke/002_e023ce337dcfa-s.webp",

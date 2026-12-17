@@ -44,7 +44,23 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "This project aimed to enhance the design of Jungdong High School's gate and fence, focusing on visually expressing the school's identity and values. By reinterpreting the school's philosophy in a modern way, the design sought to create a symbolic space that provides a positive impression for both visitors and students. Gate Design The gate design was inspired by the concept of ‘Ilpilhwiji’ (a single, flowing brushstroke), symbolizing dynamic movement toward the future. An LED display was installed on the left side of the gate, designed to present various content, including the school’s identity, informational texts, media art, and motion graphics. Fence Design The fence design incorporated the school motto, ‘Honesty, Diligence, Cleanliness’, as its core theme. This motto was translated into a typographic pattern applied to the fence, visually reinforcing the school’s values while maintaining a cohesive identity."
+   "html": "This project aimed to enhance the design of Jungdong High School's gate and fence, focusing on visually expressing the school's identity and values. By reinterpreting the school's philosophy in a modern way, the design sought to create a symbolic space that provides a positive impression for both visitors and students."
+  },
+  {
+   "t": "sec",
+   "title": "Gate design"
+  },
+  {
+   "t": "p",
+   "html": "The gate design was inspired by the concept of ‘Ilpilhwiji’ (a single, flowing brushstroke), symbolizing dynamic movement toward the future. An LED display was installed on the left side of the gate, designed to present various content, including the school’s identity, informational texts, media art, and motion graphics."
+  },
+  {
+   "t": "sec",
+   "title": "Fence design"
+  },
+  {
+   "t": "p",
+   "html": "The fence design incorporated the school motto, ‘Honesty, Diligence, Cleanliness’, as its core theme. This motto was translated into a typographic pattern applied to the fence, visually reinforcing the school’s values while maintaining a cohesive identity."
   },
   {
    "t": "fig",

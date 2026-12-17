@@ -26,10 +26,6 @@ window.PAGE = {
  },
  "blocks": [
   {
-   "t": "p",
-   "html": "Coquimbo, Ironbelt"
-  },
-  {
    "t": "fig",
    "src": "site/assets/img/coquimbo/004_b13ea0f2fe958.webp",
    "thumb": "site/assets/img/coquimbo/004_b13ea0f2fe958-s.webp",
@@ -74,7 +70,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "In Brief 1, students were tasked with individually analyzing Broadgate Circle in London. Each student conducted urban mapping based on a specific keyword, and my assigned keyword was Activity & Time. Broadgate Circle is a public space primarily used by high-salary office workers, and its usage changed based on the surrounding environment and the time of day. <br>Based on this, I conducted:"
+   "html": "In Brief 1, students were tasked with individually analyzing Broadgate Circle in London. Each student conducted urban mapping based on a specific keyword, and my assigned keyword was Activity & Time. Broadgate Circle is a public space primarily used by high-salary office workers, and its usage changed based on the surrounding environment and the time of day."
   },
   {
    "t": "p",
@@ -130,7 +126,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "As a result, my project aimed to integrate these three elements were combined to propose a new urban narrative that connects Coquimbo’s past, present, and future :"
+   "html": "As a result, my project combined three aims into a new urban narrative that connects Coquimbo’s past, present, and future:"
   },
   {
    "t": "p",

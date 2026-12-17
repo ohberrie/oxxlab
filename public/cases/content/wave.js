@@ -36,7 +36,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "The Wave : an Automata pavillion mock-up for the Seoul National University of Education"
+   "title": "The Wave : an Automata pavilion mock-up for the Seoul National University of Education"
   },
   {
    "t": "sec",
@@ -100,7 +100,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "It was recognized as one of the outstanding works of the exhibition"
+   "html": "It was recognized as one of the outstanding works of the exhibition."
   },
   {
    "t": "fig",
