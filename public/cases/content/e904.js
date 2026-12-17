@@ -24,15 +24,9 @@ window.PAGE = {
   "w": 1123,
   "h": 842
  },
+ "subtitle": "Building an X from Two Lines",
+ "oxx": "Intersection · Scale Variation · Hierarchy",
  "blocks": [
-  {
-   "t": "p",
-   "html": "MCountdown E.904 stage"
-  },
-  {
-   "t": "p",
-   "html": "CJ ENM music program stage design"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/MCountdown904/004_dc1a5b7955cf2.webp",
@@ -365,6 +359,30 @@ window.PAGE = {
      "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The brief called for a rough, construction-site atmosphere with an energetic street aesthetic. A graffiti-covered trailer would open to reveal the performers. The Roman numeral X, marking MONSTA X's tenth anniversary, became the starting point for organizing the space."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I reduced the X to its simplest relationship: two intersecting lines. By varying their length, scale, and angle, I explored how the same crossing principle could operate across an entire stage, from large structural diagonals to smaller braces within scaffolding."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The crossing motif was incorporated into steel structures, scaffolding, and linear lighting. As additional scenic elements were introduced, the composition became denser. The process revealed how increasing visual information could weaken the clarity of an initially dominant formal relationship."
   }
  ],
  "links": []

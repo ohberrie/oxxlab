@@ -131,7 +131,7 @@
              : `<div class="sp-hero soon">${p.wip ? "WORK IN PROGRESS" : "IMAGES TO COME"}</div>`}
       <div class="in">
         <header class="sp-title">
-          <div>${eyebrow ? `<p class="sp-eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${esc(page.title || p.title)}</h1></div>
+          <div>${eyebrow ? `<p class="sp-eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${esc(page.title || p.title)}</h1>${page.subtitle ? `<p class="sp-sub">${esc(page.subtitle)}</p>` : ""}</div>
           ${caption ? `<p class="sp-lead">${esc(caption)}</p>` : ""}
         </header>
         <div class="sp-facts">${meta.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div>
@@ -225,7 +225,7 @@
             <div class="ask-d">${r.svg}</div></div>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "story") band(story(b));
         else if (b.t === "details") { flush(); html += `<details class="pj-details"><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
-            d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}</div></details>`; }
+            d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}${page.oxx ? `<p class="pj-oxx"><small>OXX reading</small>${esc(page.oxx)}</p>` : ""}</div></details>`; }
         else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>

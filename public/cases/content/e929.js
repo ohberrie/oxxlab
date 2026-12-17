@@ -28,15 +28,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "Building a Spine Along a Curve",
+ "oxx": "Path-following Repetition · Curvature · Adaptive Orientation",
  "blocks": [
-  {
-   "t": "p",
-   "html": "Snake - NCT Taeyong"
-  },
-  {
-   "t": "p",
-   "html": "Stage design"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd929/004_71f7dba2b3bc2.webp",
@@ -299,6 +293,30 @@ window.PAGE = {
      "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The project began with the idea of suspending a snake-like skeleton above the stage. Individual vertebrae needed to remain recognizable as separate rigid elements while collectively suggesting the movement and continuity of a flexible body."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I used a curved overhead path to organize a sequence of repeated bone-like modules. Each module could change its orientation and scale according to its position along the path, allowing rigid elements to collectively describe a continuous curvature."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "Grasshopper was used to control the placement and scale of the modules and prepare profiles for laser cutting. The construction translated the digital geometry into assembled timber components. As the design developed, larger skeletal elements were incorporated into the rear and floor areas, extending the motif beyond the suspended spine."
   }
  ],
  "links": []

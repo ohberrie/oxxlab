@@ -24,15 +24,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "One Room in Fragments",
+ "oxx": "Enclosure · Subdivision · Displacement",
  "blocks": [
-  {
-   "t": "p",
-   "html": "MCountdown E.912 stage"
-  },
-  {
-   "t": "p",
-   "html": "Stage design"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd912/004_d87b49eadb8e8.webp",
@@ -190,6 +184,30 @@ window.PAGE = {
      "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The performance begins with tape being released from the surrounding space and ends with the performers escaping through a door. The set needed to function as a recognizable room while suggesting that its surfaces had already begun to break apart."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I explored dividing the walls into rectangular panels and displacing selected surfaces at different depths. By preserving the outer boundaries of the room, the interior could become fragmented without losing its identity as an enclosed space."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "An early proposal considered assigning variable projection depths to the panels and positioning doors or objects within the resulting composition. The final direction favored a more unified, monochromatic room. Offset panels and illuminated edges retained elements of the original fragmentation logic, although the proposed generative system was not fully implemented."
   }
  ],
  "links": []

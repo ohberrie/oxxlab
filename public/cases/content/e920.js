@@ -24,11 +24,9 @@ window.PAGE = {
   "w": 1280,
   "h": 1707
  },
+ "subtitle": "A Display Case with a Low Ceiling",
+ "oxx": "Enclosure · Compression · Rectilinear Repetition",
  "blocks": [
-  {
-   "t": "p",
-   "html": "CJ ENM music program stage design"
-  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd920/004_a879f7db0e0f7.webp",
@@ -263,6 +261,30 @@ window.PAGE = {
      "cap": ""
     }
    ]
+  },
+  {
+   "t": "sec",
+   "title": "Direction"
+  },
+  {
+   "t": "p",
+   "html": "The brief called for the tense atmosphere of a clandestine auction. The performers needed to appear confined within a low-ceilinged space that also resembled an exhibition or display environment."
+  },
+  {
+   "t": "sec",
+   "title": "Design Approach"
+  },
+  {
+   "t": "p",
+   "html": "I used a suspended rectangular ceiling and vertical bars to define a compressed enclosure. By integrating display elements into the bars, the structure could function both as a boundary surrounding the performers and as a framework for presenting objects."
+  },
+  {
+   "t": "sec",
+   "title": "Development"
+  },
+  {
+   "t": "p",
+   "html": "The initial composition relied on the relationship between enclosure, structural rhythm, and displayed objects. During budget adjustments, some material elements were reduced. This made the surrounding bars less effective as a background in tighter camera shots. Display and material elements were subsequently reintroduced to strengthen the setting at different viewing scales."
   }
  ],
  "links": []
