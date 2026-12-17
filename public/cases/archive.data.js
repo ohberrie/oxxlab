@@ -52,6 +52,10 @@ const ARCHIVE = [
   { id: "ald1", title: "ALD1 Showcase", year: 2025, lane: "comp", slug: "ald1showcase", stage: true,
     thumb: "16_M2_ALD1_showcase_stage-s.webp",
     caption: "M2 showcase stage for ALD1", meta: "CJ ENM / M2 — stage design" },
+  /* the 2025 MAMA Awards VCR for ZEROBASEONE; stood under "MAMA 2026 Osaka" by mistake until 2026-12-17 */
+  { id: "mamazb1", title: "MAMA 2025 — ZEROBASEONE VCR", year: 2025, lane: "inter", slug: "mamazb1",
+    thumb: "17_MAMA_2026_ZEROBASEONE_VCR_set-s.webp",
+    caption: "VCR set for ZEROBASEONE, 2025 MAMA Awards", meta: "CJ ENM / Mnet — VCR set design" },
   { id: "jungdong", title: "Jungdong High School", year: 2024, lane: "make", slug: "jungdongentrance",
     thumb: "23_Jungdong-Highschool_Entrance-s.webp",
     caption: "a gate and fence for Jungdong High School", meta: "Professional — Seoul" },

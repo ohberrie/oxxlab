@@ -81,8 +81,8 @@ const PROJECTS = [
     meta: "EXchange (TVING) — set design" },
 
   { id: "mama2026", title: "MAMA 2026 Osaka", year: 2026, x: 1580, y: 820,
-    thumb: "mama2026_opening-s.webp", slug: "mamazb1",
-    caption: "VCR sets for the 2026 MAMA Awards, Osaka", meta: "CJ ENM — VCR set design" },
+    thumb: "mama2026_opening-s.webp", slug: "mama2026",   /* slug only says "has a content file"; the ZEROBASEONE VCR (old slug mamazb1) is its own page in archive.data.js */
+    caption: "opening VCR set for the 2026 MAMA Awards, Osaka", meta: "CJ ENM — VCR set design" },
 ];
 
 /* The trunk is a chain of questions, read top to bottom: each row is what the
