@@ -396,24 +396,70 @@
   });
 
   // ── the other options, as a catalogue of small black models ───────────
+  //    No lines on the black: the volume is in the tone. A face takes one of three blacks by the way it looks (up, to one side,
+  //    to the other); the closed, lit cubes stay white with a black edge. The models are worked out point by point, keeping the
+  //    nearest face at each (a depth buffer, finer than the canvas and then averaged down), so cubes of two sizes hide each other
+  //    correctly and no paper shows between two faces. They are drawn once.
   var THUMB = { yaw: -0.62, pitch: 0.62, zoom: 1.02 };
+  var TONES = [0, 0x5c, 0x0a, 0x2b];                    // nothing, top, the side turned left on the sheet, the side turned right
   function drawThumb(canvas, r) {
     var c2 = canvas.getContext('2d'), wh = fit(canvas, c2), g = r.grid, P = projector(g, THUMB, wh[0], wh[1]);
     drawFloor(c2, P, r, true, true);
-    var order = r.cubes.map(function (c, n) { return [P(PL.centre(g, c))[2], n]; });
-    order.sort(function (a, b) { return b[0] - a[0]; });
-    c2.lineJoin = 'round';
-    order.forEach(function (o) {
-      var c = r.cubes[o[1]], v = PL.corners(g, c), mid = PL.centre(g, c), lit = r.lit.indexOf(o[1]) >= 0;
+    var ow = canvas.width, oh = canvas.height, T = ow / wh[0], ss = T >= 2 ? 2 : 3, R = T * ss, W = ow * ss, H = oh * ss;
+    if (!W || !H) return;
+    var cy = Math.cos(THUMB.yaw), sy = Math.sin(THUMB.yaw), x, y, id, n;
+    var zb = new Float32Array(W * H).fill(1e9), cls = new Uint8Array(W * H);   // per point: depth, and 1 top · 2 left · 3 right, + 4 on a lit cube
+    r.cubes.forEach(function (c, m) {
+      var v = PL.corners(g, c), mid = PL.centre(g, c), lit = r.lit.indexOf(m) >= 0 ? 4 : 0;
       FACES.forEach(function (f) {
-        var a = v[f[0]], b = v[f[1]], d = v[f[3]], e = v[f[2]];
-        var nx = (a[0] + e[0]) / 2 - mid[0], ny = (a[1] + e[1]) / 2 - mid[1], nz = (a[2] + e[2]) / 2 - mid[2];
+        var a = v[f[0]], e = v[f[2]], nx = (a[0] + e[0]) / 2 - mid[0], ny = (a[1] + e[1]) / 2 - mid[1], nz = (a[2] + e[2]) / 2 - mid[2];
         if (nx * P.dir[0] + ny * P.dir[1] + nz * P.dir[2] >= 0) return;      // turned away
-        trace(c2, P, [a, b, e, d], true);
-        c2.fillStyle = lit ? '#ffffff' : C.ink; c2.fill();
-        c2.strokeStyle = lit ? C.ink : '#ffffff'; c2.lineWidth = 0.6; c2.stroke();   // white hairlines on black
+        var k = (nz > 1e-6 ? 1 : nx * cy - ny * sy < 0 ? 2 : 3) + lit;
+        var q = f.map(function (i) { var s = P(v[i]); return [s[0] * R, s[1] * R, s[2]]; });
+        [[q[0], q[1], q[2]], [q[0], q[2], q[3]]].forEach(function (t) {     // the face as two triangles
+          var x0 = Math.max(0, Math.floor(Math.min(t[0][0], t[1][0], t[2][0]))), x1 = Math.min(W - 1, Math.ceil(Math.max(t[0][0], t[1][0], t[2][0])));
+          var y0 = Math.max(0, Math.floor(Math.min(t[0][1], t[1][1], t[2][1]))), y1 = Math.min(H - 1, Math.ceil(Math.max(t[0][1], t[1][1], t[2][1])));
+          var den = (t[1][1] - t[2][1]) * (t[0][0] - t[2][0]) + (t[2][0] - t[1][0]) * (t[0][1] - t[2][1]);
+          if (Math.abs(den) < 1e-9) return;
+          for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+            var px = x + 0.5 - t[2][0], py = y + 0.5 - t[2][1];
+            var l0 = ((t[1][1] - t[2][1]) * px + (t[2][0] - t[1][0]) * py) / den, l1 = ((t[2][1] - t[0][1]) * px + (t[0][0] - t[2][0]) * py) / den, l2 = 1 - l0 - l1;
+            if (l0 < -1e-4 || l1 < -1e-4 || l2 < -1e-4) continue;
+            var d = l0 * t[0][2] + l1 * t[1][2] + l2 * t[2][2], id = y * W + x;
+            if (d < zb[id] - 1e-5) { zb[id] = d; cls[id] = k; }
+          }
+        });
       });
     });
+    for (n = 1; n <= 3; n++) for (y = n; y < H - n; y++) for (x = n; x < W - n; x++) {   // a stray point where two cubes meet takes the face its neighbours agree on
+      id = y * W + x; var l = id - n, rt = id + n, u = id - n * W, dn = id + n * W;
+      if (cls[l] && cls[l] === cls[rt] && cls[u] === cls[dn] && cls[l] === cls[u] && Math.abs(zb[l] - zb[rt]) < 0.15 && Math.abs(zb[u] - zb[dn]) < 0.15 &&
+          (cls[id] !== cls[l] || Math.abs(zb[id] - (zb[l] + zb[rt]) / 2) > 0.1)) { cls[id] = cls[l]; zb[id] = (zb[l] + zb[rt]) / 2; }
+    }
+    var val = new Uint8Array(W * H), on = new Uint8Array(W * H), edge = new Uint8Array(W * H);
+    for (id = 0; id < W * H; id++) if (cls[id]) { on[id] = 1; val[id] = cls[id] > 4 ? 255 : TONES[cls[id]]; }
+    function edged(i, j) {                                  // a black line where white meets the paper, the black, or another white face
+      var a = cls[i], b = cls[j], wa = !a || a > 4, wb = !b || b > 4;
+      if (!a && !b) return false;
+      if (wa !== wb) return true;
+      return wa && (!a || !b || a !== b || Math.abs(zb[i] - zb[j]) > 0.15);
+    }
+    for (y = 0; y < H - 1; y++) for (x = 0; x < W - 1; x++) { id = y * W + x; if (edged(id, id + 1) || edged(id, id + W)) edge[id] = 1; }
+    var rad = Math.max(1, Math.round(0.3 * R));          // the line is 0.6 px wide
+    for (y = rad; y < H - rad; y++) for (x = rad; x < W - rad; x++) {
+      if (!edge[y * W + x]) continue;
+      for (var dy = -rad; dy <= rad; dy++) for (var dx = -rad; dx <= rad; dx++) if (dx * dx + dy * dy <= rad * rad + 1) { id = (y + dy) * W + x + dx; val[id] = 0x0a; on[id] = 1; }
+    }
+    var img = c2.getImageData(0, 0, ow, oh), D = img.data;
+    for (y = 0; y < oh; y++) for (x = 0; x < ow; x++) {
+      var sv = 0, sa = 0;
+      for (var b = 0; b < ss; b++) for (var a = 0; a < ss; a++) { id = (y * ss + b) * W + x * ss + a; sa += on[id]; sv += val[id] * on[id]; }
+      if (!sa) continue;
+      var al = sa / (ss * ss), tone = sv / sa, o = (y * ow + x) * 4;
+      for (n = 0; n < 3; n++) D[o + n] = Math.round(tone * al + D[o + n] * (1 - al));
+      D[o + 3] = Math.round(255 * al + D[o + 3] * (1 - al));
+    }
+    c2.putImageData(img, 0, 0);
   }
   var thumbs = false;
   function showOptions() {
@@ -424,7 +470,7 @@
           (p.tilt ? '45°' : '90°') + ' · ' + p.bigCount + ' + ' + p.smallCount + '</span></button>';
       }).join('');
       var cs = $('options').querySelectorAll('canvas');
-      for (var m = 0; m < cs.length; m++) drawThumb(cs[m], options[m]);
+      [].forEach.call(cs, function (c, m) { setTimeout(function () { drawThumb(c, options[m]); }, 30 * m); });   // one at a time, after the tool itself is on the page
       thumbs = true;
     }
     var bs = $('options').querySelectorAll('button');
