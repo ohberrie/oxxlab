@@ -29,7 +29,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "Building a Spine Along a Curve",
- "oxx": "Path-following Repetition · Curvature · Adaptive Orientation",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -296,7 +296,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -304,19 +304,35 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I used a curved overhead path to organize a sequence of repeated bone-like modules. Each module could change its orientation and scale according to its position along the path, allowing rigid elements to collectively describe a continuous curvature."
+   "html": "<b>Hard</b> — The form had to hang from the overhead circular truss, and the size and orientation of every vertebra had to be buildable as a real part."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "Grasshopper was used to control the placement and scale of the modules and prepare profiles for laser cutting. The construction translated the digital geometry into assembled timber components. As the design developed, larger skeletal elements were incorporated into the rear and floor areas, extending the motif beyond the suspended spine."
+   "html": "For short, rigid elements to follow a curved path and read together as one spine with organic movement."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I used a curved overhead path to organize a sequence of repeated bone-like modules. Each module could change its orientation and scale according to its position along the path, allowing rigid elements to collectively describe a continuous curvature. Grasshopper was used to control the placement and scale of the modules and prepare profiles for laser cutting. The construction translated the digital geometry into assembled timber components."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "As the design developed, larger skeletal elements were incorporated into the rear and floor areas, extending the motif beyond the suspended spine. These later elements came from the direction of the show and are not products of the path-following rule that generated the spine."
   }
  ],
  "links": []

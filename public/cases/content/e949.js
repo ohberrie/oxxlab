@@ -29,7 +29,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "A Rave Inside a Ruin",
- "oxx": "Fragmentation · Disrupted Enclosure · Structural Displacement",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -142,7 +142,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -150,19 +150,39 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I explored broken wall sections, exposed structural edges, and tilted overhead trusses. By preserving parts of the original architectural geometry, the fragmented elements could remain recognizable as the remains of a building rather than unrelated abstract objects."
+   "html": "<b>Hard</b> — The central floor had to stay clear for the choreography."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — The ruin and the working club had to read together, with the visual weight carried by form, truss, and lighting at the sides and overhead."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "The composition concentrated its visual weight on the sides and overhead, preserving the central floor for choreography. Concrete-textured surfaces, mesh, cables, and lighting elements reinforced the contrast between an abandoned architectural shell and an active performance environment."
+   "html": "Not a complete architectural space, but one in which the original building can still be inferred although part of it has collapsed."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I explored broken wall sections, exposed structural edges, and tilted overhead trusses. By preserving parts of the original architectural geometry, the fragmented elements could remain recognizable as the remains of a building rather than unrelated abstract objects. Cracks, broken sections, cables, mesh, and lighting carry the relation between the ruin and the club."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "The composition concentrated its visual weight on the sides and overhead, preserving the central floor for choreography. The production proposal specified concrete-textured finishes on timber, mesh, and flexible conduit."
   }
  ],
  "links": []

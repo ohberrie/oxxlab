@@ -29,7 +29,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "Where the Floor Folds into the Wall",
- "oxx": "Layering · Folding · Axis Reorientation",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -191,7 +191,15 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Design Conditions"
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — The boundary of the room, the connection between floor and elevation, and the relationship of form across three surfaces mattered most."
+  },
+  {
+   "t": "sec",
+   "title": "Formal Intention"
   },
   {
    "t": "p",
@@ -199,7 +207,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Exploration"
   },
   {
    "t": "p",
@@ -207,7 +215,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Decisions & Outcome"
   },
   {
    "t": "p",

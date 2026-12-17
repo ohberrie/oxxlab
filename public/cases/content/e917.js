@@ -25,7 +25,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "Drawing the Eye to a Vanishing Point",
- "oxx": "Perspective Convergence · Layering · Directionality",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -74,7 +74,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -82,15 +82,31 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I used converging directions as the organizing principle. Linear lighting, divided planes, and truss elements were arranged along a shared depth axis, creating different degrees of spatial convergence depending on the camera position."
+   "html": "<b>Hard</b> — The intro shot fixed a camera path along the extended floor, and the frontal camera position was the main view. The LED surfaces of the transition stage and the main stage had to be planned together."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
+  },
+  {
+   "t": "p",
+   "html": "For structural lines to converge on a single vanishing point, and for physically separate planes to overlap into a visually deep space."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I used converging directions as the organizing principle. Linear lighting, divided planes, and truss elements were arranged along a shared depth axis, creating different degrees of spatial convergence depending on the camera position. From the front the convergence of directions shows; from an angle, the real distance between the planes."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
   },
   {
    "t": "p",

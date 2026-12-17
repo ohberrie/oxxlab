@@ -29,7 +29,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "Arcs Drawn from a Clock Face",
- "oxx": "Radial Layering · Circular Repetition · Axis Variation",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -212,7 +212,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
@@ -220,19 +220,39 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "I expanded the circular geometry of a clock into layered arches and arcs. The composition maintained an overall bilateral relationship while allowing the endpoints and distribution of individual arcs to vary."
+   "html": "<b>Hard</b> — A clock at the center of the stage."
+  },
+  {
+   "t": "p",
+   "html": "<b>Soft</b> — An overall impression of bilateral symmetry."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "An early proposal also considered a radial lighting pattern extending from the clock across the floor. The final design placed greater emphasis on the clock and foreground arches. Metallic surfaces, painted wood grain, and warmer colors altered the material character of the initial studies."
+   "html": "A space where circular form expands outward from the central clock and the flow of time is felt as the repetition of arcs."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "I expanded the circular geometry of a clock into layered arches and arcs. The composition maintained an overall bilateral relationship while allowing the endpoints and distribution of individual arcs to vary. An early proposal also considered a radial lighting pattern extending from the clock across the floor."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "The final design placed greater emphasis on the clock and foreground arches, and the floor lighting pattern was not part of it. Metallic surfaces, painted wood grain, and warmer colors altered the material character of the initial studies."
   }
  ],
  "links": []

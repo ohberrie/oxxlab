@@ -25,7 +25,7 @@ window.PAGE = {
   "h": 1707
  },
  "subtitle": "Tracing a Bounce",
- "oxx": "Linear Continuity · Trajectory · Rhythmic Connection",
+ "oxx": "Work in progress",
  "blocks": [
   {
    "t": "fig",
@@ -194,27 +194,43 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "Direction"
+   "title": "Given Brief"
   },
   {
    "t": "p",
-   "html": "The stage reinterpreted a street basketball court as a playful, slightly surreal setting for a confession of love. The basketball hoop became an early object of formal exploration."
+   "html": "The stage reinterpreted a street basketball court as a playful, slightly surreal setting for a confession of love."
   },
   {
    "t": "sec",
-   "title": "Design Approach"
+   "title": "Design Conditions"
   },
   {
    "t": "p",
-   "html": "My initial proposal investigated overlapping and accumulating basketball hoops into an impossible court. Following further development, the composition shifted toward connecting separate scenic elements through continuous curves inspired by the movement of a bouncing ball."
+   "html": "<b>Soft</b> — The court had to be identifiable as a basketball court without reproducing a real one. The final direction developed from the spatial division proposed by the art director."
   },
   {
    "t": "sec",
-   "title": "Development"
+   "title": "Formal Intention"
   },
   {
    "t": "p",
-   "html": "The final spatial arrangement developed from the art director's sketch. Curved lines extended between the major set pieces, creating a continuous visual trajectory across otherwise disconnected objects. The earlier interest in repeated hoops evolved into a linear rhythm distributed throughout the stage."
+   "html": "At first, to repeat and overlap the basketball hoop, a familiar object, into something unreal. Later, to use the movement and trajectory of the ball to connect separate parts of the set."
+  },
+  {
+   "t": "sec",
+   "title": "Design Exploration"
+  },
+  {
+   "t": "p",
+   "html": "My initial proposal investigated overlapping and accumulating basketball hoops into an impossible court. Following further development, the composition shifted toward connecting separate scenic elements through continuous curves inspired by the movement of a bouncing ball. The curves extended into structural frames, illuminated lines, and graphic elements."
+  },
+  {
+   "t": "sec",
+   "title": "Decisions & Outcome"
+  },
+  {
+   "t": "p",
+   "html": "The overlapping-hoop proposal was not adopted. The final spatial arrangement developed from the art director's sketch. Curved lines extended between the major set pieces, creating a continuous visual trajectory across otherwise disconnected objects. The early and the final proposals were not variations of one parameter: the way of organizing form was itself different."
   }
  ],
  "links": []
