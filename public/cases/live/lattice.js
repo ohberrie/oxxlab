@@ -70,7 +70,12 @@
 
   /* generate_placements: poly is the closed curve as [[x, y] …] in mm. */
   function generate(poly, P) {
-    const unit = P.unit, rnd = mulberry(P.seed), adj = P.adj, gp = P.gp;
+    const unit = P.unit, adj = P.adj, gp = P.gp;
+    const at = (i, j, c) => {                               // a number in (0, 1) that belongs to this seed, this cell and this use
+      let x = Math.imul(P.seed + 1, 374761393) ^ Math.imul(i, 668265263) ^ Math.imul(j, 1274126177) ^ Math.imul(c + 1, 2246822519);
+      x = Math.imul(x ^ (x >>> 15), 2246822519); x = Math.imul(x ^ (x >>> 13), 3266489917);
+      return (((x ^ (x >>> 16)) >>> 0) + 0.5) / 4294967296;
+    };
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     poly.forEach(([x, y]) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; });
     const i0 = Math.floor(minX / unit) - 1, i1 = Math.ceil(maxX / unit) + 1, j0 = Math.floor(minY / unit) - 1, j1 = Math.ceil(maxY / unit) + 1;
@@ -124,7 +129,7 @@
     /* 3 — CENTER: the largest module, somewhere in the deepest fifth of the shape */
     const cx = P.x, cy = P.y;
     const sorted = cells.slice().sort((a, b) => dist[b] - dist[a]);
-    const top = shuffle(sorted.slice(0, Math.max(5, Math.floor(sorted.length / 5))), rnd);
+    const top = sorted.slice(0, Math.max(5, Math.floor(sorted.length / 5))).sort((p, q) => at(i0 + (q % W), j0 + Math.floor(q / W), 0) - at(i0 + (p % W), j0 + Math.floor(p / W), 0));
     let center = null;
     for (const list of [top, sorted]) {
       for (const k of list) {
@@ -152,26 +157,19 @@
       return Math.pow(Math.max(base, 0.001), gp);
     };
     for (const [t, w, h] of others) {
-      const fam = FAM[t], dead = new Uint8Array(N);
-      for (;;) {
-        const cand = [];
-        for (const k of cells) if (!type[k] && !dead[k]) cand.push(k);
-        if (!cand.length) break;
-        const key = new Float64Array(cand.length);
-        for (let m = 0; m < cand.length; m++) key[m] = gp <= 0 ? rnd() : Math.pow(rnd(), 1 / weight(cand[m], fam));
-        let order = null, found = false;
-        for (let n = 0; n < cand.length && !found; n++) {
-          let m;
-          if (n < 8) { m = 0; for (let q = 1; q < key.length; q++) if (key[q] > key[m]) m = q; }      // the next best, without sorting everything
-          else { if (!order) order = Array.from(key.keys()).filter(q => key[q] >= 0).sort((p, q) => key[q] - key[p]); m = order[n - 8]; if (m === undefined) break; }
-          key[m] = -1;
-          const k = cand[m], ci = k % W, cj = Math.floor(k / W), origins = [];
-          for (let di = 0; di < w; di++) for (let dj = 0; dj < h; dj++) origins.push([ci - di, cj - dj]);
-          shuffle(origins, rnd);
-          for (const [oi, oj] of origins) if (placeable(oi, oj, w, h, t)) { commit(oi, oj, w, h, t); found = true; break; }
-          if (!found) dead[k] = 1;
-        }
-        if (!found) break;
+      /* The chance of a cell is tied to the cell itself (seed, place, type), not to the order of a random stream:
+         moving the curve a little changes the fill only where the cells changed, instead of reshuffling all of it (12-17).
+         One pass in the order of the keys is the same search: a cell that fails once can only fail again later. */
+      const fam = FAM[t], key = new Float64Array(N);
+      const cand = cells.filter(k => !type[k]);
+      for (const k of cand) { const r = at(i0 + (k % W), j0 + Math.floor(k / W), t + 1); key[k] = gp <= 0 ? r : Math.pow(r, 1 / weight(k, fam)); }
+      cand.sort((p, q) => key[q] - key[p] || p - q);
+      for (const k of cand) {
+        if (type[k]) continue;
+        const ci = k % W, cj = Math.floor(k / W), origins = [];
+        for (let di = 0; di < w; di++) for (let dj = 0; dj < h; dj++) origins.push([ci - di, cj - dj, at(i0 + ci - di, j0 + cj - dj, 64 + t)]);
+        origins.sort((p, q) => q[2] - p[2]);
+        for (const [oi, oj] of origins) if (placeable(oi, oj, w, h, t)) { commit(oi, oj, w, h, t); break; }
       }
     }
     let occupied = 0;
