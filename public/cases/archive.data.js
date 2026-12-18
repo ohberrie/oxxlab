@@ -72,7 +72,7 @@ const ARCHIVE = [
   { id: "e923", title: "KickFlip — Eye-Poppin’", year: 2026, lane: "comp", slug: "70", stage: true,
     thumb: "13_Lovely_Court-_KickFlip-s.webp",
     caption: "M Countdown stage, E.923 · Lovely Court", meta: "CJ ENM / Mnet — stage design" },
-  { id: "e926", title: "Park Jihoon — Bodyelse", year: 2026, lane: "comp", slug: "71", stage: true,
+  { id: "e926", title: "PARK JIHOON — Bodyelse", year: 2026, lane: "comp", slug: "71", stage: true,
     thumb: "04_Circular_Clock_-_Park_Ji_hoon-s.webp",
     caption: "M Countdown stage, E.926 · Circular Clock", meta: "CJ ENM / Mnet — stage design" },
   { id: "e929", title: "TAEYONG — WYLD", year: 2026, lane: "comp", slug: "mcd929", stage: true,
