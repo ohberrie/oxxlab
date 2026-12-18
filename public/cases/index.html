@@ -68,11 +68,11 @@
   .swap { transition: opacity .25s ease; } .swap.out { opacity: 0; }
 
   /* lines */
-  svg.lines { left: 0; top: 0; width: 1440px; height: 900px; overflow: visible; pointer-events: none; }
+  svg.lines { left: 0; top: 0; width: 1440px; height: 900px; overflow: visible; pointer-events: none; transition: opacity .4s ease; }
   .guide { fill: none; stroke: var(--line-light); stroke-width: 1; stroke-dasharray: 1 4; }
   .rule { fill: none; stroke: var(--line-light); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity .4s ease; }
   .path { fill: none; stroke: var(--line); stroke-width: 1.3; }
-  .endcap { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 1.3px solid var(--ink); background: var(--paper); transition: transform .7s var(--ease); }
+  .endcap { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border: 1.3px solid var(--ink); background: var(--paper); transition: transform .7s var(--ease), opacity .4s ease; }
 
   /* origin, lanes */
   .root { left: 96px; top: 505px; cursor: pointer; }
@@ -110,9 +110,9 @@
   .w > .wip { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
   .board.dense[data-for="all"] .w:not(.hot) > .wip { opacity: 1; pointer-events: auto; }
   .cap { left: -34px; top: 134px; width: 180px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--soft); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
-  .shot { left: 28px; bottom: 70px; width: 56px; height: 56px; overflow: hidden; opacity: 0; background: var(--box); box-shadow: var(--shadow-hot); transition: width .45s var(--ease), height .45s var(--ease), opacity .2s ease; pointer-events: none; }
+  .shot { left: 98px; bottom: 70px; width: 56px; height: 56px; overflow: hidden; opacity: 0; background: var(--box); box-shadow: var(--shadow-hot); transition: width .45s var(--ease), height .45s var(--ease), opacity .2s ease; pointer-events: none; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .w.flip .shot { left: auto; right: 28px; }
+  .w.flip .shot { left: auto; right: 98px; }
 
   /* all work, by year: one column per work */
   .board[data-for="all"] .title { left: 19px; width: 74px; font-size: 10.5px; }
@@ -134,14 +134,18 @@
   .w.rest .title, .w.rest .step { opacity: 0; }
   .w.rest:hover .mark { opacity: 1; }
 
-  /* hover: the mark gives way to the work itself */
+  /* hover: the step between the map and the page (Berrie, 2026-12-18) — everything else steps back, line included,
+     and this one work stands alone: its mark in full black at full size, the work itself beside it (not over it) */
   .w.hot { z-index: 5; }
   .w.hot .shot.has { width: 252px; height: 168px; opacity: 1; }
-  .w.hot .shot.has ~ .mark { opacity: 0; }
+  .board .w.hot .mark, .board.dense[data-for="all"] .w.hot .mark { transform: scale(1); opacity: 1; }
+  .board.dense[data-for="all"] .w.high.hot .mark { transform: translateY(-44px) scale(1); }
+  .board .w.hot .node { transform: none; background: var(--ink); opacity: 1; }
+  .board.peek svg.lines, .board.peek .endcap { opacity: .22; }
   .w.hot .title { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
   .w.hot .cap { opacity: 1; }
   .w.hot .step { opacity: 0; }
-  .board.peek .w:not(.hot) { opacity: .3; }
+  .board.peek .w:not(.hot) { opacity: .14; }
   .board[data-for="all"] .w.hot .title { left: -34px; width: 180px; font-size: 12px; }
 
   /* ?sheet: the marks, large */
