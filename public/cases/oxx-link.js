@@ -22,6 +22,7 @@
 .oxl small { display: block; font: 600 12px/18px var(--ft, inherit); letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
 .oxl h3 { font: 800 28px/34px var(--ft, inherit); margin: 8px 0 18px; }
 .oxl a { color: inherit; }
+.oxl .wip { margin: -6px 0 18px; font-size: 15px; line-height: 22px; color: var(--soft); }
 .oxl .go { font: 600 15px/22px var(--ft, inherit); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .oxl ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .oxl li { border-top: 1px solid var(--rule, color-mix(in srgb, var(--ink) 18%, transparent)); }
@@ -39,10 +40,11 @@
   el.setAttribute("aria-label", "Formal study in OXX");
   el.innerHTML =
     `<div class="dg"><svg data-d="${me.d}"></svg></div>` +
-    `<div><small>Formal study / OXX</small><h3>Repetition × ${me.rel}</h3>` +
-    `<a class="go" href="oxx.html?stage=${me.key}#archive">Explore this relationship in OXX ↗</a></div>` +
-    `<div><small>Related formal studies</small><ul>` +
-    STAGES.filter(s => s !== me).map(s => `<li><a href="${s.href}"><b>${s.name}</b><span>${s.rel}</span></a></li>`).join("") +
+    `<div><small>Formal study / OXX</small><h3>Work in progress</h3>` +          // the reading is not settled yet (Berrie, 2026-12-18): no relationship is named here
+    `<p class="wip">The formal study of this stage is being prepared in OXX.</p>` +
+    `<a class="go" href="oxx.html?stage=${me.key}#archive">Open OXX ↗</a></div>` +
+    `<div><small>Other stages in the study</small><ul>` +
+    STAGES.filter(s => s !== me).map(s => `<li><a href="${s.href}"><b>${s.name}</b><span>Coming soon</span></a></li>`).join("") +
     `</ul></div>`;
   foot.parentNode.insertBefore(el, foot);
 })();
