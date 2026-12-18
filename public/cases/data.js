@@ -25,7 +25,7 @@ const PROJECTS = [
     caption: "an experiment in reverse-engineering my own creative intuition",
     meta: "Thesis — AI design agent, site-specific morphology" },
 
-  { id: "saeng", title: "SAENG(생)", year: 2024, x: 860, y: 1260,
+  { id: "saeng", title: "SAENG", year: 2024, x: 860, y: 1260,
     thumb: "18__SAENG-s.webp", slug: "saeng",
     caption: "generative-AI objects for a speculative future of interaction",
     meta: "Academic — product, fiction, interface" },
@@ -58,7 +58,7 @@ const PROJECTS = [
       { title: "ALD1 — Freak Alarm", year: 2026, thumb: "11_MCountdown_E_912_stage-s.webp" },
       { title: "IVE — BLACKHOLE", year: 2026, thumb: "08_Blackhole_-_IVE-s.webp" },
       { title: "KickFlip — Eye-Poppin’", year: 2026, thumb: "13_Lovely_Court-_KickFlip-s.webp" },
-      { title: "Park Jihoon — Bodyelse", year: 2026, thumb: "04_Circular_Clock_-_Park_Ji_hoon-s.webp" },
+      { title: "PARK JIHOON — Bodyelse", year: 2026, thumb: "04_Circular_Clock_-_Park_Ji_hoon-s.webp" },
       { title: "TAEYONG — WYLD", year: 2026, thumb: "09_Snake_-_NCT_Taeyong-s.webp" },
       { title: "izna — Metronome", year: 2026, thumb: "02_Triangular_Metronome_-_IZNA-s.webp" },
       { title: "YEONJUN — Ice Cream", year: 2026, thumb: "03_Rectangular_room_-Yeonjoon-s.webp" },
@@ -71,14 +71,14 @@ const PROJECTS = [
     caption: "the relationships that stay when the design changes",
     meta: "Work in progress" },
 
-  { id: "idol", title: "아이돌스테이블", year: 2026, x: 1220, y: 1030,
+  { id: "idol", title: "Idol’s Table", year: 2026, x: 1220, y: 1030,
     thumb: "idol-s.webp", slug: "idol",
     caption: "a rule that wraps the room, and a table that comes apart",
-    meta: "Idol’s Table (Mnet Plus) — set design" },
+    meta: "Mnet Plus — set design" },
 
-  { id: "hwanseung", title: "환승연애", year: 2026, x: 860, y: 1030,
+  { id: "hwanseung", title: "EXchange", year: 2026, x: 860, y: 1030,
     caption: "a sculpture room and twelve X-rooms, built around the programme’s concept",
-    meta: "EXchange (TVING) — set design" },
+    meta: "TVING — set design" },
 
   { id: "mama2026", title: "MAMA 2026 Osaka", year: 2026, x: 1580, y: 820,
     thumb: "mama2026_opening-s.webp", slug: "mama2026",   /* slug only says "has a content file"; the ZEROBASEONE VCR (old slug mamazb1) is its own page in archive.data.js */
