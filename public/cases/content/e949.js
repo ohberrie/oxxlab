@@ -23,14 +23,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/74/001_6bd6c9f80b98d.webp",
-  "thumb": "site/assets/img/74/001_6bd6c9f80b98d-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/74/000_ad357a64796b2.webp",
+  "thumb": "site/assets/img/74/000_ad357a64796b2-s.webp",
+  "w": 1920,
+  "h": 1080
  },
  "subtitle": "A Rave Inside a Ruin",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/74/000_ad357a64796b2.webp",
+     "thumb": "site/assets/img/74/000_ad357a64796b2-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/74/004_71ae6908847cf.webp",

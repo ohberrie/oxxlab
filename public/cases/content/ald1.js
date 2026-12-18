@@ -19,12 +19,24 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/ald1showcase/001_5b4669edd19fe.webp",
-  "thumb": "site/assets/img/ald1showcase/001_5b4669edd19fe-s.webp",
-  "w": 1170,
-  "h": 1560
+  "src": "site/assets/img/ald1showcase/000_f022732e7a30a.webp",
+  "thumb": "site/assets/img/ald1showcase/000_f022732e7a30a-s.webp",
+  "w": 1920,
+  "h": 1083
  },
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/ald1showcase/000_f022732e7a30a.webp",
+     "thumb": "site/assets/img/ald1showcase/000_f022732e7a30a-s.webp",
+     "w": 1920,
+     "h": 1083,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "p",
    "html": "CJ ENM set design"

@@ -23,14 +23,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd932/001_8e55b03270303.webp",
-  "thumb": "site/assets/img/mcd932/001_8e55b03270303-s.webp",
-  "w": 1280,
-  "h": 960
+  "src": "site/assets/img/mcd932/000_a876751d8a9d9.webp",
+  "thumb": "site/assets/img/mcd932/000_a876751d8a9d9-s.webp",
+  "w": 1920,
+  "h": 1080
  },
  "subtitle": "Encoding Motion Through Repetition",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/mcd932/000_a876751d8a9d9.webp",
+     "thumb": "site/assets/img/mcd932/000_a876751d8a9d9-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd932/004_9001619c6f06a.webp",

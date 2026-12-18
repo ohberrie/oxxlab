@@ -23,14 +23,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/71/001_20548eb4d4eaf.webp",
-  "thumb": "site/assets/img/71/001_20548eb4d4eaf-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/71/000_409b4343cb4d6.webp",
+  "thumb": "site/assets/img/71/000_409b4343cb4d6-s.webp",
+  "w": 1920,
+  "h": 1440
  },
  "subtitle": "Arcs Drawn from a Clock Face",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/71/000_409b4343cb4d6.webp",
+     "thumb": "site/assets/img/71/000_409b4343cb4d6-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/71/004_2e2c35553f46d.webp",

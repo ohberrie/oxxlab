@@ -432,18 +432,17 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .proj .sp-sub { margin: 14px 0 0; font-size: 20px; line-height: 28px; font-weight: 600; }      /* the line under the name: what the design did (content: subtitle) */
 .pj-details .pj-oxx { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 20px; color: var(--soft); }   /* content: oxx — a later reading, apart from the account above */
 .pj-details .pj-oxx small { display: block; font-size: 11px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
-/* a stage page: no picture across the top. The name and the facts close up, and the gallery takes the room. */
-.proj.no-hero .sp-title { padding-top: 56px; }
-.proj.no-hero .sp-title h1 { font-size: 48px; line-height: 50px; }
-.proj.no-hero .sp-facts { margin-top: 28px; padding-bottom: 28px; }
-.proj.no-hero .sp-sec > .in:first-child { border-top: 0; padding-top: 40px; }
-.proj.no-hero .g-stage { height: min(76vh, 62vw); }
+/* a stage page: the photographs are flipped through where the picture across the top is (2026-12-18) */
+.proj .g-hero { position: relative; margin: 0; background: #000; }
+.proj .g-hero .g-stage { height: auto; aspect-ratio: 1440 / 760; display: block; overflow: hidden; }
+.proj .g-hero .g-stage img { width: 100% !important; height: 100%; max-width: none; max-height: none; aspect-ratio: auto; object-fit: cover; display: block; }
+.proj .g-hero.tall .g-stage img { object-fit: contain; }
+.proj .g-hero .g-bar { position: absolute; right: 0; bottom: 0; margin: 0; padding: 28px 28px 16px 60px; color: #fff; background: linear-gradient(to top left, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); pointer-events: none; }
+.proj .g-hero .g-bar button { pointer-events: auto; color: inherit; }
+.proj .g-hero .g-cap, .proj .g-hero .g-thumbs { display: none; }
 @media (max-width: 760px) {
-  .proj.no-hero .sp-title { padding-top: 32px; }
-  .proj.no-hero .sp-title h1 { font-size: 36px; line-height: 38px; }
-  .proj.no-hero .sp-facts { margin-top: 20px; padding-bottom: 20px; }
-  .proj.no-hero .sp-sec > .in:first-child { padding-top: 24px; }
-  .proj.no-hero .g-stage { height: min(70vh, 120vw); }
+  .proj .g-hero .g-stage { aspect-ratio: 4 / 3; }
+  .proj .g-hero .g-bar { padding: 20px 14px 10px 40px; }
 }
 
 /* a page with no facts (Flow) shows no empty row */

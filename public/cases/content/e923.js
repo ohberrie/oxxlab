@@ -19,14 +19,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/70/001_72af3369ccfd2.webp",
-  "thumb": "site/assets/img/70/001_72af3369ccfd2-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/70/000_a78aff68b2a6d.webp",
+  "thumb": "site/assets/img/70/000_a78aff68b2a6d-s.webp",
+  "w": 1920,
+  "h": 1440
  },
  "subtitle": "Tracing a Bounce",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/70/000_a78aff68b2a6d.webp",
+     "thumb": "site/assets/img/70/000_a78aff68b2a6d-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/70/004_59c799664f69a.webp",

@@ -23,22 +23,25 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/75/001_c5554aff0c3c8.webp",
-  "thumb": "site/assets/img/75/001_c5554aff0c3c8-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/75/004_d63e87cf1ed53.webp",
+  "thumb": "site/assets/img/75/004_d63e87cf1ed53-s.webp",
+  "w": 1920,
+  "h": 1080
  },
  "subtitle": "Where the Floor Folds into the Wall",
  "oxx": "Work in progress",
  "blocks": [
   {
-   "t": "fig",
-   "src": "site/assets/img/75/004_d63e87cf1ed53.webp",
-   "thumb": "site/assets/img/75/004_d63e87cf1ed53-s.webp",
-   "w": 1920,
-   "h": 1080,
-   "cap": "",
-   "size": "wide"
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/75/004_d63e87cf1ed53.webp",
+     "thumb": "site/assets/img/75/004_d63e87cf1ed53-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
+    }
+   ]
   },
   {
    "t": "fig",

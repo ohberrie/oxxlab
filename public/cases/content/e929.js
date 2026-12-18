@@ -23,14 +23,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd929/001_fce156bc1289e.webp",
-  "thumb": "site/assets/img/mcd929/001_fce156bc1289e-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/mcd929/000_b67786d844b8f.webp",
+  "thumb": "site/assets/img/mcd929/000_b67786d844b8f-s.webp",
+  "w": 1920,
+  "h": 1080
  },
  "subtitle": "Building a Spine Along a Curve",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/mcd929/000_b67786d844b8f.webp",
+     "thumb": "site/assets/img/mcd929/000_b67786d844b8f-s.webp",
+     "w": 1920,
+     "h": 1080,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd929/004_71f7dba2b3bc2.webp",
