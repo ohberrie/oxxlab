@@ -313,3 +313,11 @@
 .ox-sketch .cap { margin-top: 8px; font-size: 13px; }
 .sp figure.ox-ring { margin: 0 auto; }
 .sp figure.ox-sketch { margin: 56px auto 0; }
+
+/* —— 12-18, from her edit of the Figma frame (968:1000): the atlas sits inside the hero with white around it,
+      the ring is cropped to its middle band, and her first sheet follows closer —— */
+.sp-hero.ox-hero { aspect-ratio: 1440 / 750; display: grid; place-items: center; }
+.sp-hero.ox-hero img { width: 78.2%; }
+.ox-ring { aspect-ratio: 962 / 485; overflow: hidden; }
+.ox-ring img { height: 100%; object-fit: cover; object-position: 50% 34.8%; }
+.sp figure.ox-sketch { margin-top: 35px; }
