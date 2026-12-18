@@ -59,6 +59,9 @@
   .reader svg { display: block; height: 30px; width: auto; }
   .readers.has .reader:not(.on) { opacity: .26; }
   .readers.has .reader:not(.on):hover { opacity: .7; }
+  /* pointing at a group, before the click: that logo alone stays black, and so do its works on the map below (Berrie, 2026-12-18) */
+  .readers.pre .reader:not(.pv), .readers.pre.has .reader:not(.pv) { opacity: .26; }
+  .readers.pre .reader.pv, .readers.pre.has .reader.pv:hover { opacity: 1; }
 
   /* the call and what it returns */
   .call { left: 96px; top: 176px; font: 12px/1 var(--m); white-space: nowrap; }
@@ -146,6 +149,9 @@
   .w.hot .cap { opacity: 1; }
   .w.hot .step { opacity: 0; }
   .board.peek .w:not(.hot) { opacity: .14; }
+  .board.pre .w:not(.in) { opacity: .14; }
+  .board.pre .w.in .mark { opacity: 1; }
+  .board.pre svg.lines, .board.pre .endcap { opacity: .22; }
   .board[data-for="all"] .w.hot .title { left: -34px; width: 180px; font-size: 12px; }
 
   /* ?sheet: the marks, large */
@@ -326,7 +332,19 @@
     const b = el("button", "reader", `<span>${g.name}</span>`); b.dataset.for = g.id; b.setAttribute("aria-label", g.name); readers.appendChild(b);
     fetch(g.logo).then(r => r.text()).then(t => { b.innerHTML = t.slice(t.indexOf("<svg")); });
   });
-  readers.addEventListener("click", e => { const b = e.target.closest(".reader"); if (b) run(b.dataset.for); });
+  readers.addEventListener("click", e => { const b = e.target.closest(".reader"); if (b) { preview(null); run(b.dataset.for); } });
+  /* pointing at a group shows, before the click, which works its run will take: the step between all work and that run */
+  let callWas = null;
+  function preview(who) {
+    const ids = who && who !== board.dataset.for ? RUNS[who] : null, call = $("#call");
+    board.classList.toggle("pre", !!ids); readers.classList.toggle("pre", !!ids);
+    readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("pv", !!ids && b.dataset.for === who));
+    Object.entries(W).forEach(([k, w]) => w.classList.toggle("in", !!ids && ids.includes(k)));
+    if (callWas != null) { call.innerHTML = callWas; callWas = null; }
+    if (ids && board.dataset.for === "all") { callWas = call.innerHTML;
+      call.innerHTML = `run<i>(</i> reader: ${GROUPS.find(x => x.id === who).name.toLowerCase()} <i>)</i> <i>→</i> ${String(ids.length).padStart(2, "0")} of ${WORKS.length} works<i>, click to read them in order</i>`; }
+  }
+  readers.querySelectorAll(".reader").forEach(b => { b.addEventListener("mouseenter", () => preview(b.dataset.for)); b.addEventListener("mouseleave", () => preview(null)); });
 
   /* ---------- Berrie Oh, About / CV / Statement / Contact: one sheet over this page (about.js), addressed by the hash ----------
      Opening adds one step to the history, so the browser's Back closes the sheet; "← All works" takes that same step back. */
