@@ -23,7 +23,7 @@
                           · live {src, part, cap}                 a diagram drawn by live/<src>.js
    full width:            live {src, part, cap, wide: true}       the same, across the page (a simulation)
    media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
-                          row {items, cap, half, mid}             drawings, equal height, never cropped; half: left half only; mid: 70 %, centred
+                          row {items, cap, half, mid, text}       drawings, equal height, never cropped; half: left half only; mid: 70 %, centred; text: as wide as the text column
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
                           layout: "gallery" (and every stage page): photographs only, the text behind "Details" under them
                           film {src, poster, cap}                 a film file played on the page
@@ -57,7 +57,7 @@
   const img = (o, big) => {
     const ar = o.w && o.h ? ` width="${o.w}" height="${o.h}"` : "";
     const pos = o.pos ? ` style="object-position:${o.pos}"` : "";
-    return `<img src="${big ? o.src : (o.thumb || o.src)}" alt="${esc(o.cap || "")}" loading="lazy" decoding="async"${ar}${pos}>`;
+    return `<img src="${big ? o.src : (o.thumb || o.src)}" alt="${esc(o.alt || o.cap || "")}" loading="lazy" decoding="async"${ar}${pos}>`;
   };
   const figcap = o => o.cap ? `<figcaption>${esc(o.cap)}</figcaption>` : "";
   const figure = (o, cls) => `<figure class="${cls}">${img(o, true)}${figcap(o)}</figure>`;
@@ -77,7 +77,7 @@
       const a = AR(o), kept = Math.min(a, ratio) / Math.max(a, ratio);          // what a crop would leave of the photo
       const fit = o.fit || opt.fit || (kept < 0.62 ? "contain" : "cover");
       return `<figure class="plate ${fit}"><div class="ph">${img(o, cols < 3)}</div>${figcap(o)}</figure>`;
-    }).join("")}</div>${opt.cap ? `<div class="cap">${esc(opt.cap)}</div>` : ""}`;
+    }).join("")}</div>${opt.cap ? `<div class="cap${opt.capMid ? " mid" : ""}">${esc(opt.cap)}</div>` : ""}`;
   }
   /* loose figures → rows of plates: upright photos three to a row, wide ones in pairs (an odd one leads, full width) */
   function gather(blocks) {
@@ -229,7 +229,7 @@
         }
         else if (b.t === "fig") { if (b.size === "wide") band(figure(b, "wide")); else run += figure(b, "fig"); }
         else if (b.t === "plates") band(plates(b.items, b));
-        else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}${b.mid ? " mid" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
+        else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}${b.mid ? " mid" : ""}${b.text ? " txt" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "anno") band(`<figure class="anno${b.mid ? " mid" : ""}"><svg viewBox="${b.box}" role="img" aria-label="${esc(b.cap || "")}">${b.svg}</svg>${figcap(b)}</figure>`);   // an original image with labels drawn over it
         else if (b.t === "flow") band(flow(b));
         else if (b.t === "asks") band(`<div class="asks">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}${b.items.map((r, i) => `<div class="ask">
