@@ -19,10 +19,10 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd920/019_b0913430394fb.webp",
-  "thumb": "site/assets/img/mcd920/019_b0913430394fb-s.webp",
+  "src": "site/assets/img/mcd920/026_10dec28f486b1.webp",
+  "thumb": "site/assets/img/mcd920/026_10dec28f486b1-s.webp",
   "w": 1920,
-  "h": 2560
+  "h": 1440
  },
  "subtitle": "A Display Case with a Low Ceiling",
  "oxx": "Work in progress",
@@ -31,44 +31,33 @@ window.PAGE = {
    "t": "gallery",
    "items": [
     {
-     "src": "site/assets/img/mcd920/019_b0913430394fb.webp",
-     "thumb": "site/assets/img/mcd920/019_b0913430394fb-s.webp",
+     "src": "site/assets/img/mcd920/026_10dec28f486b1.webp",
+     "thumb": "site/assets/img/mcd920/026_10dec28f486b1-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/mcd920/004_a879f7db0e0f7.webp",
+     "thumb": "site/assets/img/mcd920/004_a879f7db0e0f7-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    },
+    {
+     "src": "site/assets/img/mcd920/005_de2f15b3a7558.webp",
+     "thumb": "site/assets/img/mcd920/005_de2f15b3a7558-s.webp",
      "w": 1920,
      "h": 2560,
      "cap": ""
-    }
-   ]
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd920/004_a879f7db0e0f7.webp",
-   "thumb": "site/assets/img/mcd920/004_a879f7db0e0f7-s.webp",
-   "w": 1920,
-   "h": 1440,
-   "cap": "",
-   "size": "wide"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd920/005_de2f15b3a7558.webp",
-   "thumb": "site/assets/img/mcd920/005_de2f15b3a7558-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
-  {
-   "t": "fig",
-   "src": "site/assets/img/mcd920/006_87f432db24cd8.webp",
-   "thumb": "site/assets/img/mcd920/006_87f432db24cd8-s.webp",
-   "w": 1920,
-   "h": 2560,
-   "cap": "",
-   "size": "small"
-  },
-  {
-   "t": "gallery",
-   "items": [
+    },
+    {
+     "src": "site/assets/img/mcd920/006_87f432db24cd8.webp",
+     "thumb": "site/assets/img/mcd920/006_87f432db24cd8-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    },
     {
      "src": "site/assets/img/mcd920/007_f027b5e349340.webp",
      "thumb": "site/assets/img/mcd920/007_f027b5e349340-s.webp",
@@ -154,6 +143,13 @@ window.PAGE = {
      "cap": ""
     },
     {
+     "src": "site/assets/img/mcd920/019_b0913430394fb.webp",
+     "thumb": "site/assets/img/mcd920/019_b0913430394fb-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    },
+    {
      "src": "site/assets/img/mcd920/020_1a5d78eca327d.webp",
      "thumb": "site/assets/img/mcd920/020_1a5d78eca327d-s.webp",
      "w": 1920,
@@ -191,13 +187,6 @@ window.PAGE = {
     {
      "src": "site/assets/img/mcd920/025_9e7545c332fde.webp",
      "thumb": "site/assets/img/mcd920/025_9e7545c332fde-s.webp",
-     "w": 1920,
-     "h": 1440,
-     "cap": ""
-    },
-    {
-     "src": "site/assets/img/mcd920/026_10dec28f486b1.webp",
-     "thumb": "site/assets/img/mcd920/026_10dec28f486b1-s.webp",
      "w": 1920,
      "h": 1440,
      "cap": ""
