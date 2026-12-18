@@ -397,6 +397,8 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .band-in.half { max-width: 50%; }
 .band-in.mid { max-width: 70%; margin-inline: auto; }
 .band-in.mid figcaption { max-width: none; text-align: center; }
+.band-in.txt { max-width: 700px; margin-inline: auto; }
+.proj .pj-band > .cap.mid { max-width: none; text-align: center; }
 @media (max-width: 900px) {
   .band-in.half, .band-in.mid { max-width: none; }
   .st-text { grid-template-columns: 1fr; gap: 12px; }
