@@ -19,14 +19,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd920/001_33ef47da12f7e.webp",
-  "thumb": "site/assets/img/mcd920/001_33ef47da12f7e-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/mcd920/019_b0913430394fb.webp",
+  "thumb": "site/assets/img/mcd920/019_b0913430394fb-s.webp",
+  "w": 1920,
+  "h": 2560
  },
  "subtitle": "A Display Case with a Low Ceiling",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/mcd920/019_b0913430394fb.webp",
+     "thumb": "site/assets/img/mcd920/019_b0913430394fb-s.webp",
+     "w": 1920,
+     "h": 2560,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd920/004_a879f7db0e0f7.webp",
@@ -137,13 +149,6 @@ window.PAGE = {
     {
      "src": "site/assets/img/mcd920/018_9ca8b6599caea.webp",
      "thumb": "site/assets/img/mcd920/018_9ca8b6599caea-s.webp",
-     "w": 1920,
-     "h": 2560,
-     "cap": ""
-    },
-    {
-     "src": "site/assets/img/mcd920/019_b0913430394fb.webp",
-     "thumb": "site/assets/img/mcd920/019_b0913430394fb-s.webp",
      "w": 1920,
      "h": 2560,
      "cap": ""

@@ -19,14 +19,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd917/001_c690392aaa454.webp",
-  "thumb": "site/assets/img/mcd917/001_c690392aaa454-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/mcd917/000_4eb97da5f9b4c.webp",
+  "thumb": "site/assets/img/mcd917/000_4eb97da5f9b4c-s.webp",
+  "w": 1919,
+  "h": 1080
  },
  "subtitle": "Drawing the Eye to a Vanishing Point",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/mcd917/000_4eb97da5f9b4c.webp",
+     "thumb": "site/assets/img/mcd917/000_4eb97da5f9b4c-s.webp",
+     "w": 1919,
+     "h": 1080,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd917/004_12de9e98b5720.webp",

@@ -19,14 +19,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/MCountdown904/001_bc0a2285feffb.webp",
-  "thumb": "site/assets/img/MCountdown904/001_bc0a2285feffb-s.webp",
-  "w": 1123,
-  "h": 842
+  "src": "site/assets/img/MCountdown904/043_97f43eba8660d.webp",
+  "thumb": "site/assets/img/MCountdown904/043_97f43eba8660d-s.webp",
+  "w": 1920,
+  "h": 1440
  },
  "subtitle": "Building an X from Two Lines",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/MCountdown904/043_97f43eba8660d.webp",
+     "thumb": "site/assets/img/MCountdown904/043_97f43eba8660d-s.webp",
+     "w": 1920,
+     "h": 1440,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/MCountdown904/004_dc1a5b7955cf2.webp",
@@ -307,13 +319,6 @@ window.PAGE = {
      "thumb": "site/assets/img/MCountdown904/042_0d70cf035e680-s.webp",
      "w": 1920,
      "h": 2560,
-     "cap": ""
-    },
-    {
-     "src": "site/assets/img/MCountdown904/043_97f43eba8660d.webp",
-     "thumb": "site/assets/img/MCountdown904/043_97f43eba8660d-s.webp",
-     "w": 1920,
-     "h": 1440,
      "cap": ""
     },
     {

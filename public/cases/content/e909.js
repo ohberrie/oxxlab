@@ -19,14 +19,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd909/001_dfb62f9e73792.webp",
-  "thumb": "site/assets/img/mcd909/001_dfb62f9e73792-s.webp",
-  "w": 1280,
-  "h": 829
+  "src": "site/assets/img/mcd909/003_9c34cbcd22961.webp",
+  "thumb": "site/assets/img/mcd909/003_9c34cbcd22961-s.webp",
+  "w": 1920,
+  "h": 1303
  },
  "subtitle": "A Ring on Level Ground",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/mcd909/003_9c34cbcd22961.webp",
+     "thumb": "site/assets/img/mcd909/003_9c34cbcd22961-s.webp",
+     "w": 1920,
+     "h": 1303,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd909/004_26f0bfd053433.webp",
@@ -398,13 +410,6 @@ window.PAGE = {
      "thumb": "site/assets/img/mcd909/002_7a034b8f6d1fb-s.webp",
      "w": 1792,
      "h": 1008,
-     "cap": ""
-    },
-    {
-     "src": "site/assets/img/mcd909/003_9c34cbcd22961.webp",
-     "thumb": "site/assets/img/mcd909/003_9c34cbcd22961-s.webp",
-     "w": 1920,
-     "h": 1303,
      "cap": ""
     }
    ]

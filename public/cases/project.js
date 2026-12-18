@@ -157,8 +157,19 @@
           else rest.push(b);
         });
       });
-      /* a stage page is its photographs: no picture across the top, the gallery larger (2026-12-17). One with no photographs yet keeps its picture. */
-      if (p.stage && shots.length) { const h = $("#hero .sp-hero"); if (h) h.remove(); document.body.classList.add("no-hero"); }
+      /* a stage page is its photographs: they are flipped through where the picture across the top is, the main shot first (2026-12-18).
+         One with no photographs yet keeps its single picture. */
+      const heroShots = p.stage && shots.length ? shots.splice(0) : null;
+      if (heroShots) {
+        const h = $("#hero .sp-hero"), g = document.createElement("figure");
+        g.className = "sp-hero g-hero gallery"; g.id = "gallery";
+        g.innerHTML = `<div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
+          <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
+          <div class="g-thumbs" id="gThumbs">${heroShots.map((o, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join("")}</div>`;
+        if (h) h.replaceWith(g); else $("#hero").prepend(g);
+        document.body.classList.add("hero-gallery");
+        setTimeout(() => gallery(heroShots), 0);
+      }
       const said = text.filter((b, i) => b.t !== "h" || (text[i + 1] && text[i + 1].t !== "h"));      // no heading over nothing
       sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
     } else {
@@ -321,6 +332,7 @@
       at = (i + items.length) % items.length;
       const o = items[at];
       im.src = o.src; im.alt = o.cap || "";
+      box.classList.toggle("tall", !!(o.w && o.h && o.w / o.h < 1.2));   // in the hero: a tall photo is shown whole, a wide one fills the frame
       count.textContent = `${pad(at + 1)} / ${pad(items.length)}`;
       cap.textContent = o.cap || "";
       thumbs.forEach((t, k) => t.classList.toggle("on", k === at));
@@ -333,6 +345,9 @@
       if (step) show(at + +step.dataset.step, true);
       else if (th) show(+th.dataset.i, true);
     });
+    let tx = null;                                       // a sideways swipe turns the photo
+    box.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1), true); }, { passive: true });
     addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       const r = box.getBoundingClientRect();

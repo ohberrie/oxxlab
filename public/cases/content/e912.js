@@ -19,14 +19,26 @@ window.PAGE = {
   ]
  ],
  "hero": {
-  "src": "site/assets/img/mcd912/001_08382d06a488c.webp",
-  "thumb": "site/assets/img/mcd912/001_08382d06a488c-s.webp",
-  "w": 1280,
-  "h": 1707
+  "src": "site/assets/img/mcd912/000_5afb8566460df.webp",
+  "thumb": "site/assets/img/mcd912/000_5afb8566460df-s.webp",
+  "w": 1920,
+  "h": 1221
  },
  "subtitle": "One Room in Fragments",
  "oxx": "Work in progress",
  "blocks": [
+  {
+   "t": "gallery",
+   "items": [
+    {
+     "src": "site/assets/img/mcd912/000_5afb8566460df.webp",
+     "thumb": "site/assets/img/mcd912/000_5afb8566460df-s.webp",
+     "w": 1920,
+     "h": 1221,
+     "cap": ""
+    }
+   ]
+  },
   {
    "t": "fig",
    "src": "site/assets/img/mcd912/004_d87b49eadb8e8.webp",
