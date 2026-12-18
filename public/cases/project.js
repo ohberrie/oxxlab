@@ -24,6 +24,7 @@
    full width:            live {src, part, cap, wide: true}       the same, across the page (a simulation)
    media blocks (full):   plates {items, cols, ratio, fit, cap}   photos, equal cells, cropped to one shape
                           row {items, cap, half, mid, text}       drawings, equal height, never cropped; half: left half only; mid: 70 %, centred; text: as wide as the text column
+                          any picture block also takes tight (sits right under the heading) and apart (a wide gap above it); capMid centres the caption
                           fig {size: wide}  ·  flow {cols, back}  ·  yt {id}  ·  gallery {items}
                           layout: "gallery" (and every stage page): photographs only, the text behind "Details" under them
                           film {src, poster, cap}                 a film file played on the page
@@ -201,7 +202,7 @@
         : `<div class="sp-head"><small>${pad(++n)}${sec.label ? ` · ${esc(sec.label)}` : ""}</small><h2>${esc(sec.title)}</h2></div>`;
       let html = head, run = "";
       const flush = () => { if (run) html += `<div class="col">${run}</div>`; run = ""; };      // a run of text sits in the 700 px column
-      const band = inner => { flush(); html += `<div class="pj-band">${inner}</div>`; };          // media across the page (1200)
+      const band = (inner, b = {}) => { flush(); html += `<div class="pj-band${b.tight ? " tight" : ""}${b.apart ? " apart" : ""}">${inner}</div>`; };          // media across the page (1200)
       const blocks = system ? sec.blocks : gather(sec.blocks);
       blocks.forEach((b, i) => {
         if (b.t === "p") run += `<p>${b.html}</p>`;
@@ -228,8 +229,8 @@
           band(`<div class="films" style="--cols:${films.length}">${films.map(f => `<figure class="video"><iframe src="https://www.youtube-nocookie.com/embed/${f.id}?rel=0" title="${esc(f.cap || p.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>${figcap(f)}</figure>`).join("")}</div>`);
         }
         else if (b.t === "fig") { if (b.size === "wide") band(figure(b, "wide")); else run += figure(b, "fig"); }
-        else if (b.t === "plates") band(plates(b.items, b));
-        else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}${b.mid ? " mid" : ""}${b.text ? " txt" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
+        else if (b.t === "plates") band(plates(b.items, b), b);
+        else if (b.t === "row") band(`<div class="band-in${b.half ? " half" : ""}${b.mid ? " mid" : ""}${b.text ? " txt" : ""}${b.capMid ? " capmid" : ""}">${b.items.map(o => `<figure style="flex:${(o.w / o.h).toFixed(3)} 1 0">${img(o, b.items.length < 3)}${figcap(o)}</figure>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`, b);
         else if (b.t === "anno") band(`<figure class="anno${b.mid ? " mid" : ""}"><svg viewBox="${b.box}" role="img" aria-label="${esc(b.cap || "")}">${b.svg}</svg>${figcap(b)}</figure>`);   // an original image with labels drawn over it
         else if (b.t === "flow") band(flow(b));
         else if (b.t === "asks") band(`<div class="asks">${b.title ? `<h3>${esc(b.title)}</h3>` : ""}${b.items.map((r, i) => `<div class="ask">

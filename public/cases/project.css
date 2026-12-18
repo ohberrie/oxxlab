@@ -399,6 +399,10 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .band-in.mid figcaption { max-width: none; text-align: center; }
 .band-in.txt { max-width: 700px; margin-inline: auto; }
 .proj .pj-band > .cap.mid { max-width: none; text-align: center; }
+.band-in.capmid figcaption { max-width: none; text-align: center; }
+.proj .sp-sec .in > .pj-band.tight { margin-top: 14px; }
+.proj .sp-sec .in > .pj-band.apart { margin-top: 170px; }
+@media (max-width: 900px) { .proj .sp-sec .in > .pj-band.apart { margin-top: 72px; } }
 @media (max-width: 900px) {
   .band-in.half, .band-in.mid { max-width: none; }
   .st-text { grid-template-columns: 1fr; gap: 12px; }
