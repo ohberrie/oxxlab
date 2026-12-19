@@ -64,7 +64,7 @@
           { t: "p", html: "Thirteen booths were then drawn as portraits. The furniture is in black line, and everything people had put on it or beside it is in red. Under each drawing the objects are lined up again as silhouettes along a single axis, their object agency." },
           { t: "p", html: "Each portrait carries a code that scores how strongly the setting creates a border, on four measures." },
           { t: "chain", items: [
-            ["Material", "What the furniture is made of, marked H or S and scored. Stone, marble and leather read differently from a folding chair."],
+            ["Material (H / S)", "What the furniture is made of: hard (H) or soft (S), then scored. A stone block and an upholstered lounge chair draw different borders."],
             ["Occupancy volume (A)", "How much of the booth the furniture takes up."],
             ["Duration of use (D)", "How long people stay seated there."],
             ["Togetherness (T)", "How much the setting brings people together, or keeps them apart."]
