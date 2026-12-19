@@ -29,7 +29,7 @@ const ARCHIVE = [
     caption: "a showroom, built", meta: "Professional — commercial interior, Seoul" },
   { id: "artbasel", title: "Art Basel", year: 2023, lane: "comp", slug: "artbasel",
     thumb: "26_ART_BASEL_materiality_of_artfairs-s.webp",
-    caption: "the materiality of art fairs, read with AI", meta: "AA Visiting School — Basel" },
+    caption: "the materiality of art fairs: furniture as a social border", meta: "AA Visiting School — Basel" },
   { id: "broadgate", title: "Broadgate Circle", year: 2023, lane: "make", slug: "55",
     thumb: "27_Broadgate_Circle_London-s.webp",
     caption: "a study of Broadgate Circle, London", meta: "AA Visiting School — London" },
