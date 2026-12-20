@@ -73,7 +73,7 @@
     const body = [], lay = (make, i, ex, ey) => ex && ey ? [make(i, 1, 0), make(i, 0, 1)] : [make(i, ex, ey)];
     const sty = p.style || {}, rho = sty.cr == null ? 0.5 : Math.max(0, Math.min(0.5, +sty.cr)), kind = sty.corner || "round";
     const round = kind === "round" && rho === 0.5 ? quarter : (i, ex, ey) => corner(i, ex, ey, kind, rho);
-    const bent = sty.slit && sty.slit !== "straight", out = 0.2;      // a straight slit as a band, so type520.js can bend it
+    const bent = (sty.slit && sty.slit !== "straight") || sty.cap > 0, out = 0.2;      // a straight slit as a band, so type520.js can bend it
     const band = (j, sh) => { if (!bent || sh.k !== "r") return sh; const c = lines(p)[j % 3]; return [S(c, p.l, 270, p.l + out), S(1 - p.l, c, 0, p.l + out), S(c, 1 - p.l, 90, p.l + out), S(p.l, c, 180, p.l + out)][j / 3 | 0]; };
     st.q.forEach((v, i) => { const ex = st.q[BESIDE[i]] ? 1 : 0, ey = st.q[BELOW[i]] ? 1 : 0; if (v === 1) body.push(...lay(round, i, ex, ey)); if (v === 2) body.push(...lay(square, i, ex, ey)); });
     st.x.forEach(k => body.push(axis(k, p.t)));
