@@ -44,7 +44,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "Location: Hooke Park, Dorset, UK Period: July 2023 Tutors: Shin Igashira, Maeda Corporation Team: 6 students (part of a total group of 22, each working on different projects)"
+   "html": "Location: Hooke Park, Dorset, UK Period: July 2023 Tutors: Shin Egashira, Maeda Corporation Team: 6 students (part of a total group of 22, each working on different projects)"
   },
   {
    "t": "p",
@@ -52,7 +52,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "Led by Shin Igashira and Maeda Corporation, the workshop focused on experimental timber construction and collaborative making, emphasizing the harmonious integration of architecture and nature. Participants were divided into three teams, each working on different sites, and explored on-site timber processing and assembly using locally sourced materials. The goal was to investigate sustainable building techniques in a natural setting while developing hands-on construction skills."
+   "html": "Led by Shin Egashira and Maeda Corporation, the workshop focused on experimental timber construction and collaborative making, emphasizing the harmonious integration of architecture and nature. Participants were divided into three teams, each working on different sites, and explored on-site timber processing and assembly using locally sourced materials. The goal was to investigate sustainable building techniques in a natural setting while developing hands-on construction skills."
   },
   {
    "t": "fig",

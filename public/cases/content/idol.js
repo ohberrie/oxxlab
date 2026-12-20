@@ -1,6 +1,7 @@
-/* 아이돌스테이블 (Idol's Table, Mnet Plus) — hand-written. A result page, in two parts, as Berrie described the work:
-     1  the rule written for the MAMA opening set, turned from filling a figure to wrapping a room
-     2  the table at the centre: the Korean dining table as modules that are assembled
+/* Idol's Table (Mnet Plus) — hand-written. A result page.
+   Berrie, 2026-12-20: her work here was the round table at the centre, made as modules. For the first visual proposal of the
+   whole space she tried the form strategy of the MAMA opening set; that proposal was NOT selected. Do not describe the room
+   as made by the MAMA rule.
    Photographs: Berrie's own, from Drive › Projects › IDOL'sTABLE (downloaded 2026-12-10, re-encoded, in assets/idol/).
    They are site photographs taken while the set was being built; several are small (360 × 480).
    Left out on purpose, because people in them can be recognised: 11, 16, 17, the left half of 09 and the right edge of 19
@@ -13,7 +14,7 @@
 
   window.PAGE = {
     kind: "result",
-    caption: "a rule that wraps the room, and a table that comes apart",
+    caption: "a round table at the centre of a studio set, built as modules",
     meta: [
       ["Type", "Professional — built"],
       ["Programme", "Idol’s Table (Mnet Plus)"],
@@ -25,22 +26,8 @@
 
     sections: [
       { title: "", blocks: [
-        { t: "lead", text: "A studio set carried by two things: a rule that wraps the room, and a table that comes apart." },
-        { t: "p", html: "Both came from earlier work. The rule is the module lattice written for the MAMA opening set the year before. The table starts from the traditional Korean dining table, the low table a meal is carried in on." },
-      ] },
-
-      { title: "A rule that wraps the room", blocks: [
-        { t: "p", html: "For MAMA the rule filled the inside of a drawn curve with one family of box modules, the largest first: a figure, seen from the front. Here the same rule is given a different thing to fill. Instead of one silhouette it runs along the walls, so the modules become bands of open boxes that go around the people at the table." },
-        { t: "chain", items: [
-          ["MAMA, 2025", "one closed curve → modules packed inside it → a relief the camera faces"],
-          ["Idol’s Table, 2026", "the walls of the room → modules laid along them → a band the camera sits inside"],
-        ] },
-        { t: "plates", items: [
-          a("03-logo-wall-top", ...L, "Boxes of one family, in bands along the wall."),
-          a("09b-set-finished-crop", 478, 874, "The finished wall behind the table."),
-          a("01-modules-shelf", ...S, "The band continues on the next wall."),
-        ] },
-        { t: "links", items: [["MAMA 2025 Hong Kong — how the rule works", "project.html?id=mama", "here"]] },
+        { t: "lead", text: "A studio set for Idol’s Table. My part was its centre: one round table, designed as modules that are assembled for each recording." },
+        { t: "p", html: "The table starts from the traditional Korean dining table, the low table a meal is carried in on." },
       ] },
 
       { title: "A table that comes apart", blocks: [
@@ -65,12 +52,22 @@
         ] },
       ] },
 
+      { title: "A proposal for the room (not selected)", blocks: [
+        { t: "p", html: "When the look of the whole space was first proposed, I tried the form strategy of the MAMA opening set on it, to give the room a feeling that is Korean and global at once. That proposal was not selected." },
+        { t: "links", items: [["MAMA 2025 Hong Kong — the form strategy", "project.html?id=mama", "here"]] },
+      ] },
+
       { title: "On site", blocks: [
         { t: "plates", cols: 4, items: [
           a("14-modules-studio-1", ...S, "The modules arriving in the studio."),
           a("13-drawings", ...S, "Drawings and the model, on a module."),
           a("20-lattice-led-panel", ...S, "A light panel being tested."),
           a("15-set-back", ...S, "The set from behind."),
+        ] },
+        { t: "plates", items: [
+          a("03-logo-wall-top", ...L, "The set wall and the programme’s name, above the table."),
+          a("09b-set-finished-crop", 478, 874, "The finished set behind the table."),
+          a("01-modules-shelf", ...S, "Shelving on the next wall."),
         ] },
         { t: "plates", items: [
           a("08-rig-back", ...L, "The back of the set under the studio rig."),

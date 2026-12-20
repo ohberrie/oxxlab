@@ -15,6 +15,7 @@
     caption: "a ritual for a new species, in a future where science becomes religion",
     meta: [
       ["Type", "Academic — Class Design 401, team of three"],
+      ["Role", "Instrument design, Arduino code, performance plan"],
       ["Year", "2024 (March – June)"],
       ["Shown", "BKID, and DDP with the Seoul Design Foundation"],
       ["Location", "Seoul, South Korea"],
