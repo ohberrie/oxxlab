@@ -72,7 +72,7 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .foot .next b { font-size: clamp(30px, 4vw, 56px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 
 /* the glyphs themselves; the square and its three lines each way, when shown */
-.t520 .ink { fill: var(--ink); }
+.t520 .ink { fill: var(--ink); stroke: var(--ink); stroke-width: .7px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }   /* the stroke closes the seams between shapes that touch (seen in Safari) */
 .t520 .guides * { fill: none; stroke: var(--mark); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .75; }
 
 /* ---------- 00 hero: three squares at the logo's spacing, the set under them, a few buttons.
@@ -91,7 +91,7 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .hero-set button { line-height: 0; padding: 0 4px; opacity: 0; transform: translateY(6px); transition: opacity .5s calc(var(--i) * 12ms), transform .5s calc(var(--i) * 12ms); }
 .hero.done .hero-set button { opacity: 1; transform: none; }
 .hero-set svg { display: block; width: 100%; height: auto; }
-.hero-set .ink { fill: var(--quiet); transition: fill .2s; } .hero-set button:hover .ink, .hero-set button.on .ink { fill: var(--ink); }
+.hero-set .ink { fill: var(--quiet); stroke: var(--quiet); transition: fill .2s, stroke .2s; } .hero-set button:hover .ink, .hero-set button.on .ink { fill: var(--ink); stroke: var(--ink); }
 .hero-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 30px; }
 .hero-ctl button { font: 600 13px/1 var(--ft); padding: 9px 16px; border: 1px solid var(--line); border-radius: 99px; }
 .hero-ctl button:hover { border-color: var(--ink); } .hero-ctl button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -117,7 +117,7 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 /* ---------- 02 discovery: one drawing of the logo, four states (squares · division · measures · drawn again) ---------- */
 .logofig { position: relative; }
 .logofig svg { display: block; width: 100%; height: auto; }
-.logofig .l-re .ink { fill: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
+.logofig .l-re .ink { fill: color-mix(in srgb, var(--ink) 26%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 26%, var(--paper)); }
 .logofig .l-logo * { fill: var(--ink); stroke: var(--mark); stroke-width: 1.4; stroke-opacity: 0; vector-effect: non-scaling-stroke; }
 .logofig .l-sq * { fill: none; stroke: var(--mark); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .logofig .l-dim * { fill: none; stroke: var(--mark); stroke-width: 1.4; vector-effect: non-scaling-stroke; } .logofig .l-dim .ext { stroke-dasharray: 3 3; } .logofig .l-dim .pt { fill: var(--mark); stroke: none; }
@@ -257,14 +257,14 @@ input[type="checkbox"] { accent-color: var(--ink); margin: 0; }
 .gennote { margin: 0 0 16px; min-height: 76px; } .gennote b { display: block; font: 500 40px/1 var(--mono); letter-spacing: -.04em; } .gennote span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; color: var(--soft); }
 .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-height: 430px; overflow: auto; transition: opacity .2s; } .wall.old { opacity: .25; }
 .wall .tile { border: 1px solid var(--rule); padding: 5px; line-height: 0; border-radius: 4px; } .wall .tile:hover { border-color: var(--ink); } .wall .tile svg { display: block; width: 100%; height: auto; }
-.wall .tile.on { border-color: var(--ink); outline: 1px solid var(--ink); } .wall .tile:not(.pick):not(.on) .ink { fill: color-mix(in srgb, var(--ink) 62%, var(--paper)); }
+.wall .tile.on { border-color: var(--ink); outline: 1px solid var(--ink); } .wall .tile:not(.pick):not(.on) .ink { fill: color-mix(in srgb, var(--ink) 62%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 62%, var(--paper)); }
 #genMore { margin-top: 12px; text-align: left; }
-.pick { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.pick.btns { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
 .minenote { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: var(--soft); } .minenote:empty { display: none; }
 
 /* ---------- 05 selection: every build that passed, small and close; one of them in black ---------- */
 .bwall { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px 4px; }
-.bt svg { display: block; width: 100%; height: auto; } .bt .ink { fill: var(--quiet); } .bt.on .ink { fill: var(--ink); }
+.bt svg { display: block; width: 100%; height: auto; } .bt .ink { fill: var(--quiet); stroke: var(--quiet); } .bt.on .ink { fill: var(--ink); stroke: var(--ink); }
 .bwall.few { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px 12px; }                 /* a small space (B without slits: 16) */
 .sp-sub { margin-bottom: 0; font: 800 26px/32px var(--ft); letter-spacing: -.005em; }
 .funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 560px); margin-left: auto; margin-bottom: 0; border-top: 1px solid var(--ink); }
@@ -272,7 +272,7 @@ input[type="checkbox"] { accent-color: var(--ink); margin: 0; }
 .funnel .out dt { color: var(--quiet); }
 .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; max-width: 960px; margin-left: auto; margin-right: auto; }
 .compare svg { display: block; width: 100%; height: auto; }
-.compare figure:not(.on) .ink { fill: var(--quiet); }
+.compare figure:not(.on) .ink { fill: var(--quiet); stroke: var(--quiet); }
 .compare figcaption { padding: 0 9%; margin-top: 4px; } .compare figcaption b { display: block; font: 800 15px/20px var(--ft); color: var(--ink); } .compare figure:not(.on) figcaption b { color: var(--soft); }
 .compare figcaption span, .compare figcaption code { display: block; } .compare figcaption code { font-size: 11.5px; }
 
