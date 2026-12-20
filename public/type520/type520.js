@@ -108,12 +108,32 @@
     const st = p.style, kind = st && st.slit;
     if (kind && kind !== "straight") {                         // the same band, bent: a = along the slit from its inner end, o = across it
       const at = (a, o) => [s.x + ux * a + nx * o, s.y + uy * a + ny * o], amp = st.amp == null ? 0.8 : +st.amp;
-      if (kind === "wedge") { const i = hw * Math.max(0.08, 1 - amp), e = hw * (1 + amp); return [at(0, i), at(L, e), at(L, -e), at(0, -i)]; }
+      const cr = st.cap ? Math.min(1, +st.cap) * hw : 0;       // the slit end variable: here it rounds every corner of the bent band
+      const soft = pts => !cr ? pts : pts.flatMap((q, i) => { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length];
+        const la = Math.hypot(a[0] - q[0], a[1] - q[1]), lb = Math.hypot(b[0] - q[0], b[1] - q[1]), r = Math.min(cr, la / 2, lb / 2);
+        if (r < 1e-6) return [q];
+        const p0 = [q[0] + (a[0] - q[0]) * r / la, q[1] + (a[1] - q[1]) * r / la], p1 = [q[0] + (b[0] - q[0]) * r / lb, q[1] + (b[1] - q[1]) * r / lb], out = [];
+        for (let j = 0; j <= 6; j++) { const u = j / 6, v = 1 - u; out.push([v * v * p0[0] + 2 * v * u * q[0] + u * u * p1[0], v * v * p0[1] + 2 * v * u * q[1] + u * u * p1[1]]); }
+        return out; });
+      if (kind === "wedge") { const i = hw * Math.max(0.08, 1 - amp), e = hw * (1 + amp); return soft([at(0, i), at(L, e), at(L, -e), at(0, -i)]); }
       const seg = Math.max(0.04, +st.seg || 0.12), A = amp * p.w / 2, up = [], dn = [];
-      if (kind === "wave") for (let a = 0; a < L + seg / 8; a += seg / 8) { const o = A * Math.sin(Math.PI * a / seg), k = hw * Math.hypot(1, A * Math.PI / seg * Math.cos(Math.PI * a / seg)); up.push(at(a, o + k)); dn.push(at(a, o - k)); }
+      if (kind === "wave") {                                     // a band of constant width along a sine, its inner end round
+        const W = Math.PI / seg, step = seg / 20, tan = a => { const s = A * W * Math.cos(W * a), h = Math.hypot(1, s); return [1 / h, s / h]; };
+        for (let a = 0; a < L + step; a += step) { const o = A * Math.sin(W * a), [tx, ty] = tan(a); up.push(at(a - ty * hw, o + tx * hw)); dn.push(at(a + ty * hw, o - tx * hw)); }
+        const [tx, ty] = tan(0), cap = [];
+        for (let j = 1; j < 12; j++) { const f = Math.PI * j / 12, cs = Math.cos(f), sn = Math.sin(f); cap.push(at((ty * cs - tx * sn) * hw, (-tx * cs - ty * sn) * hw)); }
+        return [...up, ...dn.reverse(), ...cap];
+      }
       else { const k = hw * Math.hypot(1, 2 * A / seg);        // zigzag: the band keeps its width across the slope
         for (let i = 0, a = 0; a < L; i++) { a = i ? (i - 0.5) * seg : 0; const o = i ? (i % 2 ? A : -A) : 0; up.push(at(a, o + k)); dn.push(at(a, o - k)); } }
-      return [...up, ...dn.reverse()];
+      return soft([...up, ...dn.reverse()]);
+    }
+    const capR = st && st.cap ? Math.min(1, +st.cap) * hw : 0;
+    if (capR > 0) {                                            // the inner end of a straight slit, rounded: cap 1 is a half circle
+      const at = (a, o) => [s.x + ux * a + nx * o, s.y + uy * a + ny * o], pts = [at(capR, hw), at(L, hw), at(L, -hw), at(capR, -hw)];
+      for (let j = 1; j <= 8; j++) { const f = Math.PI / 2 * j / 8; pts.push(at(capR - capR * Math.sin(f), -(hw - capR) - capR * Math.cos(f))); }
+      for (let j = 0; j < 8; j++) { const f = Math.PI / 2 * j / 8; pts.push(at(capR - capR * Math.cos(f), (hw - capR) + capR * Math.sin(f))); }
+      return pts;
     }
     return [[s.x + nx * hw, s.y + ny * hw], [s.x + nx * hw + ux * L, s.y + ny * hw + uy * L], [s.x - nx * hw + ux * L, s.y - ny * hw + uy * L], [s.x - nx * hw, s.y - ny * hw]];
   }

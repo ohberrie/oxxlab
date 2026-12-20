@@ -386,3 +386,62 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
   .foot { grid-template-columns: 1fr; row-gap: 26px; margin-top: 80px; }
 }
 @media (max-width: 900px) { body:has(> header.bar) .theme { height: 41px; right: 16px; } }   /* this page's bar is lower */
+
+/* 12-20: playground and variations share one state */
+.play-note { margin: 0 0 20px; font-size: 12.5px; line-height: 19px; color: var(--soft); } .play-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* 12-20, phone: the set under the hero is closed until it is drawn, then opens (it used to hold its space empty) */
+.m-only { display: none; }
+@media (max-width: 900px) {
+  .hero-set { max-height: 0; margin-top: 0; overflow: hidden; transition: max-height .9s cubic-bezier(.2, .7, .2, 1), margin-top .9s; }
+  .hero.done .hero-set { max-height: 260px; margin-top: 26px; }
+}
+/* 12-20, phone: one figure per step. Hidden here, all still on a wider screen:
+   the card and clear-space figures, the four-step process row, the two study films, the hand-building pane of the simulator,
+   the set as data, and in Variations the second copy of the 62 glyphs and the per-piece controls (the presets stay). */
+@media (max-width: 700px) {
+  .m-off, .deliv-a, #proc, .study, #win .pane.mid, #win .facts-wrap, #win #allRules, #win .pick.btns, #win .minenote, .compare,
+  #lab .lab-set, #lab .unit, #lab #labCtl { display: none !important; }
+  .m-only { display: block; }
+  .sp-sec { padding-bottom: 56px; } .sp-sec > .in:first-child { padding-top: 44px; }
+  .sp .mt-96, .sp .mt-112 { margin-top: 44px; } .sp .mt-72 { margin-top: 32px; } .sp-head.next { margin-top: 56px; }
+  .play .var:has(#size), .play .var:has(#gap) { display: none; }
+  .sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 0; } .cell .t520 { height: 46px; }
+}
+
+/* 12-20: the typed line holds no empty space under it on a phone; the division shown on the letters while it moves */
+@media (max-width: 900px) { .tester { min-height: 0; } .play textarea { margin-top: 24px; } }
+.tester .guides { transition: opacity .4s; } .tester .guides * { opacity: .9; }
+.play-ratio { margin: 10px 0 0; min-height: 18px; font: 500 12px/18px var(--mono); color: var(--mark); opacity: 0; transition: opacity .4s; } .play-ratio.on { opacity: 1; }
+
+/* 12-20: the playground as one window, in the simulator's frame */
+.play-win { grid-template-columns: 304px minmax(0, 1fr) 264px; }
+.play-win .pane.mid { padding-left: 36px; padding-right: 36px; } .play-win .pane.mid > * { max-width: none; margin-left: 0; margin-right: 0; }
+.play-win .var { grid-template-columns: 26px minmax(0, 1fr) 88px 42px; gap: 0 8px; } .play-win .var:first-child { border-top: 0; }
+.play-win .tester { min-height: 170px; }
+.play-win textarea { margin-top: 20px; }
+.play-win .play-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 18px; border-top: 0; }
+.play-win .unit { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 10px; padding-bottom: 18px; }
+.play-win .presets { padding: 0 0 16px; } .play-win .play-note { margin: 0; }
+#playWin .winbar .link { font: 400 12px/16px var(--fb); color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1000px) {
+  .play-win { grid-template-columns: 1fr; } .play-win .pane.mid { order: -1; padding-left: 24px; padding-right: 24px; border-top: 0; }
+  .play-win .pane { border-top: 1px solid var(--rule); } .play-win .tester { min-height: 0; }
+  .play-win .unit { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .play-win .var { grid-template-columns: 30px minmax(0, 1fr) 124px 50px; }
+}
+
+/* 12-20: the module tile carries its quarter */
+.unit, .play-win .unit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.unit .mod .rest { opacity: .16; } .unit .mod .guides path { fill: none; stroke: var(--mark); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; opacity: .8; }
+@media (max-width: 1000px) { .play-win .unit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 12-20: the side panes of the playground fold */
+.play-win { grid-template-columns: var(--pv, 304px) minmax(0, 1fr) var(--pp, 264px); transition: grid-template-columns .25s; }
+.play-win:has(> .pv:not([open])) { --pv: 148px; } .play-win:has(> .pp:not([open])) { --pp: 124px; }
+.fold > summary { list-style: none; cursor: pointer; } .fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h4::after { content: "−"; font: 400 15px/16px var(--mono); padding-left: 8px; } .fold:not([open]) > summary h4::after { content: "+"; }
+.fold > summary h4 small { margin-left: auto; } .fold > summary h4 small + * { margin-left: 0; }
+.fold:not([open]) > summary h4 { margin-bottom: 0; } .fold:not([open]) > summary h4 small { display: none; }
+.pane.mid + .pane { border-left: 1px solid var(--rule); }
+@media (max-width: 1000px) { .play-win { grid-template-columns: 1fr; } .pane.mid + .pane { border-left: 0; } .fold:not([open]) { padding-bottom: 24px; } }

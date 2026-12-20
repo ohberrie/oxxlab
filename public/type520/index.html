@@ -7,7 +7,8 @@
 <title>TYPE 520 — An alphabet hidden in three numerals. Ohfromzero.</title>
 <!-- TYPE 520: the Club 520 mark (2025) and the typeface found in it (2026). The order is Berrie's (Figma, 12-14):
        00 Hero       on black, under a black bar: the three numerals turning into letters; then what the page is, five facts
-       07 Playground typing, with the variables beside the type (moved up here by her; the label keeps its number)
+       Playground    one window (12-20): Variables | the typed line | Pieces. Both side panes fold. It shares its text, variables
+                     and piece style with 07 Variations at the foot of the page
        01 Origin     the commission: the mark on court, what was delivered, the line the cuts come from
        02 Discovery  the logo read backwards: squares, the golden division, the measures; then the process in one row
        03 Grammar    Step 1: the four pieces, each moving through its places
@@ -72,28 +73,39 @@
     </div>
   </section>
 
-  <!-- Playground: type with it, with the variables beside the type. Second on the page since Berrie's frame of 12-14;
-       the small label still reads 07, as in her frame -->
+  <!-- Playground: one window in the simulator's frame. Variables (the logo's measures) on the left, the typed line in the
+       middle, Pieces (what the module looks like) on the right; the side panes fold (Berrie, 12-20) -->
   <section class="sp-sec play" id="play">
     <div class="in">
       <div class="sp-head"><small>Playground</small><h2>Type with it.</h2></div>
-      <div class="play-two mt-72">
-        <div class="play-main">
-          <div class="tester" id="tester"></div>
-          <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
+      <div class="win mt-72" id="playWin">
+        <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — playground</b><button class="link" id="reset">back to the logo</button></header>
+        <div class="winbody play-win">
+          <details class="pane fold pv" open aria-label="Variables of the typeface">
+            <summary><h4>Variables <small>the logo’s measures</small></h4></summary>
+            <div class="vars" id="vars"></div>
+            <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
+            <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
+          </details>
+          <div class="pane mid">
+            <h4>Type <small>62 characters</small></h4>
+            <div class="tester" id="tester"></div>
+            <p class="play-ratio" id="ratio" aria-live="polite"></p>
+            <textarea id="text" rows="2" spellcheck="false" aria-label="Text to set in TYPE 520">ONE DINK
 ONE JOY.</textarea>
-        </div>
-        <aside class="panel" aria-label="Variables of the typeface">
-          <h4>Variables <button class="link" id="reset">back to the logo’s values</button></h4>
-          <label class="var"><code>px</code><small>size</small><input type="range" id="size" min="24" max="260" value="150"><output id="sizeOut"></output></label>
-          <label class="var"><code>gap</code><small>letter gap</small><input type="range" id="gap" min="0" max="0.3" step="0.001"><output id="gapOut"></output></label>
-          <div class="vars" id="vars"></div>
-          <div class="play-btns">
-            <button class="solid" id="regen">Regenerate this text ↻</button>
-            <button id="regenBack">back to the chosen forms</button>
-            <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
+            <div class="play-btns">
+              <button class="solid" id="regen">Regenerate this text ↻</button>
+              <button id="regenBack">back to the chosen forms</button>
+              <label class="opt" title="The one exception to the pieces: a stem, a gap one slit wide, and a disc"><input type="checkbox" id="iDot"> <span>i with its dot</span></label>
+            </div>
           </div>
-        </aside>
+          <details class="pane fold pp" open aria-label="The shape of the pieces">
+            <summary><h4>Pieces <small>the module</small></h4></summary>
+            <div class="unit" id="playUnit"></div>
+            <div class="presets" id="playPresets"></div>
+            <p class="play-note">The same letters and rules, drawn with other pieces. <a href="#lab">Every piece, opened ↓</a></p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -225,7 +237,8 @@ ONE JOY.</textarea>
           </div>
         </div>
       </div>
-      <p class="cap center">On the square: click a quarter for empty, round, square. A red line near the edge is a straight slit; a crossing is a dot.</p>
+      <p class="cap center m-only">On a wider screen the simulator also opens the square: build a letter by hand and write its rules.</p>
+      <p class="cap center m-off">On the square: click a quarter for empty, round, square. A red line near the edge is a straight slit; a crossing is a dot.</p>
     </div>
   </section>
 
@@ -249,7 +262,7 @@ ONE JOY.</textarea>
       </div>
       <div class="sheet mt-72" id="sheet" data-view="specimen"></div>
       <p class="cap" id="setNote"></p>
-      <div class="asdata mt-112">
+      <div class="asdata mt-112 m-off">
         <div class="asdata-head">
           <h3>The set, as data.</h3>
           <p>A build is stored as one line of five fields: quarters | bars on the edges | bars on the centre lines | dots | slits. Here the same set is read the other way: one column per character, one row per piece. A filled cell means the character uses that piece.</p>
@@ -267,12 +280,12 @@ ONE JOY.</textarea>
     <div class="in">
       <div class="sp-head"><small>07 · Variations</small><h2>Same rules, other pieces.</h2></div>
       <div class="col mt-72">
-        <p>A letter is stored as a build: which quarters, bars, dots and slits, and where. Nothing in a build says what a quarter or a slit looks like. Here the builds stay as they are and the pieces change: the round quarter becomes the corner of a filleted square, a slit starts to bend. Each setting is another typeface from the same rule set.</p>
+        <p>A letter is stored as a build: which quarters, bars, dots and slits, and where. Nothing in a build says what a quarter or a slit looks like. So far the variables changed measures: how wide a slit is, where the square divides. Here the pieces themselves change: the round quarter becomes the corner of a filleted square, a slit starts to bend. Each setting is another typeface from the same rule set.</p>
       </div>
       <div class="lab-two mt-96">
         <div class="lab-main">
           <div class="lab-line" id="labLine"></div>
-          <input type="text" id="labText" value="TYPE 520" maxlength="24" spellcheck="false" aria-label="Text to set in the changed pieces">
+          <input type="text" id="labText" value="TYPE 520" spellcheck="false" aria-label="Text to set in the changed pieces">
           <div class="lab-set" id="labSet" aria-label="The 62 characters, drawn with the changed pieces"></div>
         </div>
         <aside class="panel" aria-label="The shape of the pieces">

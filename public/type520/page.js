@@ -401,6 +401,12 @@
   $("#sheet").addEventListener("click", e => { const c = e.target.closest(".cell"); if (!c) return; loadLetter(c.dataset.c); $("#simulator").scrollIntoView({ block: "start", behavior: CALM ? "auto" : "smooth" }); });
 
   /* ================= 07 — playground: type, size, spacing; and every character swapped for another build that passed ================= */
+  const STYLE0 = { corner: "round", cr: 0.5, slit: "straight", seg: 0.12, amp: 0.8, dot: "round", cap: 0 };
+  const PRESETS = [["520", {}], ["Fillet", { cr: 0.2 }], ["Squircle", { corner: "squircle" }], ["Chamfer", { corner: "chamfer", cr: 0.26, dot: "diamond" }],
+    ["Zigzag", { slit: "zigzag", seg: 0.1, amp: 0.9 }], ["Wave", { slit: "wave", seg: 0.19, amp: 0.9 }], ["Wedge", { slit: "wedge", amp: 0.8 }]];
+  const LAB = { style: { ...STYLE0 } };                                // one style for the playground and the variations; both open on the logo's pieces
+  const LP = () => ({ ...P, style: LAB.style });
+  let gridOn = false, gridT = 0, sized = false;                      // the squares and their division, while the division moves
   let variants = null;                                                 // after "Regenerate": one build line per character typed, in order
   const charsOf = () => [...$("#text").value].filter(ch => /\S/.test(ch));
   function tester() {
@@ -409,7 +415,7 @@
     $("#sizeOut").textContent = size + " px"; $("#gapOut").textContent = P.gap.toFixed(3);
     const word = w => { const tbl = variants ? { ...T } : T, text = [...w].map((ch, i) => { const v = variants && variants[at + i]; if (!v || (ch === "i" && iDot && !mine.i)) return ch; const u = String.fromCharCode(0xE000 + i); tbl[u] = typed(KIT.parse(v)); return u; }).join("");
       at += [...w].length;
-      return svg(text, P, { table: tbl }).replace(/aria-label="[^"]*"/, `aria-label="${esc(w)}"`).replace("<svg ",                 // a word never breaks: one too long for the line is scaled down to fit
+      return svg(text, { ...P, style: LAB.style }, { table: tbl, guides: gridOn ? "grid" : undefined }).replace(/aria-label="[^"]*"/, `aria-label="${esc(w)}"`).replace("<svg ",                 // a word never breaks: one too long for the line is scaled down to fit
         `<svg style="width:${(layout(text, P, tbl).width + 0.26) * size}px;max-width:calc(100% + ${-2 * mx}px);height:auto;margin:0 ${mx}px" `); };
     $("#tester").innerHTML = lines.map(line => `<div class="line" style="gap:${0.14 * size}px ${sp}px;margin:0 0 ${0.14 * size}px;padding:0 ${0.03 * size}px">` + line.split(/\s+/).filter(Boolean).map(word).join("") + `</div>`).join("");
     $("#regenBack").style.display = variants ? "" : "none";
@@ -421,53 +427,61 @@
     variants = charsOf().map((ch, i) => { const L = SET[ch] || SET[ch.toUpperCase()]; if (!L || mine[ch]) return ""; const pool = L.alts.filter(k => k !== (before[i] || L.st)); return pool.length ? pool[Math.random() * pool.length | 0] : ""; });
     tester(); });
   $("#regenBack").addEventListener("click", () => { variants = null; tester(); });
-  $("#text").addEventListener("input", () => { variants = null; tester(); });
-  $("#size").addEventListener("input", tester);
+  $("#text").addEventListener("input", () => { variants = null; $("#labText").value = $("#text").value.replace(/\s+/g, " ").trim(); tester(); lab(); });
+  $("#size").addEventListener("input", () => { sized = true; tester(); });
+  if ("ResizeObserver" in window) { let w0 = 0; new ResizeObserver(() => { const w = $("#tester").clientWidth; if (w === w0) return; w0 = w; if (!sized) { fit(); tester(); } }).observe($("#tester")); }   // the line fills its measure again when the measure changes
   if (BUILD.i) { $("#iDot").checked = iDot; $("#iDot").addEventListener("change", e => { iDot = e.target.checked; T = tableFor({ ...BUILD, ...mine }); draw(); }); } else $("#iDot").closest("label").hidden = true;
-  $("#vars").innerHTML = ["g", "t", "w", "l", "d"].map(k => { const [min, max, step, label] = RANGE[k];
+  $("#vars").innerHTML = ["w", "l", "g", "d", "t"].map(k => { const [min, max, step, label] = RANGE[k];
     return `<label class="var"><code>${k}</code><small>${label.replace(/\s*\(.*\)/, "")}</small><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${P[k]}" aria-label="${label}"><output data-out="${k}"></output></label>`; }).join("");
+  $("#vars").querySelector('[data-k="l"]').closest(".var").insertAdjacentHTML("afterend", `<label class="var"><code>e</code><small>slit end, round</small><input type="range" id="capTop" min="0" max="1" step="0.01" value="0" aria-label="How round the inner end of a slit is"><output>0.00</output></label>`);
+  $("#capTop").addEventListener("input", e => { LAB.style.cap = +e.target.value; tester(); lab(); });
   $("#gap").value = P.gap;
   $("#gap").addEventListener("input", e => { P.gap = +e.target.value; draw(); });
-  $("#vars").addEventListener("input", e => { const k = e.target.dataset.k; if (k) { P[k] = +e.target.value; draw(); } });
-  $("#reset").addEventListener("click", () => { Object.assign(P, DEFAULTS); $$("#vars input").forEach(i => { i.value = P[i.dataset.k]; }); $("#gap").value = P.gap; draw(); });
+  $("#vars").addEventListener("input", e => { const k = e.target.dataset.k; if (!k) return; P[k] = +e.target.value;
+    if (k === "g") { gridOn = true; clearTimeout(gridT); gridT = setTimeout(() => { gridOn = false; $("#ratio").classList.remove("on"); tester(); }, 2200);
+      $("#ratio").textContent = `division ${P.g.toFixed(3)}  ·  ${P.g.toFixed(3)} : ${(1 - P.g).toFixed(3)}  =  1 : ${((1 - P.g) / P.g).toFixed(3)}` + (Math.abs(P.g - DEFAULTS.g) < 0.0015 ? "  ·  golden" : ""); $("#ratio").classList.add("on"); }
+    draw(); });
+  const syncVars = () => { $$("#vars input").forEach(i => { i.value = P[i.dataset.k]; }); $("#gap").value = P.gap; };
+  const resetAll = () => { Object.assign(P, DEFAULTS); LAB.style = { ...STYLE0 }; syncVars(); draw(); };
+  $("#reset").addEventListener("click", resetAll);
 
   /* ================= 08 — variations: the same builds, drawn with other pieces =================
      The set is not touched: a build says which pieces and where. p.style (type520.js, kit.js) says what a piece looks like. */
-  const STYLE0 = { corner: "round", cr: 0.5, slit: "straight", seg: 0.12, amp: 0.8, dot: "round" };
-  const PRESETS = [["520", {}], ["Fillet", { cr: 0.2 }], ["Squircle", { corner: "squircle" }], ["Chamfer", { corner: "chamfer", cr: 0.26, dot: "diamond" }],
-    ["Scoop", { corner: "scoop", cr: 0.3 }], ["Zigzag", { slit: "zigzag", seg: 0.1, amp: 0.9 }], ["Wave", { slit: "wave", seg: 0.12, amp: 1 }], ["Wedge", { slit: "wedge", amp: 0.8 }]];
-  const LAB = { ...DEFAULTS, style: { ...STYLE0, ...PRESETS[1][1] } };   // it opens on the fillet, so the change shows before anything is touched
   const LABUI = [                                                      // [title, style key, kinds, sliders: s = of the style, p = a variable]
     ["Quarter", "corner", ["round", "squircle", "chamfer", "scoop", "step"], [["s", "cr", "corner radius", 0, 0.5, 0.005]]],
-    ["Slit", "slit", ["straight", "zigzag", "wave", "wedge"], [["s", "seg", "bend length", 0.05, 0.3, 0.005], ["s", "amp", "bend depth", 0, 1.5, 0.01], ["p", "w"], ["p", "l"]]],
+    ["Slit", "slit", ["straight", "zigzag", "wave", "wedge"], [["s", "seg", "bend length", 0.05, 0.3, 0.005], ["s", "amp", "bend depth", 0, 1.5, 0.01], ["s", "cap", "slit end, round", 0, 1, 0.01], ["p", "w"], ["p", "l"]]],
     ["Dot", "dot", ["round", "square", "diamond"], [["p", "d"]]],
     ["Bar", "", [], [["p", "t"]]],
   ];
-  const labInk = (key, dx = 0) => `<svg class="t520" ${SQV} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(${dx * K} 0)">${inked(layout(ONE, LAB, tableOf(KIT.parse(key))), BIG)}</g><g class="guides"><rect width="${K}" height="${K}"/></g></svg>`;
+  const labInk = (key, dx = 0) => `<svg class="t520" ${SQV} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(${dx * K} 0)">${inked(layout(ONE, LP(), tableOf(KIT.parse(key))), BIG)}</g><g class="guides"><rect width="${K}" height="${K}"/></g></svg>`;
+  /* the module with one of its four quarters in ink: the quarter is a quarter of this, not a piece of its own */
+  const labMod = () => { const ink = k => inked(layout(ONE, LP(), tableOf(KIT.parse(k))), BIG);
+    return `<svg class="t520 mod" ${SQV} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="rest">${ink("1111||||")}</g>${ink("1000||||")}<g class="guides"><rect width="${K}" height="${K}"/><path d="M${K / 2} 0V${K}M0 ${K / 2}H${K}"/></g></svg>`; };
   function lab() {
     if (!$("#lab")) return;
-    const text = $("#labText").value.trim() || "TYPE 520", L = layout(text, LAB, T), ratio = (L.width + 0.26) / 1.1;
-    $("#labLine").innerHTML = svg(text, LAB, { table: T }).replace("<svg ", `<svg style="width:min(100%, ${Math.round(ratio * 200)}px);height:auto" `);
-    $("#labSet").innerHTML = LETTERS.map(c => svg(c, LAB, { table: T })).join("");
-    $("#labUnit").innerHTML = [["1111||||", "module", 0], ["1000||||", "quarter", 0.25], ["2222||||1,14", "slit", 0], ["2222|||4|", "dot", 0]].map(([k, w, dx]) => `<figure>${labInk(k, dx)}<figcaption>${w}</figcaption></figure>`).join("");
-    const S = LAB.style, same = o => Object.keys(STYLE0).every(k => (k in o ? o[k] : STYLE0[k]) === S[k]);
-    $$("#labPresets button").forEach((b, i) => b.classList.toggle("on", same(PRESETS[i][1])));
+    const text = $("#labText").value.trim() || "TYPE 520", L = layout(text, LP(), T), ratio = (L.width + 0.26) / 1.1;
+    $("#labLine").innerHTML = svg(text, LP(), { table: T }).replace("<svg ", `<svg style="width:min(100%, ${Math.round(ratio * 200)}px);height:auto" `);
+    $("#labSet").innerHTML = LETTERS.map(c => svg(c, LP(), { table: T })).join("");
+    $("#labUnit").innerHTML = $("#playUnit").innerHTML = `<figure>${labMod()}<figcaption>module / quarter</figcaption></figure>` + [["2222||||1,14", "slit", 0], ["2222|||4|", "dot", 0]].map(([k, w, dx]) => `<figure>${labInk(k, dx)}<figcaption>${w}</figcaption></figure>`).join("");
+    const S = LAB.style, same = o => Object.keys(STYLE0).filter(k => k !== "cap").every(k => (k in o ? o[k] : STYLE0[k]) === S[k]);
+    $$(".presets button").forEach(b => b.classList.toggle("on", same(PRESETS[+b.dataset.i][1])));
     $$("#labCtl .seg button").forEach(b => b.classList.toggle("on", S[b.parentNode.dataset.k] === b.dataset.v));
-    $$("#labCtl input").forEach(i => { const v = i.dataset.s ? S[i.dataset.s] : LAB[i.dataset.p]; i.value = v; i.nextElementSibling.textContent = (+v).toFixed(i.dataset.s === "amp" ? 2 : 3); });
+    $$("#labCtl input").forEach(i => { const v = i.dataset.s ? S[i.dataset.s] : P[i.dataset.p]; i.value = v; i.nextElementSibling.textContent = (+v).toFixed(i.dataset.s === "amp" ? 2 : 3); });
     const bends = S.slit === "zigzag" || S.slit === "wave";            // a slider that does nothing in this setting steps back
-    $$("#labCtl .var").forEach(r => { const s = r.querySelector("input").dataset.s; r.classList.toggle("off", s === "seg" ? !bends : s === "amp" ? S.slit === "straight" : s === "cr" ? false : false); });
+    $$("#labCtl .var").forEach(r => { const s = r.querySelector("input").dataset.s; r.classList.toggle("off", s === "seg" ? !bends : s === "amp" ? S.slit === "straight" : s === "cap" ? S.slit === "wave" : false); });
+    const ct = $("#capTop"); if (ct) { ct.value = S.cap; ct.nextElementSibling.textContent = (+S.cap).toFixed(2); ct.closest(".var").classList.toggle("off", S.slit === "wave"); }
   }
   if ($("#lab")) {
-    $("#labPresets").innerHTML = PRESETS.map(([n], i) => `<button data-i="${i}">${n}</button>`).join("");
+    $("#labPresets").innerHTML = $("#playPresets").innerHTML = PRESETS.map(([n], i) => `<button data-i="${i}">${n}</button>`).join("");
     $("#labCtl").innerHTML = LABUI.map(([title, key, kinds, rows]) => `<div class="lab-g"><h5>${title}</h5>` +
       (key ? `<div class="seg" data-k="${key}">${kinds.map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>` : "") +
       rows.map(([at, k, label, min, max, step]) => { if (at === "p") [min, max, step, label] = RANGE[k];
         return `<label class="var"><code>${at === "p" ? k : ""}</code><small>${label.replace(/\s*\(.*\)/, "")}</small><input type="range" data-${at}="${k}" min="${min}" max="${max}" step="${step}" aria-label="${label}"><output></output></label>`; }).join("") + `</div>`).join("");
-    $("#labPresets").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LAB.style = { ...STYLE0, ...PRESETS[+b.dataset.i][1] }; lab(); });
-    $("#labCtl").addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return; LAB.style[b.parentNode.dataset.k] = b.dataset.v; lab(); });
-    $("#labCtl").addEventListener("input", e => { const i = e.target; if (i.dataset.s) LAB.style[i.dataset.s] = +i.value; else if (i.dataset.p) LAB[i.dataset.p] = +i.value; lab(); });
-    $("#labText").addEventListener("input", lab);
-    $("#labReset").addEventListener("click", () => { Object.assign(LAB, DEFAULTS, { style: { ...STYLE0 } }); lab(); });
+    [$("#labPresets"), $("#playPresets")].forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LAB.style = { ...STYLE0, cap: LAB.style.cap, ...PRESETS[+b.dataset.i][1] }; tester(); lab(); }));
+    $("#labCtl").addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return; LAB.style[b.parentNode.dataset.k] = b.dataset.v; tester(); lab(); });
+    $("#labCtl").addEventListener("input", e => { const i = e.target; if (i.dataset.s) { LAB.style[i.dataset.s] = +i.value; tester(); lab(); } else if (i.dataset.p) { P[i.dataset.p] = +i.value; syncVars(); draw(); } });
+    $("#labText").addEventListener("input", () => { $("#text").value = $("#labText").value; variants = null; tester(); lab(); });
+    $("#labReset").addEventListener("click", resetAll);
   }
 
   /* ================= everything ================= */
@@ -482,7 +496,7 @@
   }
   const options = LETTERS.map(c => `<option>${c}</option>`).join(""); $("#from").innerHTML = options; $("#as").innerHTML = options;
   letter = B0; rules = rulesOf(B0); st = copy(BUILD[B0]); $("#from").value = $("#as").value = B0;
-  intro(); discovery(); last(); draw(); fit(); tester(); tell(); film();
+  $("#labText").value = $("#text").value.replace(/\s+/g, " ").trim(); intro(); discovery(); last(); draw(); fit(); tester(); tell(); film();
   /* the simulator draws its first forms when it is about to come into view */
   const first = () => { if (seen) return; seen = true; generate(false); };
   if (STILL || !("IntersectionObserver" in window)) first();
