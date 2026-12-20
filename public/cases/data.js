@@ -12,7 +12,7 @@ const PROJECTS = [
   { id: "aa", title: "The Circle", year: 2023, x: 860, y: 300,
     thumb: "21_THE_CIRCLE_Maeda_Hookepark-s.webp", slug: "maedahooke",
     caption: "building at 1:1 in timber, Hooke Park",
-    meta: "AA Visiting School — London · Hooke Park · Basel" },
+    meta: "AA School workshop — Hooke Park, Dorset" },
 
   { id: "workingstones", title: "Working stones", year: 2023, x: 1220, y: 300,
     thumb: "19_Working_Stones-s.webp", slug: "workingstones",
@@ -252,7 +252,7 @@ const ABOUT = {
       { when: "Aug 2025", what: "AA DRL Computational Design Preview", role: "Participant", where: "AA DRL & Beyond Chapter",
         note: "A one-week intensive on computational 3D pattern-making in C# and Unity, using LLMs to write and modify the C# scripts." },
       { when: "Jun – Aug 2023", what: "AA Visiting School Workshops", role: "Participant", where: "AA School, UK & CH",
-        note: "Working Stones, Dorset · Maeda Hooke Park, Dorset · Materiality of Art Fairs, Art Basel · Hempcrete Shed, London.",
+        note: "Working Stones, Dorset · Materiality of Art Fairs, Art Basel · Hempcrete Shed, London. Also The Circle, Maeda Hooke Park, Dorset: a separate design-build workshop run by the AA School.",
         links: [["Working Stones", "workingstones"], ["Maeda Hooke Park", "aa"]] },
     ] },
 

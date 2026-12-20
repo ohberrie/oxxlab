@@ -248,7 +248,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "A space where circular form expands outward from the central clock and the flow of time is felt as the repetition of arcs."
+   "html": "A space where circular form expands outward from the central clock and the flow of time is felt as the repetition of arcs. The visual goal was variation: never dull, while the layers of the circle stay legible."
   },
   {
    "t": "sec",
