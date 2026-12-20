@@ -9,7 +9,7 @@ const T = "assets/thumbs/";
 
 /* Order here = order of the Chronological view. */
 const PROJECTS = [
-  { id: "aa", title: "AA school", year: 2023, x: 860, y: 300,
+  { id: "aa", title: "The Circle", year: 2023, x: 860, y: 300,
     thumb: "21_THE_CIRCLE_Maeda_Hookepark-s.webp", slug: "maedahooke",
     caption: "building at 1:1 in timber, Hooke Park",
     meta: "AA Visiting School — London · Hooke Park · Basel" },
@@ -48,7 +48,7 @@ const PROJECTS = [
     caption: "opening VCR set for the 2025 MAMA Awards, Hong Kong",
     meta: "CJ ENM — VCR set design" },
 
-  { id: "stage", title: "OXX : Stage", year: 2025, x: 1220, y: 820,
+  { id: "stage", title: "M Countdown stages", year: 2025, x: 1220, y: 820,
     thumb: "02_Triangular_Metronome_-_IZNA-s.webp", slug: "mcd932",
     caption: "weekly stages, each grown from a single formal rule",
     meta: "CJ ENM / Mnet — stage design, 2025–26",
@@ -67,13 +67,13 @@ const PROJECTS = [
       { title: "TWS — Soda Soda", year: 2026, thumb: "12_Soda_-TWS-s.webp" },
     ] },
 
-  { id: "lab", title: "OXX : LAB", year: 2026, x: 1580, y: 560, wip: true, slug: "lab",
+  { id: "lab", title: "OXX Lab", year: 2026, x: 1580, y: 560, wip: true, slug: "lab",
     caption: "the relationships that stay when the design changes",
     meta: "Work in progress" },
 
   { id: "idol", title: "Idol’s Table", year: 2026, x: 1220, y: 1030,
     thumb: "idol-s.webp", slug: "idol",
-    caption: "a rule that wraps the room, and a table that comes apart",
+    caption: "a round table at the centre of a studio set, built as modules",
     meta: "Mnet Plus — set design" },
 
   { id: "hwanseung", title: "EXchange", year: 2026, x: 860, y: 1030,
@@ -223,7 +223,7 @@ const ABOUT = {
         note: "An LLM-guided design assistant built around a designer’s explicit formal criteria: GPT-4o as the judgment layer, Grasshopper executing the geometry.",
         links: [["Project", "shaper"]] },
       { when: "Jul – Aug 2025", what: "‘Denoise’ — AIAA (AI Artist Awards) Main Pavilion", role: "Artist & Lead Designer", where: "Muze A/C & UBBK Artfair",
-        note: "The full-scale main pavilion (12 × 10 × 5 m) of the inaugural UBBK AI Artist Awards at COEX, Seoul: stage and exhibition environment in one, built from 40 × 40 mm galvanized square pipe.",
+        note: "The full-scale main pavilion (12 × 10 × 5 m) of the inaugural UBBK AI Artist Awards at Urban Break, COEX, Seoul: stage and exhibition environment in one, built from 40 × 40 mm galvanized square pipe.",
         links: [["Project", "denoise"]] },
       { when: "Mar – Dec 2025", what: "ADD+ Architectural Digital Design Group", role: "Selected Member", where: "Hongik Univ. Dept. of Architecture",
         note: "A peer research group exploring computational approaches to design and architecture problems; a flocking study of pedestrian flow on Hongdae’s Red Road, using Urban Network Analysis and Unity." },
@@ -234,7 +234,7 @@ const ABOUT = {
         note: "13 stages in 14 months for Mnet’s weekly K-pop music programme: the main stage set, pre-recording stages, and comeback stages for Monsta X, NCT, IVE, MEOVV and Babymonster.",
         links: [["Project", "stage"]] },
       { when: "2025, 2026", what: "MAMA Awards 2025 & 2026 — Opening VCR Set Design", role: "Junior Art Director", where: "Knownowbetter studio & CJ ENM",
-        note: "MAMA 2025 Hong Kong: six VCR sets, and the main opening set built from a module-packing rule. MAMA 2026 Osaka: the ‘K-POP DNA Lab’ opening VCR set.",
+        note: "MAMA 2025 Hong Kong: six VCR sets, among them the main opening set, built from a module-packing rule, and the ZEROBASEONE set. MAMA 2026 Osaka: the ‘K-POP DNA Lab’ opening VCR set.",
         links: [["2025", "mama"], ["2026", "mama2026"]] },
       { when: "Oct 2023 – Feb 2024", what: "Mnet I-LAND2 — Broadcast Set Design", role: "Junior Designer", where: "Knownowbetter studio & CJ ENM",
         note: "Redesign of the main lobby, producer room and living spaces; led design-for-manufacture of a 6 × 6 m spherical turntable structure." },

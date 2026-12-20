@@ -46,12 +46,12 @@
 
   const el = document.createElement("aside");
   el.className = me.d ? "oxl" : "oxl nodg";
-  el.setAttribute("aria-label", "Formal study in OXX");
+  el.setAttribute("aria-label", "Formal study in OXX Lab");
   el.innerHTML =
     (me.d ? `<div class="dg"><svg data-d="${me.d}"></svg></div>` : "") +
-    `<div><small>Formal study / OXX</small><h3>Work in progress</h3>` +          // the reading is not settled yet (Berrie, 2026-12-18): no relationship is named here
-    `<p class="wip">The formal study of this stage is being prepared in OXX.</p>` +
-    `<a class="go" href="oxx.html${me.nocard ? "" : `?stage=${me.key}`}#archive">Open OXX ↗</a></div>` +
+    `<div><small>Formal study / OXX Lab</small><h3>Work in progress</h3>` +          // the reading is not settled yet (Berrie, 2026-12-18): no relationship is named here
+    `<p class="wip">The formal study of this stage is being prepared in OXX Lab.</p>` +
+    `<a class="go" href="oxx.html${me.nocard ? "" : `?stage=${me.key}`}#archive">Open OXX Lab ↗</a></div>` +
     `<div><small>Other stages in the study</small><ul>` +
     STAGES.filter(s => s !== me).map(s => `<li><a href="${s.href}"><b>${s.name}</b><span>Coming soon</span></a></li>`).join("") +
     `</ul></div>`;

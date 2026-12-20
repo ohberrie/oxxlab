@@ -39,7 +39,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "Each stage starts from one formal rule and has to survive choreography, camera, rigging, budget, fabrication time and the director’s call. Together they are the field studies that OXX : LAB reads back for what stayed the same."
+   "html": "Each stage starts from one formal rule and has to survive choreography, camera, rigging, budget, fabrication time and the director’s call. Together they are the field studies that OXX Lab reads back for what stayed the same."
   },
   {
    "t": "sec",
