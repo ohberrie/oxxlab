@@ -321,3 +321,9 @@
 .ox-ring { aspect-ratio: 962 / 485; overflow: hidden; }
 .ox-ring img { height: 100%; object-fit: cover; object-position: 50% 34.8%; }
 .sp figure.ox-sketch { margin-top: 35px; }
+
+/* Phones: the smallest lettering on the stage cards comes up to a size that can be read (2026-12-21) */
+@media (max-width: 700px) {
+  .ox-card small { font-size: 11px; line-height: 15px; }
+  .ox-card .obs em { font-size: 11px; line-height: 15px; }
+}

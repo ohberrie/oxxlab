@@ -69,3 +69,21 @@ a { color: inherit; }
   body:has(> header.bar) .theme { left: auto; right: 18px; bottom: auto; top: 0; height: 50px; align-items: center; color: #fff; mix-blend-mode: difference; }
   body:has(> header.bar) .theme button::after { background: #fff; }
 }
+
+/* Phones: a drawing with small lettering opens at reading size (zoom.js, 2026-12-21).
+   zoom.js wraps the drawing only under 700 px; the rules below also hold nothing back if the window is widened afterwards. */
+.zm { display: block; position: relative; min-width: 0; max-width: 100%; }
+.zm-pan { display: block; max-width: 100%; }
+.zm-btn { display: none; }
+@media (max-width: 700px) {
+  .zm { width: 100%; }
+  .zm-pan { overflow: hidden; cursor: zoom-in; }
+  .zm > .zm-pan > img, .zm > .zm-pan > svg { display: block; width: 100%; height: auto; }
+  .zm-btn { display: block; position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  .zm-btn::before, .zm-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; margin: -.75px 0 0 -6px; background: currentColor; }
+  .zm-btn::after { transform: rotate(90deg); }
+  .zm.on .zm-btn::after { display: none; }
+  .zm.on { width: var(--w); }
+  .zm.on .zm-pan { overflow: auto; max-height: 78vh; cursor: zoom-out; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .zm.on > .zm-pan > img, .zm.on > .zm-pan > svg { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+}
