@@ -196,7 +196,7 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .proc small { display: block; margin-top: 18px; font: 13px/20px var(--fb); color: var(--soft); letter-spacing: .01em; }
 .proc h3 { margin: 2px 0 8px; font: 800 22px/28px var(--ft); letter-spacing: -.01em; } .proc p { margin: 0; font: 15px/23px var(--fb); color: var(--ink); }
 .proc code { display: block; margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--soft); } .proc a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
-/* the sums and, beside them, the study the rules were written in: two windows, each going through its stills */
+/* the sums and, beside them, the study the rules were written in: one window, a recording of the tool in use */
 .rules-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 72px; align-items: start; }
 .rules-two .eq { grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr); gap: 0 10px; padding: 20px 0 14px; }
 .rules-two .eq.head { padding: 10px 0; } .rules-two .eq > i { padding-top: 36px; font-size: 18px; } .rules-two .eq.head > i { padding: 0; }
@@ -206,7 +206,7 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .study { display: grid; gap: 44px; }
 .study .win { border-radius: 10px; overflow: hidden; box-shadow: 0 28px 60px -34px rgba(0,0,0,.3), 0 8px 20px -12px rgba(0,0,0,.14); }
 .study .winbar { height: 34px; border-radius: 0; grid-template-columns: 10px 10px 10px minmax(0, 1fr) 30px; gap: 0 6px; padding: 0 12px; } .study .winbar i { width: 10px; height: 10px; } .study .winbar b { padding-left: 0; font-size: 11.5px; }
-.film { position: relative; aspect-ratio: 1200 / 750; background: var(--paper); } .film img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; opacity: 0; transition: opacity .3s; } .film img.on { opacity: 1; }
+.film { position: relative; aspect-ratio: 1200 / 750; background: var(--paper); } .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; display: block; }
 .study figcaption b { color: var(--ink); font-weight: 700; }
 
 /* ---------- 04 rules: the simulator, one window in three parts ---------- */

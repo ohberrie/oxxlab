@@ -164,14 +164,15 @@
     ];
     $("#proc").innerHTML = steps.map(([to, n, name, text, vis, fact]) => `<li><a href="#${to}"><div class="p-vis">${vis}</div><small>${n}</small><h3>${name}</h3><p>${text}</p><code>${fact}</code></a></li>`).join("");
   }
-  /* the study's window: stills of the tool in use, one after another */
+  /* the study's window: one recording of the tool in use; the caption follows what is on screen */
   function film() {
-    $$(".film").forEach((f, n) => { const im = [...f.querySelectorAll("img")]; if (!im.length) return;
-      const cap = f.closest("figure").querySelector("figcaption span");
-      if (CALM) { im.forEach((x, i) => { if (i !== +f.dataset.still) x.remove(); else { x.classList.add("on"); if (cap) cap.textContent = x.alt; } }); return; }
-      let at = 0; im[0].classList.add("on");
-      const say = () => { if (cap) cap.textContent = im[at].alt; }; say();
-      setTimeout(() => setInterval(() => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return; im[at].classList.remove("on"); at = (at + 1) % im.length; im[at].classList.add("on"); say(); }, 2200), n * 1100); });
+    const CUES = [[0, "Build the letter in the square: quarters, bars, dots, slits."], [20.5, "Read what the build is made of, and pin what the letter cannot lose."], [27, "Set the direction of its slits: how many open to each side."],
+      [30, "Generate every build these rules allow, and look for what does not read as the letter."], [33.2, "Choose one. The set redraws with it."]];
+    $$(".film video").forEach(v => { const cap = v.closest("figure").querySelector("figcaption span");
+      const say = () => { const c = CUES.filter(q => q[0] <= v.currentTime).pop(); if (cap && c && cap.textContent !== c[1]) cap.textContent = c[1]; };
+      v.addEventListener("timeupdate", say);
+      if (CALM) { v.controls = true; return; }
+      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 }).observe(v); });
   }
   function discovery() {
     const html = logoFig(), root = $("#disc"); root.querySelectorAll(".logofig").forEach(f => { f.innerHTML = html; });
