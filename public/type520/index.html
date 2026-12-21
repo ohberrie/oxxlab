@@ -12,7 +12,7 @@
        01 Origin     the commission: the mark on court, what was delivered, the line the cuts come from
        02 Discovery  the logo read backwards: squares, the golden division, the measures
        03 Grammar    Step 1: the four elements, each moving through its places
-       04 Rules      Step 2: glyphs as sums of the pieces, then the simulator (12-21): Construction | Common rules, samples, possibilities
+       04 Rules      Step 2: glyphs as sums of the pieces beside the recording of the study tool, then the simulator (12-21): Construction | Common rules, samples, possibilities
        05 Selection  Step 3: the count, and the B that was chosen beside two that passed
        06 Typeface   the 62 glyphs, in three views; the same set as data
        08 Variations a second simulator: the same builds drawn with other pieces (corner, slit, dot)
@@ -171,13 +171,29 @@ ONE JOY.</textarea>
       <div class="col mt-72">
         <p>The pieces make shapes, not letters. So for each character I looked for the smallest set of rules under which every build still reads as that character: the minimal properties that must remain, and what can change. That is the design space of a letter. I wrote the rules one letter at a time, in a tool made for it.</p>
       </div>
-      <div class="rules-two solo mt-96"><div class="eqs" id="eqs"></div></div>
+      <div class="rules-two mt-96">
+        <div class="eqs" id="eqs"></div>
+        <figure class="fig study">
+          <div class="win mac">
+            <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — Study</b><span></span></header>
+            <!-- one take of the study tool in use (type520/_study/rules, letter K), recorded 2026-12-21: the page is scrolled and clicked, nothing is cut together -->
+            <div class="film">
+              <video muted loop playsinline preload="metadata" poster="assets/study-poster.webp" width="1200" height="750" aria-label="A recording of the study tool: the letter K is built in the square, its rules are read, every build the rules allow is generated, and one is chosen.">
+                <source src="assets/study.webm" type="video/webm"><source src="assets/study.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption><b>The tool the rules were written in, recorded on the letter K.</b></figcaption>
+          <ol class="cues" id="cues"></ol>
+        </figure>
+      </div>
       <div class="mt-96" id="simulator">
       <div class="win" id="win">
-        <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><label>letter <select id="from" aria-label="letter whose rules to load"></select></label></header>
+        <header class="winbar"><i></i><i></i><i></i><b>TYPE 520 — simulator</b><span></span></header>
         <div class="winbody sim">
           <div class="pane build">
-            <h4>Construction</h4>
+            <h4>Construction <label class="of">letter <select id="from" aria-label="letter whose rules to load"></select></label></h4>
+            <div class="build-in">
             <svg class="t520" id="sq" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The square a letter is put together in"></svg>
             <p class="words" id="words"></p>
             <div class="btns"><span>Start from</span><button data-start="1111">a disc</button><button data-start="2222">a square</button><button data-start="0000">nothing</button></div>
@@ -187,13 +203,15 @@ ONE JOY.</textarea>
               <p class="kitnote">One tile per side and lean. Click it again to move the slit along that side.</p>
             </div>
             <div class="keep btns"><button class="solid" id="keep">Keep this build as a sample</button><span id="keepNote"></span></div>
+            </div>
           </div>
           <div class="pane">
             <h4>Common rules</h4>
-            <p class="smp-h"><b>Samples of <span id="smpOf"></span></b> builds made here and kept</p>
+            <p class="smp-h"><b>Samples of <span id="smpOf"></span></b> builds made in the study, and the ones kept here</p>
             <div class="samples" id="samples"></div>
-            <ul class="rulelist" id="ruleList"></ul>
+            <ol class="gsum" id="groups"></ol>
             <button class="link" id="allRules" aria-expanded="false"></button>
+            <ul class="rulelist" id="ruleList" hidden></ul>
             <div class="facts-wrap" id="factsWrap" hidden>
               <h4>This build also reads as <small>click to add a rule</small></h4>
               <div class="facts" id="facts"></div>
@@ -283,6 +301,7 @@ ONE JOY.</textarea>
 <script src="set.js"></script>
 <script src="generate.js"></script>
 <script src="wall.js"></script>
+<script src="samples.js"></script>
 <script src="page.js"></script>
 </body>
 </html>

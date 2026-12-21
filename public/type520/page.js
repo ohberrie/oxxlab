@@ -168,11 +168,13 @@
   function film() {
     const CUES = [[0, "Build the letter in the square: quarters, bars, dots, slits."], [20.5, "Read what the build is made of, and pin what the letter cannot lose."], [27, "Set the direction of its slits: how many open to each side."],
       [30, "Generate every build these rules allow, and look for what does not read as the letter."], [33.2, "Choose one. The set redraws with it."]];
-    $$(".film video").forEach(v => { const cap = v.closest("figure").querySelector("figcaption span");
-      const say = () => { const c = CUES.filter(q => q[0] <= v.currentTime).pop(); if (cap && c && cap.textContent !== c[1]) cap.textContent = c[1]; };
-      v.addEventListener("timeupdate", say);
-      if (CALM) { v.controls = true; return; }
-      new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 }).observe(v); });
+    const v = $(".film video"), list = $("#cues"); if (!v || !list) return;
+    list.innerHTML = CUES.map(([t, text], i) => `<li><button data-t="${t}"><small>0${i + 1}</small><span>${text}</span></button></li>`).join("");
+    const say = () => { const at = CUES.filter(q => q[0] <= v.currentTime).length - 1; [...list.children].forEach((li, i) => li.classList.toggle("on", i === at)); };
+    v.addEventListener("timeupdate", say); say();
+    list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; v.currentTime = +b.dataset.t; say(); if (!CALM) v.play().catch(() => {}); });
+    if (CALM) { v.controls = true; return; }
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 }).observe(v);
   }
   function discovery() {
     const html = logoFig(), root = $("#disc"); root.querySelectorAll(".logofig").forEach(f => { f.innerHTML = html; });
@@ -255,9 +257,27 @@
   let caps = {};
   const drop = (r, build) => { const m = r.want && r.id && r.id.match(/^n([bxds])=(\d+)$/); if (!m) return; const n = Math.max(+m[2], build ? build[m[1]].length : 0); if (n > 1) caps["n" + m[1]] = Math.max(caps["n" + m[1]] || 0, n); };
   const live = () => [...rules, ...Object.entries(caps).filter(([f]) => !rules.some(r => r.id.startsWith(f + "="))).map(([f, n]) => ({ id: `${f}<=${n}`, want: true }))];
-  /* the samples of a letter: the build in the set, then the builds kept here. The rules are what all of them share:
+  /* the rules in three groups: what the frame is, what the drawn shape reads as, and how many pieces of each kind */
+  const GROUPS = [["Structure", /^(q\d=|adv=)/], ["Topology", /^(parts=|holes=|hole:|bays=|open:|c\d=)/], ["Detail", /./]];
+  const groupOf = id => GROUPS.findIndex(([, re]) => re.test(id));
+  const NW = ["no", "one", "two", "three", "four", "five", "six"], count = (n, w) => `${NW[n] || n} ${w}${n === 1 ? "" : "s"}`;
+  function summary(gi, rs) {
+    const on = rs.filter(r => !r.off && r.want), val = p => { const r = on.find(r => r.id.startsWith(p + "=")); return r ? r.id.slice(p.length + 1) : null; }, out = [], w = v => KIT.QW[v];
+    if (rs.length && rs.every(r => r.off)) return "Off.";
+    if (gi === 0) { const q = [0, 1, 2, 3].map(i => val("q" + i));
+      if (q.every(v => v !== null)) out.push(q.every(v => v === q[0]) ? `all four quarters ${w(q[0])}` : q[0] === q[3] && q[1] === q[2] ? `left ${w(q[0])}, right ${w(q[1])}` : q[0] === q[1] && q[2] === q[3] ? `top ${w(q[0])}, bottom ${w(q[2])}` : q.map((v, i) => `${KIT.QN[i]} ${w(v)}`).join(", "));
+      else q.forEach((v, i) => { if (v !== null) out.push(`${KIT.QN[i]} ${w(v)}`); });
+      if (val("adv") === "0.5") out.push("half a square wide"); if (!out.length) out.push(rs.length ? "a whole square wide" : "any quarters"); }
+    if (gi === 1) { const p = val("parts"); out.push(p && p !== "1" ? `${NW[+p] || p} separate pieces` : "one connected body");
+      if (val("holes") !== null) out.push(count(+val("holes"), "enclosed counter")); if (val("bays") !== null) out.push(count(+val("bays"), "opening")); }
+    if (gi === 2) { if (val("nd") !== null) out.push(count(+val("nd"), "dot")); const nb = val("nb"), nx = val("nx"); if (nb !== null || nx !== null) out.push(count(+nb + +nx, "bar")); if (val("ns") !== null) out.push(count(+val("ns"), "slit"));
+      if (!out.length) out.push(rs.filter(r => !r.off).slice(0, 2).map(r => (r.want ? "" : "never ") + r.text).join("; ") || "any pieces"); }
+    const t = out.join(", "); return t[0].toUpperCase() + t.slice(1) + ".";
+  }
+  /* the samples of a letter: the build in the set, the builds kept as examples in the study (samples.js), then the builds kept here. The rules are what all of them share:
      keeping a build takes out the rules it breaks, and the possibilities are drawn again from what is left. */
-  const samplesOf = c => [SET[c].st, ...(kept[c] || [])];
+  const STUDY = window.SAMPLES520 || {}, samplesOf = c => [...new Set([SET[c].st, ...(STUDY[c] || []), ...(kept[c] || [])])];
+  const passes = k => { const s = KIT.parse(k); return rules.every(r => GEN.holds(r, s)); };
   const keep = () => { const k = KIT.key(st);
     if (!some(st)) keepNote = "Nothing to keep yet: click a quarter.";
     else if (samplesOf(letter).includes(k)) keepNote = "Already a sample.";
@@ -268,13 +288,15 @@
     if (!GEN) return;
     const key = KIT.key(st);
     $("#smpOf").textContent = letter;
-    $("#samples").innerHTML = samplesOf(letter).map((k, i) => `<button class="smp${k === key ? " on" : ""}" data-k="${esc(k)}" title="${i ? "a build kept here" : "the build in the set"}">${fixed(KIT.parse(k))}</button>`).join("") +
+    $("#samples").innerHTML = samplesOf(letter).map((k, i) => { const ok = passes(k); return `<button class="smp${k === key ? " on" : ""}${ok ? "" : " out"}" data-k="${esc(k)}" title="${i ? ((kept[letter] || []).includes(k) ? "a build kept here" : "a build from the study") : "the build in the set"}${ok ? "" : ": the rules now exclude it"}">${fixed(KIT.parse(k))}</button>`; }).join("") +
       `<button class="smp add" data-keep="1" aria-label="keep the build in the square as a sample">+</button>`;
     $("#keepNote").textContent = keepNote || "saved beside the rules, as one more way the letter can be made";
     $("#ruleList").innerHTML = rules.map((r, i) => { const ok = some(st) && GEN.holds(r, st);
       return `<li class="${ok ? "ok" : "no"}"><i>${ok ? "✓" : "✗"}</i><span><b>${r.want ? "must" : "never"}</b> ${esc(r.text)}</span><button data-rx="${i}" aria-label="take this rule out">×</button></li>`; }).join("") || `<li class="none"><i></i><span>No rules left: every build passes.</span></li>`;
-    const b = $("#allRules"); b.textContent = openAll ? "Close −" : "Add a rule +"; b.setAttribute("aria-expanded", openAll);
-    const have = new Set(rules.map(r => r.id)); $("#factsWrap").hidden = !openAll;
+    $("#groups").innerHTML = GROUPS.map(([name], gi) => { const all = rules.filter(r => groupOf(r.id) === gi), bad = all.some(r => some(st) && !GEN.holds(r, st));
+      return `<li class="${bad ? "no" : ""}"><small>0${gi + 1}</small><b>${name}</b><em>${all.length}</em><p>${esc(summary(gi, all))}</p></li>`; }).join("");
+    const b = $("#allRules"); b.textContent = openAll ? "Show less −" : `View all ${rules.length} rules, take one out or add one +`; b.setAttribute("aria-expanded", openAll);
+    const have = new Set(rules.map(r => r.id)); $("#factsWrap").hidden = !openAll; $("#ruleList").hidden = !openAll;
     $("#facts").innerHTML = some(st) ? GEN.facts(st).filter(f => !have.has(f.id) && !/^(hole|open):/.test(f.id) && !/^so:[NESW]=0$/.test(f.id)).map(f => `<button data-fact="${esc(f.id)}">${esc(f.text)}</button>`).join("") : "";
   }
   function bench() {

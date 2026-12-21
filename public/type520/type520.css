@@ -197,14 +197,19 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .proc h3 { margin: 2px 0 8px; font: 800 22px/28px var(--ft); letter-spacing: -.01em; } .proc p { margin: 0; font: 15px/23px var(--fb); color: var(--ink); }
 .proc code { display: block; margin-top: 10px; font-size: 12px; line-height: 18px; color: var(--soft); } .proc a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 /* the sums and, beside them, the study the rules were written in: one window, a recording of the tool in use */
-.rules-two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 72px; align-items: start; }
+.rules-two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 64px; align-items: start; }   /* the sums, and the larger share to the recording so its lettering can be read */
 .rules-two .eq { grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr) 14px minmax(0, 1fr); gap: 0 10px; padding: 20px 0 14px; }
 .rules-two .eq.head { padding: 10px 0; } .rules-two .eq > i { padding-top: 36px; font-size: 18px; } .rules-two .eq.head > i { padding: 0; }
 .rules-two .eq figcaption { margin-top: 8px; font-size: 12px; line-height: 17px; min-height: 51px; } .rules-two .eq figcaption b { font-size: 14px; }
 .rules-two .eq.live figure:last-child svg { outline-offset: 3px; }
 .rules-two #buildNote { margin-top: 24px; }
-.rules-two.solo { grid-template-columns: minmax(0, 432px); justify-content: center; }            /* the sums alone, in the middle of the page */
-.study { display: grid; gap: 44px; }
+/* the row that changes letter keeps one height, whatever its captions say: what stands under the table does not move */
+.rules-two #eqLive figcaption { height: 68px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.study figcaption { max-width: none; margin-top: 18px; }
+.cues { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.cues button { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 8px; align-items: baseline; width: 100%; padding: 9px 0; border-bottom: 1px solid var(--rule); text-align: left; font: 14px/21px var(--fb); color: var(--soft); }
+.cues small { font: 400 11px/1 var(--mono); } .cues li.on button { color: var(--ink); } .cues li.on small { color: var(--mark); } .cues button:hover { color: var(--ink); }
+.study { display: block; margin: 0; }
 .study .win { border-radius: 10px; overflow: hidden; box-shadow: 0 28px 60px -34px rgba(0,0,0,.3), 0 8px 20px -12px rgba(0,0,0,.14); }
 .study .winbar { height: 34px; border-radius: 0; grid-template-columns: 10px 10px 10px minmax(0, 1fr) 30px; gap: 0 6px; padding: 0 12px; } .study .winbar i { width: 10px; height: 10px; } .study .winbar b { padding-left: 0; font-size: 11.5px; }
 .film { position: relative; aspect-ratio: 1200 / 750; background: var(--paper); } .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; display: block; }
@@ -225,10 +230,15 @@ input[type="checkbox"] { accent-color: var(--ink); margin: 0; }
 /* the simulator, 12-21: two columns. Left, the build; right, its samples, the rules they share, and what those rules allow */
 .winbody.sim { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .winbody.sim .pane { padding: 36px 40px 44px; }
 .smp-h { margin: 0 0 12px; font-size: 12px; line-height: 16px; color: var(--soft); } .smp-h b { color: var(--ink); font-weight: 700; margin-right: 6px; }
-.samples { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
-.smp { width: 84px; height: 84px; display: grid; place-items: center; background: var(--plate); line-height: 0; } .smp svg { width: 66px; height: auto; } .smp.on { outline: 1px solid var(--ink); }
+.samples { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-bottom: 30px; }
+.smp { aspect-ratio: 1; display: grid; place-items: center; background: var(--plate); line-height: 0; } .smp svg { width: 78%; height: auto; } .smp.on { outline: 1px solid var(--ink); } .smp.out svg { opacity: .28; }
 .smp.add { background: none; border: 1px dashed color-mix(in srgb, var(--ink) 30%, var(--paper)); color: var(--soft); font-size: 22px; line-height: 1; } .smp.add:hover { border-color: var(--ink); color: var(--ink); }
-.rulelist { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--ink); font-size: 13px; line-height: 18px; }
+.gsum { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--ink); }
+.gsum li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 0 4px; align-items: baseline; padding: 13px 0 14px; border-bottom: 1px solid var(--rule); }
+.gsum small, .gsum em { font: 400 11px/1 var(--mono); font-style: normal; color: var(--soft); } .gsum b { font: 800 14px/20px var(--ft); } .gsum p { grid-column: 2 / 4; margin: 4px 0 0; font: 15px/22px var(--fb); } .gsum li.no b, .gsum li.no p { color: var(--mark); }
+.rulelist[hidden] { display: none; }
+.pane h4 .of { font: 400 12px/16px var(--fb); letter-spacing: 0; text-transform: none; color: var(--soft); } .pane h4 select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 6px; margin-left: 4px; }
+.rulelist { list-style: none; margin: 14px 0 12px; padding: 0; border-top: 1px solid var(--ink); font-size: 13px; line-height: 18px; }
 .rulelist li { display: grid; grid-template-columns: 22px minmax(0, 1fr) 20px; gap: 0 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .rulelist li i { font-style: normal; font-size: 12px; } .rulelist li b { font-weight: 700; } .rulelist li.no i, .rulelist li.no span { color: var(--mark); } .rulelist li.none span { color: var(--soft); }
 .rulelist li button { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--rule); font-size: 12px; line-height: 1; color: var(--soft); } .rulelist li button:hover { border-color: var(--ink); color: var(--ink); }
@@ -402,7 +412,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
    the card and clear-space figures, the four-step process row, the two study films, the hand-building pane of the simulator,
    the set as data, and in Variations the second copy of the 62 glyphs and the per-piece controls (the presets stay). */
 @media (max-width: 700px) {
-  .m-off, .deliv-a, #proc, .study, #win .pane.build, #win .smp-h, #win .samples, #win .facts-wrap, #win #allRules, #win .pick.btns, #win .minenote, .compare,
+  .m-off, .deliv-a, #proc, .study, #win .build-in, #win .smp-h, #win .samples, #win .facts-wrap, #win #allRules, #win .pick.btns, #win .minenote, .compare,
   #lab .lab-set, #lab .unit, #lab #labCtl { display: none !important; }
   .m-only { display: block; }
   .sp-sec { padding-bottom: 56px; } .sp-sec > .in:first-child { padding-top: 44px; }
