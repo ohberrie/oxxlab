@@ -203,6 +203,7 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .rules-two .eq figcaption { margin-top: 8px; font-size: 12px; line-height: 17px; min-height: 51px; } .rules-two .eq figcaption b { font-size: 14px; }
 .rules-two .eq.live figure:last-child svg { outline-offset: 3px; }
 .rules-two #buildNote { margin-top: 24px; }
+.rules-two.solo { grid-template-columns: minmax(0, 432px); justify-content: center; }            /* the sums alone, in the middle of the page */
 .study { display: grid; gap: 44px; }
 .study .win { border-radius: 10px; overflow: hidden; box-shadow: 0 28px 60px -34px rgba(0,0,0,.3), 0 8px 20px -12px rgba(0,0,0,.14); }
 .study .winbar { height: 34px; border-radius: 0; grid-template-columns: 10px 10px 10px minmax(0, 1fr) 30px; gap: 0 6px; padding: 0 12px; } .study .winbar i { width: 10px; height: 10px; } .study .winbar b { padding-left: 0; font-size: 11.5px; }
@@ -221,18 +222,21 @@ button.link { font: 600 13px/18px var(--ft); border-bottom: 1px solid currentCol
 .pane h4 small { font: 400 11px/16px var(--fb); letter-spacing: 0; text-transform: none; color: var(--soft); }
 .pane.mid { padding-left: 40px; padding-right: 40px; } .pane.mid > * { max-width: 440px; margin-left: auto; margin-right: auto; }
 input[type="checkbox"] { accent-color: var(--ink); margin: 0; }
-.groups { list-style: none; margin: 0; padding: 0; }
-.grp { border-top: 1px solid var(--rule); padding: 14px 0 16px; }
-.gh { display: grid; grid-template-columns: 18px 22px minmax(0, 1fr) auto; align-items: center; gap: 0 4px; cursor: pointer; }
-.gh small, .gh em { font: 400 11px/1 var(--mono); font-style: normal; color: var(--soft); } .gh b { font: 800 14px/20px var(--ft); }
-.gs { margin: 6px 0 0 26px; font: 15px/22px var(--fb); }
-.grp.off .gs { color: var(--soft); } .grp.no .gh b { color: var(--mark); }
-.rules { display: none; list-style: none; margin: 10px 0 0 26px; padding: 0; font-size: 12px; line-height: 1.3; } .groups.all .rules { display: block; }
-.rules li { display: grid; grid-template-columns: minmax(0, 1fr) 14px; gap: 0 6px; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--rule); }
-.rules label { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0 4px; align-items: baseline; cursor: pointer; } .rules input { transform: translateY(2px); }
-.rules li i { font-style: normal; font-size: 11px; text-align: right; } .rules li.no i, .rules li.no span { color: var(--mark); } .rules li.off span { color: var(--soft); }
-.rules li button { color: var(--soft); font-size: 14px; line-height: 1; }
-#allRules { margin-top: 6px; }
+/* the simulator, 12-21: two columns. Left, the build; right, its samples, the rules they share, and what those rules allow */
+.winbody.sim { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .winbody.sim .pane { padding: 36px 40px 44px; }
+.smp-h { margin: 0 0 12px; font-size: 12px; line-height: 16px; color: var(--soft); } .smp-h b { color: var(--ink); font-weight: 700; margin-right: 6px; }
+.samples { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.smp { width: 84px; height: 84px; display: grid; place-items: center; background: var(--plate); line-height: 0; } .smp svg { width: 66px; height: auto; } .smp.on { outline: 1px solid var(--ink); }
+.smp.add { background: none; border: 1px dashed color-mix(in srgb, var(--ink) 30%, var(--paper)); color: var(--soft); font-size: 22px; line-height: 1; } .smp.add:hover { border-color: var(--ink); color: var(--ink); }
+.rulelist { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--ink); font-size: 13px; line-height: 18px; }
+.rulelist li { display: grid; grid-template-columns: 22px minmax(0, 1fr) 20px; gap: 0 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.rulelist li i { font-style: normal; font-size: 12px; } .rulelist li b { font-weight: 700; } .rulelist li.no i, .rulelist li.no span { color: var(--mark); } .rulelist li.none span { color: var(--soft); }
+.rulelist li button { width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--rule); font-size: 12px; line-height: 1; color: var(--soft); } .rulelist li button:hover { border-color: var(--ink); color: var(--ink); }
+#win #allRules { font: 400 12px/16px var(--fb); color: var(--soft); border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.flow { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 26px 0 22px; font-size: 11px; line-height: 15px; color: var(--soft); } .flow svg { flex: none; } .flow path { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.pane h4.poss { justify-content: flex-start; align-items: baseline; gap: 14px; margin-bottom: 0; padding-bottom: 8px; border-bottom: 1px solid var(--rule); } .poss b { font: 500 36px/1 var(--mono); letter-spacing: -.04em; text-transform: none; }
+.keep.btns { margin-top: 26px; gap: 8px 14px; flex-wrap: nowrap; } .keep.btns span { font-size: 11px; line-height: 15px; } .keep .solid { flex: none; }
+.kitnote { margin: 8px 0 0; font-size: 10.5px; line-height: 15px; color: var(--soft); }
 .facts-wrap { margin-top: 26px; } .facts-wrap h4 { margin-bottom: 10px; }
 .facts { display: flex; flex-wrap: wrap; gap: 5px; max-height: 190px; overflow: auto; }
 .facts button { font-size: 11px; line-height: 1.2; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 20px; text-align: left; } .facts button:hover { border-color: var(--ink); }
@@ -245,21 +249,18 @@ input[type="checkbox"] { accent-color: var(--ink); margin: 0; }
 .btns button { font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; } .btns button.solid { text-decoration: none; background: var(--ink); color: var(--paper); padding: 7px 14px; font-weight: 500; border-radius: 8px; }
 .btns select { font: inherit; font-size: 12.5px; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 4px; }
 .kit { margin-top: 18px; border-top: 1px solid var(--rule); }
-.kit summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; padding: 10px 0 0; font-size: 12.5px; } .kit summary::-webkit-details-marker { display: none; }
-.kit summary::after { content: "+"; font: 400 15px/1 var(--mono); } .kit[open] summary::after { content: "−"; }
 .kit h5 { margin: 14px 0 6px; font-size: 11px; font-weight: 400; color: var(--soft); }
-.kit .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; }
+.kit .tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .kit .tiles button { border: 1px solid var(--rule); padding: 3px; line-height: 0; } .kit .tiles button.on { border-color: var(--ink); outline: 1px solid var(--ink); }
-.kit #ts { grid-template-columns: 12px repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; } #ts > span { font-size: 10.5px; color: var(--soft); text-align: center; line-height: 1.2; }
-#ts button { padding: 4px 4px 6px; } #ts .ghost { fill: color-mix(in srgb, var(--ink) 13%, var(--paper)); } #ts button:hover .ghost { fill: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
-#ts button i { display: flex; justify-content: center; gap: 4px; margin-top: 5px; } #ts button i b { width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 16%, var(--paper)); } #ts button i b.on { background: var(--mark); }
+.kit #ts { align-items: end; } #ts > span { grid-column: span 2; margin: 0 2px 2px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); font-size: 10.5px; color: var(--soft); text-align: center; line-height: 1.2; }
+#ts button { padding: 3px 3px 7px; } #ts button i { display: flex; justify-content: center; gap: 4px; margin-top: 6px; } #ts button i b { width: 4px; height: 4px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 16%, var(--paper)); } #ts button i b.on { background: var(--mark); }
 .kit .tiles svg { width: 100%; height: auto; } .kit .tiles .sq { fill: none; stroke: var(--soft); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .5; } .kit .tiles path { fill: var(--mark); }
-.gennote { margin: 0 0 16px; min-height: 76px; } .gennote b { display: block; font: 500 40px/1 var(--mono); letter-spacing: -.04em; } .gennote span { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; color: var(--soft); }
-.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-height: 430px; overflow: auto; transition: opacity .2s; } .wall.old { opacity: .25; }
+.gennote { margin: 12px 0 0; } .gennote span { display: block; font-size: 11px; line-height: 15px; color: var(--soft); } #genMore { margin-top: 10px; }
+.wall { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-height: 430px; overflow: auto; transition: opacity .2s; } .wall.old { opacity: .25; }
 .wall .tile { border: 1px solid var(--rule); padding: 5px; line-height: 0; border-radius: 4px; } .wall .tile:hover { border-color: var(--ink); } .wall .tile svg { display: block; width: 100%; height: auto; }
 .wall .tile.on { border-color: var(--ink); outline: 1px solid var(--ink); } .wall .tile:not(.pick):not(.on) .ink { fill: color-mix(in srgb, var(--ink) 62%, var(--paper)); stroke: color-mix(in srgb, var(--ink) 62%, var(--paper)); }
 #genMore { margin-top: 12px; text-align: left; }
-.pick.btns { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.pick.btns { margin: 16px 0 14px; }
 .minenote { margin: 10px 0 0; font-size: 12px; line-height: 1.4; color: var(--soft); } .minenote:empty { display: none; }
 
 /* ---------- 05 selection: every build that passed, small and close; one of them in black ---------- */
@@ -267,7 +268,7 @@ input[type="checkbox"] { accent-color: var(--ink); margin: 0; }
 .bt svg { display: block; width: 100%; height: auto; } .bt .ink { fill: var(--quiet); stroke: var(--quiet); } .bt.on .ink { fill: var(--ink); stroke: var(--ink); }
 .bwall.few { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px 12px; }                 /* a small space (B without slits: 16) */
 .sp-sub { margin-bottom: 0; font: 800 26px/32px var(--ft); letter-spacing: -.005em; }
-.funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 560px); margin-left: auto; margin-bottom: 0; border-top: 1px solid var(--ink); }
+.funnel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 560px); margin-left: auto; margin-right: auto; margin-bottom: 0; border-top: 1px solid var(--ink); }
 .funnel div { padding-top: 14px; } .funnel dt { font: 500 24px/1 var(--mono); letter-spacing: -.04em; } .funnel dd { margin: 8px 0 0; font: 12px/16px var(--fb); letter-spacing: .02em; color: var(--soft); }
 .funnel .out dt { color: var(--quiet); }
 .compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; max-width: 960px; margin-left: auto; margin-right: auto; }
@@ -348,6 +349,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
 
 @media (max-width: 1000px) {
   .winbody { grid-template-columns: 1fr; } .pane + .pane { border-left: 0; border-top: 1px solid var(--rule); } .winbar b { padding-left: 0; }
+  .winbody.sim { grid-template-columns: 1fr; } .winbody.sim .pane { padding: 26px 24px 28px; }
   .pane.mid { padding-left: 24px; padding-right: 24px; }
   .wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
@@ -400,7 +402,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
    the card and clear-space figures, the four-step process row, the two study films, the hand-building pane of the simulator,
    the set as data, and in Variations the second copy of the 62 glyphs and the per-piece controls (the presets stay). */
 @media (max-width: 700px) {
-  .m-off, .deliv-a, #proc, .study, #win .pane.mid, #win .facts-wrap, #win #allRules, #win .pick.btns, #win .minenote, .compare,
+  .m-off, .deliv-a, #proc, .study, #win .pane.build, #win .smp-h, #win .samples, #win .facts-wrap, #win #allRules, #win .pick.btns, #win .minenote, .compare,
   #lab .lab-set, #lab .unit, #lab #labCtl { display: none !important; }
   .m-only { display: block; }
   .sp-sec { padding-bottom: 56px; } .sp-sec > .in:first-child { padding-top: 44px; }

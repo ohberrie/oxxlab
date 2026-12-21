@@ -116,7 +116,7 @@
   const introName = () => { $("#introName").innerHTML = ["TYPE", "520."].map(w => svg(w, P, { table: T }).replace(/aria-label="[^"]*"/, 'aria-hidden="true"')).join(""); };
 
   /* ================= 02 — discovery: the logo in its squares, measured, and drawn again from the numbers ================= */
-  $("#nums").innerHTML = NUMS.map(([k, name, note]) => `<tr><td>${k}</td><td>${fmt(k, DEFAULTS[k])}</td><td><b>${name}</b> — ${note}</td></tr>`).join("");
+  if ($("#nums")) $("#nums").innerHTML = NUMS.map(([k, name, note]) => `<tr><td>${k}</td><td>${fmt(k, DEFAULTS[k])}</td><td><b>${name}</b> — ${note}</td></tr>`).join("");
   function logoFig() {
     const D = DEFAULTS, L = layout("520.", D), s = K / LOGO.u, VB = [-0.2 * K, -0.3 * K, (L.width + 0.4) * K, 1.6 * K], k = v => (v * K).toFixed(1), x = i => i * (1 + D.gap);
     const at = (u, v) => `left:${((u * K - VB[0]) / VB[2] * 100).toFixed(2)}%;top:${((v * K - VB[1]) / VB[3] * 100).toFixed(2)}%`;
@@ -162,7 +162,7 @@
       ["rules", "04", "Rule set", `For each character, the fewest rules under which every build still reads as that character.`, rule, `${num(LETTERS.reduce((t, c) => t + SET[c].rules.length, 0))} rules, ${LETTERS.length} characters`],
       ["selection", "05", "Choose", "Draw every build the rules allow, reject what breaks them, and choose one by eye.", space, `${num(L.nAlts)} valid forms of ${B0}, 1 chosen`],
     ];
-    $("#proc").innerHTML = steps.map(([to, n, name, text, vis, fact]) => `<li><a href="#${to}"><div class="p-vis">${vis}</div><small>${n}</small><h3>${name}</h3><p>${text}</p><code>${fact}</code></a></li>`).join("");
+    if ($("#proc")) $("#proc").innerHTML = steps.map(([to, n, name, text, vis, fact]) => `<li><a href="#${to}"><div class="p-vis">${vis}</div><small>${n}</small><h3>${name}</h3><p>${text}</p><code>${fact}</code></a></li>`).join("");
   }
   /* the study's window: one recording of the tool in use; the caption follows what is on screen */
   function film() {
@@ -234,53 +234,47 @@
   let liveAt = 0, liveTimer = 0;
   function build() {
     eqN = 0;
-    const rows = [["5", "logo"], ["2", "logo"], ["0", "logo"], ["R", "found with the same pieces"]].filter(([c]) => BUILD[c]);
+    const rows = [["5", "logo"], ["2", "logo"], ["0", "logo"]].filter(([c]) => BUILD[c]);
     const pool = LETTERS.filter(c => !rows.some(r => r[0] === c)), live = () => { const c = pool[liveAt % pool.length]; return eqRow(BUILD[c], `<b>${c}</b><span>and the other ${LETTERS.length - 1}, one after another</span>`, "live"); };
     if (!liveAt) liveAt = Math.max(0, pool.indexOf("K"));
     $("#eqs").innerHTML = `<div class="eq head"><b>Quarters</b><i></i><b>Bars</b><i></i><b>Dots and slits</b><i></i><b>Glyph</b></div>` +
       rows.map(([c, note]) => eqRow(BUILD[c], `<b>${c}</b><span>${note}</span>`)).join("") + `<div id="eqLive">${live()}</div>`;
-    $("#buildNote").innerHTML = `Read a row from left to right. Red is what the step adds or takes away; a faded cell is a step that glyph skips. Every glyph on this page is made by these steps, and stored as one line: R is <code>${esc(SET.R ? SET.R.st : "")}</code>.`;
+    if ($("#buildNote")) $("#buildNote").innerHTML = `Read a row from left to right. Red is what the step adds or takes away; a faded cell is a step that glyph skips. Every glyph on this page is made by these steps, and stored as one line: R is <code>${esc(SET.R ? SET.R.st : "")}</code>.`;
     if (CALM || liveTimer) return;
     liveTimer = setInterval(() => { const box = $("#eqLive"); if (!box) return; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || document.hidden) return; liveAt++; eqN = 1000 + liveAt; box.innerHTML = live(); }, 1100);
   }
 
-  /* ================= 04 — rules: the simulator. Constraints · construction · possibilities ================= */
-  let st = KIT.parse("1111||||"), refused = "", rules = [], letter = B0, openAll = false;
-  const SLANT = [[16, 24, 13], [17, 25, 12], [20, 27, 13], [19, 26, 14], [21, 28, 15], [22, 29, 14], [18, 31, 15], [23, 30, 12]];   // side × lean → along the side, ending in the corner
+  /* ================= 04 — rules: the simulator. Construction · the rules the samples share · the possibilities they allow ================= */
+  let st = KIT.parse("1111||||"), refused = "", rules = [], letter = B0, openAll = false, kept = {}, keepNote = "";
+  const SLANT = [[24, 16, 13], [25, 17, 12], [27, 20, 13], [26, 19, 14], [28, 21, 15], [29, 22, 14], [31, 18, 15], [30, 23, 12]];   // side × lean → from the centre line, from a golden crossing, to the corner
   const flip = (list, k) => list.includes(k) ? list.filter(v => v !== k) : [...list, k].sort((a, b) => a - b);
   const some = s => s.q.some(Boolean) || s.b.length > 0 || s.x.length > 0;
   const rulesOf = c => SET[c].rules.filter(r => r[4]).map(r => ({ id: r[4], want: !!r[0], text: r[1], off: false }));
-  /* the rules handed to the generator. A count that is switched off ("dots: 2") stops being a fixed number, but the search still
+  /* the rules handed to the generator. A count that was taken out ("dots: 2") stops being a fixed number, but the search still
      goes no further than that number: without it the generator would try one piece of the kind at most, and show less, not more. */
-  const live = () => rules.flatMap(r => { if (!r.off) return [r]; const m = r.want && r.id && r.id.match(/^(n[bxds])=(\d+)$/); return m && +m[2] > 1 ? [{ id: `${m[1]}<=${m[2]}`, want: true }] : []; });
-  /* the rules in three groups: what the frame is, what the drawn shape reads as, and how many pieces of each kind */
-  const GROUPS = [["Structure", /^(q\d=|adv=)/], ["Topology", /^(parts=|holes=|hole:|bays=|open:|c\d=)/], ["Detail", /./]];
-  const groupOf = id => GROUPS.findIndex(([, re]) => re.test(id));
-  const NW = ["no", "one", "two", "three", "four", "five", "six"], count = (n, w) => `${NW[n] || n} ${w}${n === 1 ? "" : "s"}`;
-  function summary(gi, rs) {
-    const on = rs.filter(r => !r.off && r.want), val = p => { const r = on.find(r => r.id.startsWith(p + "=")); return r ? r.id.slice(p.length + 1) : null; }, out = [], w = v => KIT.QW[v];
-    if (rs.length && rs.every(r => r.off)) return "Off.";
-    if (gi === 0) { const q = [0, 1, 2, 3].map(i => val("q" + i));
-      if (q.every(v => v !== null)) out.push(q.every(v => v === q[0]) ? `all four quarters ${w(q[0])}` : q[0] === q[3] && q[1] === q[2] ? `left ${w(q[0])}, right ${w(q[1])}` : q[0] === q[1] && q[2] === q[3] ? `top ${w(q[0])}, bottom ${w(q[2])}` : q.map((v, i) => `${KIT.QN[i]} ${w(v)}`).join(", "));
-      else q.forEach((v, i) => { if (v !== null) out.push(`${KIT.QN[i]} ${w(v)}`); });
-      if (val("adv") === "0.5") out.push("half a square wide"); if (!out.length) out.push(rs.length ? "a whole square wide" : "any quarters"); }
-    if (gi === 1) { const p = val("parts"); out.push(p && p !== "1" ? `${NW[+p] || p} separate pieces` : "one connected body");
-      if (val("holes") !== null) out.push(count(+val("holes"), "enclosed counter")); if (val("bays") !== null) out.push(count(+val("bays"), "opening")); }
-    if (gi === 2) { if (val("nd") !== null) out.push(count(+val("nd"), "dot")); const nb = val("nb"), nx = val("nx"); if (nb !== null || nx !== null) out.push(count(+nb + +nx, "bar")); if (val("ns") !== null) out.push(count(+val("ns"), "slit"));
-      if (!out.length) out.push(rs.filter(r => !r.off).slice(0, 2).map(r => (r.want ? "" : "never ") + r.text).join("; ") || "any pieces"); }
-    const t = out.join(", "); return t[0].toUpperCase() + t.slice(1) + ".";
-  }
+  let caps = {};
+  const drop = (r, build) => { const m = r.want && r.id && r.id.match(/^n([bxds])=(\d+)$/); if (!m) return; const n = Math.max(+m[2], build ? build[m[1]].length : 0); if (n > 1) caps["n" + m[1]] = Math.max(caps["n" + m[1]] || 0, n); };
+  const live = () => [...rules, ...Object.entries(caps).filter(([f]) => !rules.some(r => r.id.startsWith(f + "="))).map(([f, n]) => ({ id: `${f}<=${n}`, want: true }))];
+  /* the samples of a letter: the build in the set, then the builds kept here. The rules are what all of them share:
+     keeping a build takes out the rules it breaks, and the possibilities are drawn again from what is left. */
+  const samplesOf = c => [SET[c].st, ...(kept[c] || [])];
+  const keep = () => { const k = KIT.key(st);
+    if (!some(st)) keepNote = "Nothing to keep yet: click a quarter.";
+    else if (samplesOf(letter).includes(k)) keepNote = "Already a sample.";
+    else { (kept[letter] = kept[letter] || []).push(k); const n = rules.length; rules.filter(r => !GEN.holds(r, st)).forEach(r => drop(r, st)); rules = rules.filter(r => GEN.holds(r, st)); const d = n - rules.length;
+      keepNote = d ? `Kept. ${d} rule${d === 1 ? "" : "s"} this build breaks ${d === 1 ? "was" : "were"} taken out: the rules are what all samples share.` : "Kept. It follows every rule."; return changed(); }
+    rulesUI(); };
   function rulesUI() {
     if (!GEN) return;
-    const row = (r, i) => { const ok = some(st) && GEN.holds(r, st);
-      return `<li class="${r.off ? "off" : ok ? "ok" : "no"}"><label><input type="checkbox" data-r="${i}"${r.off ? "" : " checked"}><span>${r.want ? "" : "never: "}${esc(r.text)}</span></label>${r.added ? `<button data-rx="${i}" aria-label="take this rule out">×</button>` : `<i>${r.off ? "" : ok ? "✓" : "✗"}</i>`}</li>`; };
-    $("#groups").innerHTML = GROUPS.map(([name], gi) => { const rs = rules.map((r, i) => [r, i]).filter(([r]) => groupOf(r.id) === gi), all = rs.map(([r]) => r), nOn = all.filter(r => !r.off).length, bad = all.some(r => !r.off && some(st) && !GEN.holds(r, st));
-      return `<li class="grp${all.length && !nOn ? " off" : ""}${bad ? " no" : ""}"><label class="gh"><input type="checkbox" data-g="${gi}"${nOn ? " checked" : ""}${all.length ? "" : " disabled"}${nOn && nOn < all.length ? ' data-some="1"' : ""}><small>0${gi + 1}</small><b>${name}</b><em>${all.length ? nOn + " / " + all.length : ""}</em></label>` +
-        `<p class="gs">${esc(summary(gi, all))}</p><ul class="rules">${rs.map(([r, i]) => row(r, i)).join("")}</ul></li>`; }).join("");
-    $$("#groups [data-some]").forEach(b => { b.indeterminate = true; });
-    $("#groups").classList.toggle("all", openAll);
-    const b = $("#allRules"); b.textContent = openAll ? "Show less −" : `View all ${rules.length} constraints +`; b.setAttribute("aria-expanded", openAll); b.style.display = rules.length ? "" : "none";
-    const have = new Set(rules.map(r => r.id)); $("#factsWrap").hidden = !openAll && rules.length > 0;
+    const key = KIT.key(st);
+    $("#smpOf").textContent = letter;
+    $("#samples").innerHTML = samplesOf(letter).map((k, i) => `<button class="smp${k === key ? " on" : ""}" data-k="${esc(k)}" title="${i ? "a build kept here" : "the build in the set"}">${fixed(KIT.parse(k))}</button>`).join("") +
+      `<button class="smp add" data-keep="1" aria-label="keep the build in the square as a sample">+</button>`;
+    $("#keepNote").textContent = keepNote || "saved beside the rules, as one more way the letter can be made";
+    $("#ruleList").innerHTML = rules.map((r, i) => { const ok = some(st) && GEN.holds(r, st);
+      return `<li class="${ok ? "ok" : "no"}"><i>${ok ? "✓" : "✗"}</i><span><b>${r.want ? "must" : "never"}</b> ${esc(r.text)}</span><button data-rx="${i}" aria-label="take this rule out">×</button></li>`; }).join("") || `<li class="none"><i></i><span>No rules left: every build passes.</span></li>`;
+    const b = $("#allRules"); b.textContent = openAll ? "Close −" : "Add a rule +"; b.setAttribute("aria-expanded", openAll);
+    const have = new Set(rules.map(r => r.id)); $("#factsWrap").hidden = !openAll;
     $("#facts").innerHTML = some(st) ? GEN.facts(st).filter(f => !have.has(f.id) && !/^(hole|open):/.test(f.id) && !/^so:[NESW]=0$/.test(f.id)).map(f => `<button data-fact="${esc(f.id)}">${esc(f.text)}</button>`).join("") : "";
   }
   function bench() {
@@ -294,9 +288,12 @@
       Array.from({ length: 9 }, (_, k) => `<circle class="pt${st.d.includes(k) ? " on" : ""}" data-d="${k}" cx="${G[k % 3]}" cy="${G[k / 3 | 0]}" r="24"><title>${KIT.NAMES.d(k)}</title></circle>`).join("");
     const thumb = (f, k, shape) => `<button data-${f}="${k}" class="${st[f].includes(k) ? "on" : ""}" title="${KIT.NAMES[f](k)}"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/><path d="${pathOf(shape)}"/></svg></button>`;
     $("#tb").innerHTML = Array.from({ length: 8 }, (_, k) => thumb("b", k, KIT.bar(k, 0, P.t))).join("") + Array.from({ length: 4 }, (_, k) => thumb("x", k, KIT.axis(k, P.t))).join("");
-    $("#ts").innerHTML = ["", "top", "right", "bottom", "left"].map(w => `<span>${w}</span>`).join("") + [0, 1].map(a => `<span>${"/\\"[a]}</span>` + [0, 1, 2, 3].map(sd => { const g = sd * 2 + a, ids = SLANT[g], on = ids.findIndex(k => st.s.includes(k));
-      return `<button data-g="${g}" class="${on < 0 ? "" : "on"}" title="slanting slits from the ${KIT.NAMES.side[sd]}: click to move along the side"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/>` +
-        ids.map((k, i) => `<path class="${i === on ? "" : "ghost"}" d="${pathOf(KIT.slit(k, P))}"/>`).join("") + `</svg><i>${ids.map((_, i) => `<b class="${i === on ? "on" : ""}"></b>`).join("")}</i></button>`; }).join("")).join("");
+    /* slanting slits: eight tiles, one per side and lean, in the order top · bottom · right · left. A tile shows the slit it holds
+       (or the first it would cut); the dots are its three places along that side. */
+    const SIDES = [0, 2, 1, 3];
+    $("#ts").innerHTML = SIDES.map(sd => `<span>${KIT.NAMES.side[sd]}</span>`).join("") + SIDES.flatMap(sd => [0, 1].map(a => { const g = sd * 2 + a, ids = SLANT[g], on = ids.findIndex(k => st.s.includes(k));
+      return `<button data-g="${g}" class="${on < 0 ? "" : "on"}" title="slanting slit from the ${KIT.NAMES.side[sd]}: click to cut, click again to move it along the side"><svg viewBox="-30 -30 ${K + 60} ${K + 60}" aria-hidden="true"><rect class="sq" width="${K}" height="${K}"/>` +
+        `<path d="${pathOf(KIT.slit(ids[Math.max(on, 0)], P))}"/></svg><i>${ids.map((_, i) => `<b class="${i === on ? "on" : ""}"></b>`).join("")}</i></button>`; })).join("");
     $("#words").innerHTML = esc(some(st) ? KIT.words(st) : "Nothing yet: click a quarter.") + (refused ? `<br><span class="refused">${esc(refused)}</span>` : "");
     const n = Object.keys(mine).length; $("#back").style.display = n ? "" : "none";
     $("#mineNote").textContent = n ? `Yours, on this page only: ${Object.keys(mine).join(" ")}. The set itself is not changed.` : "";
@@ -306,9 +303,10 @@
   /* what the rules that are switched on generate (generate.js): drawn and checked a little at a time */
   let job = null, limit = 0, shownN = 0, timer = 0, wait = 0, seen = false;
   function tell(busy) {
-    if (!job) return $("#genNote").innerHTML = "";
+    if (!job) { $("#genN").textContent = ""; return $("#genNote").innerHTML = ""; }
     const o = job.info, out = o.i - o.found.length;
-    $("#genNote").innerHTML = `<b>${num(shownN)}</b><span>${o.done ? `forms pass. All ${num(o.total)} builds drawn and checked, ${num(out)} rejected.` : `forms so far${busy ? " …" : ""}. ${num(o.i)} of ${num(o.total)} builds drawn and checked.`}</span>`;
+    $("#genN").textContent = num(shownN) + (o.done ? "" : " +");
+    $("#genNote").innerHTML = `<span>${o.done ? `All ${num(o.total)} builds drawn and checked, ${num(out)} rejected.` : `${num(o.i)} of ${num(o.total)} builds drawn and checked${busy ? " …" : ""}.`}</span>`;
     const more = !busy && !o.done; $("#genMore").style.display = more ? "" : "none"; if (more) $("#genMore").textContent = `Generate more (${num(o.total - o.i)} builds not checked yet) +`;
   }
   const wallTile = c => { const k = KIT.key(c); return `<button class="tile${k === SET[letter].st ? " pick" : ""}${k === KIT.key(st) ? " on" : ""}" data-k="${esc(k)}" title="${esc(KIT.words(c))}">${fixed(c)}</button>`; };
@@ -325,13 +323,13 @@
   }
   /* a rule switched: the forms on show no longer follow from the rules, so they are drawn again (once the part has been seen) */
   const changed = () => { rulesUI(); clearTimeout(timer); clearTimeout(wait); if (!seen) return; $("#wall").classList.add("old"); wait = setTimeout(() => generate(false), 280); };
-  const loadLetter = c => { letter = c; st = copy(mine[c] || BUILD[c]); rules = rulesOf(c); refused = ""; $("#from").value = c; $("#as").value = c; job = null; shownN = 0; $("#wall").innerHTML = ""; bench(); tell(); if (seen) generate(false); };
+  const loadLetter = c => { letter = c; st = copy(mine[c] || BUILD[c]); caps = {}; rules = rulesOf(c).filter(r => { const out = GEN && (kept[c] || []).map(k => KIT.parse(k)).filter(s => !GEN.holds(r, s)); if (out && out.length) out.forEach(s => drop(r, s)); return !(out && out.length); }); refused = ""; keepNote = ""; $("#from").value = c; $("#as").value = c; job = null; shownN = 0; $("#wall").innerHTML = ""; bench(); tell(); if (seen) generate(false); };
   /* never, in any build (checks.js): two slits overlapping, a slit running along an edge of the ink, a slit that does not run
      through ink. A slit that would do any of these is not added; a slit left doing so by a change to the frame is taken out with it. */
   const faults = c => { const g = KIT.glyph(c, P); return CHECK520.faults(g.body, g.cut.slice(c.d.length), P.w); };
   const toggle = t => { const d = t.dataset; let next; if (d.q) { const q = st.q.slice(); q[+d.q] = (q[+d.q] + 1) % 3; next = { ...st, q }; } else if (d.s) next = { ...st, s: flip(st.s, +d.s) }; else if (d.d) next = { ...st, d: flip(st.d, +d.d) };
     else if (d.b) next = { ...st, b: flip(st.b, +d.b) }; else if (d.x) next = { ...st, x: flip(st.x, +d.x) }; else return false;
-    refused = ""; const f = faults(next);
+    refused = ""; keepNote = ""; const f = faults(next);
     if (CHECK520.any(f)) {
       if (d.s && next.s.length > st.s.length) { refused = `Not added: ${f.overlap.length ? "it would overlap another slit" : f.step.length ? "it would run along an edge of the ink and leave a step" : "it would not run through ink"}.`; next = st; }
       else { const out = new Set([...f.step, ...f.air, ...f.overlap.map(([, j]) => j)]), gone = next.s.filter((_, i) => out.has(i)); next = { ...next, s: next.s.filter((_, i) => !out.has(i)) };
@@ -345,12 +343,11 @@
     if (i < 0) refused = "Not added: every place on that side would overlap another slit, run along an edge of the ink, or miss the ink."; else st = { ...st, s: base };
     bench(); };
   $("#sq").addEventListener("click", e => toggle(e.target));
-  $("#win").addEventListener("change", e => { const d = e.target.dataset;
-    if (d.r) { rules[+d.r].off = !e.target.checked; return changed(); }
-    if (d.g) { rules.forEach(r => { if (groupOf(r.id) === +d.g) r.off = !e.target.checked; }); return changed(); } });
   $("#win").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.rx) { rules.splice(+d.rx, 1); return changed(); }
+    if (b.id === "keep" || d.keep) return keep();
+    keepNote = "";
+    if (d.rx) { drop(rules[+d.rx]); rules.splice(+d.rx, 1); return changed(); }
     if (d.fact) { const f = GEN.facts(st).find(x => x.id === d.fact); if (f) rules.push({ id: f.id, want: true, text: f.text, off: false, added: true }); return changed(); }
     if (d.k) { st = KIT.parse(d.k); refused = ""; return bench(); }
     if (d.g) return cycle(+d.g);
@@ -372,8 +369,8 @@
     const count = [[L.tried, "Generated"], [Math.max(L.tried - L.nAlts, 0), "Rejected"], [L.nAlts, "Valid"], [1, "Selected"]].map(([n, w], i) => `<div class="${["", "out", "", "last"][i]}"><dt>${num(n)}</dt><dd>${w}</dd></div>`);
     $("#funnel").innerHTML = count.join("");
     if (!passing) passing = W && W.sig === sig ? W.keys : L.alts;      // (without the file: the twelve the study kept)
-    $("#bwall").innerHTML = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
-    $("#bwall").classList.toggle("few", passing.length <= 32);          // a small space: larger tiles, eight to a row
+    if ($("#bwall")) $("#bwall").innerHTML = passing.map(k => `<div class="bt${k === L.st ? " on" : ""}">${fixed(KIT.parse(k))}</div>`).join("");
+    if ($("#bwall")) $("#bwall").classList.toggle("few", passing.length <= 32);          // a small space: larger tiles, eight to a row
     const i = L.alts.indexOf(L.st), near = (COMPARE[B0] || []).every(k => L.alts.includes(k)) && COMPARE[B0].includes(L.st) ? COMPARE[B0] : [L.alts[i - 1], L.st, L.alts[i + 1]].filter(Boolean);
     const cuts = s => ["b", "x", "d", "s"].flatMap(f => s[f].map(KIT.NAMES[f])).map(t => t.replace(/^a /, "")).join(" · ");
     $("#compare").innerHTML = near.map(k => { const s = KIT.parse(k); return `<figure class="${k === L.st ? "on" : ""}">${fixed(s, { grid: true })}<figcaption><b>${k === L.st ? "Chosen" : "Passed"}</b><span>${esc(cuts(s))}</span><code>${esc(k)}</code></figcaption></figure>`; }).join("");
