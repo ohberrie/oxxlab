@@ -71,11 +71,11 @@ window.PAGE = {
     {
      "t": "anno",
      "box": "790.94 85.74 367.5 159.9",
-     "svg": "<defs><marker id=\"wsArrow\" viewBox=\"0 0 6 6\" refX=\"5\" refY=\"3\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L6 3L0 6z\"/></marker></defs><image href=\"assets/workingstones/map.png\" x=\"790.94\" y=\"84.49\" width=\"367.5\" height=\"173.27\" preserveAspectRatio=\"none\"/><path transform=\"matrix(-0.92 -0.391 0.391 -0.92 818.2 155.3)\" d=\"M0 4.52C5.88 3.17 12.88 1.49 24.54 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(0.92 -0.391 -0.391 -0.92 1140.7 135.1)\" d=\"M0 2.73C5.88 1.39 5.85 1.28 15.37 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(0.385 0.923 0.923 -0.385 1090.6 226.6)\" d=\"M0 2.73C5.88 1.39 5.85 1.28 15.37 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(-0.315 -0.949 0.949 -0.315 812.1 101.8)\" d=\"M0 2.72C2.36 1.91 5.17 .89 9.84 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(-0.915 0.404 -0.404 -0.915 820.8 222.9)\" d=\"M0 2.72C4.4 1.91 9.64 .89 18.37 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><rect x=\"988.81\" y=\"159.27\" width=\"17\" height=\"10.8\" fill=\"#ff4400\" fill-opacity=\".7\" stroke=\"#fff\"/><rect transform=\"matrix(.977 -.213 .213 .977 1050.43 128.79)\" width=\"10.8\" height=\"6.9\" fill=\"none\" stroke=\"#fff\"/><text transform=\"matrix(1 0 0 1 980.1 172.5)\" font-size=\"6.5\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\"><tspan x=\"17.2\" y=\"5.5\">Proposed</tspan><tspan x=\"17.2\" y=\"12.6\">bus shelter</tspan><tspan x=\"17.2\" y=\"19.7\">location</tspan></text><text transform=\"matrix(0.994 0.106 -0.106 0.994 821.5 146)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"middle\"><tspan x=\"21.2\" y=\"5.5\">to Kingston</tspan><tspan x=\"21.2\" y=\"12.6\">&amp; Corfe Castle</tspan></text><text transform=\"matrix(0.991 -0.134 0.134 0.991 1074.6 135.1)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"end\"><tspan x=\"63.8\" y=\"5.5\">to Langton Matravers</tspan><tspan x=\"63.8\" y=\"12.6\">&amp; Swanage</tspan></text><text transform=\"matrix(0.182 0.983 -0.983 0.182 1088.9 215)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"end\"><tspan x=\"26.3\" y=\"5.5\">to Acton</tspan></text><text transform=\"matrix(0.991 -0.134 0.134 0.991 1066.1 191.7)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"5.5\">car</tspan><tspan x=\"0.0\" y=\"12.6\">park</tspan></text><text transform=\"matrix(1 0 0 1 1040.3 110.8)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"middle\"><tspan x=\"16.2\" y=\"5.5\">Existing</tspan><tspan x=\"16.2\" y=\"12.6\">bus shelter</tspan></text><text transform=\"matrix(1 0 0 1 819 94.6)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"5.5\">Burngate</tspan><tspan x=\"0.0\" y=\"12.6\">Purbeck</tspan><tspan x=\"0.0\" y=\"19.7\">Stone</tspan></text><text transform=\"matrix(0.798 -0.602 0.602 0.798 820.8 216)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"5.5\">to Worth Matravers</tspan></text>",
+     "svg": "<defs><marker id=\"wsArrow\" viewBox=\"0 0 6 6\" refX=\"5\" refY=\"3\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L6 3L0 6z\"/></marker></defs><image href=\"assets/workingstones/map.webp\" x=\"790.94\" y=\"84.49\" width=\"367.5\" height=\"173.27\" preserveAspectRatio=\"none\"/><path transform=\"matrix(-0.92 -0.391 0.391 -0.92 818.2 155.3)\" d=\"M0 4.52C5.88 3.17 12.88 1.49 24.54 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(0.92 -0.391 -0.391 -0.92 1140.7 135.1)\" d=\"M0 2.73C5.88 1.39 5.85 1.28 15.37 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(0.385 0.923 0.923 -0.385 1090.6 226.6)\" d=\"M0 2.73C5.88 1.39 5.85 1.28 15.37 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(-0.315 -0.949 0.949 -0.315 812.1 101.8)\" d=\"M0 2.72C2.36 1.91 5.17 .89 9.84 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><path transform=\"matrix(-0.915 0.404 -0.404 -0.915 820.8 222.9)\" d=\"M0 2.72C4.4 1.91 9.64 .89 18.37 0\" fill=\"none\" stroke=\"#000\" stroke-width=\".75\" marker-end=\"url(#wsArrow)\"/><rect x=\"988.81\" y=\"159.27\" width=\"17\" height=\"10.8\" fill=\"#ff4400\" fill-opacity=\".7\" stroke=\"#fff\"/><rect transform=\"matrix(.977 -.213 .213 .977 1050.43 128.79)\" width=\"10.8\" height=\"6.9\" fill=\"none\" stroke=\"#fff\"/><text transform=\"matrix(1 0 0 1 980.1 172.5)\" font-size=\"6.5\" font-weight=\"800\" fill=\"#fff\" text-anchor=\"middle\"><tspan x=\"17.2\" y=\"5.5\">Proposed</tspan><tspan x=\"17.2\" y=\"12.6\">bus shelter</tspan><tspan x=\"17.2\" y=\"19.7\">location</tspan></text><text transform=\"matrix(0.994 0.106 -0.106 0.994 821.5 146)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"middle\"><tspan x=\"21.2\" y=\"5.5\">to Kingston</tspan><tspan x=\"21.2\" y=\"12.6\">&amp; Corfe Castle</tspan></text><text transform=\"matrix(0.991 -0.134 0.134 0.991 1074.6 135.1)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"end\"><tspan x=\"63.8\" y=\"5.5\">to Langton Matravers</tspan><tspan x=\"63.8\" y=\"12.6\">&amp; Swanage</tspan></text><text transform=\"matrix(0.182 0.983 -0.983 0.182 1088.9 215)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"end\"><tspan x=\"26.3\" y=\"5.5\">to Acton</tspan></text><text transform=\"matrix(0.991 -0.134 0.134 0.991 1066.1 191.7)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"5.5\">car</tspan><tspan x=\"0.0\" y=\"12.6\">park</tspan></text><text transform=\"matrix(1 0 0 1 1040.3 110.8)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"middle\"><tspan x=\"16.2\" y=\"5.5\">Existing</tspan><tspan x=\"16.2\" y=\"12.6\">bus shelter</tspan></text><text transform=\"matrix(1 0 0 1 819 94.6)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"5.5\">Burngate</tspan><tspan x=\"0.0\" y=\"12.6\">Purbeck</tspan><tspan x=\"0.0\" y=\"19.7\">Stone</tspan></text><text transform=\"matrix(0.798 -0.602 0.602 0.798 820.8 216)\" font-size=\"6.5\" font-weight=\"400\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"5.5\">to Worth Matravers</tspan></text>",
      "cap": "The junction, with the proposed location of the shelter."
     },
     {
-     "src": "assets/workingstones/shelters.png",
+     "src": "assets/workingstones/shelters.webp",
      "w": 2907,
      "h": 372,
      "cap": "Local bus shelters.",
@@ -83,7 +83,7 @@ window.PAGE = {
      "size": "wide"
     },
     {
-     "src": "assets/workingstones/stop_before.png",
+     "src": "assets/workingstones/stop_before.webp",
      "w": 2703,
      "h": 804,
      "cap": "The stop as it is.",
@@ -91,7 +91,7 @@ window.PAGE = {
      "size": "wide"
     },
     {
-     "src": "assets/workingstones/stop_after.png",
+     "src": "assets/workingstones/stop_after.webp",
      "w": 2703,
      "h": 804,
      "cap": "The same view with the stone shelter in place.",
@@ -148,7 +148,7 @@ window.PAGE = {
        "cap": "Pin-up of the plan and the stacking pattern."
       },
       {
-       "src": "assets/workingstones/p_sketch.png",
+       "src": "assets/workingstones/p_sketch.webp",
        "w": 2455,
        "h": 3274,
        "cap": "Sketch: two buttresses, the wall between them, and the points that carry the roof."
@@ -167,7 +167,7 @@ window.PAGE = {
        "cap": "Stacking test in the yard."
       },
       {
-       "src": "assets/workingstones/p_level.png",
+       "src": "assets/workingstones/p_level.webp",
        "w": 729,
        "h": 972,
        "cap": "Setting a split block level."
@@ -197,7 +197,7 @@ window.PAGE = {
     {
      "t": "anno",
      "box": "612 72 546 746",
-     "svg": "<defs><clipPath id=\"wsAxo\"><rect x=\"619.9\" y=\"198.4\" width=\"515.4\" height=\"614.9\"/></clipPath><clipPath id=\"wsWin\"><rect x=\"1043.5\" y=\"78.7\" width=\"106.6\" height=\"142.2\" rx=\"49.6\"/></clipPath></defs><rect x=\"612\" y=\"72\" width=\"546\" height=\"746\" fill=\"#fff\"/><image href=\"assets/workingstones/axo.png\" x=\"619.9\" y=\"140.84\" width=\"553.66\" height=\"735.97\" preserveAspectRatio=\"none\" clip-path=\"url(#wsAxo)\"/><path transform=\"matrix(1 0 0 1 824.5 399.5)\" d=\"M8.17 0L6.31 3.09L6.31 12.99L6.31 20.65L4.77 22.46L1.28 30.06L0 33.27L1.28 39.56L3.39 46.1L3.39 56.2L6.31 55.48L7.12 44.91L12.14 41.11L14.25 37.54L16 33.98L16 31.13L18.1 30.06L17.16 27.09L17.16 21.62L16 18.3L15.41 13.9L14.25 12L13.43 10.1L12.14 3.09L9.81 0z\" fill=\"#b7dc5c\" fill-opacity=\".56\"/><path transform=\"matrix(1 0 0 1 862.7 439.6)\" d=\"M25.94 1.58L19.77 0L0 0L19.77 5.12L34.76 7.8L54.1 12.45L71.65 17.21L100.98 23.43L126.78 30.76L133.24 27.26L112.41 21.91L85.31 15.74L68.92 13.01L59.51 9.37L41.11 5.12z\" fill=\"#fff\" fill-opacity=\".5\"/><path transform=\"matrix(1 0 0 1 700.5 135.5)\" d=\"M246.88 377.7L0 0M0 0L262.38 216.61M0 0L28.68 297.67\" fill=\"none\" stroke=\"#f00\" stroke-width=\".3\" stroke-dasharray=\".95 .95\"/><path transform=\"matrix(1 0 0 1 673.3 626.4)\" d=\"M39.2 0L0 131.21L253.88 93.3\" fill=\"none\" stroke=\"#f00\" stroke-width=\".3\" stroke-dasharray=\".47 .47\"/><path transform=\"matrix(1 0 0 1 834.7 152.2)\" d=\"M0 272.58L209.94 0\" fill=\"none\" stroke=\"#b6e547\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/><g fill=\"#515151\" fill-opacity=\".77\"><circle cx=\"729.15\" cy=\"433.25\" r=\"10.95\"/><circle cx=\"947.45\" cy=\"513.25\" r=\"11.25\"/><circle cx=\"962.7\" cy=\"351.9\" r=\"11.1\"/></g><image href=\"assets/workingstones/window.png\" x=\"1043.5\" y=\"78.7\" width=\"106.6\" height=\"142.2\" preserveAspectRatio=\"xMidYMid slice\" clip-path=\"url(#wsWin)\"/><rect x=\"1043.5\" y=\"78.7\" width=\"106.6\" height=\"142.2\" rx=\"49.6\" fill=\"none\" stroke=\"#c0d472\"/><text transform=\"matrix(1 0 0 1 1057.7 226.6)\" font-size=\"8\" font-weight=\"400\" fill=\"#000\" text-anchor=\"middle\"><tspan x=\"41.5\" y=\"6.7\" font-weight=\"800\">A window</tspan><tspan x=\"41.5\" y=\"16.7\" font-weight=\"400\">to see the bus coming</tspan></text><text transform=\"matrix(1 0 0 1 643.7 760.2)\" font-size=\"7.57\" font-weight=\"800\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"6.4\">Buttresses</tspan></text><text transform=\"matrix(1 0 0 1 627 118)\" font-size=\"7.57\" font-weight=\"800\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"6.4\">The only three load-bearing points</tspan></text>",
+     "svg": "<defs><clipPath id=\"wsAxo\"><rect x=\"619.9\" y=\"198.4\" width=\"515.4\" height=\"614.9\"/></clipPath><clipPath id=\"wsWin\"><rect x=\"1043.5\" y=\"78.7\" width=\"106.6\" height=\"142.2\" rx=\"49.6\"/></clipPath></defs><rect x=\"612\" y=\"72\" width=\"546\" height=\"746\" fill=\"#fff\"/><image href=\"assets/workingstones/axo.webp\" x=\"619.9\" y=\"140.84\" width=\"553.66\" height=\"735.97\" preserveAspectRatio=\"none\" clip-path=\"url(#wsAxo)\"/><path transform=\"matrix(1 0 0 1 824.5 399.5)\" d=\"M8.17 0L6.31 3.09L6.31 12.99L6.31 20.65L4.77 22.46L1.28 30.06L0 33.27L1.28 39.56L3.39 46.1L3.39 56.2L6.31 55.48L7.12 44.91L12.14 41.11L14.25 37.54L16 33.98L16 31.13L18.1 30.06L17.16 27.09L17.16 21.62L16 18.3L15.41 13.9L14.25 12L13.43 10.1L12.14 3.09L9.81 0z\" fill=\"#b7dc5c\" fill-opacity=\".56\"/><path transform=\"matrix(1 0 0 1 862.7 439.6)\" d=\"M25.94 1.58L19.77 0L0 0L19.77 5.12L34.76 7.8L54.1 12.45L71.65 17.21L100.98 23.43L126.78 30.76L133.24 27.26L112.41 21.91L85.31 15.74L68.92 13.01L59.51 9.37L41.11 5.12z\" fill=\"#fff\" fill-opacity=\".5\"/><path transform=\"matrix(1 0 0 1 700.5 135.5)\" d=\"M246.88 377.7L0 0M0 0L262.38 216.61M0 0L28.68 297.67\" fill=\"none\" stroke=\"#f00\" stroke-width=\".3\" stroke-dasharray=\".95 .95\"/><path transform=\"matrix(1 0 0 1 673.3 626.4)\" d=\"M39.2 0L0 131.21L253.88 93.3\" fill=\"none\" stroke=\"#f00\" stroke-width=\".3\" stroke-dasharray=\".47 .47\"/><path transform=\"matrix(1 0 0 1 834.7 152.2)\" d=\"M0 272.58L209.94 0\" fill=\"none\" stroke=\"#b6e547\" stroke-width=\"1\" stroke-dasharray=\"2 2\"/><g fill=\"#515151\" fill-opacity=\".77\"><circle cx=\"729.15\" cy=\"433.25\" r=\"10.95\"/><circle cx=\"947.45\" cy=\"513.25\" r=\"11.25\"/><circle cx=\"962.7\" cy=\"351.9\" r=\"11.1\"/></g><image href=\"assets/workingstones/window.png\" x=\"1043.5\" y=\"78.7\" width=\"106.6\" height=\"142.2\" preserveAspectRatio=\"xMidYMid slice\" clip-path=\"url(#wsWin)\"/><rect x=\"1043.5\" y=\"78.7\" width=\"106.6\" height=\"142.2\" rx=\"49.6\" fill=\"none\" stroke=\"#c0d472\"/><text transform=\"matrix(1 0 0 1 1057.7 226.6)\" font-size=\"8\" font-weight=\"400\" fill=\"#000\" text-anchor=\"middle\"><tspan x=\"41.5\" y=\"6.7\" font-weight=\"800\">A window</tspan><tspan x=\"41.5\" y=\"16.7\" font-weight=\"400\">to see the bus coming</tspan></text><text transform=\"matrix(1 0 0 1 643.7 760.2)\" font-size=\"7.57\" font-weight=\"800\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"6.4\">Buttresses</tspan></text><text transform=\"matrix(1 0 0 1 627 118)\" font-size=\"7.57\" font-weight=\"800\" fill=\"#000\" text-anchor=\"start\"><tspan x=\"0.0\" y=\"6.4\">The only three load-bearing points</tspan></text>",
      "mid": true,
      "cap": "Exploded axonometric: roof slab, three bearing points, stacked wall and buttresses."
     }
@@ -211,19 +211,19 @@ window.PAGE = {
      "t": "row",
      "items": [
       {
-       "src": "assets/workingstones/sec_c.png",
+       "src": "assets/workingstones/sec_c.webp",
        "w": 1920,
        "h": 1358,
        "cap": ""
       },
       {
-       "src": "assets/workingstones/sec_a.png",
+       "src": "assets/workingstones/sec_a.webp",
        "w": 1920,
        "h": 1358,
        "cap": ""
       },
       {
-       "src": "assets/workingstones/sec_b.png",
+       "src": "assets/workingstones/sec_b.webp",
        "w": 1920,
        "h": 1358,
        "cap": ""
@@ -239,13 +239,13 @@ window.PAGE = {
      "t": "row",
      "items": [
       {
-       "src": "assets/workingstones/details.png",
+       "src": "assets/workingstones/details.webp",
        "w": 1322,
        "h": 1316,
        "cap": "Cut-out details and spolia."
       },
       {
-       "src": "assets/workingstones/built.png",
+       "src": "assets/workingstones/built.webp",
        "w": 1389,
        "h": 1961,
        "cap": "The shelter assembled in the yard of Haysom Purbeck Stone."
@@ -271,7 +271,7 @@ window.PAGE = {
        "cap": ""
       },
       {
-       "src": "assets/workingstones/cover_maja.png",
+       "src": "assets/workingstones/cover_maja.webp",
        "w": 772,
        "h": 1024,
        "cap": ""

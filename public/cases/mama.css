@@ -216,7 +216,9 @@
   .mama .fl-col + .fl-col::before { display: none; }
   .mama [data-live="lattice:play"] .lat-stage { aspect-ratio: 4 / 3; }
   .mama .lat-panel { grid-template-columns: 1fr; row-gap: 18px; }
-  .mm-fc { grid-template-columns: 1fr; }
+  .mm-fc { grid-template-columns: minmax(0, 1fr); }
+  .fc-flow { grid-template-columns: minmax(0, 1fr); }      /* the code under a step scrolls sideways in its own box; it no longer widens the chart past the screen */
+  .fc-flow .fc-code .code { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .fc-side { display: none; }
   .fc-flow .fc-code { position: relative; justify-self: stretch; background: var(--paper); padding: 4px 0 10px; }
   .mama .mm-fc + .cap { margin-left: 0; }

@@ -87,3 +87,28 @@ a { color: inherit; }
   .zm.on .zm-pan { overflow: auto; max-height: 78vh; cursor: zoom-out; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   .zm.on > .zm-pan > img, .zm.on > .zm-pan > svg { width: var(--zw) !important; max-width: none !important; height: auto !important; }
 }
+
+/* Phones: things to press are about 40 px tall or more (2026-12-24). The hit area grows by padding with an equal
+   negative margin, so nothing on the page moves; only the simulator rows get taller. Applies to every page that has them.
+   "body" in front: this file loads before the page's own stylesheet and has to win over it. */
+@media (max-width: 900px) {
+  body .theme button { padding: 13px 5px; margin: -13px -5px; }
+  body .theme button::after { display: none; }
+  body .bar a { align-self: stretch; display: flex; align-items: center; }
+  body .foot .to-map, body .oxl a.go { display: inline-block; padding: 12px 16px 12px 0; margin: -12px 0; }
+  body .g-bar button, body .st-bar > button { padding: 12px; margin: -10px -8px; }
+  body .sp-bar button { padding: 11px 12px; margin: -11px -10px; }
+  body .st-ticks button { padding: 17px 0; margin: -8px 0; }
+  body .zm-btn { width: 40px; height: 40px; }
+  body .lat-bar { row-gap: 14px; }
+  body .lat-bar button, body .lat-order button, body .lat-seg button { padding: 11px 5px; margin: -11px -5px; }
+  body .lat-bar [data-act="in"], body .lat-bar [data-act="out"] { padding: 10px 12px; margin: -10px -8px; }
+  body .lat-row { min-height: 40px; }
+  body .live input[type="range"] { height: 36px; }
+  body .live input[type="range"]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -9px; }
+  body .live input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; }
+  body .lat-hint, body.mama pre code { font-size: 11.5px; }
+  /* stage pages: the folded Details row no longer floats in two screens of empty paper */
+  body.proj .sp-sec.bare { padding-bottom: 28px; }
+  body aside.oxl { margin-top: 56px; }
+}

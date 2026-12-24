@@ -209,6 +209,10 @@
     .m-index div.m-row .m-t { color: var(--soft); }
     .m-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 22px; }
     .m-foot small { font-size: 10px; color: var(--soft); }
+    /* things to press: about 40 px tall, without moving anything (2026-12-24) */
+    .m-top .m-word, .m-top nav a, .m-foot nav a { display: inline-block; padding: 13px 9px; margin: -13px -9px; }
+    .m-intro a { padding: 13px 16px 13px 0; margin: 1px 0 -13px; }
+    .m-filter button { padding: 12px 13px; }
     /* White / Black: at the end of the page, not floating over the list */
     body > .theme { position: static; margin: 0 20px 28px; }
   }
@@ -299,7 +303,7 @@
   const link = p => p.href || (p.slug || p.big ? `project.html?id=${p.id}` : "");     // "" = a work without a page of its own yet: it says "Coming soon"
   WORKS.forEach(p => {
     const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
-      <span class="shot${p.thumb ? " has" : ""}">${p.thumb ? `<img src="${T + p.thumb}" alt="">` : ""}</span>
+      <span class="shot${p.thumb ? " has" : ""}">${p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
