@@ -22,8 +22,8 @@
     // SAENG
     "saeng/strip.webp", "saeng/aesthetics.webp", "saeng/tech.webp", "saeng/story.webp",
     // Working Stones
-    "workingstones/shelters.png", "workingstones/p_sketch.png",
-    "workingstones/sec_a.png", "workingstones/sec_b.png", "workingstones/sec_c.png",
+    "workingstones/shelters.webp", "workingstones/p_sketch.webp",
+    "workingstones/sec_a.webp", "workingstones/sec_b.webp", "workingstones/sec_c.webp",
     // Art Basel
     "005_186a6f628e597.webp", "006_fa3db9d035b7b.webp", "007_44dd0aa659026.webp", "019_bf4c69b79f729.webp",
   ];
