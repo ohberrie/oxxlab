@@ -492,7 +492,9 @@
     const ct = $("#capTop"); if (ct) { ct.value = S.cap; ct.nextElementSibling.textContent = (+S.cap).toFixed(2); ct.closest(".var").classList.toggle("off", S.slit === "wave"); }
   }
   if ($("#lab")) {
-    $("#labPresets").innerHTML = $("#playPresets").innerHTML = PRESETS.map(([n], i) => `<button data-i="${i}">${n}</button>`).join("");
+    const chips = keep => PRESETS.map(([n], i) => keep(n) ? `<button data-i="${i}">${n}</button>` : "").join("");
+    $("#labPresets").innerHTML = chips(() => true);
+    $("#playPresets").innerHTML = chips(n => n !== "Zigzag" && n !== "Wave");   // the bent slits are shown in 07 only (Berrie, 12-24)
     $("#labCtl").innerHTML = LABUI.map(([title, key, kinds, rows]) => `<div class="lab-g"><h5>${title}</h5>` +
       (key ? `<div class="seg" data-k="${key}">${kinds.map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>` : "") +
       rows.map(([at, k, label, min, max, step]) => { if (at === "p") [min, max, step, label] = RANGE[k];
