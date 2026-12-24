@@ -151,19 +151,23 @@
 .mm-study .lat-stage.still { aspect-ratio: 4 / 3; }
 .mm-study figcaption { font-family: var(--fb); }
 .mm-study figcaption code { display: block; margin-top: 8px; font: 12px/1.5 Consolas, "SF Mono", Menlo, ui-monospace, monospace; color: var(--ink); }
-/* 03 (12-17, proposal) — the logic beside the form: the step of the rule on the left, its lines on the right, under the three figures */
-.mm-side { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 32px; align-items: start; }
-.mm-side .lg { display: grid; gap: 22px; }
-.mm-side .code { margin: 0; }
-.mm-side .code pre { font-size: 10.5px; line-height: 1.6; padding: 12px 14px; }
+/* 03 — the logic beside the form: the rule as numbered pseudo code on the left (the deciding line in black, its table under it), the three figures on the right */
+.mm-side { display: grid; grid-template-columns: 328px minmax(0, 1fr); gap: 0 56px; align-items: start; }
 .mm-side .mm-study figcaption b { font-size: 17px; line-height: 22px; }
 .mm-side .mm-study figcaption code { font-size: 11px; }
-.lg-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; font: 14px/20px var(--f); }
-.lg-flow li { position: relative; border: 1px solid var(--rule); padding: 10px 14px 11px; color: var(--soft); }
-.lg-flow li + li::before { content: ""; position: absolute; left: 22px; top: -23px; height: 22px; border-left: 1px solid var(--ink); }
-.lg-flow li + li::after { content: ""; position: absolute; left: 19px; top: -8px; width: 7px; height: 7px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(45deg); }
-.lg-flow li.on { border-color: var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; }
-.lg-flow li.on small { display: block; font: 600 12px/16px var(--ft); letter-spacing: .02em; color: color-mix(in srgb, var(--paper) 70%, var(--ink)); margin-bottom: 4px; }
+.pc { min-width: 0; font: 12.5px/1.75 Consolas, "SF Mono", Menlo, ui-monospace, monospace; color: var(--ink); }
+.pc ol { list-style: none; margin: 0; padding: 10px 0; counter-reset: pc; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.pc ol li { counter-increment: pc; display: grid; grid-template-columns: 26px minmax(0, 1fr); padding: 1px 10px 1px 0; white-space: pre-wrap; }
+.pc ol li::before { content: counter(pc); padding-left: 8px; color: var(--soft); }
+.pc ol li.on { margin: 4px 0; padding-top: 7px; padding-bottom: 8px; background: var(--ink); color: var(--paper); }
+.pc ol li.on::before { color: color-mix(in srgb, var(--paper) 60%, var(--ink)); }
+.pc ol li.on small { display: block; margin-bottom: 2px; font: 600 12px/16px var(--ft); letter-spacing: .02em; white-space: normal; color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
+.pc b { font-weight: 700; }
+.pc .def { margin-top: 18px; }
+.mama .pc .def p { margin: 0 0 8px; max-width: none; font: 13px/19px var(--fb); color: var(--soft); }
+.pc dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 20px; margin: 0; }
+.pc dt { color: var(--soft); }
+.pc dd { margin: 0; }
 
 /* 04 — the rule as a flowchart: the steps in a column, wires drawn by mama.js; the chosen step's code beside it */
 .mm-fc { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 28px; align-items: start; font-family: var(--f); }
@@ -199,7 +203,7 @@
   .mm-sched .sp-sub { grid-column: 1 / -1; }
   .mm-sched b { font-size: 26px; line-height: 32px; }
   .mm-pair, .mm-chain, .mm-chain.three, .mm-study, .mm-shots.two, .mm-side { grid-template-columns: 1fr; }
-  .mm-side .lg { margin-bottom: 28px; }
+  .mm-side .pc { margin-bottom: 28px; }
   .mm-x-head { display: none; }
   .mm-x-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; row-gap: 14px; }
   .mm-x-name { grid-column: 1 / -1; }
