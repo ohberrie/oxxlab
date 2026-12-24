@@ -457,3 +457,8 @@ input[type="range"] { width: 100%; accent-color: var(--ink); margin: 0; }
 .fold:not([open]) > summary h4 { margin-bottom: 0; } .fold:not([open]) > summary h4 small { display: none; }
 .pane.mid + .pane { border-left: 1px solid var(--rule); }
 @media (max-width: 1000px) { .play-win { grid-template-columns: 1fr; } .pane.mid + .pane { border-left: 0; } .fold:not([open]) { padding-bottom: 24px; } }
+
+/* 12-24: the playground keeps the logo's own pieces; the pieces change in 07 only (Berrie) */
+.play-win { grid-template-columns: var(--pv, 304px) minmax(0, 1fr); }
+.play-win .play-note { margin: 18px 0 0; }
+@media (max-width: 1000px) { .play-win { grid-template-columns: 1fr; } }

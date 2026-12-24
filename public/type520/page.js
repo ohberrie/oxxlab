@@ -435,7 +435,7 @@
     $("#sizeOut").textContent = size + " px"; $("#gapOut").textContent = P.gap.toFixed(3);
     const word = w => { const tbl = variants ? { ...T } : T, text = [...w].map((ch, i) => { const v = variants && variants[at + i]; if (!v || (ch === "i" && iDot && !mine.i)) return ch; const u = String.fromCharCode(0xE000 + i); tbl[u] = typed(KIT.parse(v)); return u; }).join("");
       at += [...w].length;
-      return svg(text, { ...P, style: LAB.style }, { table: tbl, guides: gridOn ? "grid" : undefined }).replace(/aria-label="[^"]*"/, `aria-label="${esc(w)}"`).replace("<svg ",                 // a word never breaks: one too long for the line is scaled down to fit
+      return svg(text, { ...P, style: { ...STYLE0, cap: LAB.style.cap } }, { table: tbl, guides: gridOn ? "grid" : undefined }).replace(/aria-label="[^"]*"/, `aria-label="${esc(w)}"`).replace("<svg ",                 // a word never breaks: one too long for the line is scaled down to fit
         `<svg style="width:${(layout(text, P, tbl).width + 0.26) * size}px;max-width:calc(100% + ${-2 * mx}px);height:auto;margin:0 ${mx}px" `); };
     $("#tester").innerHTML = lines.map(line => `<div class="line" style="gap:${0.14 * size}px ${sp}px;margin:0 0 ${0.14 * size}px;padding:0 ${0.03 * size}px">` + line.split(/\s+/).filter(Boolean).map(word).join("") + `</div>`).join("");
     $("#regenBack").style.display = variants ? "" : "none";
@@ -482,24 +482,23 @@
     const text = $("#labText").value.trim() || "TYPE 520", L = layout(text, LP(), T), ratio = (L.width + 0.26) / 1.1;
     $("#labLine").innerHTML = svg(text, LP(), { table: T }).replace("<svg ", `<svg style="width:min(100%, ${Math.round(ratio * 200)}px);height:auto" `);
     $("#labSet").innerHTML = LETTERS.map(c => svg(c, LP(), { table: T })).join("");
-    $("#labUnit").innerHTML = $("#playUnit").innerHTML = `<figure>${labMod()}<figcaption>module / quarter</figcaption></figure>` + [["2222||||1,14", "slit", 0], ["2222|||4|", "dot", 0]].map(([k, w, dx]) => `<figure>${labInk(k, dx)}<figcaption>${w}</figcaption></figure>`).join("");
+    $("#labUnit").innerHTML = `<figure>${labMod()}<figcaption>module / quarter</figcaption></figure>` + [["2222||||1,14", "slit", 0], ["2222|||4|", "dot", 0]].map(([k, w, dx]) => `<figure>${labInk(k, dx)}<figcaption>${w}</figcaption></figure>`).join("");
     const S = LAB.style, same = o => Object.keys(STYLE0).filter(k => k !== "cap").every(k => (k in o ? o[k] : STYLE0[k]) === S[k]);
     $$(".presets button").forEach(b => b.classList.toggle("on", same(PRESETS[+b.dataset.i][1])));
     $$("#labCtl .seg button").forEach(b => b.classList.toggle("on", S[b.parentNode.dataset.k] === b.dataset.v));
     $$("#labCtl input").forEach(i => { const v = i.dataset.s ? S[i.dataset.s] : P[i.dataset.p]; i.value = v; i.nextElementSibling.textContent = (+v).toFixed(i.dataset.s === "amp" ? 2 : 3); });
     const bends = S.slit === "zigzag" || S.slit === "wave";            // a slider that does nothing in this setting steps back
     $$("#labCtl .var").forEach(r => { const s = r.querySelector("input").dataset.s; r.classList.toggle("off", s === "seg" ? !bends : s === "amp" ? S.slit === "straight" : s === "cap" ? S.slit === "wave" : false); });
-    const ct = $("#capTop"); if (ct) { ct.value = S.cap; ct.nextElementSibling.textContent = (+S.cap).toFixed(2); ct.closest(".var").classList.toggle("off", S.slit === "wave"); }
+    const ct = $("#capTop"); if (ct) { ct.value = S.cap; ct.nextElementSibling.textContent = (+S.cap).toFixed(2); }
   }
   if ($("#lab")) {
     const chips = keep => PRESETS.map(([n], i) => keep(n) ? `<button data-i="${i}">${n}</button>` : "").join("");
     $("#labPresets").innerHTML = chips(() => true);
-    $("#playPresets").innerHTML = chips(n => n !== "Zigzag" && n !== "Wave");   // the bent slits are shown in 07 only (Berrie, 12-24)
     $("#labCtl").innerHTML = LABUI.map(([title, key, kinds, rows]) => `<div class="lab-g"><h5>${title}</h5>` +
       (key ? `<div class="seg" data-k="${key}">${kinds.map(v => `<button data-v="${v}">${v}</button>`).join("")}</div>` : "") +
       rows.map(([at, k, label, min, max, step]) => { if (at === "p") [min, max, step, label] = RANGE[k];
         return `<label class="var"><code>${at === "p" ? k : ""}</code><small>${label.replace(/\s*\(.*\)/, "")}</small><input type="range" data-${at}="${k}" min="${min}" max="${max}" step="${step}" aria-label="${label}"><output></output></label>`; }).join("") + `</div>`).join("");
-    [$("#labPresets"), $("#playPresets")].forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LAB.style = { ...STYLE0, cap: LAB.style.cap, ...PRESETS[+b.dataset.i][1] }; tester(); lab(); }));
+    [$("#labPresets")].forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; LAB.style = { ...STYLE0, cap: LAB.style.cap, ...PRESETS[+b.dataset.i][1] }; tester(); lab(); }));
     $("#labCtl").addEventListener("click", e => { const b = e.target.closest(".seg button"); if (!b) return; LAB.style[b.parentNode.dataset.k] = b.dataset.v; tester(); lab(); });
     $("#labCtl").addEventListener("input", e => { const i = e.target; if (i.dataset.s) { LAB.style[i.dataset.s] = +i.value; tester(); lab(); } else if (i.dataset.p) { P[i.dataset.p] = +i.value; syncVars(); draw(); } });
     $("#labText").addEventListener("input", () => { $("#text").value = $("#labText").value; variants = null; tester(); lab(); });
