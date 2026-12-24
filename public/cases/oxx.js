@@ -181,6 +181,7 @@
         }
       });
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, s = "";
+      shape(S.p).forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });   // the view holds where the primitive started, so a shift of the whole form is seen
       els.forEach(e => { const pts = mv(e.pts, e.ax, e.ay); pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }); s += P(pts, e.closed); });
       const w = Math.max(x1 - x0, 200), h = Math.max(y1 - y0, 100), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       out.setAttribute("viewBox", [cx - w / 2 - 8, cy - h / 2 - 8, w + 16, h + 16].map(v => +v.toFixed(1)).join(" ")); out.innerHTML = s;
@@ -205,14 +206,16 @@
           `<small>${nd.k === "r" ? "Relation" : "Operation"}</small><b>${NAME[nd.v][0]}</b>${nd.k === "o" ? fsel(nd, i) : ""}</div>`).join("") +
         `<div class="nd end"><small>Result</small><b>Form</b></div>`;
       let rel = 0, many = false; const parts = [NAME[S.p][1]];
-      S.chain.forEach(nd => { if (nd.k === "r") { if (rel < 3) parts.push((rel ? "" : "") + NAME[nd.v][rel ? 2 : 1].replace(/^and /, rel ? "and " : "")); rel++; many = true; } else parts.push(`${NAME[nd.v][1]} ${many ? NAME[nd.f][1] : "once"}`); });
+      S.chain.forEach(nd => { if (nd.k === "r") { if (rel < 2) parts.push((rel ? "" : "") + NAME[nd.v][rel ? 2 : 1].replace(/^and /, rel ? "and " : "")); rel++; many = true; } else parts.push(`${NAME[nd.v][1]} ${many ? NAME[nd.f][1] : "once"}`); });
       words.innerHTML = parts.map((t, i) => i === 0 ? t : (i === 1 ? ", " : /^and /.test(t) ? ", " : ", <i>then</i> ") + t).join("") + ".";
       pal.querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", el.dataset.k === "p" ? S.p === el.dataset.v : S.chain.some(nd => nd.v === el.dataset.v)));
+      const full = S.chain.length >= MAX, rels = S.chain.filter(nd => nd.k === "r").length >= 2;      // a third relation would draw nothing, and the chain holds six nodes
+      pal.querySelectorAll("button").forEach(el => { const off = el.dataset.k !== "p" && (full || (el.dataset.k === "r" && rels)); el.setAttribute("aria-disabled", off); });
       run(); wire();
     };
     const move = (from, to) => { if (to < 0 || to >= S.chain.length || from === to) return; const [nd] = S.chain.splice(from, 1); S.chain.splice(to, 0, nd); render(); };
     pal.addEventListener("click", e => { const el = e.target.closest("button[data-k]"); if (!el) return; const { k, v } = el.dataset;
-      if (k === "p") S.p = v; else if (S.chain.length < MAX) S.chain.push(k === "o" ? { k, v, f: "linear" } : { k, v }); render(); });
+      if (k === "p") S.p = v; else if (el.getAttribute("aria-disabled") === "true") return; else S.chain.push(k === "o" ? { k, v, f: "linear" } : { k, v }); render(); });
     chainEl.addEventListener("click", e => { const el = e.target.closest("button[data-act]"); if (!el) return; const i = +el.dataset.i;
       if (el.dataset.act === "del") { S.chain.splice(i, 1); render(); } else move(i, i + (el.dataset.act === "left" ? -1 : 1)); });
     chainEl.addEventListener("change", e => { if (e.target.matches("select")) { S.chain[+e.target.dataset.i].f = e.target.value; render(); } });
