@@ -120,22 +120,20 @@
         <p class="mt-28">The frames repeat on one grid; what changes is their size and their depth. The large frames gather in the body of the form and the small ones step out towards its edge, so the eye goes to the centre first and the outline stays light.</p>
         <p>Depth follows scale: the larger the frame, the deeper it stands, so the hierarchy already there in the elevation is the one that light and a moving camera pick out.</p>
       </div>
-      <!-- the logic beside the form (12-17, her collage): the rule and its lines down the left, the three forms on the right -->
+      <!-- the logic beside the form: the rule as numbered pseudo code with the deciding line in black, its table under it; the three forms on the right.
+           (12-24: the boxed steps and the Python excerpt said the same thing twice and the excerpt ran out of its column.) -->
       <div class="mm-side mt-56">
-        <div class="lg">
-          <ol class="lg-flow" aria-label="Where the hierarchy is decided in the rule">
-            <li>Take the next size, largest first</li>
-            <li class="on"><small>The hierarchy is decided here</small>Order the empty cells</li>
-            <li>Try each cell: fits? place it</li>
-            <li>No cell left: the next smaller size</li>
+        <div class="pc">
+          <ol aria-label="Where the hierarchy is decided in the rule">
+            <li><span><b>for each</b> size, largest first</span></li>
+            <li class="on"><span><small>The hierarchy is decided here</small>  order the empty cells by weight</span></li>
+            <li><span>  <b>for each</b> cell, in that order</span></li>
+            <li><span>    <b>if</b> the size fits: place it</span></li>
           </ol>
-          <figure class="code"><pre><code># n: 0 at the outline, 1 deep inside
-def weight(c):
-    n = dist_field.get(c, 0) / max_dist
-    if fam == 'B':   base = n
-    elif fam == 'D': base = 1.0 - n
-    else:            base = 4.0 * n * (1.0 - n)
-    return max(base, 0.001) ** gp</code></pre></figure>
+          <div class="def">
+            <p>Weight of a cell. <i>n</i> is its distance from the outline: 0 at the edge, 1 deepest inside.</p>
+            <dl><dt>B · large</dt><dd>n</dd><dt>C · medium</dt><dd>4n(1 − n)</dd><dt>D · small</dt><dd>1 − n</dd></dl>
+          </div>
         </div>
         <div>
           <div class="live mm-study" data-live="lattice:hierarchy"></div>
@@ -143,19 +141,16 @@ def weight(c):
         </div>
       </div>
       <div class="mm-side mt-40">
-        <div class="lg">
-          <ol class="lg-flow" aria-label="Where depth is given in the rule">
-            <li>The flat fill: every module has a family</li>
-            <li class="on"><small>Depth is given here</small>Look up the depth of the family</li>
-            <li>Extrude the module by that depth</li>
+        <div class="pc">
+          <ol aria-label="Where depth is given in the rule">
+            <li><span><b>for each</b> placed module</span></li>
+            <li class="on"><span><small>Depth is given here</small>  d ← depth of its family</span></li>
+            <li><span>  extrude by d, centred on the plane</span></li>
           </ol>
-          <figure class="code"><pre><code># depths_map (mm), set by the designer:
-# CENTER 600, A 450, B 300, C 200, D 100
-def solidify(result, depths_map, unit):
-    for org, w, h, mtype, rect in placements:
-        d = depths_map[family_of(mtype)]
-        boxes.append(rg.Box(plane, …,
-            rg.Interval(-d / 2.0, d / 2.0)))</code></pre></figure>
+          <div class="def">
+            <p>Depth of a family in mm, set by the designer.</p>
+            <dl><dt>CENTER</dt><dd>600</dd><dt>A</dt><dd>450</dd><dt>B</dt><dd>300</dd><dt>C</dt><dd>200</dd><dt>D</dt><dd>100</dd></dl>
+          </div>
         </div>
         <div>
           <div class="live mm-study" data-live="lattice:study"></div>
