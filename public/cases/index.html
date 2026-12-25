@@ -119,6 +119,8 @@
   .w.hot .shot.fig { width: 296px; height: 168px; }
   /* the line runs through the middle of a lane's name; on Spaces, crowded marks alternate above and below it (Berrie, 12-25) */
   .lane { background: var(--paper); padding: 0 4px 0 6px; left: 240px; line-height: 18px; z-index: 2; font-size: 12px; }      /* two-word names must end before the first works at x 388 */
+  .board.dense[data-for="all"] .w.nl .mark { transform: translateX(-8px) scale(.643); } .board.dense[data-for="all"] .w.nr .mark { transform: translateX(8px) scale(.643); }
+  .board.dense[data-for="all"] .w.nl.hot .mark, .board.dense[data-for="all"] .w.nr.hot .mark { transform: scale(1); }
   .board.dense[data-for="all"] .w.low .mark { transform: translateY(58px) scale(.643); }
   .board.dense[data-for="all"] .w.low.hot .mark { transform: translateY(58px) scale(1); }
   .board.dense[data-for="all"] .w.low .title, .board.dense[data-for="all"] .w.low .cap { margin-top: 56px; }
@@ -406,16 +408,19 @@
     readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? who : "all")));
     list(g, order);
 
-    const pos = {}, restN = {}, lift = {}, high = {}, before = {};
+    const pos = {}, restN = {}, lift = {}, high = {}, before = {}, nudge = {};
     order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + i * YEARSTEP, laneY(id)];
       // all work, crowded: a work that follows close on another of its lane goes one level up (never two in a row)
-      const l = LANE[id], prev = before[l]; high[id] = !g && DENSE && prev && pos[id][0] - pos[prev][0] < 52 && !high[prev]; before[l] = id; });
+      const l = LANE[id], prev = before[l]; high[id] = !g && DENSE && prev && pos[id][0] - pos[prev][0] < 52 && !high[prev];
+        if (high[id] && l === "sys") { high[id] = false; nudge[prev] = -1; nudge[id] = 1; }      // on Systems two close marks stay level and step apart instead (Berrie, 12-25)
+        before[l] = id; });
     WORKS.forEach(p => {
       const w = W[p.id], on = p.id in pos;
       // not in the run: small, in rows of seven at the end of its lane
       if (!on) { const k = restN[LANE[p.id]] = (restN[LANE[p.id]] || 0) + 1; pos[p.id] = [REST0 + ((k - 1) % RESTCOLS) * RESTSTEP, laneY(p.id)]; lift[p.id] = Math.floor((k - 1) / RESTCOLS) * RESTROW; }
       w.classList.toggle("rest", !on);
       w.classList.toggle("up", !!lift[p.id]);
+      w.classList.toggle("nl", nudge[p.id] === -1); w.classList.toggle("nr", nudge[p.id] === 1);
       w.classList.toggle("high", !!high[p.id] && LANE[p.id] !== "space"); w.classList.toggle("low", !!high[p.id] && LANE[p.id] === "space");   // on Spaces the crowded marks go below the line, not one level up
       const tag = w.querySelector(":scope > .wip");
       if (tag && !g && DENSE) {
