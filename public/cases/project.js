@@ -143,6 +143,8 @@
     let sections = toSections(page).slice();
     const shots = [];
     /* a stage page (archive.data.js: stage) or layout "gallery": the photographs only, to flip through, as on the old site.
+       On a stage page the main shot stands alone across the top and the gallery under the facts holds every photograph, the main shot first
+       (2026-12-25; from 12-18 they were flipped through in the picture across the top, where most were never reached).
        What was written about it waits under the gallery, under "Details": open on a stage page until it is folded (2026-12-25), closed elsewhere. A photo keeps its own caption,
        or takes the heading it stood under, as a note below it. */
     const photosOnly = p.stage || page.layout === "gallery";
@@ -158,21 +160,8 @@
           else rest.push(b);
         });
       });
-      /* a stage page is its photographs: they are flipped through where the picture across the top is, the main shot first (2026-12-18).
-         One with no photographs yet keeps its single picture. */
-      const heroShots = p.stage && shots.length ? shots.splice(0) : null;
-      if (heroShots) {
-        const h = $("#hero .sp-hero"), g = document.createElement("figure");
-        g.className = "sp-hero g-hero gallery"; g.id = "gallery";
-        g.innerHTML = `<div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
-          <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
-          <div class="g-thumbs" id="gThumbs">${heroShots.map((o, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join("")}</div>`;
-        if (h) h.replaceWith(g); else $("#hero").prepend(g);
-        document.body.classList.add("hero-gallery");
-        setTimeout(() => gallery(heroShots), 0);
-      }
       const said = text.filter((b, i) => b.t !== "h" || (text[i + 1] && text[i + 1].t !== "h"));      // no heading over nothing
-      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
+      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots, head: p.stage ? "Gallery" : "" }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
     } else {
       // what comes before the first titled section, and a section called Overview, are one part: "Overview", its statement first
       const open = [];
@@ -239,7 +228,7 @@
         else if (b.t === "story") band(story(b));
         else if (b.t === "details") { flush(); html += `<details class="pj-details"${p.stage ? " open" : ""}><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
             d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}${page.oxx ? `<p class="pj-oxx"><small>OXX reading</small>${esc(page.oxx)}</p>` : ""}</div></details>`; }
-        else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
+        else if (b.t === "gallery") band(`${b.head ? `<div class="sp-head g-head"><h2>${esc(b.head)}</h2></div>` : ""}<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
             <div class="g-thumbs" id="gThumbs">${b.items.map((o, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"><img src="${o.thumb || o.src}" alt="" loading="lazy" decoding="async"${o.w && o.h ? ` width="${o.w}" height="${o.h}"` : ""}></button>`).join("")}</div>
@@ -333,7 +322,6 @@
       at = (i + items.length) % items.length;
       const o = items[at];
       im.src = o.src; im.alt = o.cap || "";
-      box.classList.toggle("tall", !!(o.w && o.h && o.w / o.h < 1.2));   // in the hero: a tall photo is shown whole, a wide one fills the frame
       count.textContent = `${pad(at + 1)} / ${pad(items.length)}`;
       cap.textContent = o.cap || "";
       thumbs.forEach((t, k) => t.classList.toggle("on", k === at));
