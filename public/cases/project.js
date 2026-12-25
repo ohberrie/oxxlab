@@ -143,7 +143,7 @@
     let sections = toSections(page).slice();
     const shots = [];
     /* a stage page (archive.data.js: stage) or layout "gallery": the photographs only, to flip through, as on the old site.
-       What was written about it waits under the gallery, behind "Details". A photo keeps its own caption,
+       What was written about it waits under the gallery, under "Details": open on a stage page until it is folded (2026-12-25), closed elsewhere. A photo keeps its own caption,
        or takes the heading it stood under, as a note below it. */
     const photosOnly = p.stage || page.layout === "gallery";
     if (photosOnly) {
@@ -237,7 +237,7 @@
             <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
             <div class="ask-d">${r.svg}</div></div>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "story") band(story(b));
-        else if (b.t === "details") { flush(); html += `<details class="pj-details"><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
+        else if (b.t === "details") { flush(); html += `<details class="pj-details"${p.stage ? " open" : ""}><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
             d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}${page.oxx ? `<p class="pj-oxx"><small>OXX reading</small>${esc(page.oxx)}</p>` : ""}</div></details>`; }
         else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
