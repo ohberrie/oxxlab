@@ -118,7 +118,7 @@
   .shot.fig img { object-fit: contain; background: #fff; }      /* OXX Lab: the engine's form exploration, not a stage photo */
   .w.hot .shot.fig { width: 296px; height: 168px; }
   /* the line runs through the middle of a lane's name; on Spaces, crowded marks alternate above and below it (Berrie, 12-25) */
-  .lane { background: var(--paper); padding: 0 8px 0 6px; left: 240px; line-height: 18px; z-index: 2; }
+  .lane { background: var(--paper); padding: 0 4px 0 6px; left: 240px; line-height: 18px; z-index: 2; font-size: 12px; }      /* two-word names must end before the first works at x 388 */
   .board.dense[data-for="all"] .w.low .mark { transform: translateY(58px) scale(.643); }
   .board.dense[data-for="all"] .w.low.hot .mark { transform: translateY(58px) scale(1); }
   .board.dense[data-for="all"] .w.low .title, .board.dense[data-for="all"] .w.low .cap { margin-top: 56px; }
@@ -278,7 +278,7 @@
 
   /* ---------- what is new in this proposal ---------- */
   // three lanes by what the work IS (Berrie, 2026-12-24/25): a system, a space, an object. Stages and sets are spaces.
-  const LANES = [{ id: "sys", label: "Systems", y: 373 }, { id: "space", label: "Spaces", y: 513 }, { id: "obj", label: "Objects", y: 653 }];
+  const LANES = [{ id: "sys", label: "Systems · Tools", y: 373 }, { id: "space", label: "Spaces · Installations", y: 513 }, { id: "obj", label: "Objects · Interfaces", y: 653 }];
   const LANE = { shaper: "sys", stage: "sys", club520: "sys", saeng: "obj",
                  // three built works whose form came from a tool Berrie wrote (OXX OS: Panel Unroll, Truss Flow, Module Lattice) stand on Systems;
                  // the line reaches them from Spaces and returns there (Berrie, 12-25)
