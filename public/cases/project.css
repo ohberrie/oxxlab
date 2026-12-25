@@ -453,3 +453,48 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 
 /* a page with no facts (Flow) shows no empty row */
 .sp-facts:empty { display: none; }
+
+/* ----- PREVIEW (2026-12-25, not live; project.html?id=…&g=a | a2 | b): a stage page with one main shot, a grid, and a full-screen view ----- */
+.proj .pv-hero { position: relative; margin: 0; background: #000; }
+.proj .pv-hero button { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+.proj .pv-hero .pv-n { position: absolute; right: 0; bottom: 0; padding: 28px 28px 16px 60px; color: #fff; font-size: 13.5px; font-weight: 700; background: linear-gradient(to top left, rgba(0,0,0,.55), rgba(0,0,0,0) 60%); pointer-events: none; }
+.pv-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-top: 1px solid var(--ink); font-size: 14px; line-height: 22px; letter-spacing: .02em; }
+.pv-head span { color: var(--soft); font-variant-numeric: tabular-nums; }
+/* rows of one height, the photographs in their own proportions and in their order; each row is stretched to the page edge */
+.pv-grid { --h: 250px; display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-grid button, .pv-side button { padding: 0; overflow: hidden; background: #000; cursor: zoom-in; }
+.pv-grid button { flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--h)); height: var(--h); }
+.pv-grid > i { flex: 1000 1 0; }                          /* the last row is not stretched */
+.pv-grid img, .pv-side img { display: block; width: 100% !important; height: 100%; object-fit: cover; transition: opacity .2s; }
+.pv-grid button:hover img, .pv-side button:hover img { opacity: .82; }
+.pv-a2 .pj-details { margin-top: 72px; }
+/* b: a part of the account and the photographs that show it, side by side */
+.pv-rows .pv-parts { padding: 20px 0 48px; }
+.pv-rows .pv-part { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 0 56px; align-items: start; padding: 28px 0; border-top: 1px solid var(--rule); }
+.pv-rows .pv-part:first-child { border-top: 0; padding-top: 0; }
+.pv-rows .pv-part .col { max-width: none; margin: 0; padding: 0; }
+.pv-rows .pv-side { display: flex; gap: 8px; }
+.pv-rows .pv-side button { flex: var(--ar) 1 0; aspect-ratio: var(--ar); }
+/* the full-screen view */
+.pv-open { overflow: hidden; }
+.pv-view { position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff; }
+.pv-view[hidden] { display: none; }
+.pv-track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.pv-track::-webkit-scrollbar { display: none; }
+.pv-slide { flex: none; width: 100%; height: 100%; display: grid; place-items: center; scroll-snap-align: center; scroll-snap-stop: always; padding: 56px 72px; box-sizing: border-box; }
+.pv-slide img { width: auto !important; height: auto; max-width: 100%; max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); object-fit: contain; box-shadow: none; }
+.pv-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; font-size: 13.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.pv-view button { color: #fff; pointer-events: auto; }
+.pv-x { font-size: 26px; line-height: 36px; width: 40px; height: 40px; }
+.pv-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 64px; height: 96px; font-size: 18px; font-weight: 700; }
+.pv-prev { left: 4px; } .pv-next { right: 4px; }
+@media (max-width: 760px) {
+  .proj .pv-hero img { aspect-ratio: 4 / 3; }
+  .proj .pv-hero .pv-n { padding: 20px 14px 10px 40px; font-size: 12.5px; }
+  .pv-grid { --h: 118px; gap: 4px; }
+  .pv-a2 .pj-details { margin-top: 40px; }
+  .pv-rows .pv-part { grid-template-columns: minmax(0, 1fr); gap: 20px 0; }
+  .pv-rows .pv-side { gap: 4px; }
+  .pv-slide { padding: 52px 0; }
+  .pv-arrow { display: none; }                            /* a phone is swiped */
+}
