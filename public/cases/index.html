@@ -115,6 +115,8 @@
   .cap { left: -34px; top: 134px; width: 180px; text-align: center; font-size: 11px; line-height: 1.3; color: var(--soft); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
   .shot { left: 98px; bottom: 70px; width: 56px; height: 56px; overflow: hidden; opacity: 0; background: var(--box); box-shadow: var(--shadow-hot); transition: width .45s var(--ease), height .45s var(--ease), opacity .2s ease; pointer-events: none; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shot.fig img { object-fit: contain; background: #fff; }      /* OXX Lab: the engine's form exploration, not a stage photo */
+  .w.hot .shot.fig { width: 296px; height: 168px; }
   .w.flip .shot { left: auto; right: 98px; }
 
   /* all work, by year: one column per work */
@@ -271,13 +273,11 @@
   const P = Object.fromEntries(WORKS.map(p => [p.id, p]));
 
   /* ---------- what is new in this proposal ---------- */
-  // three lanes: Berrie's own first branches (see three-branches.data.js)
-  const LANES = [{ id: "comp", label: "Computation", y: 373 }, { id: "inter", label: "Interaction", y: 513 }, { id: "make", label: "Making", y: 653 }];
-  // MAMA Opening VCR stands on Making (a rule, but built at full scale), SAENG on Interaction (made by hand, Arduino, a ritual to perform):
-  // in the Future sketches run the line leaves Computation for Making at MAMA, climbs to Interaction at SAENG, and returns to Computation at OXX.
-  const LANE = { shaper: "comp", denoise: "comp", mama: "make", mama2026: "comp", stage: "comp",
-                 saeng: "inter", club520: "comp", hwanseung: "inter", aa: "make", workingstones: "make", idol: "make" };
-  OTHER.forEach(p => { LANE[p.id] = p.lane; });          // the other works carry their lane in archive.data.js
+  // three lanes by what the work IS (Berrie, 2026-12-24/25): a system, a space, an object. Stages and sets are spaces.
+  const LANES = [{ id: "sys", label: "Systems", y: 373 }, { id: "space", label: "Spaces", y: 513 }, { id: "obj", label: "Objects", y: 653 }];
+  const LANE = { shaper: "sys", stage: "sys", club520: "sys", saeng: "obj" };
+  const OBJ = ["youtube", "hub", "artbasel", "flow"];      // exhibitions, interfaces, a taxonomy — every other work is a space
+  WORKS.forEach(p => { if (!LANE[p.id]) LANE[p.id] = OBJ.includes(p.id) ? "obj" : "space"; });
   // the reading order for each reader — DRAFT orders, to be set by Berrie
   const RUNS = {
     future:   ["shaper", "denoise", "club520", "mama", "saeng", "stage"],        // Berrie's order, 2026-12-14 ("stage" is OXX here: Stage and LAB as one work)
@@ -303,7 +303,7 @@
   const link = p => p.href || (p.slug || p.big ? `project.html?id=${p.id}` : "");     // "" = a work without a page of its own yet: it says "Coming soon"
   WORKS.forEach(p => {
     const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
-      <span class="shot${p.thumb ? " has" : ""}">${p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
+      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
