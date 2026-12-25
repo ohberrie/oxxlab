@@ -218,7 +218,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "<b>Soft</b> — The court had to be identifiable as a basketball court without reproducing a real one. The final direction developed from the spatial division proposed by the art director."
+   "html": "<b>Soft</b> — The court had to be identifiable as a basketball court without reproducing a real one. The final direction developed from the spatial division proposed by the senior art director."
   },
   {
    "t": "sec",
@@ -234,7 +234,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "My initial proposal investigated overlapping and accumulating basketball hoops into an impossible court. Following further development, the composition shifted toward connecting separate scenic elements through continuous curves inspired by the movement of a bouncing ball. The curves extended into structural frames, illuminated lines, and graphic elements."
+   "html": "My initial proposal investigated overlapping and accumulating basketball hoops into an impossible court. The spatial arrangement then came from the senior art director's sketch. On top of it I proposed an additional flow: continuous curves, inspired by the movement of a bouncing ball, that connect the separate scenic elements. The curves extended into structural frames, illuminated lines, and graphic elements."
   },
   {
    "t": "sec",
@@ -242,7 +242,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "The overlapping-hoop proposal was not adopted. The final spatial arrangement developed from the art director's sketch. Curved lines extended between the major set pieces, creating a continuous visual trajectory across otherwise disconnected objects. The early and the final proposals were not variations of one parameter: the way of organizing form was itself different."
+   "html": "The overlapping-hoop proposal was not adopted. The final spatial arrangement developed from the senior art director's sketch. The curves I proposed extended between the major set pieces, creating a continuous visual trajectory across otherwise disconnected objects. The early and the final proposals were not variations of one parameter: the way of organizing form was itself different."
   }
  ],
  "links": []
