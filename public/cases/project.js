@@ -43,12 +43,6 @@
   const p = LIST[idx];
   if (p.href) return location.replace(p.href);      // a work with a page of its own (CLUB520): go there
   const years = p.children ? "2025–26" : p.year;
-  /* PREVIEW (2026-12-25, not live): other ways to lay out a stage page's photographs, chosen in the address with &g=
-     a  one main shot, Details, then every photograph in a grid      a2  the same, the grid before Details
-     b  one main shot, photographs beside the Details parts they show, then the grid
-     In all three a photograph opens a full-screen view to swipe through. Without &g= the page is as it is live. */
-  const G = (p.stage && { a: "a", a2: "a2", b: "b" }[new URLSearchParams(location.search).get("g")]) || "";
-  const BESIDE = { e932: { "Design Conditions": [15, 16], "Design Exploration": [19, 20], "Decisions & Outcome": [8, 13] } };   // which photographs stand beside which part (b); a guess to be checked
 
   document.title = `${p.title} — Ohfromzero.`;
   $("#barTitle").textContent = p.title;
@@ -149,6 +143,8 @@
     let sections = toSections(page).slice();
     const shots = [];
     /* a stage page (archive.data.js: stage) or layout "gallery": the photographs only, to flip through, as on the old site.
+       On a stage page the main shot stands alone across the top and the gallery under the facts holds every photograph, the main shot first
+       (2026-12-25; from 12-18 they were flipped through in the picture across the top, where most were never reached).
        What was written about it waits under the gallery, under "Details": open on a stage page until it is folded (2026-12-25), closed elsewhere. A photo keeps its own caption,
        or takes the heading it stood under, as a note below it. */
     const photosOnly = p.stage || page.layout === "gallery";
@@ -164,31 +160,8 @@
           else rest.push(b);
         });
       });
-      /* a stage page is its photographs: they are flipped through where the picture across the top is, the main shot first (2026-12-18).
-         One with no photographs yet keeps its single picture. */
-      const heroShots = p.stage && shots.length && !G ? shots.splice(0) : null;
-      if (heroShots) {
-        const h = $("#hero .sp-hero"), g = document.createElement("figure");
-        g.className = "sp-hero g-hero gallery"; g.id = "gallery";
-        g.innerHTML = `<div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
-          <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
-          <div class="g-thumbs" id="gThumbs">${heroShots.map((o, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join("")}</div>`;
-        if (h) h.replaceWith(g); else $("#hero").prepend(g);
-        document.body.classList.add("hero-gallery");
-        setTimeout(() => gallery(heroShots), 0);
-      }
       const said = text.filter((b, i) => b.t !== "h" || (text[i + 1] && text[i + 1].t !== "h"));      // no heading over nothing
-      if (G && shots.length) {
-        const all = shots.splice(0), h = $("#hero .sp-hero"), g = document.createElement("figure"), o = all[0];
-        g.className = "sp-hero pv-hero";                 // the main shot alone; it opens the view, and says how many there are
-        g.innerHTML = `<button data-pv="0" aria-label="Open the photographs"><img src="${o.src}" alt="${esc(p.title)}"${o.w ? ` width="${o.w}" height="${o.h}"` : ""}></button><span class="pv-n">${all.length} photographs ↗</span>`;
-        if (h) h.replaceWith(g); else $("#hero").prepend(g);
-        document.body.classList.add("pv", "pv-" + G);
-        const grid = { t: "grid", items: all }, det = said.length ? [{ t: "details", blocks: said, beside: G === "b" ? BESIDE[id] : null, items: all }] : [];
-        sections = [{ title: "", blocks: G === "a2" ? [grid, ...det, ...rest] : [...det, grid, ...rest] }];
-        setTimeout(() => viewer(all), 0);
-      } else
-      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
+      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots, head: p.stage ? "Gallery" : "" }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
     } else {
       // what comes before the first titled section, and a section called Overview, are one part: "Overview", its statement first
       const open = [];
@@ -253,19 +226,9 @@
             <div class="ask-q"><small>${pad(i + 1)}</small><b>${esc(r.q)}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</div>
             <div class="ask-d">${r.svg}</div></div>`).join("")}</div>${b.cap ? `<div class="cap">${esc(b.cap)}</div>` : ""}`);
         else if (b.t === "story") band(story(b));
-        else if (b.t === "details" && b.beside) {       // (preview b) each part of the account in a row: its text, and the photographs that show it
-          flush();
-          const parts = []; b.blocks.forEach(d => { if (d.t === "h" || !parts.length) parts.push({ h: d.t === "h" ? d.text : "", ds: [] }); if (d.t !== "h") parts[parts.length - 1].ds.push(d); });
-          html += `<details class="pj-details pv-rows" open><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="pv-parts">${parts.map(pt => {
-            const side = (b.beside[pt.h] || []).map(i => `<button data-pv="${i}" style="--ar:${AR(b.items[i]).toFixed(3)}" aria-label="Photo ${i + 1}">${img(b.items[i])}</button>`).join("");
-            return `<div class="pv-part"><div class="col">${pt.h ? `<h3>${esc(pt.h)}</h3>` : ""}${pt.ds.map(d => `<p>${d.html || esc(d.text)}</p>`).join("")}</div>${side ? `<div class="pv-side">${side}</div>` : ""}</div>`;
-          }).join("")}${page.oxx ? `<div class="pv-part"><div class="col"><p class="pj-oxx"><small>OXX reading</small>${esc(page.oxx)}</p></div></div>` : ""}</div></details>`;
-        }
-        else if (b.t === "grid") band(`<div class="pv-head"><b>Photographs</b><span>${b.items.length}</span></div>
-          <div class="pv-grid">${b.items.map((o, i) => `<button data-pv="${i}" style="--ar:${AR(o).toFixed(3)}" aria-label="Photo ${i + 1} of ${b.items.length}">${img(o)}</button>`).join("")}<i></i></div>`);
         else if (b.t === "details") { flush(); html += `<details class="pj-details"${p.stage ? " open" : ""}><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
             d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}${page.oxx ? `<p class="pj-oxx"><small>OXX reading</small>${esc(page.oxx)}</p>` : ""}</div></details>`; }
-        else if (b.t === "gallery") band(`<div class="gallery" id="gallery">
+        else if (b.t === "gallery") band(`${b.head ? `<div class="sp-head g-head"><h2>${esc(b.head)}</h2></div>` : ""}<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
             <div class="g-thumbs" id="gThumbs">${b.items.map((o, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"><img src="${o.thumb || o.src}" alt="" loading="lazy" decoding="async"${o.w && o.h ? ` width="${o.w}" height="${o.h}"` : ""}></button>`).join("")}</div>
@@ -349,39 +312,6 @@
     show(0);
   }
 
-  /* (preview) The full-screen view: the photographs side by side on black, one to a screen. A swipe, the arrows or ← → turn them
-     (the row scrolls and snaps, so the swipe follows the finger); Esc, × or a tap beside the photo closes it. Opened by anything with data-pv. */
-  function viewer(items) {
-    const v = document.createElement("div");
-    v.className = "pv-view"; v.hidden = true;
-    v.innerHTML = `<div class="pv-track">${items.map((o, i) => `<div class="pv-slide"><img data-src="${o.src}" alt="${esc(o.cap || "")}"${o.w ? ` width="${o.w}" height="${o.h}"` : ""}></div>`).join("")}</div>
-      <div class="pv-top"><span class="pv-count"></span><button class="pv-x" aria-label="Close">×</button></div>
-      <button class="pv-arrow pv-prev" data-go="-1" aria-label="Previous photo">←</button><button class="pv-arrow pv-next" data-go="1" aria-label="Next photo">→</button>`;
-    document.body.appendChild(v);
-    const track = v.querySelector(".pv-track"), slides = [...track.children], count = v.querySelector(".pv-count");
-    let at = 0;
-    const load = i => { const im = slides[(i + items.length) % items.length].firstChild; if (!im.src) im.src = im.dataset.src; };
-    const mark = i => { at = i; count.textContent = `${pad(at + 1)} / ${pad(items.length)}`; load(at); load(at + 1); load(at - 1); };
-    const go = (i, smooth) => { i = Math.max(0, Math.min(items.length - 1, i)); mark(i); track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? "smooth" : "auto" }); };
-    const close = () => { v.hidden = true; document.documentElement.classList.remove("pv-open"); };
-    track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== at) mark(i); }, { passive: true });
-    v.addEventListener("click", e => {
-      const step = e.target.closest("[data-go]");
-      if (step) go(at + +step.dataset.go, true);
-      else if (e.target.tagName !== "IMG") close();
-    });
-    document.addEventListener("click", e => {
-      const b = e.target.closest("[data-pv]"); if (!b) return;
-      v.hidden = false; document.documentElement.classList.add("pv-open"); go(+b.dataset.pv, false);
-    });
-    addEventListener("keydown", e => {
-      if (v.hidden) return;
-      if (e.key === "Escape") close();
-      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(at + (e.key === "ArrowRight" ? 1 : -1), true); }
-    });
-    addEventListener("resize", () => { if (!v.hidden) go(at, false); });
-  }
-
   /* The gallery: one photo at a time, a row of small previews underneath.
      Step with the arrows, by clicking the left / right half of the photo, a preview, or ← → on the keyboard. */
   function gallery(items) {
@@ -392,7 +322,6 @@
       at = (i + items.length) % items.length;
       const o = items[at];
       im.src = o.src; im.alt = o.cap || "";
-      box.classList.toggle("tall", !!(o.w && o.h && o.w / o.h < 1.2));   // in the hero: a tall photo is shown whole, a wide one fills the frame
       count.textContent = `${pad(at + 1)} / ${pad(items.length)}`;
       cap.textContent = o.cap || "";
       thumbs.forEach((t, k) => t.classList.toggle("on", k === at));
