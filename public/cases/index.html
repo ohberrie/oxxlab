@@ -342,15 +342,16 @@
   });
   readers.addEventListener("click", e => { const b = e.target.closest(".reader"); if (b) { preview(null); run(b.dataset.for); } });
   /* pointing at a group shows, before the click, which works its run will take: the step between all work and that run */
-  let callWas = null;
+  let callWas = null, sayWas = null;      // … and the group's own line and sentence, the same ones the click shows (Berrie, 12-25)
   function preview(who) {
     const ids = who && who !== board.dataset.for ? RUNS[who] : null, call = $("#call");
     board.classList.toggle("pre", !!ids); readers.classList.toggle("pre", !!ids);
     readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("pv", !!ids && b.dataset.for === who));
     Object.entries(W).forEach(([k, w]) => w.classList.toggle("in", !!ids && ids.includes(k)));
-    if (callWas != null) { call.innerHTML = callWas; callWas = null; }
-    if (ids && board.dataset.for === "all") { callWas = call.innerHTML;
-      call.innerHTML = `run<i>(</i> reader: ${GROUPS.find(x => x.id === who).name.toLowerCase()} <i>)</i> <i>→</i> ${String(ids.length).padStart(2, "0")} of ${WORKS.length} works<i>, click to read them in order</i>`; }
+    const say = $("#say");
+    if (callWas != null) { call.innerHTML = callWas; say.textContent = sayWas; callWas = sayWas = null; }
+    if (ids) { const g = GROUPS.find(x => x.id === who); callWas = call.innerHTML; sayWas = say.textContent;
+      call.innerHTML = `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(ids.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`; say.textContent = g.note; }
   }
   readers.querySelectorAll(".reader").forEach(b => { b.addEventListener("mouseenter", () => preview(b.dataset.for)); b.addEventListener("mouseleave", () => preview(null)); });
 
