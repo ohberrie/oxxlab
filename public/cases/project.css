@@ -423,7 +423,7 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
   .proj.top-shaper .sp-facts > div { max-width: none; }
 }
 
-/* Details: what was written about a stage, closed under its photographs until asked for */
+/* Details: what was written about a stage, under its photographs; open on a stage page, and it can be folded */
 .pj-details { margin-top: 28px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
 .pj-details summary { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; cursor: pointer; list-style: none; font-size: 14px; line-height: 22px; font-weight: 700; letter-spacing: .02em; }
 .pj-details summary::-webkit-details-marker { display: none; }
