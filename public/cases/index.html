@@ -396,7 +396,31 @@
 
   /* ---------- run: order the works for this reader, thread the line through them ---------- */
   const X0 = 400, STEP = 112, REST0 = 1180, RESTSTEP = 32, RESTCOLS = 7, RESTROW = 34;
-  const DENSE = WORKS.length > 14, ALL0 = DENSE ? 388 : X0, YEARSTEP = Math.min(74, Math.floor((1392 - ALL0) / (WORKS.length - 1)));
+  const DENSE = WORKS.length > 14, ALL0 = DENSE ? 388 : X0;
+  // all work, by year: where each work stands (in slots) and which crowded marks leave their level. Worked out once, before the step is known.
+  const ALL = (() => {
+    const ids = WORKS.map(p => p.id), L = i => ids[i] && LANE[ids[i]], slot = [], thru = {}, high = {}, nudge = {}, before = {};
+    // a Systems work the line passes THROUGH (it comes from one lane and leaves for another) gets a slot of room on each side,
+    // so the line goes up before it and comes down after it instead of running both ways on one stem (Berrie, 12-25)
+    ids.forEach((id, i) => { thru[id] = DENSE && L(i) === "sys" && i > 0 && i < ids.length - 1 && L(i - 1) !== "sys" && L(i + 1) !== "sys" && L(i - 1) !== L(i + 1);
+      slot[i] = i ? slot[i - 1] + 1 + (thru[id] ? 1 : 0) + (thru[ids[i - 1]] ? 1 : 0) : 0; });
+    if (!DENSE) return { slot, thru, high, nudge };
+    // crowded: a work that follows close on another of its lane leaves the level (never two in a row). On Spaces it goes below the line;
+    // on Systems the two stay level and step apart instead
+    ids.forEach((id, i) => { const l = L(i), prev = before[l]; high[id] = prev !== undefined && slot[i] - slot[prev] < 2 && !high[ids[prev]];
+      if (high[id] && l === "sys") { high[id] = false; nudge[ids[prev]] = -1; nudge[id] = 1; }
+      before[l] = i; });
+    // … but a Spaces mark never goes below the line where the line itself runs down to Objects (it would cut the mark): that one stays above,
+    // and its neighbours swap sides in turn
+    const pinned = i => L(i) === "space" && (L(i + 1) === "obj" || L(i - 1) === "obj");
+    ids.forEach((id, i) => { if (!pinned(i) || !high[id]) return; high[id] = false;
+      for (let j = i - 1; j >= 0 && L(j) === "space" && !pinned(j); j--) { const want = !high[ids[j + 1]]; if (high[ids[j]] === want) break; high[ids[j]] = want; }
+      for (let j = i + 1; j < ids.length && L(j) === "space" && !pinned(j); j++) { const want = !high[ids[j - 1]]; if (high[ids[j]] === want) break; high[ids[j]] = want; } });
+    // two neighbours that both have to stay above the line get one more slot between them
+    ids.forEach((id, i) => { if (i && L(i) === "space" && L(i - 1) === "space" && !high[id] && !high[ids[i - 1]] && slot[i] - slot[i - 1] < 2) for (let j = i; j < ids.length; j++) slot[j]++; });
+    return { slot, thru, high, nudge };
+  })();
+  const SLOT = ALL.slot, THRU = ALL.thru, YEARSTEP = Math.min(74, Math.floor((1392 - ALL0) / SLOT[SLOT.length - 1]));
   board.classList.toggle("dense", DENSE);
   let first = true;
   function run(who) {
@@ -410,12 +434,8 @@
     readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? who : "all")));
     list(g, order);
 
-    const pos = {}, restN = {}, lift = {}, high = {}, before = {}, nudge = {};
-    order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + i * YEARSTEP, laneY(id)];
-      // all work, crowded: a work that follows close on another of its lane goes one level up (never two in a row)
-      const l = LANE[id], prev = before[l]; high[id] = !g && DENSE && prev && pos[id][0] - pos[prev][0] < 52 && !high[prev];
-        if (high[id] && l === "sys") { high[id] = false; nudge[prev] = -1; nudge[id] = 1; }      // on Systems two close marks stay level and step apart instead (Berrie, 12-25)
-        before[l] = id; });
+    const pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
+    order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + SLOT[i] * YEARSTEP, laneY(id)]; });
     WORKS.forEach(p => {
       const w = W[p.id], on = p.id in pos;
       // not in the run: small, in rows of seven at the end of its lane
@@ -439,13 +459,13 @@
       w.style.transform = `translate(${pos[p.id][0] - 56}px, ${pos[p.id][1] - 90 - (lift[p.id] || 0)}px)`;
       w.querySelector(".step").textContent = on ? String(order.indexOf(p.id) + 1).padStart(2, "0") : "";
     });
-    Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + i * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
+    Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + SLOT[i] * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
 
     // the line: origin → trunk → every step in order; it changes lane half-way between two steps
     let d = `M110 513H232V${pos[order[0]][1]}H${pos[order[0]][0]}`;
     // (crowded, it changes lane at a work instead — going down at the one it leaves, going up at the one it reaches — so it never crosses a mark)
     for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? (!g && DENSE && y0 === LANES[0].y ? `V${LANES[1].y}H${x1}V${y1}` : `H${x1}`)   // two Systems works in a row: back down to Spaces and up again, so the Spaces line never breaks (Berrie, 12-25)
-      : !g && DENSE ? (y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
+      : !g && DENSE ? (THRU[order[i]] ? `H${x1 - YEARSTEP}V${y1}H${x1}` : THRU[order[i - 1]] ? `H${x0 + YEARSTEP}V${y1}H${x1}` : y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
     pathEl.setAttribute("d", d);
     const len = pathEl.getTotalLength() || 0, last = pos[order[order.length - 1]];
     endcap.style.transform = `translate(${last[0]}px, ${last[1]}px)`;
