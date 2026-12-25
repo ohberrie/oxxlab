@@ -442,7 +442,8 @@
     // the line: origin → trunk → every step in order; it changes lane half-way between two steps
     let d = `M110 513H232V${pos[order[0]][1]}H${pos[order[0]][0]}`;
     // (crowded, it changes lane at a work instead — going down at the one it leaves, going up at the one it reaches — so it never crosses a mark)
-    for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? `H${x1}` : !g && DENSE ? (y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
+    for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? (!g && DENSE && y0 === LANES[0].y ? `V${LANES[1].y}H${x1}V${y1}` : `H${x1}`)   // two Systems works in a row: back down to Spaces and up again, so the Spaces line never breaks (Berrie, 12-25)
+      : !g && DENSE ? (y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
     pathEl.setAttribute("d", d);
     const len = pathEl.getTotalLength() || 0, last = pos[order[order.length - 1]];
     endcap.style.transform = `translate(${last[0]}px, ${last[1]}px)`;
