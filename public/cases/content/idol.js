@@ -22,7 +22,8 @@
       ["With", "Knownowbetter studio & CJ ENM"],
       ["Year", "2026 (Sep – Nov)"],
     ],
-    hero: a("03-logo-wall-top", ...L),
+    // Berrie, 2026-12-25: her own crop and colour from the Figma frame (logo in view, brighter, cooler), exported 1440 × 760.
+    hero: a("03-logo-wall-top-hero", 1440, 760),
 
     sections: [
       { title: "", blocks: [
