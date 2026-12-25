@@ -328,7 +328,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "For short, rigid elements to follow a curved path and read together as one spine with organic movement."
+   "html": "For short, rigid elements to follow a curved path and read together as one spine with organic movement. In my proposal, this suspended spine was the main form of the set."
   },
   {
    "t": "sec",
@@ -336,7 +336,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "I used a curved overhead path to organize a sequence of repeated bone-like modules. Each module could change its orientation and scale according to its position along the path, allowing rigid elements to collectively describe a continuous curvature. Grasshopper was used to control the placement and scale of the modules and prepare profiles for laser cutting. The construction translated the digital geometry into assembled timber components."
+   "html": "I used a curved overhead path to organize a sequence of repeated bone-like modules. Each module could change its orientation and scale according to its position along the path, allowing rigid elements to collectively describe a continuous curvature. No two vertebrae were the same: I tuned their sizes and angles along the curve with a graph mapper, so each one needed its own flattened drawing. I wrote the logic as pseudocode and implemented it in Grasshopper with Python, in two parts: one sets the size and orientation of each vertebra along the curve, the other unrolls the 3D arrangement into flat sheet profiles. The parts were laser-cut from these drawings. The construction translated the digital geometry into assembled timber components."
   },
   {
    "t": "sec",
@@ -344,7 +344,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "As the design developed, larger skeletal elements were incorporated into the rear and floor areas, extending the motif beyond the suspended spine. These later elements came from the direction of the show and are not products of the path-following rule that generated the spine."
+   "html": "The direction of the show gave more weight to the large door at the rear, which I also designed. As the design developed, larger skeletal elements were incorporated into the rear and floor areas, extending the motif beyond the suspended spine. These later elements came from the direction of the show and are not products of the path-following rule that generated the spine."
   }
  ],
  "links": []

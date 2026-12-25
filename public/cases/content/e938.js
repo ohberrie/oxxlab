@@ -222,7 +222,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "The early studies emphasized the relationship between repeated frames, directional changes, and folded surfaces. The final design softened some of the stronger contrasts present in the initial proposal. The relationship between negative space on the floor and the corresponding wall geometry remained the clearest expression of the folding logic."
+   "html": "The early studies emphasized the relationship between repeated frames, directional changes, and folded surfaces. The final design softened some of the stronger contrasts present in the initial proposal. The folding relationship between the floor and the walls carried through to the built set, but loosely: the voids in the floor and the forms on the walls suggest the fold at a glance and do not correspond exactly."
   }
  ],
  "links": []

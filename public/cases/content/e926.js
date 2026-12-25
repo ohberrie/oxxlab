@@ -256,7 +256,7 @@ window.PAGE = {
   },
   {
    "t": "p",
-   "html": "I expanded the circular geometry of a clock into layered arches and arcs. The composition maintained an overall bilateral relationship while allowing the endpoints and distribution of individual arcs to vary. An early proposal also considered a radial lighting pattern extending from the clock across the floor."
+   "html": "I expanded the circular geometry of a clock into layered arches and arcs. The composition maintained an overall bilateral relationship while allowing the endpoints and distribution of individual arcs to vary. I did not want complete symmetry: the arcs are deliberately cut short in places, and those breaks give the composition its movement while the circle stays legible. An early proposal also considered a radial lighting pattern extending from the clock across the floor."
   },
   {
    "t": "sec",
