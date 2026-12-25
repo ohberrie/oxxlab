@@ -279,7 +279,10 @@
   /* ---------- what is new in this proposal ---------- */
   // three lanes by what the work IS (Berrie, 2026-12-24/25): a system, a space, an object. Stages and sets are spaces.
   const LANES = [{ id: "sys", label: "Systems", y: 373 }, { id: "space", label: "Spaces", y: 513 }, { id: "obj", label: "Objects", y: 653 }];
-  const LANE = { shaper: "sys", stage: "sys", club520: "sys", saeng: "obj" };
+  const LANE = { shaper: "sys", stage: "sys", club520: "sys", saeng: "obj",
+                 // three built works whose form came from a tool Berrie wrote (OXX OS: Panel Unroll, Truss Flow, Module Lattice) stand on Systems;
+                 // the line reaches them from Spaces and returns there (Berrie, 12-25)
+                 e929: "sys", e932: "sys", mama: "sys" };
   const OBJ = ["youtube", "hub", "artbasel", "wave", "idol"];      // Berrie, 12-25: The Wave and Idol’s Table are objects, Flow is a space — every other work is a space
   WORKS.forEach(p => { if (!LANE[p.id]) LANE[p.id] = OBJ.includes(p.id) ? "obj" : "space"; });
   // the reading order for each reader — DRAFT orders, to be set by Berrie
