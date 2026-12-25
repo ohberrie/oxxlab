@@ -275,7 +275,9 @@
   // (inside a year: the map's works first, then the other works from the latest back — archive.data.js lists them oldest first,
   //  so the weekly stages run E.949 … E.912; Berrie, 2026-12-16)
   const OTHER = typeof ARCHIVE === "undefined" ? [] : ARCHIVE;
-  const WORKS = [...MAP, ...[...OTHER].reverse()].map((p, i) => [p, i]).sort((a, b) => b[0].year - a[0].year || a[1] - b[1]).map(a => a[0]);
+  // within one year the order is free (the data carries no months): these stand last in their year so the Objects of that year sit side by side and the line makes one dip, not two (Berrie, 12-25)
+  const LAST = { jungdong: 1, herbology: 1 };
+  const WORKS = [...MAP, ...[...OTHER].reverse()].map((p, i) => [p, i]).sort((a, b) => b[0].year - a[0].year || (LAST[a[0].id] || 0) - (LAST[b[0].id] || 0) || a[1] - b[1]).map(a => a[0]);
   const P = Object.fromEntries(WORKS.map(p => [p.id, p]));
 
   /* ---------- what is new in this proposal ---------- */
