@@ -349,3 +349,148 @@ window.PAGE = {
  ],
  "links": []
 };
+
+/* Tool — Panel Unroll, as kept in OXX OS (ohberrie/oxx_os, data.js: works "panel-flatten"; read at commit 9ba339c).
+   The steps follow its `mechanism`; the code is taken from its `code` (comments translated from Korean, "…" where lines
+   are left out, nothing else changed). The preview is OXX OS's own (live/oxxos/panel-flatten-sim.js). Shown by tool.js. */
+window.PAGE.tool = {
+  name: "Panel Unroll",
+  sim: "panel-flatten",
+  file: "the Grasshopper Python component",
+  intro: [
+    "Every vertebra was a different plate, standing at its own angle in the model. To have them laser-cut, each one had to be laid flat as a drawing. I wrote the rule for this and kept it in OXX OS as Panel Unroll.",
+    "It takes plate solids as they stand in 3D, picks from each the face a laser would cut, and lays the faces on one sheet. All of them are turned the same way: the edge a plate stands on becomes the horizontal of its drawing. Each drawing gets a label."
+  ],
+  caption: "The preview kept in OXX OS, with generated example plates, not the vertebrae of this set. Left: plates standing in space. Right: the same faces on the cutting sheet, base edges level, labelled by row. Drag the left side to turn it.",
+  note: "From the Grasshopper Python component. Comments translated; “…” marks lines left out.",
+  steps: [
+    { title: "Pick the face to cut", text: "Of a plate’s flat faces, the largest one. Its plane is set to the true outward normal, so the drawing is never mirrored.",
+      code: String.raw`# === from a plate: the large planar face + its plane with the outward normal ===
+def pick_face(brep):
+    b_center = brep.GetBoundingBox(True).Center
+    candidates = []
+    for f in brep.Faces:
+        ok, pl = f.TryGetPlane(TOL)
+        if not ok: continue
+        u_mid = f.Domain(0).Mid
+        v_mid = f.Domain(1).Mid
+        true_normal = f.NormalAt(u_mid, v_mid)
+        if pl.ZAxis * true_normal < 0:
+            pl.Flip()
+        amp = rg.AreaMassProperties.Compute(f.DuplicateFace(False))
+        if amp is None: continue
+        out_dir = rg.Vector3d(amp.Centroid - b_center)
+        candidates.append((amp.Area, f, pl, out_dir))
+    …
+        candidates.sort(key=lambda t: (-t[0], -(t[2].ZAxis * t[3])))
+
+    _, face, plane, _ = candidates[0]
+    return face, plane` },
+    { title: "Find the base edge", text: "Where the face’s plane meets the floor plane is the direction of its base. That line becomes X; the body of the plate points up, +Y.",
+      code: String.raw`# === align to the floor plane: body is +Y (up), the floor edge is X (level) ===
+def align_plane_to_floor(face, plane, fl_pl):
+    z = plane.ZAxis
+    base_dir = rg.Vector3d.CrossProduct(z, fl_pl.ZAxis)
+    if base_dir.IsTiny():
+        return align_plane_by_principal_axis(face, plane)
+    new_x = rg.Vector3d(base_dir); new_x.Unitize()
+
+    fb = face.DuplicateFace(False)
+    amp = rg.AreaMassProperties.Compute(fb)
+    body_dir = None
+    if amp:
+        to_c = rg.Vector3d(amp.Centroid - plane.Origin)
+        body_dir = to_c - new_x * (to_c * new_x)   # remove the X part → the upright direction of the body
+        if body_dir.IsTiny():
+            body_dir = None
+
+    if body_dir is not None:
+        body_dir.Unitize()
+        new_y = body_dir                            # body = +Y (up)
+        new_x = rg.Vector3d.CrossProduct(new_y, z)  # X set again (at right angles, in the plane)
+        new_x.Unitize()
+    else:
+        new_y = rg.Vector3d.CrossProduct(z, new_x)
+
+    return rg.Plane(plane.Origin, new_x, new_y)` },
+    { title: "Group plates that lie in one plane", text: "Plates with the same normal, in the same plane and close together become one unit, and stay together on the sheet.",
+      code: String.raw`# === grouping: coplanar + near ===
+def find_coplanar_groups(planes, centers, normal_tol=0.001, dist_tol=1.0, prox_dist=500.0):
+    n = len(planes)
+    parent = list(range(n))
+    …
+    for i in range(n):
+        if planes[i] is None: continue
+        for j in range(i + 1, n):
+            if planes[j] is None: continue
+            if centers[i].DistanceTo(centers[j]) > prox_dist: continue
+            if planes[i].ZAxis * planes[j].ZAxis < 1.0 - normal_tol: continue
+            d1 = abs(planes[i].DistanceTo(planes[j].Origin))
+            d2 = abs(planes[j].DistanceTo(planes[i].Origin))
+            if max(d1, d2) > dist_tol: continue
+            union(i, j)
+
+    groups = OrderedDict()
+    for i in range(n):
+        if planes[i] is None: continue
+        groups.setdefault(find(i), []).append(i)
+    return list(groups.values())` },
+    { title: "Lay each unit flat", text: "One move, from the unit’s own plane to the drawing plane. The plates of a unit keep their places relative to each other.",
+      code: String.raw`# === step 2: flatten ===
+flattened_units = []
+for rep_plane, faces, _ in units:
+    xf = rg.Transform.PlaneToPlane(rep_plane, base_plane)
+    flat_brep_list = []
+    for fc in faces:
+        fb = fc.DuplicateFace(False)
+        fb.Transform(xf)
+        flat_brep_list.append(fb)
+    bb = rg.BoundingBox.Empty
+    for fb in flat_brep_list:
+        bb.Union(fb.GetBoundingBox(base_plane))
+    flattened_units.append((flat_brep_list, bb))` },
+    { title: "Split into rows", text: "Units whose centres are near each other in the model share a row on the sheet: A, B, C, in order along X.",
+      code: String.raw`# === clustering by the distance between centres (to split the rows) ===
+def auto_cluster(centers, max_dist):
+    n = len(centers)
+    parent = list(range(n))
+    …
+    for i in range(n):
+        for j in range(i + 1, n):
+            if centers[i].DistanceTo(centers[j]) <= max_dist:
+                union(i, j)
+    …
+    sorted_roots = sorted(cluster_centers.keys(),
+                          key=lambda r: cluster_centers[r].X)
+    remap = {root: chr(ord('A') + i) for i, root in enumerate(sorted_roots)}
+    return [remap[find(i)] for i in range(n)]` },
+    { title: "Set the grid and label", text: "The largest drawing sets one cell size for all. Each row fills its columns in order, and every cell is labelled: A-01, A-02 …",
+      code: String.raw`# === step 4: cell size ===
+cell_w = max(bb.Max.X - bb.Min.X for _, bb in flattened_units) + spacing
+cell_h = max(bb.Max.Y - bb.Min.Y for _, bb in flattened_units) + spacing
+…
+# === step 5: place on the grid + label ===
+y_cursor = 0.0
+for branch_idx, (k, unit_idxs) in enumerate(clusters.items()):
+    path = GH_Path(branch_idx)
+    rows_used = 0
+
+    for i, u_idx in enumerate(unit_idxs):
+        row, col = divmod(i, cols)
+        rows_used = max(rows_used, row + 1)
+
+        cx = (col + 0.5) * cell_w
+        cy = y_cursor - (row + 0.5) * cell_h
+        …
+        for fb in flat_brep_list:
+            fb.Translate(tvec)
+            flat_faces.Add(fb, path)
+            for c in rg.Curve.JoinCurves(
+                    [e.DuplicateCurve() for e in fb.Edges], TOL):
+                flat_edges.Add(c, path)
+        …
+        labels.Add("{}-{:02d}".format(k, i + 1), path)
+        …
+    y_cursor -= rows_used * cell_h + row_gap` }
+  ]
+};

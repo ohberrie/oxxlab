@@ -161,7 +161,7 @@
         });
       });
       const said = text.filter((b, i) => b.t !== "h" || (text[i + 1] && text[i + 1].t !== "h"));      // no heading over nothing
-      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots, head: p.stage ? "Gallery" : "" }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest] }];
+      sections = [{ title: "", blocks: [...(shots.length ? [{ t: "gallery", items: shots, head: p.stage ? "Gallery" : "" }] : []), ...(said.length ? [{ t: "details", blocks: said }] : []), ...rest, ...(page.tool ? [{ t: "tool" }] : [])] }];      // content: tool — the tool written for the set, under Details (tool.js)
     } else {
       // what comes before the first titled section, and a section called Overview, are one part: "Overview", its statement first
       const open = [];
@@ -228,6 +228,7 @@
         else if (b.t === "story") band(story(b));
         else if (b.t === "details") { flush(); html += `<details class="pj-details"${p.stage ? " open" : ""}><summary><span>Details</span><i aria-hidden="true"></i></summary><div class="col">${b.blocks.map(d =>
             d.t === "h" ? `<h3>${esc(d.text)}</h3>` : d.t === "lead" ? `<p class="sp-statement">${esc(d.text)}</p>` : d.t === "quote" ? `<p class="quote">${esc(d.text)}</p>` : `<p>${d.html}</p>`).join("")}${page.oxx ? `<p class="pj-oxx"><small>OXX reading</small>${esc(page.oxx)}</p>` : ""}</div></details>`; }
+        else if (b.t === "tool") { flush(); html += `<div class="pj-tool"><div class="sp-head g-head"><h2>Tool</h2></div><div id="tool"></div></div>`; }
         else if (b.t === "gallery") band(`${b.head ? `<div class="sp-head g-head"><h2>${esc(b.head)}</h2></div>` : ""}<div class="gallery" id="gallery">
             <div class="g-stage"><img id="gImg" alt=""><button class="g-half g-l" data-step="-1" aria-label="Previous photo"></button><button class="g-half g-r" data-step="1" aria-label="Next photo"></button></div>
             <div class="g-bar"><button data-step="-1" aria-label="Previous photo">←</button><span id="gCount"></span><button data-step="1" aria-label="Next photo">→</button><span class="g-cap" id="gCap"></span></div>
@@ -239,6 +240,7 @@
     }).join("");
 
     if (shots.length) gallery(shots);
+    if (page.tool && $("#tool")) { const s = document.createElement("script"); s.src = "tool.js"; s.onload = () => window.TOOL.mount($("#tool"), page.tool); document.head.appendChild(s); }
     document.querySelectorAll("[data-story]").forEach(storyBox);
 
     /* live blocks: each source script is loaded once, then asked to fill its places */

@@ -443,3 +443,72 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 
 /* a page with no facts (Flow) shows no empty row */
 .sp-facts:empty { display: none; }
+
+/* ----- Tool: the tool written for a stage set, under Details (tool.js; content: tool). The window and the step chart
+   follow the MAMA 2025 page (mama.css: .mm-win, .mm-more, .mm-fc); kept apart so the stage pages do not load that sheet. ----- */
+.pj-tool { margin-top: 96px; }
+.pj-tool .col p { margin-top: 20px; }
+.tl-win { margin: 48px 0 0; }
+.tl-win .win { max-width: 1040px; margin: 0 auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); overflow: hidden; box-shadow: 0 18px 50px -24px color-mix(in srgb, var(--ink) 45%, transparent), 0 2px 6px -2px color-mix(in srgb, var(--ink) 18%, transparent); }
+.tl-win .win-bar { position: relative; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--ink) 4%, var(--paper)); }
+.tl-win .win-bar i { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 22%, var(--paper)); }
+.tl-win .win-bar span { position: absolute; left: 0; right: 0; text-align: center; font: 600 12px/38px var(--ft); letter-spacing: .02em; color: var(--soft); pointer-events: none; }
+.tl-win figcaption { max-width: 1040px; margin-left: auto; margin-right: auto; font-family: var(--fb); }
+.tl-sim { padding: 14px 22px 18px; font: 13px/20px var(--f); }
+.tl-stage { background: #fff; box-shadow: 0 0 0 1px var(--rule); }        /* OXX OS draws on white, in either theme */
+.tl-stage canvas { display: block; width: 100%; cursor: grab; touch-action: pan-y; }
+.tl-stage canvas:active { cursor: grabbing; }
+.tl-status { margin: 10px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--rule); color: var(--soft); font-size: 12.5px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.tl-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 28px; margin-top: 10px; }
+.tl-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 58px; gap: 0 10px; align-items: center; min-height: 28px; }
+.tl-row output { text-align: right; font-variant-numeric: tabular-nums; }
+.tl-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; margin-top: 6px; }
+.tl-acts button { font: inherit; font-weight: 500; color: var(--ink); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.tl-acts button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tl-acts [data-toggle]::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; box-shadow: 0 0 0 1px var(--ink); }
+.tl-acts [data-toggle][aria-pressed="true"]::before { background: var(--ink); }
+.tl-acts .lat-seg button { font-weight: 400; }
+.tl-acts .lat-seg button.on { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+.tl-more { margin-top: 72px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.tl-more[open] { padding-bottom: 72px; }
+.tl-more summary { display: grid; grid-template-columns: 250px minmax(0, 700px); align-items: baseline; padding: 20px 0; cursor: pointer; list-style: none; }
+.tl-more summary::-webkit-details-marker { display: none; }
+.tl-more summary b { font: 800 20px/26px var(--ft); }
+.tl-more summary b::after { content: "  +"; white-space: pre; }
+.tl-more[open] summary b::after { content: "  −"; }
+.tl-more summary i { display: none; }
+.tl-more summary span { font-size: 14px; line-height: 22px; color: var(--soft); }
+.tl-more summary:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.tl-fc { display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 28px; align-items: start; margin-top: 48px; font-family: var(--f); }
+.tl-flow { position: relative; display: grid; justify-items: center; row-gap: 30px; }
+.tl-node { position: relative; display: block; width: 260px; padding: 11px 16px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13px/19px var(--f); text-align: left; cursor: pointer; }
+.tl-node + .tl-node::before, .tl-code + .tl-node::before { content: ""; position: absolute; left: 50%; top: -31px; height: 30px; border-left: 1px solid var(--ink); }      /* the wire from the step above */
+.tl-node small { display: block; font: 600 12px/16px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 5px; }
+.tl-node b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
+.tl-node span { display: block; color: var(--soft); margin-top: 3px; }
+.tl-node:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.tl-node.on { background: var(--ink); color: var(--paper); }
+.tl-node.on small, .tl-node.on span { color: color-mix(in srgb, var(--paper) 72%, var(--ink)); }
+.tl-side { position: relative; min-width: 0; align-self: stretch; }
+.tl-side .tl-code { position: absolute; left: 0; right: 0; }
+.tl-code-head { display: flex; gap: 14px; align-items: baseline; padding-bottom: 10px; }
+.tl-code-head small { font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); }
+.tl-code-head b { font: 800 20px/26px var(--ft); }
+.tl-code .code { margin: 0; }
+.tl-fc + .cap { margin-top: 28px; margin-left: 368px; }
+@media (max-width: 900px) {
+  .pj-tool { margin-top: 72px; }
+  .tl-more summary { grid-template-columns: 1fr; row-gap: 6px; }
+  .tl-fc { grid-template-columns: minmax(0, 1fr); }
+  .tl-flow { grid-template-columns: minmax(0, 1fr); }
+  .tl-node { width: min(100%, 320px); }
+  .tl-side { display: none; }
+  .tl-flow .tl-code { justify-self: stretch; min-width: 0; margin-top: -14px; }
+  .tl-flow .tl-code .code { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tl-flow .tl-code-head { display: none; }
+  .tl-code + .tl-node::before { top: -17px; height: 16px; }
+  .tl-fc + .cap { margin-left: 0; }
+  .tl-ctl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) { .tl-sim { padding: 10px 12px 14px; } .tl-win .win-bar span { display: none; } }
