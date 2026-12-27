@@ -165,8 +165,8 @@
 
   /* ---------- view: Marks / Images (2026-12-27) — the same works on the same board, shown by their photographs.
      One line from the name, one column per year (newest next to the name), the works of a year piled above and below
-     the line: Systems outermost above, Objects outermost below, Spaces next to the line on both sides.
-     Every image keeps its mark, in the corner that touches the line side, so the two views are one system. ---------- */
+     the line: Systems above, Objects below, Spaces on both sides.
+     Time runs along the line; inside a year the newest works stand in the column nearest the name. ---------- */
   .view-label { right: 48px; top: 84px; }
   .views { right: 48px; top: 106px; display: flex; align-items: flex-end; gap: 18px; height: 40px; }
   .vw { position: relative; display: block; padding-bottom: 9px; font-size: 13.5px; line-height: 1; color: var(--soft); }
@@ -188,11 +188,9 @@
   .board[data-view="images"] .w .shot:not(.has):not(.fig) { background: none; box-shadow: inset 0 0 0 1px var(--line-light); }   /* a work without a photograph yet: an empty frame and its mark */
   .board[data-view="images"] .w.hot .shot { width: calc(var(--tw) * 2.3); height: calc(var(--th) * 2.3); box-shadow: var(--shadow-hot); }
   .board[data-view="images"] .w.hot .shot:not(.has):not(.fig) { box-shadow: inset 0 0 0 1px var(--line-light); background: var(--paper); }
-  .board[data-view="images"] .w .mark { left: 0; top: 0; background: var(--paper); transform-origin: 0 0; transform: scale(.4) !important; opacity: 1; z-index: 1; }
-  .board[data-view="images"] .w.ta .mark { top: auto; bottom: 0; transform-origin: 0 100%; }
-  .board[data-view="images"] .w.flip .mark { left: auto; right: 0; transform-origin: 100% 0; }
-  .board[data-view="images"] .w.ta.flip .mark { transform-origin: 100% 100%; }
-  .board[data-view="images"] .w.hot .mark { transform: scale(.72) !important; }
+  .board[data-view="images"] .w .mark { display: none; }      /* the photographs stand alone here (Berrie, 12-27) */
+  .shot i { display: none; }
+  .board[data-view="images"] .w .shot i { display: block; position: absolute; left: 7px; right: 7px; bottom: 6px; font: 500 9px/1.25 var(--m); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
   .board[data-view="images"] .w .step { left: auto; right: 0; top: 0; z-index: 1; }
   .board[data-view="images"] .w.ta .step { top: auto; bottom: 0; }
   .board[data-view="images"] .w.flip .step { right: auto; left: 0; }
@@ -325,7 +323,13 @@
   const OTHER = typeof ARCHIVE === "undefined" ? [] : ARCHIVE;
   // within one year the order is free (the data carries no months): these stand last in their year so the Objects of that year sit side by side and the line makes one dip, not two (Berrie, 12-25)
   const LAST = { jungdong: 1, herbology: 1 };
-  const WORKS = [...MAP, ...[...OTHER].reverse()].map((p, i) => [p, i]).sort((a, b) => b[0].year - a[0].year || (LAST[a[0].id] || 0) - (LAST[b[0].id] || 0) || a[1] - b[1]).map(a => a[0]);
+  // … and where the time inside a year is known, it decides (Berrie, 12-27: the stages, then MAMA 2026, then EXchange, then OXX Lab — newest first here).
+  // 2026: OXX Lab (ongoing), EXchange, MAMA 2026, Idol’s Table (Sep – Nov), the weekly stages by episode.  2025: MAMA (winter) and its ZEROBASEONE VCR,
+  // the ALD1 showcase, E.909, E.904, DENOISE (Jul – Aug), TYPE 520 (June).  2024: SHAPER (to Jan 2025), Jungdong (Jul – Aug), SAENG (Mar – Jun).  2023: I-LAND2 (from October) first.
+  const SEQ = ["stage", "hwanseung", "mama2026", "idol", "soda", "e949", "e944", "e938", "e932", "e929", "e926", "e923", "e920", "e917", "e912",
+               "mama", "mamazb1", "ald1", "e909", "e904", "denoise", "club520", "shaper", "jungdong", "saeng", "wave", "iland2"];
+  const seq = id => (SEQ.indexOf(id) + 1) || 99;
+  const WORKS = [...MAP, ...[...OTHER].reverse()].map((p, i) => [p, i]).sort((a, b) => b[0].year - a[0].year || seq(a[0].id) - seq(b[0].id) || (LAST[a[0].id] || 0) - (LAST[b[0].id] || 0) || a[1] - b[1]).map(a => a[0]);
   const P = Object.fromEntries(WORKS.map(p => [p.id, p]));
 
   /* ---------- what is new in this proposal ---------- */
@@ -362,7 +366,7 @@
   const link = p => p.href || (p.slug || p.big ? `project.html?id=${p.id}` : "");     // "" = a work without a page of its own yet: it says "Coming soon"
   WORKS.forEach(p => {
     const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
-      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
+      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : `<i>${p.title}</i>`}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
@@ -484,13 +488,16 @@
     const ratio = p => { const i = W[p.id].querySelector(".shot img"); return Math.max(.56, Math.min(.9, i && i.naturalWidth ? i.naturalHeight / i.naturalWidth : .62)); };
     const at = {}, yearX = {}, div = []; let x = TX0;
     per.forEach((g, k) => {
-      const of = l => g.filter(p => LANE[p.id] === l), sys = of("sys"), sp = of("space"), obj = of("obj");
-      const up = Math.max(0, Math.min(sp.length, Math.ceil(g.length / 2) - sys.length));
-      [[[...sp.slice(0, up), ...sys], true], [[...sp.slice(up), ...obj], false]].forEach(([list, above]) => {
-        const h = Array(cols[k]).fill(0);
-        list.forEach(p => { const c = h.indexOf(Math.min(...h)), th = Math.round(tw * ratio(p));
-          at[p.id] = { x: x + c * (tw + TGAP), y: above ? TLINE - TOFF - h[c] - th : TLINE + TOFF + h[c], w: tw, h: th, above }; h[c] += th + TGAP; });
-      });
+      // time runs along the line: the newest works of the year fill the column next to the name, the oldest the last one.
+      // Inside a column: Systems above, Objects below, Spaces on both sides; the newest of each side lies next to the line.
+      const size = Math.ceil(g.length / cols[k]);
+      for (let c = 0; c < cols[k]; c++) {
+        const col = g.slice(c * size, (c + 1) * size), of = l => col.filter(p => LANE[p.id] === l), sys = of("sys"), sp = of("space"), obj = of("obj");
+        const up = Math.max(0, Math.min(sp.length, Math.ceil(col.length / 2) - sys.length));
+        [[[...sp.slice(0, up), ...sys], true], [[...sp.slice(up), ...obj], false]].forEach(([list, above]) => { let h = 0;
+          list.forEach(p => { const th = Math.round(tw * ratio(p));
+            at[p.id] = { x: x + c * (tw + TGAP), y: above ? TLINE - TOFF - h - th : TLINE + TOFF + h, w: tw, h: th, above }; h += th + TGAP; }); });
+      }
       yearX[ys[k]] = x; x += cols[k] * (tw + TGAP) - TGAP + TPAD; if (k < ys.length - 1) div.push(x); x += TPAD;
     });
     return { at, yearX, div };
@@ -509,7 +516,9 @@
     return `M110 513H1392`;
   }
   const views = $("#views");
-  const setView = v => { VIEW = v; board.dataset.view = v; views.querySelectorAll(".vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
+  const OWN = { club520: "assets/club520/signage.webp" };      // TYPE 520 as the sign it was first drawn for (Berrie, 12-27)
+  const setView = v => { VIEW = v; board.dataset.view = v;
+    Object.entries(OWN).forEach(([id, src]) => { const i = W[id].querySelector(".shot img"); i.dataset.map = i.dataset.map || i.getAttribute("src"); const to = v === "images" ? src : i.dataset.map; if (i.getAttribute("src") !== to) i.src = to; }); views.querySelectorAll(".vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
   views.addEventListener("click", e => { const b = e.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
     try { sessionStorage.setItem("ofz.view", VIEW); } catch (e) { /* storage closed */ }
     if (!STILL) { const u = new URL(location.href); if (VIEW === "images") u.searchParams.set("view", "images"); else u.searchParams.delete("view"); history.replaceState(history.state, "", u); }
@@ -575,7 +584,7 @@
     const call = $("#call"), say = $("#say");
     const text = () => {
       call.innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
-                         : IMG ? "Hover an image to preview the work, click to open it. <i>One line, one column per year: Systems above, Objects below, Spaces on both sides.</i>"
+                         : IMG ? "Hover an image to preview the work, click to open it. <i>One line, newest first: the works of each year above and below it.</i>"
                          : "Hover a mark to preview the work, click to open it. <i>A mark that moves is a work made by a rule.</i>";
       say.textContent = g ? g.note : "";
     };
