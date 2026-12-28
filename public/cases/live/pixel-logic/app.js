@@ -42,14 +42,13 @@
     $('controls').innerHTML = html;
     $('controls').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-key]'); if (!b) return;
-      params[b.dataset.key] = parseFloat(b.dataset.v); state.stage = -1; run();
+      params[b.dataset.key] = parseFloat(b.dataset.v); run();                // the step shown stays; only the result is worked out again
     });
     CONTROLS.forEach(function (grp) {
       grp.items.forEach(function (it) {
         if (it.toggle) return;
         $('c-' + it.key).addEventListener('input', function (ev) {
           params[it.key] = parseFloat(ev.target.value);
-          state.stage = -1;
           run();
         });
       });
@@ -542,17 +541,32 @@
   function setStage(n) { state.stage = n; buildScene(); showStages(); draw(); }
   var timer = null;
   function stopPlay() { if (timer) { clearInterval(timer); timer = null; $('play').textContent = 'Play the sequence'; } }
-  $('play').addEventListener('click', function () {
-    if (timer) { stopPlay(); return; }
+  function startPlay() {
+    if (raf) stopNoise();
     setStage(0);
     $('play').textContent = 'Stop';
     timer = setInterval(function () {
       if (state.stage >= STAGES.length - 1) { stopPlay(); return; }
       setStage(state.stage + 1);
     }, 1400);
+  }
+  $('play').addEventListener('click', function () {
+    if (timer) { stopPlay(); return; }
+    startPlay();
   });
+  // the sequence plays by itself once, the first time the drawing comes into view; not if the visitor has already touched the tool
+  var touched = false;
+  ['pointerdown', 'keydown', 'input'].forEach(function (t) { document.addEventListener(t, function () { touched = true; }, true); });
+  if (window.IntersectionObserver && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var seen = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      seen.disconnect();
+      if (!touched && !timer && !raf) startPlay();
+    }, { threshold: 0.6 });
+    seen.observe(cv);
+  }
 
-  $('shuffle').addEventListener('click', function () { params.seed = 1 + Math.floor(Math.random() * 999); state.stage = -1; run(); });
+  $('shuffle').addEventListener('click', function () { params.seed = 1 + Math.floor(Math.random() * 999); run(); });
 
   // ── the sequence as eight plans of the current option, all in one drawing convention ──
   //    reference grid: faint lines · removed: light dashes · existing: thin outline, pale fill · added by the step: solid
