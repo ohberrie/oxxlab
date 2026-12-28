@@ -469,7 +469,7 @@
     const build = () => { V.setBoxes(S.drawing ? new Float32Array(0) : boxes(S.res, P, S.mode, S.upto)); read(); V.redraw(); };
     const solve = held => {                                // run the rule again; held: the curve only moved a little, keep what still fits
       stopReplay();
-      S.res = generate(S.poly, P, held === true ? S.res.placements : null);
+      S.res = generate(S.poly, P, held === true ? S.base || S.res.placements : null);   // S.base: the fill as it was when the point was taken
       const k = $('[data-k="upto"]'); k.max = S.res.placements.length; k.value = S.upto = S.res.placements.length;
       build();
     };
@@ -561,7 +561,10 @@
       else {
         S.grab = e.button === 0 && !e.shiftKey && ptr.size === 1 ? hit(e) : -1;
         drag = S.grab >= 0 ? "pt" : e.button === 2 || e.shiftKey ? "pan" : "orbit";
-        if (S.grab >= 0) V.redraw();
+        /* While one point is dragged the rule keeps the modules of the fill it started from, not those of the frame before.
+           Kept frame by frame, a curve pulled outwards gave the rule one thin strip at a time, and a strip only holds the
+           smallest modules: the whole gained area filled up with them (12-28). */
+        if (S.grab >= 0) { S.base = S.res.placements; V.redraw(); }
       }
       e.preventDefault();
     });
@@ -587,7 +590,7 @@
     });
     const lift = e => {
       if (!ptr.delete(e.pointerId)) return;
-      if (S.grab >= 0) { S.grab = -1; drag = ""; V.redraw(); }
+      if (S.grab >= 0) { S.grab = -1; S.base = null; drag = ""; V.redraw(); }
       if (!S.drawing || !S.stroke) return;
       const raw = S.stroke; S.stroke = null;
       if (e.type === "pointerup" && raw.length >= 6 && area(raw) > 5e5) { const t = tidy(raw), n = 14; S.pts = Array.from({ length: n }, (_, i) => t[Math.floor(i * t.length / n)].slice(0, 2)); S.poly = catmull(S.pts); S.drawing = false; S.note = ""; outputs(); solve(); fly(face(), 700); }
