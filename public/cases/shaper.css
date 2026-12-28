@@ -41,7 +41,7 @@ body.shaper {
 .sp-hero img { display: block; width: 100%; height: auto; }
 
 .sp-title { display: grid; grid-template-columns: 500px minmax(0, 700px); align-items: end; padding-top: 104px; }
-.sp-eyebrow { font: 800 18px/24px var(--ft); margin: 0 0 6px; }
+.sp .sp-eyebrow { font: 800 18px/24px var(--ft); margin: 0 0 12px; }   /* ".sp p" above would take the margin away */
 .sp-title h1 { font: 900 72px/72px var(--ft); letter-spacing: -.015em; margin: 0; }
 .sp-lead { font-size: 20px; line-height: 30px; padding-bottom: 8px; }
 .sp-facts { display: grid; grid-template-columns: 180px 320px 260px minmax(0, 1fr); margin-top: 64px; padding-bottom: 56px; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 22px; }
