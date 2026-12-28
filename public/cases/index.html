@@ -201,6 +201,8 @@
   /* the work's mark floats in the left margin: fixed at the middle of its picture's height (Berrie, 12-28) */
   .roll-list .r-mark { position: absolute; right: calc(100% + 72px); top: 0; bottom: 0; width: 56px; pointer-events: none; display: flex; align-items: center; }
   .roll-list .r-box { position: relative; display: block; }
+  /* a hairline round every picture, so one on white paper still has an edge (Berrie, 12-28) */
+  .roll-list .r-pic img { outline: 1px solid color-mix(in srgb, currentColor 16%, transparent); outline-offset: -1px; }
   .roll-list .r-mark svg { display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
   .roll-list .r-mark svg .s { fill: currentColor; stroke: none; }
   /* the readers stay in this view (Berrie, 12-28): the same bar as on the map, and the page below shows that reader's works in their order */
