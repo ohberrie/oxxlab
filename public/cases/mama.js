@@ -1,6 +1,6 @@
 /* MAMA Opening VCR — the page of its own (mama.html). The page is static; this file does four things:
    1. ("← Back" in the bar and the foot is back.js, as on every project page.)
-   2. the rule in 04: the lines of pseudo code, and the Python of the line that is chosen;
+   2. the rule in 04 as a flowchart: the steps, the wires, a drawing beside each step, and the drawings and code of the step that is chosen;
    3. the live figures: live/lattice.js is loaded once and fills every [data-live] place
       (the module family, the simulator, the search weights, two modules' members, the depth study);
    4. the gallery at the end of "On air": one photo at a time, previews underneath (same behaviour as project.js). */
@@ -118,8 +118,7 @@
     for mtype, w, h in other_modules:
         fam = family_of(mtype)
         dead = set()` },
-    { id: "order", kind: "proc", title: "Order the empty cells", text: "Random, but weighted by distance: B looks deep inside first, D at the edge, C in between.", live: "bias",
-      cap: "Search weight of each family against n, the distance from the curve.",
+    { id: "order", kind: "proc", title: "Order the empty cells", text: "Random, but weighted by distance: B looks deep inside first, D at the edge, C in between.", more: [["bias", "Search weight of each family against n, the distance from the curve."], ["hierarchy", "The same field filled three ways. The third is the rule; the first two were drawn after the project, for comparison."]],
       code: `        while True:
             empty_cells = [c for c in active
                            if c not in occupied and c not in dead]
@@ -181,7 +180,7 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     { id: "left", kind: "ask", title: "Is a smaller size left?",
       code: `            if not found:
                 break                      # no more of this size fit: on to the next in other_modules` },
-    { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box: the flat fill becomes a relief.",
+    { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box: the flat fill becomes a relief.", more: [["study", "One arrangement, three relations between size and depth. The second is the set as built; the others were drawn after the project."]],
       code: `def solidify(result, depths_map, unit):
     boxes = []
     depth_assigned = []
@@ -195,8 +194,7 @@ def is_placeable(origin, w, h, active, occupied, module_type,
                             rg.Interval(-d / 2.0, d / 2.0)))
         depth_assigned.append(d)
     return boxes, depth_assigned` },
-    { id: "frame", kind: "proc", phase: "05 · Frame", title: "Turn each box into timber", text: "A square frame on the front and the back face, four posts through the corners: 12 members in one section.", live: "member",
-      cap: "Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each.",
+    { id: "frame", kind: "proc", phase: "05 · Frame", title: "Turn each box into timber", text: "A square frame on the front and the back face, four posts through the corners: 12 members in one section.", more: [["member", "Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each."]],
       code: `def build_module_structure(rect, depth, pipe_unit):
     ext = 1.0 * pipe_unit           # sides run out to the module's edge
     protrude = 1.0 * pipe_unit      # how far a post stands proud of the frame
@@ -224,24 +222,12 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     depth_pipes  : DataTree[Box]    depth posts, a branch per module
     …` },
   ];
-  /* ----- the rule as pseudo code: one entry a line. n: its number ("" = an input, not counted) · d: indent · t: the line (html) ·
-     note: soft text after it · sub: rows under it · mark: what this line decides · code: the steps of FLOW whose code it shows ----- */
-  const RULE = [
-    { n: "", d: 0, t: "<i>outline</i>  a closed curve, drawn by hand", code: ["in"] },
-    { n: "", d: 0, t: "<i>sizes</i>    CENTER 6×4 · A 4×4 · B 3×3 · C 2×2 · D 1×1", note: "in cells of 150 mm; B and C also come as halves", code: ["family"] },
-    { n: "", d: 0, t: "<i>depth</i>    CENTER 600 · A 450 · B 300 · C 200 · D 100", note: "mm, set by the designer", code: ["in"], gap: true },
-    { n: 1, d: 0, t: "cells ← the grid cells wholly inside the outline", code: ["grid", "inside"] },
-    { n: 2, d: 0, t: "<b>for each</b> cell: n ← its distance from the outline", note: "0 at the edge, 1 deepest inside", code: ["dist"], gap: true },
-    { n: 3, d: 0, t: "place CENTER once, deep inside", code: ["center"] },
-    { n: 4, d: 0, t: "place A once, far from CENTER", code: ["a"], gap: true },
-    { n: 5, d: 0, t: "<b>for each</b> size in B, C, D, largest first", code: ["size", "left"] },
-    { n: 6, d: 1, t: "order the empty cells at random, biased by n", mark: "Scale: the hierarchy is decided here",
-      sub: [["B", "towards the inside", "n"], ["C", "towards the middle", "4n(1 − n)"], ["D", "towards the edge", "1 − n"]], code: ["order"] },
-    { n: 7, d: 1, t: "<b>for each</b> cell, in that order", code: ["fits"] },
-    { n: 8, d: 2, t: "<b>if</b> the size fits and touches none of its own kind: place it", code: ["commit"], gap: true },
-    { n: 9, d: 0, t: "<b>for each</b> placed module", code: ["depth"] },
-    { n: 10, d: 1, t: "extrude by depth[size]", mark: "Depth: given here", code: ["depth"] },
-    { n: 11, d: 1, t: "build as timber: two frames, four posts", code: ["frame", "out"] },
+  /* from, to, label, route.  route: "" straight down · "back1" / "back2" up the left side (inner / outer lane) ·
+     "by" down the right side, past the step in between */
+  const WIRES = [
+    ["in", "family"], ["family", "grid"], ["grid", "inside"], ["inside", "dist", "yes"], ["dist", "center"], ["center", "a"], ["a", "size"],
+    ["size", "order"], ["order", "fits"], ["fits", "commit", "yes"], ["commit", "order", "", "back1"], ["fits", "left", "no", "by"],
+    ["left", "size", "yes", "back2"], ["left", "depth", "no"], ["depth", "frame"], ["frame", "out"],
   ];
 
   /* 004 and 006 of the old export are the broadcast frames and the shoot photographs stacked in pairs: the same
@@ -249,32 +235,70 @@ def is_placeable(origin, w, h, active, occupied, module_type,
   const GALLERY = [F[1], F[2], ...Array.from({ length: 62 }, (_, i) => F[i + 7])];
   $("#shot3").src = F[3].src;
 
-  /* ----- the rule: the lines in a column; the line that is chosen shows the Python it stands for, beside it on a wide
-     page and straight under it on a narrow one ----- */
+  /* ----- the flowchart: the steps in a column, the wires over them; a step that is chosen shows its code beside it ----- */
   (() => {
-    const box = $("#mmRule"); if (!box) return;
-    const step = id => FLOW.find(s => s.id === id);
-    box.innerHTML = `<div class="rl-lines" role="list">${RULE.map((l, i) => `<button class="rl-line${l.gap ? " gap" : ""}${l.mark ? " key" : ""}" role="listitem" data-i="${i}" style="--d:${l.d}" aria-controls="rl-${i}" aria-expanded="false">
-        <span class="rl-n">${l.n}</span><span class="rl-t">${l.mark ? `<small>${esc(l.mark)}</small>` : ""}<span>${l.t}</span>${l.note ? `<em>${esc(l.note)}</em>` : ""}${l.sub ? `<span class="rl-sub">${l.sub.map(r => `<span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span>`).join("")}</span>` : ""}</span>
-      </button>`).join("")}</div>
-      <div class="rl-side">${RULE.map((l, i) => `<div class="rl-code" id="rl-${i}" hidden>${l.code.map(id => { const s = step(id); return `
-        <div class="fc-code-head"><small>${l.n ? "Line " + l.n : "Input"}</small><b>${esc(s.title)}</b></div>
-        <figure class="code"><pre><code>${esc(s.code)}</code></pre></figure>${s.live ? `<figure class="live fig"><div data-live="lattice:${s.live}"></div><figcaption>${esc(s.cap)}</figcaption></figure>` : ""}`; }).join("")}
+    const box = $("#mmFc"); if (!box) return;
+    const DRAWN = new Set(["in", "family", "grid", "inside", "dist", "center", "a", "order", "commit", "left", "depth", "frame"]);   // steps that have a drawing of their own (live/lattice.js, step)
+    const label = s => { let i = FLOW.indexOf(s); while (!FLOW[i].phase) i--; return FLOW[i].phase; };   // a step belongs to the phase opened above it
+    box.innerHTML = `<svg class="fc-wires" aria-hidden="true"></svg>
+      <div class="fc-flow">${FLOW.map(s => `<button class="fc-node ${s.kind}" data-n="${s.id}" aria-controls="fc-${s.id}">${s.phase ? `<small>${esc(s.phase)}</small>` : ""}<b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ""}</button><div class="fc-thumb" data-t="${s.id}" aria-hidden="true">${DRAWN.has(s.id) ? `<div data-live="lattice:step" data-step="${s.id}"></div>` : ""}</div>`).join("")}</div>
+      <div class="fc-side">${FLOW.map(s => `<div class="fc-code" id="fc-${s.id}" hidden>
+        <div class="fc-code-head"><small>${esc(label(s))}</small><b>${esc(s.title)}</b></div>
+        ${DRAWN.has(s.id) ? `<figure class="live fig fc-big"><div data-live="lattice:step" data-step="${s.id}"></div></figure>` : ""}${(s.more || []).map(([part, cap]) => `<figure class="live fig fc-more"><div class="${part === "hierarchy" || part === "study" ? "mm-study" : ""}" data-live="lattice:${part}"></div><figcaption>${esc(cap)}</figcaption></figure>`).join("")}
+        <details class="fc-py"><summary>Code</summary><figure class="code"><pre><code>${esc(s.code)}</code></pre></figure></details>
       </div>`).join("")}</div>`;
-    const lines = box.querySelector(".rl-lines"), side = box.querySelector(".rl-side");
-    const line = i => lines.querySelector(`[data-i="${i}"]`), panel = i => box.querySelector(`#rl-${i}`);
+    const svg = box.firstChild, flowBox = box.querySelector(".fc-flow"), side = box.querySelector(".fc-side");
+    const node = id => box.querySelector(`[data-n="${id}"]`), panel = id => box.querySelector(`#fc-${id}`);
     const narrow = matchMedia("(max-width: 900px)");
-    let on = RULE.findIndex(l => l.n === 6);
-    const place = () => { const p = panel(on); if (narrow.matches) line(on).after(p); else if (p.parentNode !== side) side.append(p); };
-    const choose = i => {
-      panel(on).hidden = true; line(on).classList.remove("on"); line(on).setAttribute("aria-expanded", "false");
-      on = i;
-      panel(on).hidden = false; line(on).classList.add("on"); line(on).setAttribute("aria-expanded", "true");
+    let on = "order";
+    const draw = () => {
+      const o = box.getBoundingClientRect(); if (!o.width) return;
+      const R = {};
+      FLOW.forEach(s => { const r = node(s.id).getBoundingClientRect(); R[s.id] = { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top, ask: s.kind === "ask", no: s.no, on: s.id === on }; });
+      const f = n => n.toFixed(1), line = pts => `<path class="w" d="M${pts.map(p => f(p[0]) + " " + f(p[1])).join("L")}"/>`;
+      const head = (x, y, dir) => { const a = 4.5, b = 8; return `<path class="h" d="M${f(x)} ${f(y)}L${dir === "d" ? `${f(x - a)} ${f(y - b)}L${f(x + a)} ${f(y - b)}` : `${f(x - b)} ${f(y - a)}L${f(x - b)} ${f(y + a)}`}Z"/>`; };
+      const text = (x, y, t, anchor = "start") => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}">${t}</text>`;
+      let g = "";
+      FLOW.forEach(s => {                                  // the diamonds, and the way out of a "no" that ends there
+        const r = R[s.id]; if (!r.ask) return;
+        g += `<path class="ask${r.on ? " on" : ""}" d="M${f(r.x)} ${f(r.t)}L${f(r.r)} ${f(r.y)}L${f(r.x)} ${f(r.b)}L${f(r.l)} ${f(r.y)}Z"/>`;
+        if (r.no) g += line([[r.l, r.y], [r.l - 26, r.y]]) + `<path class="w" d="M${f(r.l - 26)} ${f(r.y - 5)}V${f(r.y + 5)}"/>` + text(r.l - 2, r.y - 8, "no", "end") + text(r.l - 2, r.y + 17, r.no, "end");
+      });
+      WIRES.forEach(([a, b, label, route]) => {
+        const p = R[a], q = R[b];
+        if (!route) { g += line([[p.x, p.b], [q.x, q.t]]) + head(q.x, q.t, "d") + (label ? text(p.x + 9, p.b + 15, label) : ""); return; }
+        if (route === "by") {
+          const x = p.r + 24, y = q.t - 16;
+          g += line([[p.r, p.y], [x, p.y], [x, y], [q.x, y], [q.x, q.t]]) + head(q.x, q.t, "d") + text(p.r + 5, p.y - 8, label);
+          return;
+        }
+        const x = Math.min(p.l, q.l) - (route === "back2" ? 44 : 22);
+        g += line([[p.l, p.y], [x, p.y], [x, q.y], [q.l, q.y]]) + head(q.l, q.y, "r") + (label ? text(p.l - 2, p.y - 8, label, "end") : "");
+      });
+      svg.setAttribute("viewBox", `0 0 ${f(o.width)} ${f(o.height)}`);
+      svg.innerHTML = g;
+    };
+    /* the code of the chosen step: beside the step on a wide page (never running past the end of the chart),
+       straight under the step on a narrow one */
+    const place = () => {
+      const p = panel(on), n = node(on);
+      if (narrow.matches) { if (p.previousElementSibling !== n) n.after(p); p.style.top = ""; box.style.minHeight = ""; draw(); return; }
+      if (p.parentNode !== side) side.append(p);
+      box.style.minHeight = p.offsetHeight + "px";
+      p.style.top = Math.max(0, Math.min(n.offsetTop, flowBox.offsetHeight - p.offsetHeight)) + "px";
+      draw();
+    };
+    const choose = id => {
+      panel(on).hidden = true; node(on).classList.remove("on"); node(on).setAttribute("aria-expanded", "false");
+      on = id;
+      panel(on).hidden = false; node(on).classList.add("on"); node(on).setAttribute("aria-expanded", "true");
       place();
     };
-    box.addEventListener("click", e => { const n = e.target.closest(".rl-line"); if (n) choose(+n.dataset.i); });
-    narrow.addEventListener("change", place);
-    choose(on);
+    box.addEventListener("click", e => { const n = e.target.closest(".fc-node"); if (n) choose(n.dataset.n); });
+    new ResizeObserver(place).observe(flowBox);            // also when the details open
+    FLOW.forEach(s => new ResizeObserver(() => s.id === on && place()).observe(panel(s.id)));   // a live figure gets its height late
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    node(on).classList.add("on"); panel(on).hidden = false; place();
   })();
 
   /* ----- live figures: the script is loaded once, then asked to fill its places ----- */

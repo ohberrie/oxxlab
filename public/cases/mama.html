@@ -114,23 +114,6 @@
         <p class="mt-56">The references suggested a direction built on contrast rather than imitation. I was drawn to the spatial layering and intricate relationships of traditional wooden structures, as well as the precision of contemporary geometric compositions.</p>
         <p>These qualities were brought together through irregular silhouettes composed of regular rectangular frames, with variations in scale and depth creating a richer spatial expression.</p>
       </div>
-
-      <div class="col mt-112">
-        <div class="sp-step"><small>Order × Variation</small><h3>Order within variation</h3></div>
-        <p class="mt-28">The frames repeat on one grid; what changes is their size and their depth. The large frames gather in the body of the form and the small ones step out towards its edge, so the eye goes to the centre first and the outline stays light.</p>
-        <p>Depth follows scale: the larger the frame, the deeper it stands, so the hierarchy already there in the elevation is the one that light and a moving camera pick out.</p>
-      </div>
-      <!-- the forms only: two rows of three comparisons, a label beside each row. The rule itself (pseudo code and the
-           Python it stands for) is told once, in 04 (Berrie, 12-28: "one place for the code; diagrams only above"). -->
-      <div class="mm-side mt-56">
-        <div class="mm-lab"><small>Scale</small><p>The same outline, filled three ways.</p></div>
-        <div class="live mm-study" data-live="lattice:hierarchy"></div>
-      </div>
-      <div class="mm-side mt-40">
-        <div class="mm-lab"><small>Depth</small><p>One arrangement, three relations between size and depth.</p></div>
-        <div class="live mm-study" data-live="lattice:study"></div>
-      </div>
-      <p class="cap mm-side-cap">Comparisons made after the project. The third of the first row and the second of the second are the set as built.</p>
     </div>
   </section>
 
@@ -156,18 +139,15 @@
         <figcaption>The elevation, in parallel view; on a touch screen two fingers pan and pinch, and Ctrl + scroll or − + zooms. While a point is moved, the modules that still fit stay where they are and only the changed part is filled again. The rule (v6.1) runs here in the browser; a seed gives a different layout than it does in Rhino.</figcaption>
       </figure>
 
-      <!-- The rule, once: pseudo code on the left, the Python of the chosen line beside it (Berrie, 12-28: the short pseudo code
-           of 03 and the flowchart here said the same rule twice, in different words). Lines and code: mama.js (RULE, FLOW).
-           The flowchart that stood here before is in the history of this file (before 12-28). -->
+      <!-- The rule, shown: the flowchart, a drawing of the state beside each step, and for the chosen step its drawings large
+           with the code folded under them (Berrie, 12-28: explain it with the flowchart and diagrams, not with text).
+           The Scale and Depth comparisons that stood in 03 are now at the steps that decide them. Steps, wires, code: mama.js. -->
       <div class="col mt-112">
         <div class="sp-step"><small>Algorithm</small><h3>The rule</h3></div>
-        <p class="mt-20">The whole rule in eleven lines. Choose a line, and the code that does it appears beside it.</p>
+        <p class="mt-20">Read the chart downwards. Each step has a drawing of what it leaves behind; choose a step to see it larger.</p>
       </div>
-      <div class="mm-rule mt-48" id="mmRule"></div>
-      <p class="cap">Code from module_lattice_v6.py, the Grasshopper Python component. Comments translated; “…” marks lines left out.</p>
-      <div class="col">
-        <figure class="fig frame mt-72"><img src="assets/mama/fill2d.webp" width="1170" height="702" alt="2D form test" loading="lazy"><figcaption>2D form test: the logic reacting to sketches.</figcaption></figure>
-      </div>
+      <div class="mm-fc mt-56" id="mmFc"></div>
+      <p class="cap">Drawn by the rule itself, on the curve of the set. Code from module_lattice_v6.py, the Grasshopper Python component.</p>
 
     </div>
   </section>

@@ -703,7 +703,7 @@
     let X = 1, g = "";
     list.forEach(([t, w, h, size]) => {
       const y0 = base - h * c;
-      g += `<rect class="f${FAM[t]}" x="${X}" y="${y0}" width="${w * c}" height="${h * c}"/>`;
+      g += `<rect class="f${FAM[t]}" style="fill:color-mix(in srgb, var(--paper) ${TONE[FAM[t]] * 100}%, var(--ink))" x="${X}" y="${y0}" width="${w * c}" height="${h * c}"/>`;
       for (let i = 1; i < w; i++) g += `<line class="cellline" x1="${X + i * c}" y1="${y0}" x2="${X + i * c}" y2="${base}"/>`;
       for (let j = 1; j < h; j++) g += `<line class="cellline" x1="${X}" y1="${y0 + j * c}" x2="${X + w * c}" y2="${y0 + j * c}"/>`;
       g += `<text class="nm" x="${X}" y="${base + 17}">${TYPES[t]}</text><text x="${X}" y="${base + 31}">${size}</text>`;
@@ -730,6 +730,57 @@
     </svg>`;
   }
 
+  /* ================= part: step — the state of the rule after one step of the flowchart, on the set's own curve =================
+     el.dataset.step names the step (the ids of FLOW in mama.js). Elevation drawings are SVG; depth and frame use the 3D view. */
+  let STEP;
+  function step(el) {
+    const id = el.dataset.step, P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() };
+    if (id === "family") return modules(el);
+    STEP = STEP || generate(BEAN, P);
+    const res = STEP, u = res.unit;
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    BEAN.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
+    if (id === "depth" || id === "frame") {
+      el.innerHTML = `<div class="lat-stage still">${stageHtml(id === "depth" ? "Every module extruded by the depth of its family" : "Every module as two timber frames and four posts")}</div>`;
+      const stage = el.firstChild, V = View(stage);
+      V.setBoxes(boxes(res, { ...P, gap: 34 }, id, res.placements.length));
+      V.radius = Math.hypot(c - a, d - b) / 2 + 500;
+      new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300, d - b + 300) * 0.72, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
+      V.onDraw = ctx => outline(ctx, V, stage, BEAN);
+      return;
+    }
+    const pad = 120, W = c - a + 2 * pad, H = d - b + 2 * pad, X = x => x - a + pad, Y = y => d - y + pad;
+    const ink = (o, extra = "") => `fill="var(--ink)" fill-opacity="${o}" ${extra}`;
+    const curve = `<path d="M${BEAN.map(([x, y]) => X(x).toFixed(0) + " " + Y(y).toFixed(0)).join("L")}Z" fill="none" stroke="var(--ink)" stroke-width="14" vector-effect="non-scaling-stroke" style="stroke-width:1px"/>`;
+    const cell = (i, j, attr) => `<rect x="${X(i * u) + 8}" y="${Y((j + 1) * u) + 8}" width="${u - 16}" height="${u - 16}" ${attr}/>`;
+    const deep = (i, j) => Math.min(1, distToPoly(BEAN, (i + 0.5) * u, (j + 0.5) * u) / (6 * u));
+    const mod = q => `<rect x="${X(q.i * u) + 14}" y="${Y((q.j + q.h) * u) + 14}" width="${q.w * u - 28}" height="${q.h * u - 28}" fill="color-mix(in srgb, var(--paper) ${TONE[FAM[q.t]] * 100}%, var(--ink))"/>`;
+    const svg = (g, w = W, h = H, label = "") => `<svg class="lat-step" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="${label}">${g}</svg>`;
+    const cells = o => res.cells.map(([i, j]) => cell(i, j, ink(o))).join("");
+    const placed = ok => res.placements.filter(ok).map(mod).join("");
+    if (id === "in") return void (el.innerHTML = svg(curve, W, H, "A closed curve"));
+    if (id === "grid") {
+      let g = "";
+      for (let i = Math.floor(a / u) - 1; i <= Math.ceil(c / u); i++) for (let j = Math.floor(b / u) - 1; j <= Math.ceil(d / u); j++) g += cell(i, j, 'fill="none" stroke="var(--ink)" stroke-opacity=".28" style="stroke-width:.6px" vector-effect="non-scaling-stroke"');
+      return void (el.innerHTML = svg(g + curve, W, H, "A grid laid over the curve"));
+    }
+    if (id === "inside") return void (el.innerHTML = svg(cells(0.22) + curve, W, H, "The cells wholly inside the curve"));
+    if (id === "dist") return void (el.innerHTML = svg(res.cells.map(([i, j]) => cell(i, j, ink((0.08 + 0.72 * deep(i, j)).toFixed(2)))).join("") + curve, W, H, "Each cell shaded by its distance from the curve"));
+    if (id === "center") return void (el.innerHTML = svg(cells(0.1) + placed(q => q.t === 0) + curve, W, H, "The CENTER module placed"));
+    if (id === "a") return void (el.innerHTML = svg(cells(0.1) + placed(q => q.t <= 1) + curve, W, H, "CENTER and A placed"));
+    if (id === "commit") return void (el.innerHTML = svg(cells(0.1) + placed(q => FAM[q.t] <= 2) + curve, W, H, "CENTER, A and every B placed"));
+    if (id === "left") return void (el.innerHTML = svg(placed(() => true) + curve, W, H, "Every size placed"));
+    if (id === "order") {                                   // where B, C and D look first: the same field, three weights
+      const fns = [["B", n => n], ["C", n => 4 * n * (1 - n)], ["D", n => 1 - n]], k = 0.31, gap = 0.035 * W;
+      let g = "";
+      fns.forEach(([name, fn], m) => {
+        g += `<g transform="translate(${(m * (W * k + gap)).toFixed(0)} 0) scale(${k})">${res.cells.map(([i, j]) => cell(i, j, ink((0.06 + 0.78 * fn(deep(i, j))).toFixed(2)))).join("")}${curve}</g>`;
+        g += `<text x="${(m * (W * k + gap) + W * k / 2).toFixed(0)}" y="${(H * k + 260).toFixed(0)}" text-anchor="middle" style="font:700 200px var(--f);fill:var(--ink)">${name}</text>`;
+      });
+      return void (el.innerHTML = svg(g, 3 * W * k + 2 * gap, H * k + 340, "Where B, C and D look first"));
+    }
+  }
+
   window.LIVE = window.LIVE || {};
-  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, generate, moduleSizes };
+  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, step, generate, moduleSizes };
 })();
