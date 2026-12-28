@@ -157,26 +157,14 @@
 .mama .mm-lab p { margin: 0; max-width: none; font: 800 20px/26px var(--ft); color: var(--ink); }
 .mama .mm-side-cap { margin-left: 264px; }
 /* the rule as a flowchart: steps and wires, a drawing beside each step, the chosen step large on the right */
-.mm-fc { position: relative; display: grid; grid-template-columns: 560px minmax(0, 1fr); column-gap: 36px; align-items: start; font-family: var(--f); }
+.mm-fc { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 40px; align-items: start; font-family: var(--f); }
 .fc-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .fc-wires .w { fill: none; stroke: var(--ink); stroke-width: 1; }
 .fc-wires .h { fill: var(--ink); }
 .fc-wires .ask { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .fc-wires .ask.on { fill: var(--ink); }
 .fc-wires text { font: 11.5px var(--f); fill: var(--soft); }
-.fc-flow { display: grid; grid-template-columns: 340px 200px; column-gap: 20px; justify-items: center; align-items: center; row-gap: 30px; }
-.fc-thumb { width: 200px; }
-.fc-thumb .lat-stage.still { aspect-ratio: 5 / 3; box-shadow: none; }
-.lat-step { display: block; width: 100%; height: auto; }
-.fc-big { max-width: 560px; }
-.fc-big .lat-stage.still { aspect-ratio: 5 / 3; }
-.fc-more .mm-study figcaption b { font-size: 15px; line-height: 20px; }
-.fc-more .mm-study figcaption { font-size: 12.5px; line-height: 18px; }
-.fc-py { margin-top: 22px; border-top: 1px solid var(--rule); }
-.fc-py summary { padding: 10px 0; cursor: pointer; font: 600 13px/18px var(--ft); letter-spacing: .02em; list-style: none; }
-.fc-py summary::-webkit-details-marker { display: none; }
-.fc-py summary::after { content: "  +"; white-space: pre; }
-.fc-py[open] summary::after { content: "  −"; }
+.fc-flow { display: grid; justify-items: center; row-gap: 30px; }
 .fc-node { position: relative; display: block; width: 228px; padding: 11px 16px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13px/19px var(--f); text-align: left; cursor: pointer; }
 .fc-node small { display: block; font: 600 12px/16px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 5px; }
 .fc-node b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
@@ -187,8 +175,20 @@
 .fc-node.on { background: var(--ink); color: var(--paper); }
 .fc-node.ask.on { background: none; }
 .fc-node.on small, .fc-node.on span { color: color-mix(in srgb, var(--paper) 72%, var(--ink)); }
-.fc-side { position: relative; min-width: 0; align-self: stretch; }
-.fc-code { position: absolute; left: 0; right: 0; }
+.fc-node i { position: absolute; top: 0; right: -26px; font: 600 11px/16px var(--ft); font-style: normal; letter-spacing: .04em; color: var(--soft); }
+.fc-node.ask i { top: 14px; right: 8px; }
+.fc-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; align-content: start; position: sticky; top: 64px; }
+.fc-fig { display: block; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+.fc-fig .lat-stage.still { aspect-ratio: 5 / 3; }
+.fc-fig.on .lat-stage.still { box-shadow: 0 0 0 1px var(--ink); }
+.fc-fig > span { display: flex; gap: 10px; align-items: baseline; margin-top: 9px; }
+.fc-fig > span i { font: 600 11px/16px var(--ft); font-style: normal; letter-spacing: .04em; color: var(--soft); }
+.fc-fig > span b { font: 800 15px/20px var(--ft); }
+.lat-fam { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lat-fam rect { fill: none; stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lat-fam line { stroke: var(--ink); stroke-width: 1; opacity: .22; vector-effect: non-scaling-stroke; }
+.lat-fam text { font: 600 7.5px var(--f); fill: var(--soft); }
+.fc-side { grid-column: 1 / -1; min-width: 0; margin-top: 56px; border-top: 1px solid var(--rule); padding-top: 22px; }
 .fc-code-head { display: flex; gap: 14px; align-items: baseline; padding-bottom: 10px; }
 .fc-code-head small { font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); }
 .fc-code-head b { font: 800 20px/26px var(--ft); }
@@ -203,7 +203,7 @@
   .mama .mm-side-cap { margin-left: 0; }
   .mm-fc { grid-template-columns: minmax(0, 1fr); }
   .fc-flow { grid-template-columns: minmax(0, 1fr); }      /* a narrow page: no drawing beside the steps; the chosen step shows its own under it */
-  .fc-thumb { display: none; }
+  .fc-figs { position: static; margin-top: 40px; }
   .fc-flow .fc-code .code { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .fc-side { display: none; }
   .fc-flow .fc-code { position: relative; justify-self: stretch; background: var(--paper); padding: 4px 0 10px; }
