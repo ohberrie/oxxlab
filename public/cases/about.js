@@ -6,7 +6,8 @@
      SHEET.back  = "← All works"      the words on the way back
      SHEET.leave = () => …            what the way back (and Esc) does; without it the sheet just closes */
 window.SHEET = (() => {
-  const api = { back: "← Back", leave: null, open, close, isOpen: () => !!sheet && sheet.classList.contains("on") };
+  const api = { back: "← Back", leave: null, open, close, isOpen: () => !!sheet && sheet.classList.contains("on"),
+                cv: () => cvHtml(), research: () => researchHtml() };   // the same blocks, set into the About page (about.html)
   let sheet, sheetBody, backBtn;
   function mount() {
     if (sheet) return;
