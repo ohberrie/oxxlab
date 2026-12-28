@@ -9,7 +9,7 @@
   The list of all work: the page behind "Cases" on oxxlab.com since 2026-12-12 (tools/publish_cases.py writes it as
   cases/index.html and the map, index.html here, as cases/map.html).  It was _layouts/run.html, the landing proposal.
   This is the home of the site: every project page comes back here, and "Berrie Oh" and the four words top right
-  open the sheet of about.js over this page (list.html#about, #cv, #statement, #contact).  Nothing here leads to the map.
+  lead to the About page (about.html), which also holds the Statement, the CV and Contact.  Nothing here leads to the map.
   Positions follow Berrie's Figma frame "12 List — all work, 37 marks" (380:268): no text above the line for all work.
   One layout, four orderings: the reader is the input, and the works are re-threaded on one line in the order
   curated for that reader.  No reader = every work, newest first, so the latest work stands next to the name (Berrie,
@@ -28,7 +28,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="about.css">
 <style>
   html, body { height: 100%; }
   body { overflow: hidden; --m: "IBM Plex Mono", Consolas, ui-monospace, monospace; }
@@ -282,7 +281,7 @@
 <main class="fit">
   <div class="board boot" id="board" data-for="all">
     <a class="word" href="./">Ohfromzero.</a>
-    <nav class="nav" id="nav"><a href="about.html">About</a><a href="#cv">CV</a><a href="#statement">Statement</a><a href="#contact">Contact</a></nav>
+    <nav class="nav" id="nav"><a href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
 
     <div class="label in-label">Explore by research group</div>
     <div class="readers" id="readers"></div>
@@ -312,18 +311,17 @@
 </div>
 
 <div class="m" id="m">
-  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
+  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
   <section class="m-intro"><h1>Berrie Oh</h1><p id="m-one"></p><a href="about.html">About</a></section>
   <section><h2 class="label">Selected works</h2><div class="m-picks" id="m-picks"></div></section>
   <section><h2 class="label">Explore by research group</h2><div class="m-filter" id="m-filter"></div><p class="m-note" id="m-note"></p>
     <ol class="m-index" id="m-index"></ol></section>
-  <footer class="m-foot"><nav><a href="#cv">CV</a><a href="#statement">Statement</a><a href="#contact">Contact</a></nav><small>© 2026 Berrie Oh</small></footer>
+  <footer class="m-foot"><nav><a href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav><small>© 2026 Berrie Oh</small></footer>
 </div>
 
 <script src="data.js"></script>
 <script src="archive.data.js"></script>
 <script src="marks.js"></script>
-<script src="about.js"></script>
 <script>
 (() => {
   const Q = new URLSearchParams(location.search), STILL = Q.has("still");
@@ -434,19 +432,15 @@
   }
   readers.querySelectorAll(".reader").forEach(b => { b.addEventListener("mouseenter", () => preview(b.dataset.for)); b.addEventListener("mouseleave", () => preview(null)); });
 
-  /* ---------- Berrie Oh, About / CV / Statement / Contact: one sheet over this page (about.js), addressed by the hash ----------
-     Opening adds one step to the history, so the browser's Back closes the sheet; "← All works" takes that same step back. */
-  const SHEETS = { about: "details", cv: "cv", statement: "statement", contact: "contact" };
-  const sync = () => { const id = SHEETS[location.hash.slice(1)]; if (id) SHEET.open(id); else SHEET.close(); };
-  const show = name => { if (location.hash.slice(1) !== name) history.pushState({ sheet: true }, "", "#" + name); sync(); };
-  SHEET.back = "← All works";
-  SHEET.leave = () => { if (history.state && history.state.sheet) history.back(); else { history.replaceState(null, "", location.pathname + location.search); sync(); } };
-  addEventListener("popstate", sync); addEventListener("hashchange", sync);
-  $("#root").addEventListener("click", () => { location.href = "about.html"; });   // About is a page of its own (about.html); #about still opens the old sheet
+  /* ---------- Berrie Oh: About, Statement, CV and Contact are one page (about.html) since 2026-12-28.
+     The old addresses of the sheets (#about, #cv, #statement, #contact) lead to its sections. ---------- */
+  const OLD = { about: "", cv: "#cv", statement: "#statement", contact: "#contact" };
+  const moved = () => { const h = location.hash.slice(1); if (h in OLD) location.replace("about.html" + OLD[h]); };
+  moved(); addEventListener("hashchange", moved);
+  $("#root").addEventListener("click", () => { location.href = "about.html"; });
   // the one sentence under the name — a DRAFT, shortened from ABOUT.summary in data.js; Berrie's to rewrite
   const ONE = "I explore how computational rules shape the objects and spaces we experience.";   // DRAFT from outside feedback (2026-12-17); Berrie's to rewrite
   $("#one").textContent = ONE;
-  $("#nav").addEventListener("click", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
 
   /* ---------- phones: the list (see .m in the style sheet) ---------- */
   const calm = STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -455,7 +449,6 @@
     return `<a href="${link(p)}"><img src="${T + p.thumb}" alt="" loading="lazy"><b>${p.title}</b><span>${p.caption || ""}</span></a>`; }).join("");
   $("#m-filter").innerHTML = `<button data-for="all">All works</button>` + GROUPS.map(g => `<button data-for="${g.id}">${g.name}</button>`).join("");
   $("#m-filter").addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(b.dataset.for); });
-  $("#m").addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
   function list(g, order) {
     document.querySelectorAll("#m-filter button").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? g.id : "all")));
     $("#m-note").textContent = g ? g.note : "";
@@ -607,7 +600,6 @@
   if (Q.has("sheet")) { $("#call").innerHTML = `marks<i>(</i> works <i>)</i> <i>→</i> ${WORKS.length} drawings<i>: one field, solid parts, white only as a gap or a cut</i>`; $("#say").textContent = "One small drawing of each work’s logic. A mark that moves is a work made by a rule."; }
   requestAnimationFrame(() => requestAnimationFrame(() => board.classList.remove("boot")));
   if (Q.get("hover") === "root") $("#root").classList.add("hot"); else if (Q.get("hover")) hover(Q.get("hover"));
-  sync();                                        // a link straight to list.html#cv opens the CV
 })();
 </script>
 </body>
