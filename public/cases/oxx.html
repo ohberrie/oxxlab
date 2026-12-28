@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="project.css">
 <link rel="stylesheet" href="shaper.css">
 <link rel="stylesheet" href="oxx.css">
+<link rel="stylesheet" href="oxx-sim.css">
 </head>
 <body class="page shaper oxx">
 
@@ -204,11 +205,29 @@
         <div><b>Field</b><p>The space of alternatives that opens around the current form.</p><small>Every neighbour, laid out in 3D around it</small></div>
       </div>
 
-      <figure class="sp-win fig mid mt-96">
-        <div class="sp-winbar"><i></i><i></i><i></i><b>OXX — form exploration</b></div>
-        <div class="body flush"><img src="assets/oxx/walk.webp" data-still="assets/oxx/sheet_11.webp" width="1200" height="680" alt="Thirty-two forms in sequence, each made from the one before by one to three rule changes, drawn in isometric, front and side view"></div>
+      <!-- the engine itself (2026-12-28): oxx-core.js is oxx_core.py v1.1 ported line for line; oxx-sim-app.js is the window around it -->
+      <figure class="sp-win mt-96">
+        <div class="sp-winbar"><i></i><i></i><i></i><b>OXX — form engine</b></div>
+        <div class="body flush">
+          <div class="ox-eng" id="oxEngine">
+            <div class="left">
+              <div class="top"><div class="sentence" id="oe-sentence" aria-label="The current form, part by part"></div><div class="panel" id="oe-panel" hidden></div></div>
+              <div class="stage"><canvas id="oe-view" tabindex="0" aria-label="The current form in 3D. Drag to turn, shift-drag to move; click, then scroll to zoom."></canvas>
+                <div class="views"><button type="button" data-view="iso" aria-pressed="true">Isometric</button><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="side" aria-pressed="false">Side</button><button type="button" data-view="top" aria-pressed="false">Top</button><span class="gap"></span><button type="button" id="oe-zout" aria-label="Zoom out">−</button><button type="button" id="oe-zin" aria-label="Zoom in">+</button><button type="button" id="oe-fit">Fit</button></div>
+                <p class="hint" id="oe-hint">Drag to turn · Shift-drag to move · Click, then scroll to zoom</p><p class="peek" id="oe-peek" hidden></p></div>
+              <div class="common" id="oe-common" role="group" aria-label="Values every form shares"></div>
+              <div class="walk"><ol class="trail" id="oe-trail" aria-label="The steps taken so far"></ol><button type="button" id="oe-back">← Back</button><button type="button" class="random" id="oe-random">Random step</button><button type="button" id="oe-reset">Start over</button></div>
+            </div>
+            <div class="right" id="oe-pane">
+              <div class="rhead"><h4>One rule change away</h4><p id="oe-count"></p>
+                <div class="seg" role="group" aria-label="Group the neighbouring forms"><button type="button" data-group-by="part" aria-pressed="true">By what changes</button><button type="button" data-group-by="kind" aria-pressed="false">By kind of move</button></div></div>
+              <div id="oe-field"></div>
+              <details><summary>What the grammar left out here, and why</summary><pre id="oe-notes"></pre></details>
+            </div>
+          </div>
+        </div>
       </figure>
-      <div class="col"><p class="cap" style="text-align:center;margin-left:auto;margin-right:auto">The engine walking through thirty-two forms, each one to three rule changes from the one before.</p></div>
+      <div class="col"><p class="cap" style="text-align:center;margin-left:auto;margin-right:auto">The engine itself, running here: the same core as the Grasshopper definition. Values are tuned by hand; each card is a form one rule change away.</p></div>
 
       <div class="mt-112"><h3 class="ox-h3">Six kinds of move to a neighbouring form</h3></div>
       <div class="ox-moves mt-48">
@@ -267,5 +286,6 @@
 <script src="back.js"></script>
 <script src="zoom.js"></script>
 <script src="oxx.js"></script>
+<script type="module" src="oxx-sim.js"></script>
 </body>
 </html>
