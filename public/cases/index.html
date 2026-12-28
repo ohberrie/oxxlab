@@ -198,9 +198,10 @@
   .roll-list a:hover .r-line b { text-decoration: underline; text-underline-offset: 4px; }
   .roll-list li.none .r-line { padding-top: 14px; border-top: 1px solid var(--line-light); }
   .roll-list li.none .r-cap { opacity: 1; transform: none; padding-bottom: 14px; border-bottom: 1px solid var(--line-light); }
-  /* the work's mark floats in the left margin: it keeps level with the middle of the window while its picture passes */
-  .roll-list .r-mark { position: absolute; right: calc(100% + 72px); top: 0; bottom: 0; width: 56px; pointer-events: none; }
-  .roll-list .r-mark svg { position: sticky; top: calc(50vh - 28px); display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+  /* the work's mark floats in the left margin: fixed at the middle of its picture's height (Berrie, 12-28) */
+  .roll-list .r-mark { position: absolute; right: calc(100% + 72px); top: 0; bottom: 0; width: 56px; pointer-events: none; display: flex; align-items: center; }
+  .roll-list .r-box { position: relative; display: block; }
+  .roll-list .r-mark svg { display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
   .roll-list .r-mark svg .s { fill: currentColor; stroke: none; }
   /* the readers stay in this view (Berrie, 12-28): the same bar as on the map, and the page below shows that reader's works in their order */
   .roll-bar { padding: 28px 68px 0; }
@@ -504,10 +505,10 @@
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
   function roll(g, order) {
     $("#roll-list").innerHTML = order.map((id, i) => { const p = P[id], to = link(p), b = BIG[id], tag = to ? `a href="${to}"` : "div", end = to ? "a" : "div";
-      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span><span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`
-        + `<span class="r-mark"><svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg></span>`;
-      return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${line}</${end}></li>`
-               : `<li class="none"><${tag}>${line}</${end}></li>`; }).join("");
+      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span><span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`;
+      const mark = `<span class="r-mark"><svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg></span>`;
+      return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-box"><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${mark}</span>${line}</${end}></li>`
+               : `<li class="none"><${tag}>${line}${mark}</${end}></li>`; }).join("");
   }
   const setView = v => { VIEW = v; document.documentElement.dataset.view = v; document.querySelectorAll("[data-views] .vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
   document.querySelectorAll("[data-views]").forEach(e => e.addEventListener("click", ev => { const b = ev.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
