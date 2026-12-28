@@ -201,6 +201,8 @@
   /* the work's mark floats in the left margin: fixed at the middle of its picture's height (Berrie, 12-28) */
   .roll-list .r-mark { position: absolute; right: calc(100% + 72px); top: 0; bottom: 0; width: 56px; pointer-events: none; display: flex; align-items: center; }
   .roll-list .r-box { position: relative; display: block; }
+  /* mark, gap and picture are centred as one group: the column moves right by half of mark + gap (Berrie, 12-28) */
+  .roll-list { position: relative; left: 64px; }
   /* a hairline round every picture, so one on white paper still has an edge (Berrie, 12-28) */
   .roll-list .r-pic img { outline: 1px solid color-mix(in srgb, currentColor 16%, transparent); outline-offset: -1px; }
   .roll-list .r-mark svg { display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
@@ -218,7 +220,7 @@
     .roll-bar { padding: 22px 0 0; } .roll-bar .readers { flex-wrap: wrap; height: auto; gap: 14px 16px; } .roll-bar .reader.all { width: auto; padding-right: 0; } .roll-bar .reader.all.on::after { right: 0; }
     .roll-bar .call { white-space: normal; line-height: 1.5; margin-top: 22px; } .roll-bar .say { width: auto; font-size: 17px; }
     .roll-list { width: 100%; padding-top: 7vh; } .roll-list li { margin-bottom: 9vh; }
-    .roll-list .r-mark { display: none; } .roll-list .r-cap { opacity: 1; transform: none; } .roll-list li:hover .r-pic { transform: none; }
+    .roll-list { left: 0; } .roll-list .r-mark { display: none; } .roll-list .r-cap { opacity: 1; transform: none; } .roll-list li:hover .r-pic { transform: none; }
     .views, html:not([data-view="images"]) .views { bottom: 18px; }
   }
 
