@@ -210,14 +210,13 @@
   .roll-list .r-mark svg .s { fill: currentColor; stroke: none; }
   /* wide windows: a label left of every picture, level with its middle: the mark in a square tile (one size for every mark, whatever
      its own proportions), the work's name and year under it, set to the right (Berrie, 12-28, after big.dk's list).
-     ?tile=white tries the tile as white paper with a shadow instead of black. */
+     The tile is black; white with a shadow was tried and not chosen. */
   @media (min-width: 821px) {
     .roll-list { left: 100px; }
     .roll-list .r-lab { position: absolute; right: calc(100% + 40px); top: 50%; transform: translateY(-50%); width: 210px; text-align: right; }
-    .roll-list .r-mark { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; background: var(--ink); color: var(--paper); }
-    .roll-list .r-mark svg { width: 44px; height: 44px; }
-    html[data-tile="white"] .roll-list .r-mark { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 8px 24px rgba(0,0,0,.14); }
-    .roll-list .r-line, .roll-list li.none .r-line { display: block; padding: 14px 0 0; border: 0; }
+    .roll-list .r-mark { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; background: var(--ink); color: var(--paper); }
+    .roll-list .r-mark svg { width: 34px; height: 34px; }
+    .roll-list .r-line, .roll-list li.none .r-line { display: block; padding: 12px 0 0; border: 0; }
     .roll-list .r-line i { display: block; margin-top: 9px; }
     .roll-list .r-cap { margin-top: 14px; }
     .roll-list li.none { min-height: 150px; display: flex; align-items: center; }
@@ -524,7 +523,6 @@
   let VIEW = "marks";
   try { VIEW = Q.get("view") || (STILL ? "" : sessionStorage.getItem("ofz.view")) || "marks"; } catch (e) { /* storage closed */ }
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
-  if (Q.get("tile") === "white") document.documentElement.dataset.tile = "white";
   function roll(g, order) {
     $("#roll-list").innerHTML = order.map((id, i) => { const p = P[id], to = link(p), b = BIG[id], tag = to ? `a href="${to}"` : "div", end = to ? "a" : "div";
       const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span>`, cap = `<span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`;
