@@ -199,7 +199,8 @@
   .roll-list li.none .r-line { padding-top: 14px; border-top: 1px solid var(--line-light); }
   .roll-list li.none .r-cap { opacity: 1; transform: none; padding-bottom: 14px; border-bottom: 1px solid var(--line-light); }
   /* the work's mark floats in the left margin: fixed at the middle of its picture's height (Berrie, 12-28) */
-  .roll-list .r-mark { position: absolute; right: calc(100% + 72px); top: 0; bottom: 0; width: 56px; pointer-events: none; display: flex; align-items: center; }
+  .roll-list .r-lab { display: block; }
+  .roll-list .r-mark { display: none; }
   .roll-list .r-box { position: relative; display: block; }
   /* mark, gap and picture are centred as one group: the column moves right by half of mark + gap (Berrie, 12-28) */
   .roll-list { position: relative; left: 64px; }
@@ -207,16 +208,20 @@
   .roll-list .r-pic img { outline: 1px solid color-mix(in srgb, currentColor 16%, transparent); outline-offset: -1px; }
   .roll-list .r-mark svg { display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
   .roll-list .r-mark svg .s { fill: currentColor; stroke: none; }
-  /* wide windows: a label column left of every picture, the mark with the work's name under it
-     (Berrie, 12-28; a line down through the marks was tried and dropped the same day) */
+  /* wide windows: a label left of every picture, level with its middle: the mark in a square tile (one size for every mark, whatever
+     its own proportions), the work's name and year under it, set to the right (Berrie, 12-28, after big.dk's list).
+     ?tile=white tries the tile as white paper with a shadow instead of black. */
   @media (min-width: 821px) {
-    .roll-list { left: 98px; }
-    .roll-list .r-mark { right: calc(100% + 36px); top: 0; bottom: auto; width: 160px; height: 56px; justify-content: center; }
-    .roll-list .r-mark svg { background: var(--paper); box-shadow: 0 0 0 8px var(--paper); }
-    .roll-list .r-line, .roll-list li.none .r-line { position: absolute; right: calc(100% + 36px); top: 64px; width: 160px; display: block; padding: 8px 0 12px; border: 0; text-align: center; font-size: 14px; background: var(--paper); }
-    .roll-list .r-line i { display: block; margin-top: 8px; }
+    .roll-list { left: 100px; }
+    .roll-list .r-lab { position: absolute; right: calc(100% + 40px); top: 50%; transform: translateY(-50%); width: 210px; text-align: right; }
+    .roll-list .r-mark { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; background: var(--ink); color: var(--paper); }
+    .roll-list .r-mark svg { width: 44px; height: 44px; }
+    html[data-tile="white"] .roll-list .r-mark { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.10), 0 8px 24px rgba(0,0,0,.14); }
+    .roll-list .r-line, .roll-list li.none .r-line { display: block; padding: 14px 0 0; border: 0; }
+    .roll-list .r-line i { display: block; margin-top: 9px; }
     .roll-list .r-cap { margin-top: 14px; }
-    .roll-list li.none { min-height: 150px; }
+    .roll-list li.none { min-height: 150px; display: flex; align-items: center; }
+    .roll-list li.none > * { flex: 1; }
     .roll-list li.none .r-cap { margin-top: 0; padding-top: 14px; border-top: 1px solid var(--line-light); }
   }
   /* the readers stay in this view (Berrie, 12-28): the same bar as on the map, and the page below shows that reader's works in their order */
@@ -232,7 +237,7 @@
     .roll-bar { padding: 22px 0 0; } .roll-bar .readers { flex-wrap: wrap; height: auto; gap: 14px 16px; } .roll-bar .reader.all { width: auto; padding-right: 0; } .roll-bar .reader.all.on::after { right: 0; }
     .roll-bar .call { white-space: normal; line-height: 1.5; margin-top: 22px; } .roll-bar .say { width: auto; font-size: 17px; }
     .roll-list { width: 100%; padding-top: 7vh; } .roll-list li { margin-bottom: 9vh; }
-    .roll-list { left: 0; } .roll-list .r-mark { display: none; } .roll-list .r-cap { opacity: 1; transform: none; } .roll-list li:hover .r-pic { transform: none; }
+    .roll-list { left: 0; } .roll-list .r-cap { opacity: 1; transform: none; } .roll-list li:hover .r-pic { transform: none; }
     .views, html:not([data-view="images"]) .views { bottom: 18px; }
   }
 
@@ -519,12 +524,13 @@
   let VIEW = "marks";
   try { VIEW = Q.get("view") || (STILL ? "" : sessionStorage.getItem("ofz.view")) || "marks"; } catch (e) { /* storage closed */ }
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
+  if (Q.get("tile") === "white") document.documentElement.dataset.tile = "white";
   function roll(g, order) {
     $("#roll-list").innerHTML = order.map((id, i) => { const p = P[id], to = link(p), b = BIG[id], tag = to ? `a href="${to}"` : "div", end = to ? "a" : "div";
-      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span><span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`;
-      const mark = `<span class="r-mark"><svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg></span>`;
-      return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-box"><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${mark}</span>${line}</${end}></li>`
-               : `<li class="none"><${tag}>${line}${mark}</${end}></li>`; }).join("");
+      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span>`, cap = `<span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`;
+      const lab = `<span class="r-lab"><span class="r-mark"><svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg></span>${line}</span>`;
+      return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-box"><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${lab}</span>${cap}</${end}></li>`
+               : `<li class="none"><${tag}>${lab}${cap}</${end}></li>`; }).join("");
   }
   const setView = v => { VIEW = v; document.documentElement.dataset.view = v; document.querySelectorAll("[data-views] .vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
   document.querySelectorAll("[data-views]").forEach(e => e.addEventListener("click", ev => { const b = ev.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
