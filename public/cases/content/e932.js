@@ -245,3 +245,137 @@ window.PAGE = {
  ],
  "links": []
 };
+
+/* Tool — Truss Flow, as kept in OXX OS (ohberrie/oxx_os, data.js: works "truss-flow"; read at commit 9ba339c).
+   The steps follow its `mechanism`; the code is taken from its `code` (comments translated from Korean, "…" where lines
+   are left out, nothing else changed). The preview is OXX OS's own (live/oxxos/truss-flow-sim.js). Shown by tool.js. */
+window.PAGE.tool = {
+  name: "Truss Flow",
+  sim: "truss-flow",
+  file: "the Grasshopper Python component",
+  intro: [
+    "The tool I wrote for this set is kept in OXX OS as Truss Flow. It stands between a drawn intention, two curves, and what a workshop can make.",
+    "Bars run from one curve to the other. Every bar is rounded to a length that can be ordered, and each one gets a support and a foot on the floor. A bar longer than a set length also gets a triangular gusset."
+  ],
+  caption: "The preview kept in OXX OS, with generated example layouts, not the bars of this set. Lengths are in millimetres; gussets are drawn in magenta. Drag to turn it.",
+  note: "From the Grasshopper Python component. Comments translated; “…” marks lines left out.",
+  steps: [
+    { title: "Pair the two curves", text: "Both curves are sampled at the same positions. Each bar starts on the first curve and points to the second. A list of values can space the bars unevenly.",
+      code: String.raw`# ---------- STEP 1 ----------
+bars = []
+if crv1 and crv2 and count and count > 0:
+    if crv1.PointAtStart.DistanceTo(crv2.PointAtStart) > crv1.PointAtStart.DistanceTo(crv2.PointAtEnd):
+        crv2.Reverse()
+    …
+    else:
+        if count == 1:
+            t_values = [0.0]
+        else:
+            t_values = [float(i) / (count - 1) for i in range(count)]
+    for t in t_values:
+        t = max(0.0, min(1.0, t))
+        p1c = crv1.PointAt(crv1.Domain.ParameterAt(t))
+        p2c = crv2.PointAt(crv2.Domain.ParameterAt(t))
+        startPt = p1c
+        rawVec = rg.Vector3d(p2c - p1c)
+        rawLen = rawVec.Length
+        …
+        dirU = rg.Vector3d(rawVec); dirU.Unitize()` },
+    { title: "Snap the length", text: "The length of each bar is rounded to a multiple of the snap value, and never shorter than one. The bar lengths and their total are given out.",
+      code: String.raw`        snapped = round(rawLen / snap) * snap
+        if snapped < snap:
+            snapped = snap
+        endPt = startPt + dirU * snapped
+        bars.append((startPt, endPt, snapped))
+        curves.append(rg.LineCurve(startPt, endPt))
+        barLengths.append(snapped)
+        totalLength += snapped` },
+    { title: "Make the bar, cut at the floor", text: "A square section is pushed along the bar, and what falls below the floor is cut away. A second pipe beside it makes the bar a pair.",
+      code: String.raw`# ---------- STEP 2 ----------
+s2 = get_surface(srf2)
+srfNormal = s2.NormalAt(s2.Domain(0).Mid, s2.Domain(1).Mid)
+…
+cut_plane = rg.Plane(cut_origin, keep_n)
+
+# ---------- STEP 3 ----------
+for (p0, p1, blen) in bars:
+    dirVec = rg.Vector3d(p1 - p0)
+    …
+    plane = rg.Plane(p0, xAxis, yAxis)
+    sec = square_section(plane, size)
+    low = make_pipe(sec, dirVec)
+    …
+    low_pieces = trim_below_plane(low, cut_plane, keep_n)
+    for lp in low_pieces:
+        pipesLow.append(lp)
+
+    up = low.DuplicateBrep()
+    up.Translate(yAxis * size)
+    up_pieces = trim_below_plane(up, cut_plane, keep_n)
+    for upp in up_pieces:
+        pipesUp.append(upp)` },
+    { title: "Add a support and a foot", text: "From a set point on the bar a ray goes down to the floor; a support runs to where it lands. A short pipe along the floor ties the low end of the bar to it.",
+      code: String.raw`    sp = max(0.0, min(1.0, supT))
+    anchor = p0 + dirVec * sp                      # point d
+    base_pt = ray_to_floor(anchor, srf2_brep, Z)   # point b
+    if base_pt is None:
+        continue
+    sup = pipe_along(anchor, base_pt, size, xAxis)
+    if sup:
+        supports.append(sup)
+
+    # a-b floor pipe
+    ab = rg.Vector3d(base_pt - a_pt)
+    ab_len = ab.Length
+    …
+    if ab_len > 1e-9:
+        abFullDir = rg.Vector3d(ab); abFullDir.Unitize()
+        end_pt = base_pt + abFullDir * (blen * 0.1)
+        floor = pipe_along(a_pt, end_pt, size, xAxis, lift=1.0, lift_dir=Z)
+        if floor:
+            supports.append(floor)` },
+    { title: "Choose the front", text: "A point to look from decides which side of each bar is the front. Every bar gets a front pipe on that side.",
+      code: String.raw`    # === which side ===
+    if has_view and ab_len > 1e-9:
+        …
+        side_dir = rg.Vector3d.CrossProduct(srfNormal, ab_dir)
+        if side_dir.IsTiny():
+            side_dir = rg.Vector3d.CrossProduct(srfNormal, Z)
+        side_dir.Unitize()
+
+        to_view = rg.Vector3d(viewPt - base_pt)
+        if side_dir * to_view > 0:
+            side_dir.Reverse()
+        front_dir = rg.Vector3d(side_dir); front_dir.Reverse()
+
+        # front pipe (every module)
+        offset_front = front_dir * size
+        a_front = a_pt    + offset_front
+        b_front = base_pt + offset_front
+        front_pipe = pipe_along(a_front, b_front, size, xAxis, lift=1.0, lift_dir=Z)
+        if front_pipe:
+            frontPipes.append(front_pipe)` },
+    { title: "Brace the long bars", text: "A bar over the threshold, 1600 mm by default, gets an isosceles gusset standing along its support. The floor pipe is cut out of it, so the pipe passes through.",
+      code: String.raw`        # === gusset (over 1600): isosceles triangle, across the b-d pipe ===
+        if blen > sideThresh:
+            …
+            # base: ±gussetBase/2 along side_dir, symmetric
+            hb = gussetBase * 0.5
+            p_b1 = base_center - side_dir * hb
+            p_b2 = base_center + side_dir * hb
+
+            # apex: from the middle of the base, gussetHeight along the support (b-d)
+            sup_dir = rg.Vector3d(anchor - base_pt)
+            …
+            apex = base_center + sup_dir * gussetHeight
+            …
+            tri_solid = tri_extruded(q_b1, q_b2, q_apx, ab_dir * gussetThick)
+
+            if tri_solid:
+                # cut a slot with the a-b pipe (subtract)
+                if ab_pipe is not None:
+                    diff = rg.Brep.CreateBooleanDifference(
+                        tri_solid, ab_pipe, 0.001)
+                    …` }
+  ]
+};
