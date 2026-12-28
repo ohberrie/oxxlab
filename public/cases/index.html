@@ -207,12 +207,10 @@
   .roll-list .r-pic img { outline: 1px solid color-mix(in srgb, currentColor 16%, transparent); outline-offset: -1px; }
   .roll-list .r-mark svg { display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
   .roll-list .r-mark svg .s { fill: currentColor; stroke: none; }
-  /* wide windows: a label column left of every picture, the mark with the work's name under it, and the marks view's line running
-     straight down through the marks, from each work to the next (Berrie, 12-28) */
+  /* wide windows: a label column left of every picture, the mark with the work's name under it
+     (Berrie, 12-28; a line down through the marks was tried and dropped the same day) */
   @media (min-width: 821px) {
     .roll-list { left: 98px; }
-    .roll-list li::before { content: ""; position: absolute; left: -116.5px; top: 28px; width: 1.3px; height: calc(100% + 18vh); background: var(--ink); }
-    .roll-list li:last-child::before { display: none; }
     .roll-list .r-mark { right: calc(100% + 36px); top: 0; bottom: auto; width: 160px; height: 56px; justify-content: center; }
     .roll-list .r-mark svg { background: var(--paper); box-shadow: 0 0 0 8px var(--paper); }
     .roll-list .r-line, .roll-list li.none .r-line { position: absolute; right: calc(100% + 36px); top: 64px; width: 160px; display: block; padding: 8px 0 12px; border: 0; text-align: center; font-size: 14px; background: var(--paper); }
