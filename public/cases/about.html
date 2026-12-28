@@ -115,7 +115,8 @@
         <div>
           <p>I am a designer and independent researcher working across computational design, spatial environments, and physical making.</p>
           <p>My practice moves between creating forms and understanding the principles behind them. I design objects, installations, and performance spaces, while developing computational systems that turn intuitive design decisions into explicit, explorable possibilities.</p>
-          <p class="last">I am interested not only in what can be made, but in discovering new ways to make it.</p>
+          <p>I am interested not only in what can be made, but in discovering new ways to make it.</p>
+          <p class="last" id="objective"></p>
         </div>
       </section>
     </div>
@@ -137,6 +138,8 @@
 <script>
 /* Research direction: the block of about.js, set into this page.  Contact is the address beside Download CV (Berrie, 2026-12-28).  The CV itself is a PDF (assets/Berrie_Oh_CV.pdf, printed from ABOUT in data.js). */
 document.getElementById("statement").innerHTML = SHEET.research();
+document.getElementById("objective").textContent = RESEARCH.objective;                    // the research objective closes the biography (Berrie, 2026-12-28)
+document.querySelector("#statement .rs-lead").closest(".cv-sec").remove();
 document.querySelector("#statement .rs-layers").closest(".cv-sec").remove();   // without "Three layers" (Berrie, 2026-12-28)
 if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 </script>
