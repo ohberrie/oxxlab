@@ -111,8 +111,8 @@ body.shaper {
 .sp-win .body img { display: block; width: 100%; height: auto; }
 
 /* the five parameters: the table of shaper-parameters.html, drawn at 1200 and shown at three quarters */
-.sp-pm { overflow-x: auto; }
-.pm { --pm-rule: rgba(10, 10, 10, .16); width: 1200px; zoom: .75; padding: 40px 40px 48px; box-sizing: content-box; font-family: var(--ft); }
+.sp-pm { overflow-x: auto; }               /* the window is 960 with a 1 px border each side, so 958 inside: the table is 1276 at three quarters, 957 */
+.pm { --pm-rule: rgba(10, 10, 10, .16); width: 1200px; zoom: .75; padding: 40px 38px 48px; box-sizing: content-box; font-family: var(--ft); }
 .pm-row { display: grid; grid-template-columns: 64px 356px 80px 220px 20px 220px 20px 220px; align-items: start; }
 .pm-row > .a { grid-column: 1; } .pm-row > .b { grid-column: 2; }
 .pm-row > .s1 { grid-column: 4; } .pm-row > .s3 { grid-column: 6; } .pm-row > .s5 { grid-column: 8; }
