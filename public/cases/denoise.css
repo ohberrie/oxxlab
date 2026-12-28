@@ -18,7 +18,7 @@
 .dn-label { font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 0; }
 
 /* six facts instead of four */
-.dn .sp-facts { grid-template-columns: 170px 210px 190px 230px 150px minmax(0, 1fr); column-gap: 0; margin-top: 56px; }
+.dn .sp-facts { grid-template-columns: 160px 200px 180px 170px 190px minmax(0, 1fr); column-gap: 0; margin-top: 56px; }   /* every fact on one line */
 
 /* the form changing with the seed: a drawing in a thin frame, 900 wide */
 .sp .dn-opt { max-width: 900px; margin: 0 auto; }
@@ -26,7 +26,7 @@
 
 /* the script as a tool: live/pixel-logic/?embed=options in a frame as tall as its content (denoise.js) */
 .dn-tool { padding-bottom: 120px; }
-.dn-toolh { font: 800 36px/42px var(--ft); letter-spacing: -.01em; margin: 0 0 0 34px; }
+.dn-toolh { font: 800 36px/42px var(--ft); letter-spacing: -.01em; margin: 0 0 0 20px; }   /* on the left edge of the tool, which sits 20 inside its frame */
 .dn-live { margin-top: 24px; }
 .dn-live iframe { display: block; width: 100%; height: 640px; border: 0; background: #fff; }
 .dn-live figcaption { margin: 12px auto 0; text-align: center; max-width: none; }
@@ -109,6 +109,7 @@
   .dn-algo { grid-template-columns: 1fr; gap: 40px; }
   .dn-plans { overflow-x: auto; }
   .dn-plans img { width: 900px; max-width: none; }
+  .dn .dn-plans figcaption { position: sticky; left: 0; }                                   /* the caption stays while the plans are scrolled sideways */
   .dn-whole { grid-template-columns: 1fr; gap: 32px; }
   .dn-whole figure:first-child figcaption { padding-left: 0; }
   .dn-whole figure:last-child { max-width: 60%; }
