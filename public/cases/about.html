@@ -12,7 +12,7 @@
   No marks, no cards, no rounded corners here; the list (list.html) already carries the rule-made marks.
   Since 2026-12-28 this is the one page about her: About, Statement (research direction), CV and Contact used to be
   four menu items and four sheets over the list; they are sections here (#statement, #cv, #contact).
-  The research and contact blocks are built by about.js from data.js (RESEARCH, ABOUT) and styled by about.css.
+  The page writes its own text; the section grid is that of about.css.
   The CV is one line, "Download CV": a PDF printed from the same data (Berrie, 2026-12-28).
 -->
 <script src="theme.js"></script>
@@ -60,7 +60,8 @@
   .ab-doc .cv-sec:last-child { padding-bottom: 58px; }
   .ab-doc [id] { scroll-margin-top: 24px; }
   .ab-bio p { font-size: 17px; line-height: 1.6; margin: 0 0 18px; max-width: 600px; }
-  .ab-bio p.last { margin-bottom: 0; }                         /* same size as the paragraphs above (Berrie, 2026-12-28) */
+  .ab-bio p.last { margin-bottom: 0; font-weight: 700; }     /* the research sentence: bold, same size (Berrie, 2026-12-28) */
+                         /* same size as the paragraphs above (Berrie, 2026-12-28) */
 
   .ab-dl { margin: 0; font-size: 17px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px 48px; }       /* the size of the biography (Berrie, 2026-12-28: smaller) */
 
@@ -116,7 +117,7 @@
           <p>I am a designer and independent researcher working across computational design, spatial environments, and physical making.</p>
           <p>My practice moves between creating forms and understanding the principles behind them. I design objects, installations, and performance spaces, while developing computational systems that turn intuitive design decisions into explicit, explorable possibilities.</p>
           <p>I am interested not only in what can be made, but in discovering new ways to make it.</p>
-          <p class="last" id="objective"></p>
+          <p class="last">My research investigates the relationships between formal composition, perceptual experience, and human aesthetic judgment through computational systems, with the aim of expanding human creative possibilities.</p>
         </div>
       </section>
     </div>
@@ -132,10 +133,7 @@
     <a href="./">← All works</a><small>© 2026 Berrie Oh</small>
   </footer>
 </main>
-<script src="data.js"></script>
 <script>
-/* The research objective (RESEARCH in data.js) closes the biography; no other research block here (Berrie, 2026-12-28). */
-document.getElementById("objective").textContent = RESEARCH.objective;
 if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 </script>
 <script>
