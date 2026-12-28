@@ -184,17 +184,24 @@
   .roll-list { list-style: none; margin: 0 auto; padding: 12vh 0 0; width: max(38.4vw, 420px); max-width: 100%; }
   .roll-list li { margin: 0 0 18vh; }
   .roll-list a, .roll-list div { display: block; }
-  .roll-list .r-pic { display: block; }
+  .roll-list li { position: relative; }
+  .roll-list .r-pic { display: block; transition: transform .6s var(--ease); transform-origin: 50% 60%; }
   .roll-list img { display: block; width: 100%; height: auto; }
   .roll-list li.tall img { width: auto; max-width: 100%; max-height: 80vh; }      /* an upright picture is shown whole, at most one window tall */
   .roll-list .r-line { display: flex; align-items: baseline; gap: 14px; padding-top: 16px; font-size: 15px; line-height: 1.25; }
   .roll-list .r-line b { font-weight: 700; flex: 1; min-width: 0; letter-spacing: -.01em; }
-  .roll-list .r-line span { display: none; }
   .roll-list .r-line i { flex: none; font: 500 10px/1 var(--m); font-style: normal; letter-spacing: .06em; color: var(--soft); }
+  /* pointed at: the picture grows a little and one line about the work appears under its name (Berrie, 12-28) */
+  .roll-list .r-cap { display: block; min-height: 18px; margin-top: 5px; font-size: 13px; line-height: 1.35; color: var(--soft); opacity: 0; transform: translateY(-3px); transition: opacity .3s ease, transform .4s var(--ease); }
+  .roll-list li:hover .r-pic { transform: scale(1.035); }
+  .roll-list li:hover .r-cap { opacity: 1; transform: none; }
   .roll-list a:hover .r-line b { text-decoration: underline; text-underline-offset: 4px; }
-  .roll-list li.none .r-line { padding: 14px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
-  .roll-list li.none .r-line { flex-wrap: wrap; row-gap: 5px; }
-  .roll-list li.none .r-line span { display: block; order: 3; flex: 1 0 100%; color: var(--soft); font-size: 13px; }
+  .roll-list li.none .r-line { padding-top: 14px; border-top: 1px solid var(--line-light); }
+  .roll-list li.none .r-cap { opacity: 1; transform: none; padding-bottom: 14px; border-bottom: 1px solid var(--line-light); }
+  /* the work's mark floats in the left margin: it keeps level with the middle of the window while its picture passes */
+  .roll-list .r-mark { position: absolute; right: calc(100% + 72px); top: 0; bottom: 0; width: 56px; pointer-events: none; }
+  .roll-list .r-mark svg { position: sticky; top: calc(50vh - 28px); display: block; width: 56px; height: 56px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: butt; stroke-linejoin: miter; }
+  .roll-list .r-mark svg .s { fill: currentColor; stroke: none; }
   /* the readers stay in this view (Berrie, 12-28): the same bar as on the map, and the page below shows that reader's works in their order */
   .roll-bar { padding: 28px 68px 0; }
   .roll-bar .readers { margin-top: 12px; }
@@ -208,6 +215,7 @@
     .roll-bar { padding: 22px 0 0; } .roll-bar .readers { flex-wrap: wrap; height: auto; gap: 14px 16px; } .roll-bar .reader.all { width: auto; padding-right: 0; } .roll-bar .reader.all.on::after { right: 0; }
     .roll-bar .call { white-space: normal; line-height: 1.5; margin-top: 22px; } .roll-bar .say { width: auto; font-size: 17px; }
     .roll-list { width: 100%; padding-top: 7vh; } .roll-list li { margin-bottom: 9vh; }
+    .roll-list .r-mark { display: none; } .roll-list .r-cap { opacity: 1; transform: none; } .roll-list li:hover .r-pic { transform: none; }
     .views, html:not([data-view="images"]) .views { bottom: 18px; }
   }
 
@@ -490,13 +498,14 @@
 
   /* ---------- view: Marks / Images. Images is a page to scroll: every work once, as its finished result, full width (see the style sheet).
      ?view=images starts there; the tab remembers the choice. The pictures are each page's own opening picture (TYPE 520: the sign). ---------- */
-  const BIG = { aa: ["site/assets/img/maedahooke/001_79df787e8c912.webp", 1280, 854], ald1: ["site/assets/img/ald1showcase/000_f022732e7a30a.webp", 1920, 1083], artbasel: ["site/assets/img/artbasel/001_8005f63007b42.webp", 1200, 1600], broadgate: ["site/assets/img/55/001_deff94ff4935a.webp", 487, 540], club520: ["assets/club520/signage.webp", 2400, 1905], coquimbo: ["site/assets/img/coquimbo/001_4f1849bac2bb9.webp", 1280, 1114], denoise: ["site/assets/img/aiaa_denoise/001_55c77b533d008.webp", 1280, 861], e904: ["site/assets/img/MCountdown904/043_97f43eba8660d.webp", 1920, 1440], e909: ["site/assets/img/mcd909/003_9c34cbcd22961.webp", 1920, 1303], e912: ["site/assets/img/mcd912/000_5afb8566460df.webp", 1920, 1221], e917: ["site/assets/img/mcd917/000_4eb97da5f9b4c.webp", 1919, 1080], e920: ["site/assets/img/mcd920/026_10dec28f486b1.webp", 1920, 1440], e923: ["site/assets/img/70/000_a78aff68b2a6d.webp", 1920, 1440], e926: ["site/assets/img/71/000_409b4343cb4d6.webp", 1920, 1440], e929: ["site/assets/img/mcd929/000_b67786d844b8f.webp", 1920, 1080], e932: ["site/assets/img/mcd932/000_a876751d8a9d9.webp", 1920, 1080], e938: ["site/assets/img/75/004_d63e87cf1ed53.webp", 1920, 1080], e944: ["site/assets/img/thumbs/10_E_944_Main_stage.webp", 1920, 1080], e949: ["site/assets/img/74/000_ad357a64796b2.webp", 1920, 1080], flow: ["site/assets/img/thumbs/32_Flow.webp", 1920, 1080], herbology: ["site/assets/img/elemental_herbology/001_90f071ce592d3.webp", 1280, 853], hub: ["site/assets/img/54/001_5266c040559c9.webp", 1280, 720], idol: ["assets/idol/03-logo-wall-top-hero.jpg", 1440, 760], iland2: ["site/assets/img/43/001_6c29282b314a8.webp", 1280, 720], jungdong: ["site/assets/img/jungdongentrance/001_1d5208a917cd7.webp", 1280, 723], mama: ["assets/mama/onset.webp", 2037, 1149], mama2026: ["assets/mama2026/01-front.jpg", 1108, 708], mamazb1: ["site/assets/img/mamazb1/019_fffbecb34db7b.webp", 1920, 1440], postcovid: ["site/assets/img/postcovid-showroom/001_342c7ac991321.webp", 1280, 720], saeng: ["site/assets/img/saeng/001_926e2a93c74ae.webp", 1280, 1005], shaper: ["assets/shaper/shaper_site.webp", 1280, 720], soda: ["site/assets/img/thumbs/12_Soda_-TWS.webp", 1920, 1080], stage: ["assets/oxx/os.webp", 2400, 1698], wave: ["site/assets/img/53/001_a0d18d5832474.webp", 1280, 1707], workingstones: ["assets/workingstones/hero.jpg", 1536, 2048], youtube: ["site/assets/img/42/001_9bd78d19f0442.webp", 1184, 1448] };
+  const BIG = { aa: ["site/assets/img/maedahooke/001_79df787e8c912.webp", 1280, 854], ald1: ["site/assets/img/ald1showcase/000_f022732e7a30a.webp", 1920, 1083], artbasel: ["site/assets/img/artbasel/001_8005f63007b42.webp", 1200, 1600], broadgate: ["site/assets/img/55/001_deff94ff4935a.webp", 487, 540], club520: ["assets/club520/signage.webp", 2400, 1905], coquimbo: ["site/assets/img/coquimbo/001_4f1849bac2bb9.webp", 1280, 1114], denoise: ["site/assets/img/aiaa_denoise/001_55c77b533d008.webp", 1280, 861], e904: ["site/assets/img/MCountdown904/043_97f43eba8660d.webp", 1920, 1440], e909: ["site/assets/img/mcd909/003_9c34cbcd22961.webp", 1920, 1303], e912: ["site/assets/img/mcd912/000_5afb8566460df.webp", 1920, 1221], e917: ["site/assets/img/mcd917/000_4eb97da5f9b4c.webp", 1919, 1080], e920: ["site/assets/img/mcd920/026_10dec28f486b1.webp", 1920, 1440], e923: ["site/assets/img/70/000_a78aff68b2a6d.webp", 1920, 1440], e926: ["site/assets/img/71/000_409b4343cb4d6.webp", 1920, 1440], e929: ["site/assets/img/mcd929/000_b67786d844b8f.webp", 1920, 1080], e932: ["site/assets/img/mcd932/000_a876751d8a9d9.webp", 1920, 1080], e938: ["site/assets/img/75/004_d63e87cf1ed53.webp", 1920, 1080], e944: ["site/assets/img/thumbs/10_E_944_Main_stage.webp", 1920, 1080], e949: ["site/assets/img/74/000_ad357a64796b2.webp", 1920, 1080], flow: ["site/assets/img/thumbs/32_Flow.webp", 1920, 1080], herbology: ["site/assets/img/elemental_herbology/001_90f071ce592d3.webp", 1280, 853], hub: ["site/assets/img/54/001_5266c040559c9.webp", 1280, 720], idol: ["assets/idol/03-logo-wall-top-hero.jpg", 1440, 760], iland2: ["site/assets/img/43/001_6c29282b314a8.webp", 1280, 720], jungdong: ["site/assets/img/jungdongentrance/001_1d5208a917cd7.webp", 1280, 723], mama: ["assets/mama/onset.webp", 2037, 1149], mama2026: ["assets/mama2026/01-front.jpg", 1108, 708], mamazb1: ["site/assets/img/mamazb1/019_fffbecb34db7b.webp", 1920, 1440], postcovid: ["site/assets/img/postcovid-showroom/001_342c7ac991321.webp", 1280, 720], saeng: ["site/assets/img/saeng/001_926e2a93c74ae.webp", 1280, 1005], shaper: ["assets/shaper/shaper_forms.webp", 1280, 720], soda: ["site/assets/img/thumbs/12_Soda_-TWS.webp", 1920, 1080], stage: ["assets/oxx/walk.webp", 1200, 680], wave: ["site/assets/img/53/001_a0d18d5832474.webp", 1280, 1707], workingstones: ["assets/workingstones/hero.jpg", 1536, 2048], youtube: ["site/assets/img/42/001_9bd78d19f0442.webp", 1184, 1448] };
   let VIEW = "marks";
   try { VIEW = Q.get("view") || (STILL ? "" : sessionStorage.getItem("ofz.view")) || "marks"; } catch (e) { /* storage closed */ }
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
   function roll(g, order) {
     $("#roll-list").innerHTML = order.map((id, i) => { const p = P[id], to = link(p), b = BIG[id], tag = to ? `a href="${to}"` : "div", end = to ? "a" : "div";
-      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><span>${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span><i>${p.year}</i></span>`;
+      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span><span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`
+        + `<span class="r-mark"><svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg></span>`;
       return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${line}</${end}></li>`
                : `<li class="none"><${tag}>${line}</${end}></li>`; }).join("");
   }
