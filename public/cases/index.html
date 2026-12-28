@@ -165,13 +165,12 @@
 
   /* ---------- view: Marks / Images (2026-12-27/28). Images is not the map in another dress (Berrie, 12-28): it is a page to scroll,
      one finished work after another in the middle of the window, newest first, each with its name under it. ---------- */
-  .view-label { right: 48px; top: 84px; }
-  .views { right: 48px; top: 106px; display: flex; align-items: flex-end; gap: 18px; height: 40px; }
-  .vw { position: relative; display: block; padding-bottom: 9px; font-size: 13.5px; line-height: 1; color: var(--soft); }
-  .vw.on { font-weight: 700; color: var(--ink); }
-  .vw::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--ink); transition: right .4s var(--ease); }
-  .vw.on::after { right: 0; }
-  .board.marks .views, .board.marks .view-label { display: none; }
+  /* the switch between the two views floats at the foot of the window, in the middle, in both views (Berrie, 12-28, after esdevlin.com) */
+  .views { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 24; display: flex; gap: 22px; padding: 13px 20px 12px; background: var(--paper); box-shadow: var(--shadow-hot); }
+  .vw { display: block; font-size: 12px; line-height: 1; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+  .vw.on { color: var(--ink); }
+  html:not([data-view="images"]) .views { bottom: 44px; }      /* on the map it stands above the copyright line */
+  body:has(.board.marks) .views { display: none; }
   .roll { display: none; }
   html[data-view="images"], html[data-view="images"] body { height: auto; }
   html[data-view="images"] body { overflow: auto; background-image: none; }      /* plain paper behind the photographs, no grid (Berrie, 12-28) */
@@ -197,19 +196,13 @@
   .roll-list li.none .r-line { padding: 14px 0; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); }
   .roll-list li.none .r-line { flex-wrap: wrap; row-gap: 5px; }
   .roll-list li.none .r-line span { display: block; order: 3; flex: 1 0 100%; color: var(--soft); font-size: 13px; }
-  /* the switch between the two views floats at the foot of the window while the page scrolls */
-  .roll .views { position: fixed; left: 50%; top: auto; right: auto; bottom: 26px; transform: translateX(-50%); z-index: 12; height: auto; gap: 22px; margin: 0; padding: 13px 20px 12px; background: var(--paper); box-shadow: var(--shadow-hot); }
-  .roll .views .vw { padding: 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-  .roll .views .vw::after { display: none; }
   .roll-foot { font-size: 10px; color: var(--soft); text-align: center; }
   html[data-view="images"] body > .theme { position: static; margin: 0 28px 28px; }      /* White / Black: at the end of the page, not over the pictures */
   @media (max-width: 820px) {
     html[data-view="images"] .roll { padding: 0 20px 28px; }
     .roll-top { gap: 16px; padding: 18px 0 14px; }
     .roll-list { width: 100%; padding-top: 7vh; } .roll-list li { margin-bottom: 9vh; }
-    .roll .views { bottom: 18px; }
-    .m-view { display: flex; gap: 14px; margin: 0 0 28px; font-size: 13px; }
-    .m-view .vw { padding: 12px 0 5px; }
+    .views, html:not([data-view="images"]) .views { bottom: 18px; }
   }
 
   /* ?sheet: the marks, large */
@@ -286,8 +279,6 @@
 
     <div class="label in-label">Explore by research group</div>
     <div class="readers" id="readers"></div>
-    <div class="label view-label">View</div>
-    <div class="views" data-views><button class="vw" data-view="marks">Marks</button><button class="vw" data-view="images">Images</button></div>
     <div class="call swap" id="call"></div>
     <p class="say swap" id="say"></p>
 
@@ -301,8 +292,9 @@
   </div>
 </main>
 
+<div class="views" id="views" data-views><button class="vw" data-view="marks">Marks</button><button class="vw" data-view="images">Images</button></div>
+
 <div class="roll" id="roll">
-  <div class="views" data-views><button class="vw" data-view="marks">Marks</button><button class="vw" data-view="images">Images</button></div>
   <header class="roll-top"><a class="word" href="./">Ohfromzero.</a>
     <a class="r-nav" href="about.html">About</a><a class="r-nav" href="#cv">CV</a><a class="r-nav" href="#statement">Statement</a><a class="r-nav" href="#contact">Contact</a></header>
   <ol class="roll-list" id="roll-list"></ol>
@@ -312,7 +304,6 @@
 <div class="m" id="m">
   <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
   <section class="m-intro"><h1>Berrie Oh</h1><p id="m-one"></p><a href="about.html">About</a></section>
-  <div class="m-view" data-views><button class="vw" data-view="marks">List</button><button class="vw" data-view="images">Images</button></div>
   <section><h2 class="label">Selected works</h2><div class="m-picks" id="m-picks"></div></section>
   <section><h2 class="label">Explore by research group</h2><div class="m-filter" id="m-filter"></div><p class="m-note" id="m-note"></p>
     <ol class="m-index" id="m-index"></ol></section>
