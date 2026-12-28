@@ -62,7 +62,7 @@
   .ab-bio p { font-size: 17px; line-height: 1.6; margin: 0 0 18px; max-width: 600px; }
   .ab-bio p.last { margin-bottom: 0; }                         /* same size as the paragraphs above (Berrie, 2026-12-28) */
 
-  .ab-dl { margin: 0; font-size: 17px; line-height: 1.6; }       /* the size of the biography (Berrie, 2026-12-28: smaller) */
+  .ab-dl { margin: 0; font-size: 17px; line-height: 1.6; display: flex; flex-wrap: wrap; gap: 6px 48px; }       /* the size of the biography (Berrie, 2026-12-28: smaller) */
 
   /* the end */
   .ab-end { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin: 0 var(--pad); border-top: 1px solid var(--ink); padding: 20px 0 96px; font-size: 13px; }
@@ -123,9 +123,8 @@
     <div class="cv">
       <section class="cv-sec" id="cv">
         <h3>CV</h3>
-        <p class="ab-dl"><a href="assets/Berrie_Oh_CV.pdf" download>Download CV (PDF) ↓</a></p>
+        <p class="ab-dl"><a href="assets/Berrie_Oh_CV.pdf" download>Download CV (PDF) ↓</a><a id="contact" href="mailto:oh.berrie@gmail.com">oh.berrie@gmail.com</a></p>
       </section>
-      <div id="contactSlot"></div>
     </div>
   </div>
 
@@ -136,11 +135,9 @@
 <script src="data.js"></script>
 <script src="about.js"></script>
 <script>
-/* Research direction and Contact: the blocks of about.js, set into this page.  The CV itself is a PDF (assets/Berrie_Oh_CV.pdf, printed from ABOUT in data.js). */
+/* Research direction: the block of about.js, set into this page.  Contact is the address beside Download CV (Berrie, 2026-12-28).  The CV itself is a PDF (assets/Berrie_Oh_CV.pdf, printed from ABOUT in data.js). */
 document.getElementById("statement").innerHTML = SHEET.research();
 document.querySelector("#statement .rs-layers").closest(".cv-sec").remove();   // without "Three layers" (Berrie, 2026-12-28)
-document.getElementById("contactSlot").outerHTML = SHEET.contact();
-document.getElementById("contactBlock").id = "contact";
 if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 </script>
 <script>
