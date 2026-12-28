@@ -163,10 +163,8 @@
   .board.pre svg.lines, .board.pre .endcap { opacity: .22; }
   .board[data-for="all"] .w.hot .title { left: -34px; width: 180px; font-size: 12px; }
 
-  /* ---------- view: Marks / Images (2026-12-27) — the same works on the same board, shown by their photographs.
-     One line from the name, one column per year (newest next to the name), the works of a year piled above and below
-     the line: Systems above, Objects below, Spaces on both sides.
-     Time runs along the line; inside a year the newest works stand in the column nearest the name. ---------- */
+  /* ---------- view: Marks / Images (2026-12-27/28). Images is not the map in another dress (Berrie, 12-28): it is a page to scroll,
+     one finished work after another at full width, newest first, each with one line of text under it. ---------- */
   .view-label { right: 48px; top: 84px; }
   .views { right: 48px; top: 106px; display: flex; align-items: flex-end; gap: 18px; height: 40px; }
   .vw { position: relative; display: block; padding-bottom: 9px; font-size: 13.5px; line-height: 1; color: var(--soft); }
@@ -174,38 +172,43 @@
   .vw::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--ink); transition: right .4s var(--ease); }
   .vw.on::after { right: 0; }
   .board.marks .views, .board.marks .view-label { display: none; }
-  .tdiv { opacity: 0; transition: opacity .4s ease; }
-  .lane, .guide { transition: opacity .4s ease; }
-  .board[data-view="images"] .tdiv { opacity: 1; }
-  .board[data-view="images"] .lane, .board[data-view="images"] .guide:not(.tdiv), .board[data-view="images"] .rule, .board[data-view="images"] .rest-label { opacity: 0; }
-  .board[data-view="images"] .year { opacity: 1; }
-  .board[data-view="images"] .w { width: var(--tw); height: var(--th); }
-  .board[data-view="images"] .w .node, .board[data-view="images"] .w > .wip { display: none; }
-  .board[data-view="images"] .w .shot { left: 0; right: auto; top: 0; bottom: auto; width: var(--tw); height: var(--th); opacity: 1; box-shadow: none; pointer-events: auto;
-    transition: width .45s var(--ease), height .45s var(--ease), opacity .5s ease .25s, box-shadow .3s ease; }
-  .board[data-view="images"] .w.ta .shot { top: auto; bottom: 0; }
-  .board[data-view="images"] .w.flip .shot { left: auto; right: 0; }
-  .board[data-view="images"] .w .shot:not(.has):not(.fig) { background: none; box-shadow: inset 0 0 0 1px var(--line-light); }   /* a work without a photograph yet: an empty frame and its mark */
-  .board[data-view="images"] .w.hot .shot { width: calc(var(--tw) * 2.3); height: calc(var(--th) * 2.3); box-shadow: var(--shadow-hot); }
-  .board[data-view="images"] .w.hot .shot:not(.has):not(.fig) { box-shadow: inset 0 0 0 1px var(--line-light); background: var(--paper); }
-  .board[data-view="images"] .w .mark { display: none; }      /* the photographs stand alone here (Berrie, 12-27) */
-  .shot i { display: none; }
-  .board[data-view="images"] .w .shot i { display: block; position: absolute; left: 7px; right: 7px; bottom: 6px; font: 500 9px/1.25 var(--m); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
-  .board[data-view="images"] .w .step { left: auto; right: 0; top: 0; z-index: 1; }
-  .board[data-view="images"] .w.ta .step { top: auto; bottom: 0; }
-  .board[data-view="images"] .w.flip .step { right: auto; left: 0; }
-  .board[data-view="images"] .w.hot .step { opacity: 1; }
-  .board[data-view="images"] .w .title, .board[data-view="images"] .w .cap { left: 0 !important; width: auto !important; max-width: 300px; text-align: left; white-space: nowrap; background: var(--paper); padding: 3px 7px 3px 0; opacity: 0; pointer-events: none; }
-  .board[data-view="images"] .w .title { top: calc(var(--th) * 2.3 + 6px); font-size: 12px !important; }
-  .board[data-view="images"] .w .cap { top: calc(var(--th) * 2.3 + 26px); white-space: normal; width: 250px !important; padding-top: 0; }
-  .board[data-view="images"] .w.ta .title { top: calc(var(--th) + 6px); }
-  .board[data-view="images"] .w.ta .cap { top: calc(var(--th) + 26px); }
-  .board[data-view="images"] .w.flip .title, .board[data-view="images"] .w.flip .cap { left: auto !important; right: 0; text-align: right; padding: 3px 0 3px 7px; }
-  .board[data-view="images"] .w.flip .cap { padding-top: 0; }
-  .board[data-view="images"] .w.hot .title, .board[data-view="images"] .w.hot .cap { opacity: 1; }
-  .board[data-view="images"] .w.rest { opacity: .16; }
-  .board[data-view="images"] .w.rest.hot { opacity: 1; }
-  .board[data-view="images"] .w.rest .step { opacity: 0; }
+  .roll { display: none; }
+  html[data-view="images"], html[data-view="images"] body { height: auto; }
+  html[data-view="images"] body { overflow: auto; }
+  html[data-view="images"] .fit, html[data-view="images"] .m { display: none; }
+  html[data-view="images"] .roll { display: block; padding: 0 28px 40px; }
+  .roll a { text-decoration: none; }
+  .roll-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: baseline; gap: 22px; padding: 22px 0 16px; background: var(--paper); font-size: 13px; }
+  .roll-top .word { position: static; margin-right: auto; }
+  .roll-top a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .roll-top .views { position: static; height: auto; gap: 14px; margin-right: 22px; }
+  .roll-top .vw { padding-bottom: 5px; font-size: 13px; }
+  .roll-top .vw::after { height: 1px; }
+  .roll-list { list-style: none; margin: 0; padding: 0; }
+  .roll-list li { margin: 0 0 56px; }
+  .roll-list .r-pic { display: block; background: var(--box); overflow: hidden; }
+  .roll-list img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .roll-list a:hover img { transform: scale(1.015); }
+  .roll-list li.tall .r-pic { background: none; }
+  .roll-list li.tall img { width: auto; max-width: 100%; height: 88vh; }      /* an upright picture is shown whole, not cut to a band */
+  .roll-list li.small img { width: auto; max-width: 100%; }                   /* … and a small one is not blown up */
+  .roll-list .r-line { display: flex; align-items: baseline; gap: 14px; padding-top: 12px; font-size: 14px; line-height: 1.3; }
+  .roll-list .r-line b { font-weight: 700; flex: none; }
+  .roll-list .r-line span { color: var(--soft); flex: 1; min-width: 0; }
+  .roll-list .r-line i { flex: none; font: 500 10px/1 var(--m); font-style: normal; letter-spacing: .06em; color: var(--soft); }
+  .roll-list a:hover .r-line b { text-decoration: underline; text-underline-offset: 4px; }
+  .roll-list li.none { border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); padding-bottom: 12px; }
+  .roll-foot { font-size: 10px; color: var(--soft); text-align: center; }
+  html[data-view="images"] body > .theme { position: static; margin: 0 28px 28px; }      /* White / Black: at the end of the page, not over the pictures */
+  @media (max-width: 820px) {
+    html[data-view="images"] .roll { padding: 0 20px 28px; }
+    .roll-top { gap: 16px; padding: 18px 0 14px; } .roll-top .views { margin-right: 0; } .roll-top .r-nav { display: none; }
+    .roll-list li { margin-bottom: 36px; }
+    .roll-list img { max-height: none; } .roll-list li.tall img { width: 100%; height: auto; }
+    .roll-list .r-line { flex-wrap: wrap; gap: 4px 12px; } .roll-list .r-line span { flex: 1 0 100%; order: 3; font-size: 13px; }
+    .m-view { display: flex; gap: 14px; margin: 0 0 28px; font-size: 13px; }
+    .m-view .vw { padding: 12px 0 5px; }
+  }
 
   /* ?sheet: the marks, large */
   .board.marks .readers, .board.marks .in-label, .board.marks svg.lines, .board.marks .endcap, .board.marks .root,
@@ -282,7 +285,7 @@
     <div class="label in-label">Explore by research group</div>
     <div class="readers" id="readers"></div>
     <div class="label view-label">View</div>
-    <div class="views" id="views"><button class="vw" data-view="marks">Marks</button><button class="vw" data-view="images">Images</button></div>
+    <div class="views" data-views><button class="vw" data-view="marks">Marks</button><button class="vw" data-view="images">Images</button></div>
     <div class="call swap" id="call"></div>
     <p class="say swap" id="say"></p>
 
@@ -296,9 +299,18 @@
   </div>
 </main>
 
+<div class="roll" id="roll">
+  <header class="roll-top"><a class="word" href="./">Ohfromzero.</a>
+    <div class="views" data-views><button class="vw" data-view="marks">Marks</button><button class="vw" data-view="images">Images</button></div>
+    <a class="r-nav" href="about.html">About</a><a class="r-nav" href="#cv">CV</a><a class="r-nav" href="#statement">Statement</a><a class="r-nav" href="#contact">Contact</a></header>
+  <ol class="roll-list" id="roll-list"></ol>
+  <footer class="roll-foot">© 2026 Berrie Oh</footer>
+</div>
+
 <div class="m" id="m">
   <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav></header>
   <section class="m-intro"><h1>Berrie Oh</h1><p id="m-one"></p><a href="about.html">About</a></section>
+  <div class="m-view" data-views><button class="vw" data-view="marks">List</button><button class="vw" data-view="images">Images</button></div>
   <section><h2 class="label">Selected works</h2><div class="m-picks" id="m-picks"></div></section>
   <section><h2 class="label">Explore by research group</h2><div class="m-filter" id="m-filter"></div><p class="m-note" id="m-note"></p>
     <ol class="m-index" id="m-index"></ol></section>
@@ -356,7 +368,7 @@
   const laneY = id => LANES.find(l => l.id === LANE[id]).y;
   LANES.forEach(l => { const e = el("div", "lane", `${l.label}<small>${String(WORKS.filter(p => LANE[p.id] === l.id).length).padStart(2, "0")}</small>`); e.style.top = (l.y - 9) + "px"; board.appendChild(e); });
   svg.innerHTML = `<path class="guide" d="M110 513H232M232 373V653"/>` + LANES.map(l => `<path class="guide" d="M232 ${l.y}H1392"/>`).join("") +
-    `<path class="rule" d="M1150 253V711"/><path class="guide tdiv" id="tdiv"/><path class="path" id="path"/>`;
+    `<path class="rule" d="M1150 253V711"/><path class="path" id="path"/>`;
   const pathEl = $("#path"), endcap = $("#endcap");
 
   const years = {};
@@ -366,7 +378,7 @@
   const link = p => p.href || (p.slug || p.big ? `project.html?id=${p.id}` : "");     // "" = a work without a page of its own yet: it says "Coming soon"
   WORKS.forEach(p => {
     const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
-      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : `<i>${p.title}</i>`}</span>
+      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
@@ -475,59 +487,26 @@
   const SLOT = ALL.slot, THRU = ALL.thru, YEARSTEP = Math.min(74, Math.floor((1392 - ALL0) / SLOT[SLOT.length - 1]));
   board.classList.toggle("dense", DENSE);
 
-  /* ---------- view: Marks / Images. The image view keeps the board, the name, the line and the years, and piles each year's works
-     above and below the line as photographs (see the style sheet). ?view=images starts there; the tab remembers the choice. ---------- */
+  /* ---------- view: Marks / Images. Images is a page to scroll: every work once, as its finished result, full width (see the style sheet).
+     ?view=images starts there; the tab remembers the choice. The pictures are each page's own opening picture (TYPE 520: the sign). ---------- */
+  const BIG = { aa: ["site/assets/img/maedahooke/001_79df787e8c912.webp", 1280, 854], ald1: ["site/assets/img/ald1showcase/000_f022732e7a30a.webp", 1920, 1083], artbasel: ["site/assets/img/artbasel/001_8005f63007b42.webp", 1200, 1600], broadgate: ["site/assets/img/55/001_deff94ff4935a.webp", 487, 540], club520: ["assets/club520/signage.webp", 2400, 1905], coquimbo: ["site/assets/img/coquimbo/001_4f1849bac2bb9.webp", 1280, 1114], denoise: ["site/assets/img/aiaa_denoise/001_55c77b533d008.webp", 1280, 861], e904: ["site/assets/img/MCountdown904/043_97f43eba8660d.webp", 1920, 1440], e909: ["site/assets/img/mcd909/003_9c34cbcd22961.webp", 1920, 1303], e912: ["site/assets/img/mcd912/000_5afb8566460df.webp", 1920, 1221], e917: ["site/assets/img/mcd917/000_4eb97da5f9b4c.webp", 1919, 1080], e920: ["site/assets/img/mcd920/026_10dec28f486b1.webp", 1920, 1440], e923: ["site/assets/img/70/000_a78aff68b2a6d.webp", 1920, 1440], e926: ["site/assets/img/71/000_409b4343cb4d6.webp", 1920, 1440], e929: ["site/assets/img/mcd929/000_b67786d844b8f.webp", 1920, 1080], e932: ["site/assets/img/mcd932/000_a876751d8a9d9.webp", 1920, 1080], e938: ["site/assets/img/75/004_d63e87cf1ed53.webp", 1920, 1080], e944: ["site/assets/img/thumbs/10_E_944_Main_stage.webp", 1920, 1080], e949: ["site/assets/img/74/000_ad357a64796b2.webp", 1920, 1080], flow: ["site/assets/img/thumbs/32_Flow.webp", 1920, 1080], herbology: ["site/assets/img/elemental_herbology/001_90f071ce592d3.webp", 1280, 853], hub: ["site/assets/img/54/001_5266c040559c9.webp", 1280, 720], idol: ["assets/idol/03-logo-wall-top-hero.jpg", 1440, 760], iland2: ["site/assets/img/43/001_6c29282b314a8.webp", 1280, 720], jungdong: ["site/assets/img/jungdongentrance/001_1d5208a917cd7.webp", 1280, 723], mama: ["assets/mama/onset.webp", 2037, 1149], mama2026: ["assets/mama2026/01-front.jpg", 1108, 708], mamazb1: ["site/assets/img/mamazb1/019_fffbecb34db7b.webp", 1920, 1440], postcovid: ["site/assets/img/postcovid-showroom/001_342c7ac991321.webp", 1280, 720], saeng: ["site/assets/img/saeng/001_926e2a93c74ae.webp", 1280, 1005], shaper: ["assets/shaper/shaper_site.webp", 1280, 720], soda: ["site/assets/img/thumbs/12_Soda_-TWS.webp", 1920, 1080], stage: ["assets/oxx/os.webp", 2400, 1698], wave: ["site/assets/img/53/001_a0d18d5832474.webp", 1280, 1707], workingstones: ["assets/workingstones/hero.jpg", 1536, 2048], youtube: ["site/assets/img/42/001_9bd78d19f0442.webp", 1184, 1448] };
   let VIEW = "marks";
   try { VIEW = Q.get("view") || (STILL ? "" : sessionStorage.getItem("ofz.view")) || "marks"; } catch (e) { /* storage closed */ }
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
-  const TX0 = 258, TX1 = 1378, TGAP = 6, TPAD = 13, TLINE = 513, TOFF = 9;
-  function tiles() {
-    const ys = [...new Set(WORKS.map(p => p.year))], per = ys.map(y => WORKS.filter(p => p.year === y)), cols = per.map(g => Math.ceil(g.length / 5));
-    const n = cols.reduce((a, b) => a + b, 0), tw = Math.floor((TX1 - TX0 - (n - ys.length) * TGAP - (ys.length - 1) * 2 * TPAD) / n);
-    // a photograph keeps its own proportion, between a wide screen and a near square
-    const ratio = p => { const i = W[p.id].querySelector(".shot img"); return Math.max(.56, Math.min(.9, i && i.naturalWidth ? i.naturalHeight / i.naturalWidth : .62)); };
-    const at = {}, yearX = {}, div = []; let x = TX0;
-    per.forEach((g, k) => {
-      // time runs along the line: the newest works of the year fill the column next to the name, the oldest the last one.
-      // Inside a column: Systems above, Objects below, Spaces on both sides; the newest of each side lies next to the line.
-      const size = Math.ceil(g.length / cols[k]);
-      for (let c = 0; c < cols[k]; c++) {
-        const col = g.slice(c * size, (c + 1) * size), of = l => col.filter(p => LANE[p.id] === l), sys = of("sys"), sp = of("space"), obj = of("obj");
-        const up = Math.max(0, Math.min(sp.length, Math.ceil(col.length / 2) - sys.length));
-        [[[...sp.slice(0, up), ...sys], true], [[...sp.slice(up), ...obj], false]].forEach(([list, above]) => { let h = 0;
-          list.forEach(p => { const th = Math.round(tw * ratio(p));
-            at[p.id] = { x: x + c * (tw + TGAP), y: above ? TLINE - TOFF - h - th : TLINE + TOFF + h, w: tw, h: th, above }; h += th + TGAP; }); });
-      }
-      yearX[ys[k]] = x; x += cols[k] * (tw + TGAP) - TGAP + TPAD; if (k < ys.length - 1) div.push(x); x += TPAD;
-    });
-    return { at, yearX, div };
+  function roll(g, order) {
+    $("#roll-list").innerHTML = order.map((id, i) => { const p = P[id], to = link(p), b = BIG[id], tag = to ? `a href="${to}"` : "div", end = to ? "a" : "div";
+      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><span>${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span><i>${p.year}</i></span>`;
+      return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${line}</${end}></li>`
+               : `<li class="none"><${tag}>${line}</${end}></li>`; }).join("");
   }
-  function images(g, order) {
-    const { at, yearX, div } = tiles();
-    WORKS.forEach(p => { const w = W[p.id], t = at[p.id], on = order.includes(p.id);
-      ["up", "nl", "nr", "high", "low"].forEach(c => w.classList.remove(c));
-      w.classList.toggle("rest", !on); w.classList.toggle("ta", t.above); w.classList.toggle("tb", !t.above); w.classList.toggle("flip", t.x > 1080);
-      w.style.setProperty("--tw", t.w + "px"); w.style.setProperty("--th", t.h + "px");
-      w.style.transform = `translate(${t.x}px, ${t.y}px)`;
-      w.querySelector(".step").textContent = g && on ? String(order.indexOf(p.id) + 1).padStart(2, "0") : "";
-      if (LIVE.includes(p.id)) breathe(w.querySelector(".mark svg"), on); });
-    Object.entries(years).forEach(([y, e]) => { e.style.transform = `translate(${yearX[y]}px, 0)`; });
-    $("#tdiv").setAttribute("d", div.map(x => `M${x} 253V773`).join(""));
-    return `M110 513H1392`;
-  }
-  const views = $("#views");
-  const OWN = { club520: "assets/club520/signage.webp" };      // TYPE 520 as the sign it was first drawn for (Berrie, 12-27)
-  const setView = v => { VIEW = v; board.dataset.view = v;
-    Object.entries(OWN).forEach(([id, src]) => { const i = W[id].querySelector(".shot img"); i.dataset.map = i.dataset.map || i.getAttribute("src"); const to = v === "images" ? src : i.dataset.map; if (i.getAttribute("src") !== to) i.src = to; }); views.querySelectorAll(".vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
-  views.addEventListener("click", e => { const b = e.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
+  const setView = v => { VIEW = v; document.documentElement.dataset.view = v; document.querySelectorAll("[data-views] .vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
+  document.querySelectorAll("[data-views]").forEach(e => e.addEventListener("click", ev => { const b = ev.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
     try { sessionStorage.setItem("ofz.view", VIEW); } catch (e) { /* storage closed */ }
     if (!STILL) { const u = new URL(location.href); if (VIEW === "images") u.searchParams.set("view", "images"); else u.searchParams.delete("view"); history.replaceState(history.state, "", u); }
-    run(board.dataset.for); });
-  // the photographs' own proportions are known once they have loaded: lay the image view out again then
-  let again = 0;
-  Object.values(W).forEach(w => { const i = w.querySelector(".shot img"); if (i) { i.loading = "eager"; if (!i.complete) i.addEventListener("load", () => { clearTimeout(again); again = setTimeout(() => { if (VIEW === "images") run(board.dataset.for, true); }, 60); }); } });
+    scrollTo(0, 0); fit(); }));
+  $("#roll").addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
   let first = true;
-  function run(who, quiet) {
+  function run(who) {
     const g = GROUPS.find(x => x.id === who), order = g ? RUNS[who] : WORKS.map(p => p.id);
     board.dataset.for = g ? who : "all";
     // the address and this tab remember who is reading, so "← Back" on a project page (back.js) returns to the same run
@@ -536,13 +515,12 @@
       if (u.href !== location.href) history.replaceState(history.state, "", u); }
     readers.classList.toggle("has", !!g);
     readers.querySelectorAll(".reader").forEach(b => b.classList.toggle("on", b.dataset.for === (g ? who : "all")));
-    list(g, order);
+    list(g, order); roll(g, order);
 
-    const IMG = VIEW === "images", pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
+    const pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
     order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + SLOT[i] * YEARSTEP, laneY(id)]; });
-    if (!IMG) WORKS.forEach(p => {
+    WORKS.forEach(p => {
       const w = W[p.id], on = p.id in pos;
-      w.classList.remove("ta", "tb");
       // not in the run: small, in rows of seven at the end of its lane
       if (!on) { const k = restN[LANE[p.id]] = (restN[LANE[p.id]] || 0) + 1; pos[p.id] = [REST0 + ((k - 1) % RESTCOLS) * RESTSTEP, laneY(p.id)]; lift[p.id] = Math.floor((k - 1) / RESTCOLS) * RESTROW; }
       w.classList.toggle("rest", !on);
@@ -564,18 +542,17 @@
       w.style.transform = `translate(${pos[p.id][0] - 56}px, ${pos[p.id][1] - 90 - (lift[p.id] || 0)}px)`;
       w.querySelector(".step").textContent = on ? String(order.indexOf(p.id) + 1).padStart(2, "0") : "";
     });
-    if (!IMG) Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + SLOT[i] * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
+    Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + SLOT[i] * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
 
     // the line: origin → trunk → every step in order; it changes lane half-way between two steps
     let d = `M110 513H232V${pos[order[0]][1]}H${pos[order[0]][0]}`;
     // (crowded, it changes lane at a work instead — going down at the one it leaves, going up at the one it reaches — so it never crosses a mark)
     for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? (!g && DENSE && y0 === LANES[0].y ? `V${LANES[1].y}H${x1}V${y1}` : `H${x1}`)   // two Systems works in a row: back down to Spaces and up again, so the Spaces line never breaks (Berrie, 12-25)
       : !g && DENSE ? (THRU[order[i]] ? `H${x1 - YEARSTEP}V${y1}H${x1}` : THRU[order[i - 1]] ? `H${x0 + YEARSTEP}V${y1}H${x1}` : y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
-    if (IMG) d = images(g, order);
     pathEl.setAttribute("d", d);
-    const len = pathEl.getTotalLength() || 0, last = IMG ? [1392, 513] : pos[order[order.length - 1]];
+    const len = pathEl.getTotalLength() || 0, last = pos[order[order.length - 1]];
     endcap.style.transform = `translate(${last[0]}px, ${last[1]}px)`;
-    if (!STILL && !quiet) {
+    if (!STILL) {
       pathEl.style.transition = "none"; pathEl.style.strokeDasharray = len; pathEl.style.strokeDashoffset = len;
       pathEl.getBoundingClientRect();
       pathEl.style.transition = `stroke-dashoffset ${first ? 1.6 : 1.1}s cubic-bezier(.65,0,.15,1) ${first ? .2 : .35}s`; pathEl.style.strokeDashoffset = 0;
@@ -584,11 +561,10 @@
     const call = $("#call"), say = $("#say");
     const text = () => {
       call.innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
-                         : IMG ? "Hover an image to preview the work, click to open it. <i>One line, newest first: the works of each year above and below it.</i>"
                          : "Hover a mark to preview the work, click to open it. <i>A mark that moves is a work made by a rule.</i>";
       say.textContent = g ? g.note : "";
     };
-    if (first || STILL || quiet) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }
+    if (first || STILL) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }
     first = false;
   }
 
