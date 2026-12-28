@@ -1,7 +1,7 @@
 /* OXX — the engine window of oxx.html. The interface around oxx-core.js: one form in 3D, its values tuned by hand,
    and every form one rule change away. Loaded by oxx-sim.js when the window comes near the screen. */
 import * as THREE from './assets/vendor/three.module.min.js';
-import { U, CATEGORIES, FAMILIES, num, defaultState, neighbors, build, families, isActive, omissionRuleName, resolveSpacing, applySpacing } from './oxx-core.js';
+import { U, CATEGORIES, FAMILIES, num, defaultState, defaultMod, neighbors, build, families, isActive, omissionRuleName, resolveSpacing, applySpacing } from './oxx-core.js';
 const clone = o => JSON.parse(JSON.stringify(o)), int = x => Math.trunc(x), f_ = (v, d = 0) => { const x = Number(v); return Number.isNaN(x) ? d : x; };
 // ================================================================ the window's interface
 const root = document.getElementById('oxEngine'), $ = s => root.querySelector(s.replace('#', '#oe-')), NS = 'http://www.w3.org/2000/svg';
@@ -58,6 +58,32 @@ function parts(st) {      // the sentence, one chip per layer of the form
   for (const f of families(st)) out.push([cap(f), f === 'omission' ? `Omission · ${GAPRULE[omissionRuleName(st)] || omissionRuleName(st)}` : `${cap(f)} · ${st.modifiers[f].function}`, true]);
   return out;
 }
+
+// the same form as one sentence: each phrase is a part of the engine's state, and a button
+const A_ = { rect_frame: 'A rectangle', triangle: 'A triangle', circle: 'A circle', line: 'A line', polygon: 'A polygon' };
+const VERB = { rotation: 'turned', scale: 'resized', offset: 'shifted', fold: 'folded', omission: 'left open' };
+const ADV = { constant: 'by the same amount', linear: 'a little more each time', power: 'slowly, then sharply', sine: 'in a wave', alternating: 'every other one', random: 'without a pattern' };
+const GAPADV = { constant: 'at the same place', progressive: 'further round each time', alternating: 'on alternate sides', sine: 'in a wave' };
+const ONE_CENTRE = 0.5 * U;      // a path this short puts every element on one centre
+function phrases(st) {    // -> [part, words, glue before it]
+  const [, n] = resolveSpacing(st), ax = st.axis, pa = st.path, out = [];
+  out.push(['Element', A_[st.primitive.type], '']);
+  out.push(['Count and spacing', `repeated ${n} times` + (st.distribution.spacing !== 'uniform' ? ` at ${SPACE[st.distribution.spacing]} spacing` : ''), ', ']);
+  out.push(['Path', f_(pa.length) < ONE_CENTRE ? 'on one centre' : pa.type === 'straight_arc' ? (f_(pa.curvature) < 1e-3 ? 'in a row' : 'along an arc') : `along a ${pa.type}`, ' ']);
+  out.push(['Axes', (ax.type === 'single' ? 'along one axis' : ax.type === 'multi' ? `on ${int(ax.count)} axes ${num(ax.angle)}° apart` : `on ${int(ax.count)} axes around a centre`) + (ax.plane === 'elevation' ? ', standing up' : ''), ' ']);
+  out.push(['Facing', { parallel: 'each facing the same way', path_aligned: 'each facing along the path', facing_target: 'each facing one point', radial_to_target: 'each turned about one point' }[st.orientation.mode], ', ']);
+  for (const f of families(st)) { const fn = f === 'omission' ? st.modifiers.gap_length.function : st.modifiers[f].function;
+    out.push([cap(f), `${VERB[f]} ${f === 'omission' && fn === 'constant' ? GAPADV[omissionRuleName(st)] || '' : ADV[fn] || ''}`.trim(), ', ']); }
+  return out;
+}
+// forms read from the stages, written as engine states (the translation is a reading, not a measurement)
+const stage = f => () => { const s = defaultState(); f(s, (p, o) => { s.modifiers[p] = { ...defaultMod(p), ...o }; }); return applySpacing(s); };
+const STAGES = {
+  taeyong: ['TAEYONG', stage((s, m) => { s.primitive.type = 'triangle'; s.path.length = 0.02 * U; s.distribution.count = 9; s.primitive.width = s.primitive.height = 8 * U; s.assemble.thickness = 0.05 * U; m('scale', { function: 'linear', base: 1, amplitude: -0.85 }); })],
+  izna: ['izna', stage((s, m) => { s.primitive.type = 'triangle'; s.distribution.count = 9; m('scale', { function: 'linear', base: 1, amplitude: -0.8 }); m('rotation', { function: 'linear', amplitude: 100 }); })],
+  yeonjun: ['YEONJUN', stage((s, m) => { s.primitive.type = 'rect_frame'; s.distribution.count = 9; m('fold', { function: 'constant', amplitude: 30 }); m('offset', { function: 'alternating', amplitude: 1 * U }); })],
+  jihoon: ['PARK JIHOON', stage((s, m) => { s.primitive.type = 'circle'; s.path.length = 0.02 * U; s.distribution.count = 9; s.primitive.width = s.primitive.height = 8 * U; s.assemble.thickness = 0.05 * U; m('scale', { function: 'linear', base: 1, amplitude: -0.85 }); m('gap_length', { function: 'linear', amplitude: 0.75 }); })],
+};
 
 // ---------------------------------------------------------------- 3D view (z is up, metres)
 const canvas = $('#view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -226,16 +252,24 @@ function drawCommon() {
 }
 function drawPanel() {
   const host = $('#panel'), st = state(); host.textContent = '';
-  if (!openPart || !parts(st).some(([p]) => p === openPart)) { openPart = null; host.hidden = true; return; }
+  const rules = field.out.filter(c => c.category !== 'Refinement' && partOf(c) === openPart);
+  if (!openPart || !(parts(st).some(([p]) => p === openPart) || (openPart === 'Add an operation' && rules.length))) { openPart = null; host.hidden = true; return; }
   const [sl, op] = controlsFor(openPart, st), h = el('h4'), x = el('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => { openPart = null; drawPanel(); });
-  h.append(el('span', '', openPart + ' · values'), x); host.append(h);
+  h.append(el('span', '', openPart), x); host.append(h);
+  if (rules.length) { const w = el('div', 'rules'), row = el('div'); w.append(el('span', '', openPart === 'Add an operation' ? 'One more operation' : 'Change the rule'), row);
+    for (const c of rules) { const b = el('button', c.category === 'Reduction' ? 'less' : '', plain(c.label)); b.type = 'button'; b.title = c.category;
+      b.addEventListener('click', () => { if (c.category === 'Composition') openPart = cap(c.touches[0]); go(c); });
+      b.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && armed && shownRes !== c.result) { show(c.result, true); $('#peek').textContent = 'Preview: ' + plain(c.label); $('#peek').hidden = false; } });
+      b.addEventListener('pointerleave', () => { if (shownRes === c.result) { show(field.cur); $('#peek').hidden = true; } }); row.append(b); }
+    host.append(w); }
+  if (sl.length || op.length) host.append(el('span', 'sub', 'Tune its values'));
   for (const c of sl) host.append(slider(c, st));
   for (const o of op) { const w = el('div', 'opt'), row = el('div'); w.append(el('span', '', o.label), row);
     for (const [k, word] of Object.entries(o.words)) { const b = el('button', '', word); b.type = 'button'; b.setAttribute('aria-pressed', o.get(st) === k);
       b.addEventListener('click', () => { if (o.get(state()) === k) return; const n = clone(state()), from = o.words[o.get(n)]; o.set(n, k); history.push({ state: n, label: `${o.label}: ${from} → ${word}`, kind: 'Refinement' }); render(false); }); row.append(b); }
     host.append(w); }
   if (openPart === 'Count and spacing') host.append(el('p', '', 'Length, count and pitch are in the row under the view.'));
-  else if (!sl.length && !op.length) host.append(el('p', '', 'Nothing to tune by hand here. What can change is a rule: see the forms on the right.'));
+  else if (!sl.length && !op.length && !rules.length) host.append(el('p', '', 'Nothing can change here for this form.'));
   host.hidden = false;
 }
 
@@ -249,9 +283,11 @@ function render(refit) {
   show(field.cur);
   // the sentence
   const sen = $('#sentence'); sen.textContent = '';
-  for (const [part, text, isMod] of parts(state())) { const b = el('button', 'chip' + (isMod ? ' mod' : '')); b.type = 'button'; b.append(el('small', '', isMod ? 'Operation' : part), el('span', '', text));
-    b.title = 'Tune its values, and see what can change here'; b.setAttribute('aria-expanded', openPart === part); b.addEventListener('click', () => { openPart = openPart === part ? null : part; render(false); if (openPart) { jump(part); if (part === 'Count and spacing') { const c = $('#common'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } } }); sen.append(b); }
-  if (!field.notes.some(n => n.startsWith('modifier '))) { const b = el('button', 'chip add'); b.type = 'button'; b.append(el('small', '', 'Operation'), el('span', '', '+ Add')); b.addEventListener('click', () => jump('Add an operation')); sen.append(b); }
+  const open = part => { openPart = openPart === part ? null : part; render(false); if (openPart) { jump(part); if (part === 'Count and spacing') { const c = $('#common'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } } };
+  for (const [part, text, glue] of phrases(state())) { const b = el('button', 'ph', text); b.type = 'button';
+    b.title = part + ': change its rule or tune its values'; b.setAttribute('aria-expanded', openPart === part); b.addEventListener('click', () => open(part)); sen.append(glue, b); }
+  if (!field.notes.some(n => n.startsWith('modifier '))) { const b = el('button', 'ph add', '+ an operation'); b.type = 'button'; b.setAttribute('aria-expanded', openPart === 'Add an operation'); b.addEventListener('click', () => open('Add an operation')); sen.append(', ', b); }
+  else sen.append('.');
   live = []; drawPanel(); drawCommon();
   if (refocus) { root.querySelector(`[data-ctl="${refocus}"]`)?.focus(); refocus = null; }
   // the neighbours (Refinement is done by hand, so only rule changes are listed)
@@ -289,5 +325,6 @@ function setGrouping() { root.querySelectorAll('[data-group-by]').forEach(b => b
 root.querySelectorAll('[data-group-by]').forEach(b => b.addEventListener('click', () => { grouping = b.dataset.groupBy; setGrouping(); render(false); }));
 $('#back').addEventListener('click', () => { if (history.length > 1) { history.pop(); render(true); } });
 $('#reset').addEventListener('click', () => { history.length = 1; render(true); });
+root.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { const [name, make] = STAGES[b.dataset.stage]; history = [{ state: make(), label: name, kind: '' }]; openPart = null; fit(build(state()), false); render(true); }));
 $('#random').addEventListener('click', () => { const o = field.out.filter(c => c.category !== 'Refinement'); if (o.length) go(o[Math.floor(Math.random() * o.length)]); });
 resize(); render('first');

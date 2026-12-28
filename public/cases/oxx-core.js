@@ -312,7 +312,8 @@ export function fingerprint(res, tol) {
   const S = [0, 0, 0], SS = [0, 0, 0]; let m = 0;
   for (const c of els.concat(res.ghosts)) for (const p of shapeSamples(c.pts)) { for (let k = 0; k < 3; k++) { S[k] += p[k]; SS[k] += p[k] * p[k]; } m++; }
   m = Math.max(1, m); const C = S.map(v => v / m), V = SS.map((v, k) => Math.sqrt(Math.max(0, v / m - C[k] * C[k])));
-  return [els.length, q(tot), q(gtot), ...bb.min.map(q), ...bb.max.map(q), ...C.map(q), ...V.map(q)].map(v => v === 0 ? 0 : v).join(',');
+  const E = [0, 0, 0]; for (const e of els) { const b = bbox([e.pts]); for (let k = 0; k < 3; k++) E[k] += b.max[k] - b.min[k]; }     // each element's own extent, summed: tells a closed outline turned in its plane from one that is not
+  return [els.length, q(tot), q(gtot), ...bb.min.map(q), ...bb.max.map(q), ...C.map(q), ...V.map(q), ...E.map(q)].map(v => v === 0 ? 0 : v).join(',');
 }
 
 // ---------------------------------------------------------------- GRAMMAR : neighbors
