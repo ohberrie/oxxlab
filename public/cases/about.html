@@ -110,7 +110,7 @@
   <!-- 03 — biography, then the research direction, the CV and contact (built below from data.js) -->
   <div class="ab-doc">
     <div class="cv">
-      <section class="cv-sec ab-bio">
+      <section class="cv-sec ab-bio" id="statement">
         <h3>Biography</h3>
         <div>
           <p>I am a designer and independent researcher working across computational design, spatial environments, and physical making.</p>
@@ -120,7 +120,6 @@
         </div>
       </section>
     </div>
-    <div id="statement"></div>
     <div class="cv">
       <section class="cv-sec" id="cv">
         <h3>Personal info</h3>
@@ -134,13 +133,9 @@
   </footer>
 </main>
 <script src="data.js"></script>
-<script src="about.js"></script>
 <script>
-/* Research direction: the block of about.js, set into this page.  Contact is the address beside Download CV (Berrie, 2026-12-28).  The CV itself is a PDF (assets/Berrie_Oh_CV.pdf, printed from ABOUT in data.js). */
-document.getElementById("statement").innerHTML = SHEET.research();
-document.getElementById("objective").textContent = RESEARCH.objective;                    // the research objective closes the biography (Berrie, 2026-12-28)
-document.querySelector("#statement .rs-lead").closest(".cv-sec").remove();
-document.querySelector("#statement .rs-layers").closest(".cv-sec").remove();   // without "Three layers" (Berrie, 2026-12-28)
+/* The research objective (RESEARCH in data.js) closes the biography; no other research block here (Berrie, 2026-12-28). */
+document.getElementById("objective").textContent = RESEARCH.objective;
 if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 </script>
 <script>
