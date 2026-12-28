@@ -120,43 +120,17 @@
         <p class="mt-28">The frames repeat on one grid; what changes is their size and their depth. The large frames gather in the body of the form and the small ones step out towards its edge, so the eye goes to the centre first and the outline stays light.</p>
         <p>Depth follows scale: the larger the frame, the deeper it stands, so the hierarchy already there in the elevation is the one that light and a moving camera pick out.</p>
       </div>
-      <!-- the logic beside the form: the rule as numbered pseudo code with the deciding line in black, its table under it; the three forms on the right.
-           (12-24: the boxed steps and the Python excerpt said the same thing twice and the excerpt ran out of its column.) -->
+      <!-- the forms only: two rows of three comparisons, a label beside each row. The rule itself (pseudo code and the
+           Python it stands for) is told once, in 04 (Berrie, 12-28: "one place for the code; diagrams only above"). -->
       <div class="mm-side mt-56">
-        <div class="pc">
-          <ol aria-label="Where the hierarchy is decided in the rule">
-            <li><span><b>for each</b> size, largest first</span></li>
-            <li class="on"><span><small>The hierarchy is decided here</small>  order the empty cells by weight</span></li>
-            <li><span>  <b>for each</b> cell, in that order</span></li>
-            <li><span>    <b>if</b> the size fits: place it</span></li>
-          </ol>
-          <div class="def">
-            <p>Weight of a cell. <i>n</i> is its distance from the outline: 0 at the edge, 1 deepest inside.</p>
-            <dl><dt>B · large</dt><dd>n</dd><dt>C · medium</dt><dd>4n(1 − n)</dd><dt>D · small</dt><dd>1 − n</dd></dl>
-          </div>
-        </div>
-        <div>
-          <div class="live mm-study" data-live="lattice:hierarchy"></div>
-          <p class="cap">Scale: the same field, filled three ways. A comparison made after the project.</p>
-        </div>
+        <div class="mm-lab"><small>Scale</small><p>The same outline, filled three ways.</p></div>
+        <div class="live mm-study" data-live="lattice:hierarchy"></div>
       </div>
       <div class="mm-side mt-40">
-        <div class="pc">
-          <ol aria-label="Where depth is given in the rule">
-            <li><span><b>for each</b> placed module</span></li>
-            <li class="on"><span><small>Depth is given here</small>  d ← depth of its family</span></li>
-            <li><span>  extrude by d, centred on the plane</span></li>
-          </ol>
-          <div class="def">
-            <p>Depth of a family in mm, set by the designer.</p>
-            <dl><dt>CENTER</dt><dd>600</dd><dt>A</dt><dd>450</dd><dt>B</dt><dd>300</dd><dt>C</dt><dd>200</dd><dt>D</dt><dd>100</dd></dl>
-          </div>
-        </div>
-        <div>
-          <div class="live mm-study" data-live="lattice:study"></div>
-          <p class="cap">Depth: one arrangement, three relations between size and depth. A comparison made after the project.</p>
-        </div>
+        <div class="mm-lab"><small>Depth</small><p>One arrangement, three relations between size and depth.</p></div>
+        <div class="live mm-study" data-live="lattice:study"></div>
       </div>
+      <p class="cap mm-side-cap">Comparisons made after the project. The third of the first row and the second of the second are the set as built.</p>
     </div>
   </section>
 
@@ -168,8 +142,13 @@
         <p class="sp-statement">How can a freely composed silhouette be realized through a consistent system of timber frames?</p>
       </div>
 
+      <div class="col mt-40">
+        <p>During the design development, you don’t know when and where it suddenly has to be adjusted to the various change of condition, which makes it hard to keep your design.</p>
+        <p>I developed a computational method that could accommodate freely drawn silhouettes, while organizing them into a consistent family of timber frames.</p>
+      </div>
+
       <div class="col mt-72">
-        <div class="sp-step"><h3>Try it</h3></div>
+        <div class="sp-step"><small>Simulator</small><h3>Try it</h3></div>
         <p class="mt-20">Move the points of the curve, or draw any closed shape, and the rule fills it.</p>
       </div>
       <figure class="live mm-win mt-48">
@@ -177,24 +156,18 @@
         <figcaption>The elevation, in parallel view; on a touch screen two fingers pan and pinch, and Ctrl + scroll or − + zooms. While a point is moved, the modules that still fit stay where they are and only the changed part is filled again. The rule (v6.1) runs here in the browser; a seed gives a different layout than it does in Rhino.</figcaption>
       </figure>
 
-      <div class="col mt-72">
-        <p>I developed a computational method that could accommodate freely drawn silhouettes, while organizing them into a consistent family of timber frames.</p>
-        <p>During the design development, you don’t know when and where it suddenly has to be adjusted to the various change of condition, which makes it hard to keep your design.</p>
+      <!-- The rule, once: pseudo code on the left, the Python of the chosen line beside it (Berrie, 12-28: the short pseudo code
+           of 03 and the flowchart here said the same rule twice, in different words). Lines and code: mama.js (RULE, FLOW).
+           The flowchart that stood here before is in the history of this file (before 12-28). -->
+      <div class="col mt-112">
+        <div class="sp-step"><small>Algorithm</small><h3>The rule</h3></div>
+        <p class="mt-20">The whole rule in eleven lines. Choose a line, and the code that does it appears beside it.</p>
       </div>
-
-      <!-- The rule as a flowchart, the code of each step beside it (Berrie, 12-17). Steps, wires and code: mama.js (FLOW).
-           The version before this, five titled steps with the code under each: _layouts/mama-before-flowchart.html. -->
-      <details class="mm-more mt-72">
-        <summary><b>View algorithm details</b><i></i><span>The rule as a flowchart, in the order it runs, with the code of each step beside it. From module_lattice_v6.py.</span></summary>
-        <div class="col">
-          <p class="mt-48">The rule is kept in OXX OS as Module Lattice. Read the chart downwards: every box is one step of the rule, every diamond a question it asks. Choose a step, and the code that does it appears beside it.</p>
-        </div>
-        <div class="mm-fc mt-56" id="mmFc"></div>
-        <p class="cap">From module_lattice_v6.py, the Grasshopper Python component. Comments translated; “…” marks lines left out.</p>
-        <div class="col">
-          <figure class="fig frame mt-72"><img src="assets/mama/fill2d.webp" width="1170" height="702" alt="2D form test" loading="lazy"><figcaption>2D form test: the logic reacting to sketches.</figcaption></figure>
-        </div>
-      </details>
+      <div class="mm-rule mt-48" id="mmRule"></div>
+      <p class="cap">Code from module_lattice_v6.py, the Grasshopper Python component. Comments translated; “…” marks lines left out.</p>
+      <div class="col">
+        <figure class="fig frame mt-72"><img src="assets/mama/fill2d.webp" width="1170" height="702" alt="2D form test" loading="lazy"><figcaption>2D form test: the logic reacting to sketches.</figcaption></figure>
+      </div>
 
     </div>
   </section>

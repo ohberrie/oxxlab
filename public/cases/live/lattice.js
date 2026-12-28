@@ -633,7 +633,7 @@
     ];
     let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
     FIELD.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
-    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}<code>${line}</code></figcaption></figure>`).join("");
+    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}</figcaption></figure>`).join("");
     [...el.querySelectorAll(".lat-stage")].forEach((stage, i) => {
       const V = View(stage);
       V.setBoxes(boxes(res, { ...P, depths: SETS[i][2], gap: 34 }, "depth", res.placements.length));
@@ -685,7 +685,7 @@
     ];
     /* drawn like the simulator (12-17): the same parallel view, every module a thin slab in its family's grey */
     const flat = { ...P, depths: [24, 24, 24, 24, 24], gap: 34 };
-    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}<code>${line}</code></figcaption></figure>`).join("");
+    el.innerHTML = SETS.map(([t, cap, , line]) => `<figure><div class="lat-stage still">${stageHtml(t)}</div><figcaption><b>${t}</b>${cap}</figcaption></figure>`).join("");
     [...el.querySelectorAll(".lat-stage")].forEach((stage, n) => {
       const V = View(stage), list = SETS[n][2];
       V.setBoxes(boxes({ unit: u, placements: list, cells: [] }, flat, "depth", list.length));
