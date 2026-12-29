@@ -1,6 +1,6 @@
 /* MAMA Opening VCR — the page of its own (mama.html). The page is static; this file does four things:
    1. ("← Back" in the bar and the foot is back.js, as on every project page.)
-   2. the rule in 04 as a flowchart: the steps, the wires, a drawing beside each step, and the drawings and code of the step that is chosen;
+   2. the rule in 04 as a flowchart: the steps, the wires, and the code of the step that is chosen;
    3. the live figures: live/lattice.js is loaded once and fills every [data-live] place
       (the module family, the simulator, the search weights, two modules' members, the depth study);
    4. the gallery at the end of "On air": one photo at a time, previews underneath (same behaviour as project.js). */
@@ -19,7 +19,7 @@
      code: excerpt from module_lattice_v6.py (comments translated from Korean, "…" where lines are left out, nothing else
      changed).  live: a figure of live/lattice.js shown with the code. */
   const FLOW = [
-    { id: "in", kind: "term", phase: "01 · Input", title: "A closed curve, a few numbers", fig: "A closed curve", text: "The silhouette drawn by hand; cell size, the largest module, a depth per family.",
+    { id: "in", kind: "term", phase: "01 · Input", title: "A closed curve, a few numbers", text: "The silhouette drawn by hand; cell size, the largest module, a depth per family.",
       code: `Inputs:
     frame          : Curve   (closed planar curve)
     unit_size      : float   (size of one grid cell, default 150)
@@ -60,7 +60,7 @@
         for j in range(j0, j1):
             if is_cell_inside(frame, i, j, unit):
                 …` },
-    { id: "inside", kind: "ask", title: "Is the cell wholly inside?", fig: "The cells wholly inside", no: "left out",
+    { id: "inside", kind: "ask", title: "Is the cell wholly inside?", no: "left out",
       code: `def is_cell_inside(crv, i, j, unit, tol=0.001):
     corners = [
         rg.Point3d(i * unit, j * unit, 0),
@@ -118,7 +118,8 @@
     for mtype, w, h in other_modules:
         fam = family_of(mtype)
         dead = set()` },
-    { id: "order", kind: "proc", title: "Order the empty cells", text: "Random, but weighted by distance: B looks deep inside first, D at the edge, C in between.", fig: "Where B, C and D look first",
+    { id: "order", kind: "proc", title: "Order the empty cells", text: "Random, but weighted by distance: B looks deep inside first, D at the edge, C in between.", live: "bias",
+      cap: "Search weight of each family against n, the distance from the curve.",
       code: `        while True:
             empty_cells = [c for c in active
                            if c not in occupied and c not in dead]
@@ -164,7 +165,7 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     if has_banned_neighbor(covered, module_type, cell_to_type, adj_mode):
         return False                       # adjacency: the same type or family may not touch
     return True` },
-    { id: "commit", kind: "proc", title: "Place the module", fig: "B placed", text: "Its cells are taken; then the same size looks again.",
+    { id: "commit", kind: "proc", title: "Place the module", text: "Its cells are taken; then the same size looks again.",
       code: `                        commit(org, w, h, mtype)
                         placed_here = True
                         found = True
@@ -177,7 +178,7 @@ def is_placeable(origin, w, h, active, occupied, module_type,
             cell_to_type[cc] = mtype
         placements.append((org, w, h, mtype,
                            make_rect(org[0], org[1], w, h, unit)))` },
-    { id: "left", kind: "ask", title: "Is a smaller size left?", fig: "Every size placed",
+    { id: "left", kind: "ask", title: "Is a smaller size left?",
       code: `            if not found:
                 break                      # no more of this size fit: on to the next in other_modules` },
     { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box: the flat fill becomes a relief.",
@@ -194,7 +195,8 @@ def is_placeable(origin, w, h, active, occupied, module_type,
                             rg.Interval(-d / 2.0, d / 2.0)))
         depth_assigned.append(d)
     return boxes, depth_assigned` },
-    { id: "frame", kind: "proc", phase: "05 · Frame", title: "Turn each box into timber", text: "A square frame on the front and the back face, four posts through the corners: 12 members in one section.", 
+    { id: "frame", kind: "proc", phase: "05 · Frame", title: "Turn each box into timber", text: "A square frame on the front and the back face, four posts through the corners: 12 members in one section.", live: "member",
+      cap: "Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each.",
       code: `def build_module_structure(rect, depth, pipe_unit):
     ext = 1.0 * pipe_unit           # sides run out to the module's edge
     protrude = 1.0 * pipe_unit      # how far a post stands proud of the frame
@@ -235,18 +237,15 @@ def is_placeable(origin, w, h, active, occupied, module_type,
   const GALLERY = [F[1], F[2], ...Array.from({ length: 62 }, (_, i) => F[i + 7])];
   $("#shot3").src = F[3].src;
 
-  /* ----- the flowchart: the steps in a column, the wires over them; beside it one drawing for each step that leaves
-     something to see, numbered as on the step. A step or a drawing that is chosen is marked in both, and its code is under the chart ----- */
+  /* ----- the flowchart: the steps in a column, the wires over them; a step that is chosen shows its code beside it ----- */
   (() => {
     const box = $("#mmFc"); if (!box) return;
-    const FIGS = ["in", "family", "grid", "inside", "dist", "center", "a", "order", "commit", "left", "depth", "frame"], fig = id => FIGS.indexOf(id) + 1;
     const label = s => { let i = FLOW.indexOf(s); while (!FLOW[i].phase) i--; return FLOW[i].phase; };   // a step belongs to the phase opened above it
     box.innerHTML = `<svg class="fc-wires" aria-hidden="true"></svg>
-      <div class="fc-flow">${FLOW.map(s => `<button class="fc-node ${s.kind}" data-n="${s.id}" aria-controls="fc-${s.id}">${s.phase ? `<small>${esc(s.phase)}</small>` : ""}<b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ""}${fig(s.id) ? `<i>${pad(fig(s.id))}</i>` : ""}</button>`).join("")}</div>
-      <div class="fc-figs">${FIGS.map(id => { const s = FLOW.find(q => q.id === id); return `<button class="fc-fig" data-f="${id}"><div data-live="lattice:step" data-step="${id}"></div><span><i>${pad(fig(id))}</i><b>${esc(s.fig || s.title)}</b></span></button>`; }).join("")}</div>
+      <div class="fc-flow">${FLOW.map(s => `<button class="fc-node ${s.kind}" data-n="${s.id}" aria-controls="fc-${s.id}">${s.phase ? `<small>${esc(s.phase)}</small>` : ""}<b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ""}</button>`).join("")}</div>
       <div class="fc-side">${FLOW.map(s => `<div class="fc-code" id="fc-${s.id}" hidden>
         <div class="fc-code-head"><small>${esc(label(s))}</small><b>${esc(s.title)}</b></div>
-        <figure class="code"><pre><code>${esc(s.code)}</code></pre></figure>
+        <figure class="code"><pre><code>${esc(s.code)}</code></pre></figure>${s.live ? `<figure class="live fig"><div data-live="lattice:${s.live}"></div><figcaption>${esc(s.cap)}</figcaption></figure>` : ""}
       </div>`).join("")}</div>`;
     const svg = box.firstChild, flowBox = box.querySelector(".fc-flow"), side = box.querySelector(".fc-side");
     const node = id => box.querySelector(`[data-n="${id}"]`), panel = id => box.querySelector(`#fc-${id}`);
@@ -279,16 +278,25 @@ def is_placeable(origin, w, h, active, occupied, module_type,
       svg.setAttribute("viewBox", `0 0 ${f(o.width)} ${f(o.height)}`);
       svg.innerHTML = g;
     };
-    const place = () => { const p = panel(on), n = node(on); if (narrow.matches) { if (p.previousElementSibling !== n) n.after(p); } else if (p.parentNode !== side) side.append(p); draw(); };
+    /* the code of the chosen step: beside the step on a wide page (never running past the end of the chart),
+       straight under the step on a narrow one */
+    const place = () => {
+      const p = panel(on), n = node(on);
+      if (narrow.matches) { if (p.previousElementSibling !== n) n.after(p); p.style.top = ""; box.style.minHeight = ""; draw(); return; }
+      if (p.parentNode !== side) side.append(p);
+      box.style.minHeight = p.offsetHeight + "px";
+      p.style.top = Math.max(0, Math.min(n.offsetTop, flowBox.offsetHeight - p.offsetHeight)) + "px";
+      draw();
+    };
     const choose = id => {
       panel(on).hidden = true; node(on).classList.remove("on"); node(on).setAttribute("aria-expanded", "false");
       on = id;
       panel(on).hidden = false; node(on).classList.add("on"); node(on).setAttribute("aria-expanded", "true");
-      box.querySelectorAll(".fc-fig").forEach(f => f.classList.toggle("on", f.dataset.f === on));
       place();
     };
-    box.addEventListener("click", e => { const n = e.target.closest(".fc-node"), f = e.target.closest(".fc-fig"); if (n) choose(n.dataset.n); else if (f) choose(f.dataset.f); });
+    box.addEventListener("click", e => { const n = e.target.closest(".fc-node"); if (n) choose(n.dataset.n); });
     new ResizeObserver(place).observe(flowBox);            // also when the details open
+    FLOW.forEach(s => s.live && new ResizeObserver(() => s.id === on && place()).observe(panel(s.id)));   // a live figure gets its height late
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     choose(on);
   })();

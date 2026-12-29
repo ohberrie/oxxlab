@@ -730,65 +730,6 @@
     </svg>`;
   }
 
-  /* ================= part: step — the state of the rule after one step of the flowchart =================
-     el.dataset.step names the step (the ids of FLOW in mama.js). Every drawing is the same plane, the set's own curve, seen
-     from the same place as the simulator, so the twelve read as one sequence (12-28: the first set mixed flat grey maps,
-     black bars and 3D views). Only the module family is a flat line drawing: it is not a state of the field. */
-  let STEP;
-  function step(el) {
-    const id = el.dataset.step, P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() };
-    if (id === "family") {
-      const c = 15, gap = 22, list = [[0, P.x, P.y], ...moduleSizes(P.x, P.y)], base = 14 + 4 * c;
-      let X = 1, g = "";
-      list.forEach(([t, w, h]) => {
-        const y0 = base - h * c;
-        g += `<rect x="${X}" y="${y0}" width="${w * c}" height="${h * c}"/>`;
-        for (let i = 1; i < w; i++) g += `<line x1="${X + i * c}" y1="${y0}" x2="${X + i * c}" y2="${base}"/>`;
-        for (let j = 1; j < h; j++) g += `<line x1="${X}" y1="${y0 + j * c}" x2="${X + w * c}" y2="${y0 + j * c}"/>`;
-        g += `<text x="${X}" y="${base + 16}">${TYPES[t]}</text>`;
-        X += w * c + gap;
-      });
-      const W = X - gap + 2, H = base + 24, padX = W * 0.07, padY = (W * 1.14 * 0.6 - H) / 2;
-      el.innerHTML = `<div class="lat-stage still"><svg class="lat-fam" preserveAspectRatio="xMidYMid meet" viewBox="${-padX} ${-padY} ${W + 2 * padX} ${H + 2 * padY}" role="img" aria-label="The module family, to scale on the cell grid">${g}</svg></div>`;
-      return;
-    }
-    STEP = STEP || generate(BEAN, P);
-    const res = STEP, u = res.unit, gap = 34;
-    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
-    BEAN.forEach(([x, y]) => { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); });
-    const deep = (i, j) => Math.min(1, distToPoly(BEAN, (i + 0.5) * u, (j + 0.5) * u) / (6 * u));
-    const out = [], slab = (i, j, tone, dx = 0) => out.push((i + 0.5) * u + dx, (j + 0.5) * u, 0, u - gap, u - gap, 6, tone);
-    const upTo = ok => { let n = 0; while (n < res.placements.length && ok(res.placements[n])) n++; return n; };
-    const SIDE = 5300, layers = id === "order" ? [["B", n => n, -SIDE], ["C", n => 4 * n * (1 - n), 0], ["D", n => 1 - n, SIDE]] : null;   // the same field three times, side by side
-    let arr;
-    if (id === "in") arr = new Float32Array(0);
-    else if (id === "grid") { for (let i = Math.floor(a / u) - 1; i <= Math.ceil(c / u); i++) for (let j = Math.floor(b / u) - 1; j <= Math.ceil(d / u); j++) slab(i, j, 0.93); arr = new Float32Array(out); }
-    else if (id === "inside") { res.cells.forEach(([i, j]) => slab(i, j, 0.8)); arr = new Float32Array(out); }
-    else if (id === "dist") { res.cells.forEach(([i, j]) => slab(i, j, 0.94 - 0.8 * deep(i, j))); arr = new Float32Array(out); }
-    else if (id === "order") { layers.forEach(([, fn, z]) => res.cells.forEach(([i, j]) => slab(i, j, 0.94 - 0.8 * fn(deep(i, j)), z))); arr = new Float32Array(out); }
-    else if (id === "center") arr = boxes(res, { ...P, gap }, "modules", 1);
-    else if (id === "a") arr = boxes(res, { ...P, gap }, "modules", upTo(q => q.t <= 1));
-    else if (id === "commit") arr = boxes(res, { ...P, gap }, "modules", upTo(q => FAM[q.t] <= 2));
-    else if (id === "left") arr = boxes(res, { ...P, gap }, "modules", res.placements.length);
-    else arr = boxes(res, { ...P, gap }, id, res.placements.length);          // depth · frame
-    el.innerHTML = `<div class="lat-stage still">${stageHtml("")}</div>`;
-    const stage = el.firstChild, V = View(stage);
-    V.setBoxes(arr);
-    V.radius = Math.hypot(c - a, d - b) / 2 + (layers ? SIDE + 700 : 700);
-    const k = id === "grid" ? 1 : 0.86, wide = layers ? 2 * SIDE : 0;
-    new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { ...AXO, dist: V.fitRect(c - a + 300 + wide, d - b + 300) * k, t: [(a + c) / 2, (b + d) / 2, 0] }); V.redraw(); }).observe(stage);
-    V.onDraw = ctx => {
-      const ink = getComputedStyle(stage).getPropertyValue("--ink").trim();
-      ctx.strokeStyle = ink; ctx.lineWidth = 1;
-      (layers || [["", null, 0]]).forEach(([name, , z]) => {
-        ctx.globalAlpha = id === "in" ? 1 : 0.55;
-        path(ctx, V, BEAN.map(p => [p[0] + z, p[1], 0]), true); ctx.stroke();
-        if (name) { const q = V.project([(a + c) / 2 + z, b - 900, 0]); if (q) { ctx.globalAlpha = 1; ctx.fillStyle = ink; ctx.font = "700 13px " + getComputedStyle(stage).fontFamily; ctx.textAlign = "center"; ctx.fillText(name, q[0], q[1]); } }
-      });
-      ctx.globalAlpha = 1;
-    };
-  }
-
   window.LIVE = window.LIVE || {};
-  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, step, generate, moduleSizes };
+  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, generate, moduleSizes };
 })();
