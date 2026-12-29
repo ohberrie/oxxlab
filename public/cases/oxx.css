@@ -333,4 +333,13 @@
 @media (max-width: 700px) {
   .ox-card small { font-size: 11px; line-height: 15px; }
   .ox-card .obs em { font-size: 11px; line-height: 15px; }
+  /* 2026-12-29: the rest of the small lettering, and the cards a little wider so the larger text keeps its lines */
+  .ox-card { flex-basis: 300px; }
+  .ox-card .top { font-size: 11.5px; line-height: 16px; }
+  .ox-card small, .ox-card .obs em { font-size: 11.5px; line-height: 16px; }
+  .ox-card .gi { font-size: 14px; line-height: 20px; } .ox-card .gi b { font-size: 14.5px; line-height: 20px; }
+  .ox-card .obs b { font-size: 14px; line-height: 18px; } .ox-card .obs span { font-size: 13px; line-height: 18px; }
+  .ox-card .ops span { font-size: 12.5px; line-height: 16px; }
+  .ox-read p { font-size: 12px; } .ox-read small { font-size: 13px; line-height: 18px; }
+  .ox-moves small { font-size: 12.5px; }
 }

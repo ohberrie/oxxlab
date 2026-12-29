@@ -327,4 +327,6 @@ $('#back').addEventListener('click', () => { if (history.length > 1) { history.p
 $('#reset').addEventListener('click', () => { history.length = 1; render(true); });
 root.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { const [name, make] = STAGES[b.dataset.stage]; history = [{ state: make(), label: name, kind: '' }]; openPart = null; fit(build(state()), false); render(true); }));
 $('#random').addEventListener('click', () => { const o = field.out.filter(c => c.category !== 'Refinement'); if (o.length) go(o[Math.floor(Math.random() * o.length)]); });
+$('#more').addEventListener('click', () => { const on = root.classList.toggle('open'); $('#more').setAttribute('aria-expanded', on); $('#more').textContent = on ? 'Fold them away' : 'Show them all'; if (on) rethumb(); });
+if (matchMedia('(pointer: coarse)').matches) $('#hint').textContent = 'Drag sideways to turn';
 resize(); render('first');
