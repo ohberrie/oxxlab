@@ -2,10 +2,13 @@
    The twelve works of the map first, then the other works (archive.data.js): earlier projects and the stages one by one.
 
    One rule draws all of them (figure and ground, nothing outlined):
-     field   48 × 48 units inside a 56 box (4 … 52), measured in steps of 2
-     parts   square, disc, quarter disc, bar, dot — always solid; a mark is a few of these, repeated
+     field   48 × 48 units inside a 56 box (4 … 52); a mark fills it on one axis and never leaves it; edges sit on steps of 1
+     parts   square, disc, quarter disc, bar, dot, and since 12-29: triangle, ring segment, turned bar — always solid; a mark is a few of these, repeated
      ground  white is only ever a gap or a cut: there are no outlines and no frames
      2       the gap between two parts          4   a bar, a wall, a ring          r 4   a dot
+     angles  0°, 30°, 45°, 60°, 90° and the turns of 8 and 24; curves are arcs of circles
+     weight  ink covers about 30 to 60 % of the field; no more than 16 parts
+   Exceptions, each for its work's own logic: SAENG's rings are strokes; E.917's wedges follow one point, not the angles; E.932's arm is 3.5.
    A mark that moves (LIVE) is a work made by a rule; it moves the way the rule runs. All motion is SMIL inside the
    mark, so one svg.pauseAnimations() holds a mark still, and svg(id, true) leaves the motion out altogether.
    Every loop starts on the finished drawing, so a mark held at time 0 is complete.
@@ -123,6 +126,15 @@ window.MARKS = (() => {
   // a piece of a ring from angle a0 clockwise to a1; each end is set back by g, so the gap between two pieces has parallel sides
   const arc = (cx, cy, R, r, a0, a1, g = 0) => { const p = (q, a, s) => { const t = rad(a) + s * Math.asin(g / q); return f(cx + q * Math.cos(t)) + " " + f(cy + q * Math.sin(t)); }, big = a1 - a0 > 180 ? 1 : 0;
     return `M${p(R, a0, 1)}A${R} ${R} 0 ${big} 1 ${p(R, a1, -1)}L${p(r, a1, -1)}A${r} ${r} 0 ${big} 0 ${p(r, a0, 1)}Z`; };
+  // the part of a polygon on the left of a line (through p, along u; y runs down), and four cuts made with it
+  const keep = (pts, p, u) => { const n = [u[1], -u[0]], s = q => (q[0] - p[0]) * n[0] + (q[1] - p[1]) * n[1], o = [];
+    pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length], sa = s(a), sb = s(b); if (sa >= 0) o.push(a); if ((sa >= 0) !== (sb >= 0)) { const t = sa / (sa - sb); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); return o; };
+  const xle = (p, v) => keep(p, [v, 0], [0, -1]), xge = (p, v) => keep(p, [v, 0], [0, 1]), yle = (p, v) => keep(p, [0, v], [1, 0]), yge = (p, v) => keep(p, [0, v], [-1, 0]);
+  const inField = p => yle(xle(yge(xge(p, 4), 4), 52), 52);
+  // a bar through c at an angle (degrees, clockwise from the right), as long as the field lets it be: the field cuts its ends
+  const lean = (c, a, t = 4) => { const u = [Math.cos(rad(a)), Math.sin(rad(a))], n = [-u[1] * t / 2, u[0] * t / 2], P = (s, k) => [c[0] + u[0] * s + n[0] * k, c[1] + u[1] * s + n[1] * k];
+    const q = inField([P(-90, 1), P(90, 1), P(90, -1), P(-90, -1)]); return q.length > 2 ? poly(q) : ""; };
+  const S3 = Math.sin(rad(60)), T3 = Math.tan(rad(60));
 
   /* Flow — one ceiling coming down into its piers */
   const flow = () => solid(rect(4, 8, 48, 40) + [10, 30].map(x => `M${x} 48v-20a8 8 0 0 1 16 0v20Z`).join(""), CUT);
@@ -140,32 +152,35 @@ window.MARKS = (() => {
   const artbasel = () => solid(TOUCH.map((row, j) => row.map((r, i) => disc(10 + i * 12, 10 + j * 12, r)).join("")).join(""));
   /* Broadgate Circle — terraces in a ring around an arena, open on one side */
   const broadgate = () => solid([0, 2, 3, 4, 5, 6, 7].map(k => arc(28, 28, 24, 13, 45 * k, 45 * k + 45, 1)).join("") + disc(28, 28, 9));
-  /* Coquimbo : Ironbelt — city blocks either side of the old rail belt */
-  const BLOCKS = [[0, 0, 12, 10], [14, 0, 14, 10], [0, 12, 18, 10], [20, 12, 8, 10], [0, 24, 14, 10], [0, 36, 14, 12], [34, 0, 14, 12], [34, 14, 14, 12], [20, 28, 28, 8], [20, 38, 12, 10], [34, 38, 14, 10]];
-  const coquimbo = () => solid(BLOCKS.map(([x, y, w, h]) => rect(4 + x, 4 + y, w, h)).join(""));
-  /* The Wave — plywood ribs, their tops cut to one wave */
-  const wave = () => { const top = x => 24 - 12 * Math.sin((x - 4) / 48 * 2 * Math.PI);
-    return solid(Array.from({ length: 8 }, (_, i) => 5 + i * 6).map(x => poly([[x, top(x)], [x + 4, top(x + 4)], [x + 4, 52], [x, 52]])).join("")); };
+  /* Coquimbo : Ironbelt — city blocks either side of the old rail belt; the belt is open ground with the one line of rail in it */
+  const coquimbo = () => solid([[0, 12], [14, 8], [24, 14], [40, 8]].map(([y, h]) => rect(4, 4 + y, 14, h)).join("") + [[0, 8], [10, 14], [26, 10], [38, 10]].map(([y, h]) => rect(38, 4 + y, 14, h)).join("") + rect(26, 4, 4, 48));
+  /* The Wave — plywood ribs, their tops cut to one wave: two arcs of one circle (r 13), a crest and a trough */
+  const wave = () => { const R = 13, top = x => (x < 28 ? 33 - Math.sqrt(R * R - (x - 16) ** 2) : 23 + Math.sqrt(R * R - (x - 40) ** 2));
+    return solid(Array.from({ length: 8 }, (_, i) => 5 + i * 6).map(x => `M${x} 52L${x} ${f(top(x))}A${R} ${R} 0 0 ${x < 28 ? 1 : 0} ${x + 4} ${f(top(x + 4))}L${x + 4} 52Z`).join("")); };
   /* I-LAND2 — metaballs: spheres that merge as they grow */
   /* MAMA 2025 — ZEROBASEONE VCR — production design, no rule: the tins on the set's table, stacked */
   const mamazb1 = () => solid(rect(6, 38, 12, 14) + rect(22, 38, 12, 14) + rect(38, 38, 12, 14) + rect(14, 21, 12, 14) + rect(30, 21, 12, 14) + rect(22, 4, 12, 14));
   const iland2 = () => solid(disc(22, 32, 16) + disc(38, 18, 10)) + solid(disc(46, 42, 5));
-  /* Jungdong High School — a gate folded from two triangular planes */
-  const jungdong = () => solid(poly([[4, 44], [29, 44], [39, 12]]) + poly([[31.2, 44], [52, 44], [41, 13]]));
+  /* Jungdong High School — a gate folded from two triangular planes: edges at 45°, 60° and 90°, the fold a gap of 2 */
+  const jungdong = () => { const g = 2 / S3, h = 48 - g, x = 4 + h - h / T3; return solid(poly([[4, 52], [x, 52], [4 + h, 52 - h]]) + poly([[x + g, 52], [52, 52 - h], [52, 52]])); };
 
   /* the stages, one by one (on the map they are OXX : Stage) */
-  /* E.904 — frames and pipes set leaning across one another */
-  const e904 = () => solid(seg([4, 42], [52, 18], 4) + seg([14, 4], [30, 52], 4) + seg([36, 4], [44, 52], 4));
+  /* E.904 — frames and pipes set leaning across one another: bars at 30°, 45° and 60°, each cut by the field */
+  const e904 = () => solid(lean([28, 34], -30) + lean([18, 28], 60) + lean([30, 28], 60) + lean([44, 20], 45));
   /* E.909 — rods hung from the roof, their ends drawing a point */
   const e909 = () => solid(rect(4, 4, 48, 4) + [14, 22, 30, 38, 38, 30, 22, 14].map((h, i) => rect(5 + i * 6, 10, 4, h)).join(""));
   /* ALD1 Showcase — planes hung at different heights, a small house under them */
   const ald1 = () => solid(rect(4, 6, 30, 6) + rect(22, 18, 30, 6) + rect(8, 30, 22, 6) + rect(36, 36, 16, 16));
-  /* E.912 — one line of light turning at right angles through a wall of boxes */
-  const e912 = () => solid(rect(4, 38, 16, 4) + rect(16, 6, 4, 36) + rect(16, 6, 24, 4) + rect(36, 6, 4, 22) + rect(36, 24, 16, 4)) +
-    solid(rect(4, 10, 10, 26) + rect(22, 12, 12, 16) + rect(22, 30, 12, 22) + rect(42, 4, 10, 18) + rect(36, 30, 16, 22) + rect(4, 44, 16, 8));
-  /* E.917 Blackhole — four planes in perspective, drawn to a black centre */
-  const e917 = () => { const g = Math.SQRT2, t = [[4 + g, 4], [52 - g, 4], [38 - g, 18], [18 + g, 18]], turn = ([x, y]) => [56 - y, x];
-    let d = "", q = t; for (let k = 0; k < 4; k++) { d += poly(q); q = q.map(turn); } return solid(d + disc(28, 28, 6)); };
+  /* E.912 Freak Alarm — one room in fragments: panels of different depths around the opening, their outer edges still one square;
+     the tape let go across it at 45° and 60°, white over the panels and solid over the opening */
+  const e912 = () => solid([[0, 0, 18, 10], [20, 0, 12, 6], [34, 0, 14, 12], [40, 14, 8, 14], [36, 30, 12, 18], [14, 42, 20, 6], [0, 36, 12, 12], [0, 12, 8, 22]].map(([x, y, w, h]) => rect(4 + x, 4 + y, w, h)).join("") +
+    lean([28, 30], 45) + lean([30, 28], -60), CUT);
+  /* E.917 Blackhole — convergence: a ceiling in one solid plane and a floor broken into wedges, all closing on one point.
+     The point carries a square (never a dot) and everything stops 2 short of it. The one mark whose edges follow a point and not the set of angles. */
+  const e917 = () => { const vp = [46, 28], along = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+    const wedge = (a, b) => { const m = [(a[0] + b[0]) / 2 - vp[0], (a[1] + b[1]) / 2 - vp[1]], t = [vp, a, b]; return poly(Math.abs(m[0]) >= Math.abs(m[1]) ? xle(t, vp[0] - 6) : yge(t, vp[1] + 6)); };
+    const fan = (a, b, n, first) => { const q = along(a, b, n); let d = ""; for (let i = first; i < n; i += 2) d += wedge(q[i], q[i + 1]); return d; };   // every other part of a stretch of edge
+    return solid(poly([[4, 4], [52, 4], [52, 22], [40, 22], [40, 28 - 8 * 6 / 42], [4, 20]]) + fan([4, 28], [4, 52], 3, 0) + fan([4, 52], [40, 52], 5, 1) + rect(vp[0] - 4, vp[1] - 4, 8, 8)); };
   /* E.920 — square lights hung as a ceiling */
   const e920 = () => { let d = ""; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if ((r + c) % 2 === 0) d += rect(4 + c * 17, 4 + r * 17, 14, 14) + rect(8 + c * 17, 8 + r * 17, 6, 6); return solid(d, CUT); };
   /* E.923 Lovely Court — a ball court, its lines cut out */
@@ -175,15 +190,19 @@ window.MARKS = (() => {
   const e926 = () => solid(disc(28, 28, 24) + disc(28, 28, 20), CUT) + solid(rect(26, 12, 4, 18) + rect(26, 26, 14, 4));
   /* E.929 Snake — a spine bending twice, vertebra by vertebra */
   const e929 = () => solid(Array.from({ length: 6 }, (_, k) => arc(28, 18, 14, 6, 90 + 45 * k, 135 + 45 * k, 1) + arc(28, 38, 14, 6, -90 + 45 * k, -45 + 45 * k, 1)).join(""));
-  /* E.932 Triangular Metronome — a triangle, and the arm that swings out of it */
-  const e932 = () => solid(poly([[28, 4], [48, 52], [8, 52]]) + seg([28, 44], [44.9, 7.7], 4), CUT) + solid(disc(44.9, 7.7, 4));
+  /* E.932 Triangular Metronome — an equilateral triangle, and the arm that swings out of it at 60°: white inside, solid outside, the weight on its end.
+     The arm is 3.5 thick, a little under the line (Berrie's choice) */
+  const e932 = () => { const u = [.5, -S3], n = [S3, .5], p0 = [24, 52], tip = [p0[0] + u[0] * 42, p0[1] + u[1] * 42], Q = (c, s, k) => [c[0] + u[0] * s + n[0] * k, c[1] + u[1] * s + n[1] * k];
+    return solid(poly([[28, 52 - 48 * S3], [52, 52], [4, 52]]) + poly(yle([Q(p0, -9, 1.75), Q(tip, 0, 1.75), Q(tip, 0, -1.75), Q(p0, -9, -1.75)], 52)), CUT) +
+      solid(poly([Q(tip, -5, 3), Q(tip, 5, 5), Q(tip, 5, -5), Q(tip, -5, -3)])); };
   /* E.938 Rectangular Room — a room in plan: four walls, a door, one block inside */
   const e938 = () => solid(rect(4, 8, 48, 40) + rect(8, 12, 40, 32) + rect(30, 44, 12, 4) + rect(12, 16, 14, 10), CUT);
   /* E.944 Main Stage — two wings of light strips opening from the centre */
   const e944 = () => { const x = y => 4 + (y - 8) / 2; let d = rect(26, 8, 4, 40);
     for (let k = 0; k < 4; k++) { const a = 8 + 10 * k, b = a + 8; d += poly([[x(a), a], [24, a], [24, b], [x(b), b]]) + poly([[56 - x(a), a], [32, a], [32, b], [56 - x(b), b]]); } return solid(d); };
-  /* E.949 Collapsed Club — a square of truss, its top beam come down at one end */
-  const e949 = () => solid(rect(8, 10.5, 4, 41.5) + rect(8, 48, 40, 4) + rect(44, 25.5, 4, 26.5) + seg([4, 8], [52, 28], 4));
+  /* E.949 Collapsed Club — a square of truss; its top beam, a truss of two chords, come down at one end at 30°; the posts stop 2 short of it */
+  const e949 = () => { const k = Math.tan(rad(30)), c = 1 / Math.cos(rad(30)), top = x => 11 + k * (x - 4) + 7 * c;
+    return solid(lean([4, 11 - 3 * c], 30) + lean([4, 11 + 3 * c], 30) + poly([[8, top(8)], [12, top(12)], [12, 52], [8, 52]]) + poly([[44, top(44)], [48, top(48)], [48, 52], [44, 52]]) + rect(8, 48, 40, 4)); };
   /* Soda — bubbles rising through a glass */
   const soda = () => solid(rect(16, 4, 24, 48) + disc(24, 41, 5) + disc(33, 30, 4) + disc(25, 20, 3) + disc(32, 11, 2), CUT);
 
@@ -199,8 +218,8 @@ window.MARKS = (() => {
     flow: "one ceiling coming down into its piers", postcovid: "two seats, a screen between them", youtube: "the loop of the algorithm, one person inside it", hub: "one round room, four others docking onto it",
     herbology: "arches set one inside the next", artbasel: "where hands touch a fair’s furniture, as dots", broadgate: "terraces in a ring around an arena", coquimbo: "city blocks either side of the old rail belt",
     wave: "plywood ribs, their tops cut to one wave", iland2: "spheres that merge as they grow", jungdong: "a gate folded from two triangular planes",
-    e904: "frames set leaning across one another", e909: "rods hung from the roof, their ends drawing a point", ald1: "planes hung at different heights, a house under them", e912: "one line of light through a wall of boxes",
-    e917: "four planes in perspective, drawn to a black centre", e920: "square lights hung as a ceiling", e923: "a ball court, its lines cut out", e926: "a dial and its two hands", e929: "a spine bending twice, vertebra by vertebra",
+    e904: "frames set leaning across one another", e909: "rods hung from the roof, their ends drawing a point", ald1: "planes hung at different heights, a house under them", e912: "one room in fragments, the tape let go across it",
+    e917: "planes closing on one point: one solid, one in wedges", e920: "square lights hung as a ceiling", e923: "a ball court, its lines cut out", e926: "a dial and its two hands", e929: "a spine bending twice, vertebra by vertebra",
     e932: "a triangle, and the arm that swings out of it", e938: "a room in plan: walls, a door, one block", e944: "two wings of light strips opening from the centre", e949: "a square of truss, its top beam come down at one end", soda: "bubbles rising through a glass",
   };
   // the solid parts carry their paint as attributes too, so a copy of the markup without the page's CSS (the Figma capture) keeps them unoutlined
