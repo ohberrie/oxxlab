@@ -150,26 +150,13 @@
 .mm-study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .mm-study .lat-stage.still { aspect-ratio: 4 / 3; }
 .mm-study figcaption { font-family: var(--fb); }
-.mm-study figcaption code { display: block; margin-top: 8px; font: 12px/1.5 Consolas, "SF Mono", Menlo, ui-monospace, monospace; color: var(--ink); }
-/* 03 — the logic beside the form: the rule as numbered pseudo code on the left (the deciding line in black, its table under it), the three figures on the right */
-.mm-side { display: grid; grid-template-columns: 328px minmax(0, 1fr); gap: 0 56px; align-items: start; }
+/* 03 — the forms only: a label on the left, the three figures on the right (the rule itself is in 04) */
+.mm-side { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 0 56px; align-items: start; }
 .mm-side .mm-study figcaption b { font-size: 17px; line-height: 22px; }
-.mm-side .mm-study figcaption code { font-size: 11px; }
-.pc { min-width: 0; font: 12.5px/1.75 Consolas, "SF Mono", Menlo, ui-monospace, monospace; color: var(--ink); }
-.pc ol { list-style: none; margin: 0; padding: 10px 0; counter-reset: pc; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
-.pc ol li { counter-increment: pc; display: grid; grid-template-columns: 26px minmax(0, 1fr); padding: 1px 10px 1px 0; white-space: pre-wrap; }
-.pc ol li::before { content: counter(pc); padding-left: 8px; color: var(--soft); }
-.pc ol li.on { margin: 4px 0; padding-top: 7px; padding-bottom: 8px; background: var(--ink); color: var(--paper); }
-.pc ol li.on::before { color: color-mix(in srgb, var(--paper) 60%, var(--ink)); }
-.pc ol li.on small { display: block; margin-bottom: 2px; font: 600 12px/16px var(--ft); letter-spacing: .02em; white-space: normal; color: color-mix(in srgb, var(--paper) 70%, var(--ink)); }
-.pc b { font-weight: 700; }
-.pc .def { margin-top: 18px; }
-.mama .pc .def p { margin: 0 0 8px; max-width: none; font: 13px/19px var(--fb); color: var(--soft); }
-.pc dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 20px; margin: 0; }
-.pc dt { color: var(--soft); }
-.pc dd { margin: 0; }
-
-/* 04 — the rule as a flowchart: the steps in a column, wires drawn by mama.js; the chosen step's code beside it */
+.mm-lab small { display: block; font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 8px; padding-top: 12px; border-top: 1px solid var(--ink); }
+.mama .mm-lab p { margin: 0; max-width: none; font: 800 20px/26px var(--ft); color: var(--ink); }
+.mama .mm-side-cap { margin-left: 264px; }
+/* the rule as a flowchart: steps and wires, the code of the chosen step on the right */
 .mm-fc { position: relative; display: grid; grid-template-columns: 340px minmax(0, 1fr); column-gap: 28px; align-items: start; font-family: var(--f); }
 .fc-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .fc-wires .w { fill: none; stroke: var(--ink); stroke-width: 1; }
@@ -193,9 +180,6 @@
 .fc-code-head { display: flex; gap: 14px; align-items: baseline; padding-bottom: 10px; }
 .fc-code-head small { font: 600 13px/18px var(--ft); letter-spacing: .02em; color: var(--soft); }
 .fc-code-head b { font: 800 20px/26px var(--ft); }
-.mama .fc-code .code { margin: 0; }
-.mama .fc-code .live { margin: 22px 0 0; }
-.mama .mm-fc + .cap { margin-top: 28px; margin-left: 368px; }
 
 @media (max-width: 900px) {
   .mama .sp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -203,7 +187,14 @@
   .mm-sched .sp-sub { grid-column: 1 / -1; }
   .mm-sched b { font-size: 26px; line-height: 32px; }
   .mm-pair, .mm-chain, .mm-chain.three, .mm-study, .mm-shots.two, .mm-side { grid-template-columns: 1fr; }
-  .mm-side .pc { margin-bottom: 28px; }
+  .mm-side .mm-lab { margin-bottom: 20px; }
+  .mama .mm-side-cap { margin-left: 0; }
+  .mm-fc { grid-template-columns: minmax(0, 1fr); }
+  .fc-flow { grid-template-columns: minmax(0, 1fr); }      /* the code under a step scrolls sideways in its own box; it no longer widens the chart past the screen */
+  .fc-flow .fc-code .code { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .fc-side { display: none; }
+  .fc-flow .fc-code { position: relative; justify-self: stretch; background: var(--paper); padding: 4px 0 10px; }
+  .mama .mm-fc + .cap { margin-left: 0; }
   .mm-x-head { display: none; }
   .mm-x-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; row-gap: 14px; }
   .mm-x-name { grid-column: 1 / -1; }
@@ -220,12 +211,6 @@
   .mama .fl-col + .fl-col::before { display: none; }
   .mama [data-live="lattice:play"] .lat-stage { aspect-ratio: 4 / 3; }
   .mama .lat-panel { grid-template-columns: 1fr; row-gap: 18px; }
-  .mm-fc { grid-template-columns: minmax(0, 1fr); }
-  .fc-flow { grid-template-columns: minmax(0, 1fr); }      /* the code under a step scrolls sideways in its own box; it no longer widens the chart past the screen */
-  .fc-flow .fc-code .code { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .fc-side { display: none; }
-  .fc-flow .fc-code { position: relative; justify-self: stretch; background: var(--paper); padding: 4px 0 10px; }
-  .mama .mm-fc + .cap { margin-left: 0; }
 }
 
 /* 04 — the simulator sits in a window, a little smaller than the column, so it reads as one tool (12-17) */

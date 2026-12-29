@@ -191,9 +191,9 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .lat-row > span:first-child { font: 12px Consolas, "SF Mono", Menlo, ui-monospace, monospace; }
 .lat-row output { text-align: right; font-variant-numeric: tabular-nums; }
 .lat-row em { font-style: normal; color: var(--soft); font-size: 11px; }
-.lat-row:has([data-adj]) { grid-template-columns: 96px minmax(0, 1fr); }
-.lat-row:has([data-adj]) output { grid-column: 2; grid-row: 2; text-align: left; color: var(--soft); }
-.lat-row:has([data-adj]) em { display: none; }
+.lat-row:has(.lat-seg) { grid-template-columns: 96px minmax(0, 1fr); }
+.lat-row:has(.lat-seg) output { grid-column: 2; grid-row: 2; text-align: left; color: var(--soft); }
+.lat-row:has(.lat-seg) em { display: none; }
 .live input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 18px; margin: 0; background: transparent; cursor: pointer; }
 .live input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
 .live input[type="range"]::-moz-range-track { height: 1px; background: var(--ink); }
@@ -434,8 +434,9 @@ figcaption, .cap { font-size: 12.5px; line-height: 1.45; color: var(--soft); mar
 .pj-details .col { padding: 20px 0 48px; }
 .pj-details h3 { margin-top: 32px; }
 .pj-details h3:first-child { margin-top: 0; }
-.k-photos .g-stage { height: min(72vh, 60vw); }      /* the photo and its previews on one screen */
-@media (max-width: 760px) { .k-photos .g-stage { height: 75vw; } }
+.k-photos .g-stage { height: min(80vh, 60vw); }      /* the photo and its previews on one screen; the photo larger and the previews smaller since 2026-12-28 */
+.k-photos .g-thumbs button { height: 48px; }
+@media (max-width: 760px) { .k-photos .g-stage { height: 75vw; } .k-photos .g-thumbs button { height: 40px; } }
 .proj .sp-sub { margin: 14px 0 0; font-size: 20px; line-height: 28px; font-weight: 600; }      /* the line under the name: what the design did (content: subtitle) */
 .pj-details .pj-oxx { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 13px; line-height: 20px; color: var(--soft); }   /* content: oxx — a later reading, apart from the account above */
 .pj-details .pj-oxx small { display: block; font-size: 11px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
