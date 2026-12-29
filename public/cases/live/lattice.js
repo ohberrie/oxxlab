@@ -1,5 +1,5 @@
 /* Module lattice — the rule behind the MAMA Opening VCR set, so it can be read and tried on the page.
-   Ported from the Grasshopper Python component (module_lattice_v6.py, v6.1): same rules and the same variable names;
+   Ported from the Grasshopper Python component (module_lattice_v6.py, v6.1; since 12-29 the rule is v7): same rules and the same variable names;
    the random stream is JavaScript's, so a seed does not give the same layout as it does in Rhino.
 
    A page asks for a part with a block  { t: "live", src: "lattice", part: "…" }  (see project.js):
@@ -11,8 +11,10 @@
      scales   one frame at the scales the set uses                  (SVG)
      hierarchy  one outline filled three ways, in plan              (SVG)
 
-   Order of the rule:  closed curve → cells inside → distance to the edge → CENTER → A → B … D, greedy
-                       → a depth per family → 8 frame members + 4 posts per module. */
+   Order of the rule (v7, 12-29):  closed curve → cells inside → distance to the edge → CENTER (deepest fifth)
+                       → A (the deepest place left) → B … D, greedy → a depth per family → small modules take a
+                       neighbour's depth → touching modules of one depth are one piece → one frame per piece.
+   module_lattice_v7.py (project files, mama-rule-v7/) is the same rule for Grasshopper. */
 (() => {
   "use strict";
   const TYPES = ["CENTER", "A", "B", "Bh", "Bv", "C", "Ch", "Cv", "D"];
@@ -21,7 +23,7 @@
   const TIMBER = 0.5;                                      // the frames are drawn in a middle grey, not black (Berrie, 12-18)
   const TONE = [0.12, 0.34, 0.54, 0.72, 0.86];             // share of paper in each family's grey (CSS: --f0 … --f4)
   const SHEET = { w: 6000, h: 3600 };                      // the drawing sheet, mm
-  const DEFAULTS = { unit: 150, x: 6, y: 4, seed: 3, adj: 1, gp: 1, depths: [600, 450, 300, 200, 100], pipe: 30 };
+  const DEFAULTS = { unit: 150, x: 6, y: 4, seed: 3, adj: 1, gp: 1, depths: [600, 450, 300, 200, 100], pipe: 30, absorb: 1 };
 
   /* ================= the rule ================= */
   function mulberry(seed) {
@@ -132,15 +134,17 @@
     /* How deep a cell is, 0 at the outline and 1 from `reach` inwards. Measured in millimetres, not against the deepest
        cell of the shape, so pulling the curve somewhere else does not change it here (12-18). */
     const reach = 6 * unit, deep = k => Math.min(1, dist[k] / reach);
-    const pick = (list, c, weigh) => {                      // the weighted draw, with each candidate's own number
-      let best = null, bk = -1;
-      for (const [oi, oj] of list) { const k = Math.pow(at(i0 + oi, j0 + oj, c), 1 / Math.max(weigh(oi, oj), 1e-6)); if (k > bk) { bk = k; best = [oi, oj]; } }
-      return best;
-    };
-    /* 3 — CENTER: the largest module, at random where the shape is deep enough to hold it */
+    /* 3 — CENTER: the largest module, centred on one of the deepest fifth of the cells; which one is the seed's choice.
+           (v7: the same rule as the Python. Until v6 the browser weighed every place that could hold it.) */
     const cx = P.x, cy = P.y;
     const spots = (w, h, t, ok) => { const out = []; for (let oj = 0; oj + h <= H; oj++) for (let oi = 0; oi + w <= W; oi++) if (placeable(oi, oj, w, h, t) && (!ok || ok(oi, oj))) out.push([oi, oj]); return out; };
-    const shallowest = (oi, oj, w, h) => { let m = 1; for (let dj = 0; dj < h; dj++) for (let di = 0; di < w; di++) m = Math.min(m, deep((oj + dj) * W + oi + di)); return m; };
+    const floor = (oi, oj, w, h) => { let m = Infinity; for (let dj = 0; dj < h; dj++) for (let di = 0; di < w; di++) m = Math.min(m, dist[(oj + dj) * W + oi + di]); return m; };   // the shallowest cell under a module
+    const deepest = (list, w, h, c) => {                    // of the places in the list, one of those that lie deepest (within half a cell of the best)
+      let top = -1; const f = list.map(([oi, oj]) => { const v = floor(oi, oj, w, h); if (v > top) top = v; return v; });
+      let best = null, bk = -1;
+      list.forEach(([oi, oj], n) => { if (f[n] < top - unit / 2) return; const k = at(i0 + oi, j0 + oj, c); if (k > bk) { bk = k; best = [oi, oj]; } });
+      return best;
+    };
     let center = null, hasA = false;
     for (const q of keep || []) {
       const oi = q.i - i0, oj = q.j - j0;
@@ -148,12 +152,24 @@
       commit(oi, oj, q.w, q.h, q.t);
       if (q.t === 0) center = [oi, oj]; else if (q.t === 1) hasA = true;
     }
-    if (!center) { center = placements.length ? null : pick(spots(cx, cy, 0), 0, (oi, oj) => Math.pow(shallowest(oi, oj, cx, cy), 4)); if (center) commit(center[0], center[1], cx, cy, 0); }
-    /* 4 — A: one second-largest module, away from the CENTER and never touching it */
+    if (!center && !placements.length) {
+      const byDepth = cells.slice().sort((p, q) => dist[q] - dist[p] || p - q), fifth = byDepth.slice(0, Math.max(5, Math.floor(byDepth.length / 5)));
+      const list = fifth.map(k => [(k % W) - (cx >> 1), Math.floor(k / W) - (cy >> 1)]).filter(([oi, oj]) => placeable(oi, oj, cx, cy, 0));
+      let bk = -1;
+      for (const [oi, oj] of list) { const k = at(i0 + oi, j0 + oj, 0); if (k > bk) { bk = k; center = [oi, oj]; } }
+      if (!center) center = deepest(spots(cx, cy, 0), cx, cy, 0);   // a shape too thin for that: the deepest place that holds it
+      if (center) commit(center[0], center[1], cx, cy, 0);
+    }
+    /* 4 — A: the second-largest module takes the deepest place the CENTER has left: the second centre of the shape.
+           It keeps its own width away from the CENTER, so the two never read as one block.
+           (v7. Until v6: the place farthest from the CENTER, however shallow.) */
     const sizes = moduleSizes(cx, cy), aMod = sizes.find(m => m[0] === 1), others = sizes.filter(m => m[0] !== 1);
     if (aMod && center && !hasA) {
-      const s = aMod[1], away = (oi, oj) => Math.hypot(oi + s / 2 - (center[0] + cx / 2), oj + s / 2 - (center[1] + cy / 2));
-      const best = pick(spots(s, s, 1, (oi, oj) => !ring(oi, oj, s, s, n => n === 0)), 1, (oi, oj) => Math.pow(away(oi, oj) / 12, 6));
+      const s = aMod[1];
+      const gap = (oi, oj) => Math.max(center[0] - (oi + s), oi - (center[0] + cx), center[1] - (oj + s), oj - (center[1] + cy));   // cells between the two rectangles
+      let list = spots(s, s, 1, (oi, oj) => gap(oi, oj) >= s);
+      if (!list.length) list = spots(s, s, 1, (oi, oj) => gap(oi, oj) >= 1);   // no room that far away: anywhere that does not touch
+      const best = deepest(list, s, s, 1);
       if (best) commit(best[0], best[1], s, s, 1);
     }
     /* 5 — B … D: each size is placed until no more fit, then the next size down.
@@ -187,10 +203,72 @@
     };
   }
 
-  /* 6 — solid: every module becomes boxes. mode: cells · modules · depth · frame; `upto` = how many placements are shown. */
+  /* 6 — depth, 7 — small modules, 8 — pieces (v7).
+     Every module takes the depth of its family. A module of `absorb` cells or fewer that is closed in on every side then
+     takes the depth of the larger neighbour it shares the longest edge with (the shallower one when two are equal), so no
+     sliver stands alone between deeper frames. One with a side open to the curve keeps its own depth: small and shallow
+     at the edge is the rule's intent. Modules that touch along an edge and have the same depth are one piece: one thing to cut and to carry.
+     Returns d (depth), f (the family that depth belongs to) and piece (index) per module, and the pieces. */
+  function assemble(list, P) {
+    const n = list.length, cell = new Map(), key = (i, j) => (i + 4096) * 8192 + j + 4096;
+    list.forEach((p, a) => { for (let x = 0; x < p.w; x++) for (let y = 0; y < p.h; y++) cell.set(key(p.i + x, p.j + y), a); });
+    const share = list.map(() => new Map());                // module → neighbour → cells of shared edge
+    list.forEach((p, a) => {
+      const touch = (i, j) => { const b = cell.get(key(i, j)); if (b !== undefined && b !== a) share[a].set(b, (share[a].get(b) || 0) + 1); };
+      for (let x = 0; x < p.w; x++) { touch(p.i + x, p.j - 1); touch(p.i + x, p.j + p.h); }
+      for (let y = 0; y < p.h; y++) { touch(p.i - 1, p.j + y); touch(p.i + p.w, p.j + y); }
+    });
+    const f0 = list.map(p => FAM[p.t]), f = f0.slice(), absorb = P.absorb || 0;
+    list.forEach((p, a) => {
+      if (p.w * p.h > absorb) return;
+      let around = 0; share[a].forEach(l => (around += l));
+      if (around < 2 * (p.w + p.h)) return;                 // a side is open (the curve, or an empty cell): it stays as shallow as its family
+      let best = -1, len = 0;
+      share[a].forEach((l, b) => {
+        if (list[b].w * list[b].h <= absorb) return;
+        const shallower = best >= 0 && P.depths[f0[b]] < P.depths[f0[best]];
+        if (l > len || (l === len && (shallower || (P.depths[f0[b]] === P.depths[f0[best]] && b < best)))) { best = b; len = l; }
+      });
+      if (best >= 0) f[a] = f0[best];
+    });
+    const d = f.map(k => Math.max(P.depths[k], 1));
+    const root = list.map((_, a) => a), find = a => { while (root[a] !== a) a = root[a] = root[root[a]]; return a; };
+    share.forEach((m, a) => m.forEach((_, b) => { if (d[a] === d[b]) root[find(a)] = find(b); }));
+    const ids = new Map(), pieces = [], piece = list.map((_, a) => { const r = find(a); if (!ids.has(r)) { ids.set(r, pieces.length); pieces.push({ d: d[a], mods: [] }); } const k = ids.get(r); pieces[k].mods.push(a); return k; });
+    return { d, f, piece, pieces, cell, key };
+  }
+
+  /* 9 — frame: one frame per piece, front and back. Every edge of a module is one member: an edge two modules of the piece
+     share is cut once, not twice. The outline of the piece is inset by one section, members run out to the piece's edge,
+     and a post stands wherever members meet, one section proud. A module on its own gives the 8 members and 4 posts of v6. */
+  function pieceFrame(asm, list, k, u, pipe) {
+    const { cell, key, piece } = asm, inP = (i, j) => { const a = cell.get(key(i, j)); return a !== undefined && piece[a] === k ? a : -1; };
+    const inset = u <= 2 * pipe ? 0 : pipe;
+    let a = Infinity, b = Infinity, c = -Infinity, e = -Infinity;
+    asm.pieces[k].mods.forEach(m => { const p = list[m]; a = Math.min(a, p.i); b = Math.min(b, p.j); c = Math.max(c, p.i + p.w); e = Math.max(e, p.j + p.h); });
+    /* a unit of edge on a grid line: 0 none · 2 shared by two modules of the piece · ±1 outline, the sign pointing inwards */
+    const vSeg = (i, j) => { const l = inP(i - 1, j), r = inP(i, j); return l < 0 && r < 0 ? 0 : l < 0 ? 1 : r < 0 ? -1 : l !== r ? 2 : 0; };
+    const hSeg = (i, j) => { const lo = inP(i, j - 1), hi = inP(i, j); return lo < 0 && hi < 0 ? 0 : lo < 0 ? 1 : hi < 0 ? -1 : lo !== hi ? 2 : 0; };
+    const side = (p, q) => { const x = Math.abs(p) === 1 ? p : 0, y = Math.abs(q) === 1 ? q : 0; return x && y && x !== y ? 0 : x || y; };
+    const dx = (i, j) => side(vSeg(i, j - 1), vSeg(i, j)) * inset, dy = (i, j) => side(hSeg(i - 1, j), hSeg(i, j)) * inset;
+    const runs = [], posts = [];
+    for (let i = a; i <= c; i++) for (let j = b, from = b, was = 0; j <= e; j++) {
+      const s = j < e ? vSeg(i, j) : 0;
+      if (s !== was) { if (was) runs.push([0, i * u + (was === 2 ? 0 : was * inset), from * u + dy(i, from) - pipe, j * u + dy(i, j) + pipe]); from = j; was = s; }
+    }
+    for (let j = b; j <= e; j++) for (let i = a, from = a, was = 0; i <= c; i++) {
+      const s = i < c ? hSeg(i, j) : 0;
+      if (s !== was) { if (was) runs.push([1, j * u + (was === 2 ? 0 : was * inset), from * u + dx(from, j) - pipe, i * u + dx(i, j) + pipe]); from = i; was = s; }
+    }
+    for (let i = a; i <= c; i++) for (let j = b; j <= e; j++) if ((vSeg(i, j - 1) || vSeg(i, j)) && (hSeg(i - 1, j) || hSeg(i, j))) posts.push([i * u + dx(i, j), j * u + dy(i, j)]);
+    return { runs, posts };
+  }
+
+  /* solid: what is drawn. mode: cells · modules · depth · frame; `upto` = how many placements are shown. */
   function boxes(res, P, mode, upto) {
     const out = [], u = res.unit, gap = P.gap || Math.max(8, u * 0.07);   // P.gap: a wider joint, for the small still figures
     const box = (cx, cy, cz, sx, sy, sz, tone) => out.push(cx, cy, cz, sx, sy, sz, tone);
+    boxes.last = { pieces: 0, members: 0, absorbed: 0 };
     if (mode === "cells" || mode === "modules") {
       const shown = new Set();
       if (mode === "modules") res.placements.slice(0, upto).forEach(p => {
@@ -200,20 +278,20 @@
       res.cells.forEach(([i, j]) => { if (!shown.has(i + "," + j)) box((i + 0.5) * u, (j + 0.5) * u, 0, u - gap, u - gap, 6, mode === "cells" ? 0.84 : 0.93); });
       return new Float32Array(out);
     }
-    res.placements.slice(0, upto).forEach(p => {
-      const x0 = p.i * u, y0 = p.j * u, w = p.w * u, h = p.h * u, d = Math.max(P.depths[FAM[p.t]], 1);
-      if (mode === "depth") { box(x0 + w / 2, y0 + h / 2, 0, w - gap, h - gap, d, TONE[FAM[p.t]]); return; }
-      /* build_module_structure: the rectangle is inset by one section; a frame on the front and the back face (8 members),
-         each running out to the module's edge, and four posts through the corners that stand one section proud. */
-      const pipe = P.pipe, flat = w <= 2 * pipe || h <= 2 * pipe, inset = flat ? 0 : pipe;
-      const ax = x0 + inset, bx = x0 + w - inset, ay = y0 + inset, by = y0 + h - inset;
-      for (const s of [1, -1]) {
-        const z = s * d / 2;
-        box((ax + bx) / 2, ay, z, bx - ax + 2 * pipe, pipe, pipe, TIMBER); box((ax + bx) / 2, by, z, bx - ax + 2 * pipe, pipe, pipe, TIMBER);
-        box(ax, (ay + by) / 2, z, pipe, by - ay + 2 * pipe, pipe, TIMBER); box(bx, (ay + by) / 2, z, pipe, by - ay + 2 * pipe, pipe, TIMBER);
+    const list = res.placements.slice(0, upto), asm = assemble(list, P), pipe = P.pipe;
+    boxes.last.pieces = asm.pieces.length;
+    boxes.last.absorbed = list.filter((p, a) => asm.f[a] !== FAM[p.t]).length;
+    if (mode === "depth") {
+      list.forEach((p, a) => box((p.i + p.w / 2) * u, (p.j + p.h / 2) * u, 0, p.w * u - gap, p.h * u - gap, asm.d[a], TONE[asm.f[a]]));
+      return new Float32Array(out);
+    }
+    asm.pieces.forEach((pc, k) => {
+      const { runs, posts } = pieceFrame(asm, list, k, u, pipe), d = pc.d;
+      for (const s of [1, -1]) for (const [axis, at, from, to] of runs) {
+        if (axis) box((from + to) / 2, at, s * d / 2, to - from, pipe, pipe, TIMBER); else box(at, (from + to) / 2, s * d / 2, pipe, to - from, pipe, TIMBER);
       }
-      const post = d + 3 * pipe;
-      box(ax, ay, 0, pipe, pipe, post, TIMBER); box(bx, ay, 0, pipe, pipe, post, TIMBER); box(ax, by, 0, pipe, pipe, post, TIMBER); box(bx, by, 0, pipe, pipe, post, TIMBER);
+      for (const [x, y] of posts) box(x, y, 0, pipe, pipe, d + 3 * pipe, TIMBER);
+      boxes.last.members += 2 * runs.length + posts.length;
     });
     return new Float32Array(out);
   }
@@ -412,6 +490,8 @@
         <div class="lat-row"><span>adjacency</span><span class="lat-seg" data-adj>${[0, 1, 2].map((v, i) => `${i ? "<i>/</i>" : ""}<button data-adj="${v}">${v}</button>`).join("")}</span><output data-o="adj"></output><em></em></div></div>
         <div class="lat-group"><small>Depth by family</small>
         ${FAMILY.map((f, i) => slider("d" + i, f, 50, 900, 50, "mm")).join("")}</div>
+        <div class="lat-group"><small>Pieces</small>
+        <div class="lat-row"><span>absorb</span><span class="lat-seg" data-abs>${[0, 1, 2].map((v, i) => `${i ? "<i>/</i>" : ""}<button data-abs="${v}">${v}</button>`).join("")}</span><output data-o="abs"></output><em></em></div></div>
         <div class="lat-group"><small>Timber section</small>
         ${slider("pipe", "pipe_unit", 15, 60, 5, "mm")}</div>
       </div>`;
@@ -446,12 +526,13 @@
     };
 
     const ADJ = ["anything may touch", "same type may not touch", "same family may not touch"];
+    const ABS = ["every module keeps its family's depth", "a single cell closed in on all sides takes a neighbour's depth", "modules of 1 or 2 cells closed in on all sides take a neighbour's depth"];
     const read = () => {
       const n = S.res.placements.length, shown = Math.min(S.upto, n), by = [0, 0, 0, 0, 0];
       let filled = 0;
       S.res.placements.slice(0, shown).forEach(p => { by[FAM[p.t]]++; filled += p.w * p.h; });
       $(".lat-read").innerHTML = `<span><b>${shown}</b> module${shown === 1 ? "" : "s"}</span>` + FAMILY.map((f, i) => `<span><i class="f${i}"></i>${f} ${by[i]}</span>`).join("") +
-        `<span>${S.res.cells.length} cells, ${S.res.cells.length ? Math.round(filled / S.res.cells.length * 100) : 0}% filled</span><span>${(shown * 12).toLocaleString("en")} members</span>`;
+        `<span>${S.res.cells.length} cells, ${S.res.cells.length ? Math.round(filled / S.res.cells.length * 100) : 0}% filled</span>${S.mode === "depth" || S.mode === "frame" ? `<span>${boxes.last.pieces} piece${boxes.last.pieces === 1 ? "" : "s"}</span>` : ""}${S.mode === "frame" ? `<span>${boxes.last.members.toLocaleString("en")} members</span>` : ""}`;
       $('[data-o="upto"]').textContent = `${shown} / ${n}`;
     };
     const outputs = () => {
@@ -460,6 +541,8 @@
       P.depths.forEach((d, i) => ($(`[data-o="d${i}"]`).textContent = d));
       $('[data-o="adj"]').textContent = ADJ[P.adj];
       el.querySelectorAll("[data-adj] button").forEach(b => b.classList.toggle("on", +b.dataset.adj === P.adj));
+      $('[data-o="abs"]').textContent = ABS[P.absorb];
+      el.querySelectorAll("[data-abs] button").forEach(b => b.classList.toggle("on", +b.dataset.abs === P.absorb));
       el.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === S.mode));
       $('[data-act="draw"]').textContent = S.drawing ? "Cancel" : "Draw a shape";
       el.classList.toggle("drawing", S.drawing);
@@ -528,6 +611,7 @@
       const b = e.target.closest("button"); if (!b) return;
       if (b.dataset.mode) { S.mode = b.dataset.mode; outputs(); build(); }
       else if (b.dataset.adj) { P.adj = +b.dataset.adj; outputs(); solve(); }
+      else if (b.dataset.abs) { P.absorb = +b.dataset.abs; outputs(); build(); }
       else if (b.dataset.view) { if (S.drawing) setDrawing(false); fly(b.dataset.view === "front" ? face() : home()); }
       else if (b.dataset.act === "in" || b.dataset.act === "out") { V.cam.dist *= b.dataset.act === "in" ? 0.82 : 1.22; V.redraw(); }
       else if (b.dataset.act === "replay") startReplay();
@@ -616,10 +700,10 @@
     el.innerHTML = `<div class="lat-stage still">${stageHtml("The members of two modules")}</div>`;
     const stage = el.firstChild, V = View(stage);
     const P = { ...DEFAULTS, depths: DEFAULTS.depths.slice() };
-    const res = { unit: 150, placements: [{ i: 0, j: 0, w: 3, h: 3, t: 2 }, { i: 3, j: 0, w: 2, h: 2, t: 5 }], cells: [] };
-    V.setBoxes(boxes(res, P, "frame", 2));
+    const res = { unit: 150, placements: [{ i: 0, j: 0, w: 3, h: 3, t: 2 }, { i: 3, j: 0, w: 4, h: 2, t: 3 }, { i: 3, j: 2, w: 2, h: 2, t: 5 }], cells: [] };
+    V.setBoxes(boxes(res, P, "frame", 3));
     V.radius = 700;
-    new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { yaw: -0.62, pitch: 0.36, dist: V.fitRadius(430), t: [375, 215, 0] }); V.redraw(); }).observe(stage);
+    new ResizeObserver(() => { if (!V.resize()) return; Object.assign(V.cam, { yaw: -0.62, pitch: 0.36, dist: V.fitRadius(520), t: [525, 290, 0] }); V.redraw(); }).observe(stage);
   }
 
   /* ================= part: study — one flat arrangement, three relations between size and depth, still =================
@@ -731,5 +815,5 @@
   }
 
   window.LIVE = window.LIVE || {};
-  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, generate, moduleSizes };
+  window.LIVE.lattice = { play, member, modules, bias, study, scales, hierarchy, generate, moduleSizes, assemble, pieceFrame, boxes, shapes: { BEAN, ROUND: catmull(ROUND_PTS) }, DEFAULTS };
 })();
