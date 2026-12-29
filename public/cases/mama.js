@@ -185,6 +185,19 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     { id: "left", kind: "ask", title: "Is a smaller size left?",
       code: `            if not found:
                 break                      # no more of this size fit: on to the next in other_modules` },
+    { id: "rest", kind: "proc", v7: true, title: "Fill what adjacency left empty", text: "A cell stays empty only where every size was forbidden to touch its neighbour. Those are filled last with that rule switched off, so the fill has no holes.",
+      code: `def fill_leftover(active, occupied, other_modules, commit):
+    # adjacency is not asked here: only "inside the curve, and free"
+    for mtype, w, h in other_modules:          # largest first
+        for c in sorted(active):
+            if c in occupied:
+                continue
+            for org in sorted(candidate_origins(c, w, h)):
+                covered = cells_covered(org[0], org[1], w, h)
+                if all(cc in active and cc not in occupied
+                       for cc in covered):
+                    commit(org, w, h, mtype)
+                    break` },
     { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box, the same distance to the front and to the back.",
       code: `def solidify(result, depths_map, unit):
     boxes = []
@@ -307,7 +320,7 @@ def cut_list(placements, pieces, unit, pipe_unit):
   const WIRES = [
     ["in", "family"], ["family", "grid"], ["grid", "inside"], ["inside", "dist", "yes"], ["dist", "center"], ["center", "a"], ["a", "size"],
     ["size", "order"], ["order", "fits"], ["fits", "commit", "yes"], ["commit", "order", "", "back1"], ["fits", "left", "no", "by"],
-    ["left", "size", "yes", "back2"], ["left", "depth", "no"], ["depth", "small"], ["small", "group"], ["group", "frame"], ["frame", "draw"], ["draw", "out"],
+    ["left", "size", "yes", "back2"], ["left", "rest", "no"], ["rest", "depth"], ["depth", "small"], ["small", "group"], ["group", "frame"], ["frame", "draw"], ["draw", "out"],
   ];
 
   /* 004 and 006 of the old export are the broadcast frames and the shoot photographs stacked in pairs: the same

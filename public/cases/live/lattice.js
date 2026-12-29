@@ -12,7 +12,7 @@
      hierarchy  one outline filled three ways, in plan              (SVG)
 
    Order of the rule (v7, 12-29):  closed curve → cells inside → distance to the edge → CENTER (deepest fifth)
-                       → A (the deepest place left) → B … D, greedy → a depth per family → small modules take a
+                       → A (the deepest place left) → B … D, greedy → cells adjacency left empty are filled → a depth per family → small modules take a
                        neighbour's depth → touching modules of one depth are one piece → one frame per piece.
    module_lattice_v7.py (project files, mama-rule-v7/) is the same rule for Grasshopper. */
 (() => {
@@ -193,6 +193,13 @@
         origins.sort((p, q) => q[2] - p[2]);
         for (const [oi, oj] of origins) if (placeable(oi, oj, w, h, t)) { commit(oi, oj, w, h, t); break; }
       }
+    }
+    /* 5b — what is left (v7): a cell stays empty only because adjacency forbade every size there. Those cells are
+            filled last with adjacency switched off, largest size first, so the fill has no holes. */
+    if (adj > 0) for (const [t, w, h] of others) for (const k of cells) {
+      if (type[k]) continue;
+      const ci = k % W, cj = Math.floor(k / W);
+      search: for (let di = 0; di < w; di++) for (let dj = 0; dj < h; dj++) if (free(ci - di, cj - dj, w, h)) { commit(ci - di, cj - dj, w, h, t); break search; }
     }
     let occupied = 0;
     for (const k of cells) if (type[k]) occupied++;
