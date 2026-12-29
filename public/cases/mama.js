@@ -1,6 +1,6 @@
 /* MAMA Opening VCR — the page of its own (mama.html). The page is static; this file does four things:
    1. ("← Back" in the bar and the foot is back.js, as on every project page.)
-   2. the flowchart inside "View algorithm details": the steps, the wires, and the code of the step that is chosen;
+   2. the rule in 04 as a flowchart: the steps, the wires, and the code of the step that is chosen;
    3. the live figures: live/lattice.js is loaded once and fills every [data-live] place
       (the module family, the simulator, the search weights, two modules' members, the depth study);
    4. the gallery at the end of "On air": one photo at a time, previews underneath (same behaviour as project.js). */
@@ -13,10 +13,13 @@
   const F = {};
   LIST.split(" ").forEach(e => { const [f, w, h] = e.split(","); F[+f.slice(0, 3)] = { src: SITE + f + ".webp", thumb: SITE + f + "-s.webp", w: +w, h: +h, cap: "" }; });
 
-  /* ----- the rule as a flowchart: one entry a step, in the order it runs -----
-     kind: term (start / end) · proc (a step) · ask (a question).  phase: the small label of the step it opens.
+  /* ----- the Python of the rule, one entry a step, in the order it runs (until 12-28 these were the boxes of a flowchart;
+     RULE below now names the steps each line of pseudo code shows) -----
+     kind, phase, text: left from the flowchart, not shown.
      code: excerpt from module_lattice_v6.py (comments translated from Korean, "…" where lines are left out, nothing else
-     changed).  live: a figure of live/lattice.js shown with the code.  Wires between the steps: WIRES below. */
+     changed). Steps with v7: true are the 12-29 revision (module_lattice_v7_changes.py in the project files): A's place,
+     the weight n, small modules, pieces, the frame per piece, the drawing. Their Python gives the same pieces and frames
+     as live/lattice.js, but has not yet been run in Rhino.  live: a figure of live/lattice.js shown with the code. */
   const FLOW = [
     { id: "in", kind: "term", phase: "01 · Input", title: "A closed curve, a few numbers", text: "The silhouette drawn by hand; cell size, the largest module, a depth per family.",
       code: `Inputs:
@@ -94,42 +97,44 @@
             center_origin = (oi, oj)
             commit(center_origin, cx, cy, 'CENTER')
             break` },
-    { id: "a", kind: "proc", title: "Place A", text: "The second largest: far from the CENTER, and never touching it.",
-      code: `    # ----- module A -----
-    if a_module and center_origin:
-        a_name, a_w, a_h = a_module
-        valid_placements = []
-        for c in sorted(active):
-            for org in sorted(candidate_origins(c, a_w, a_h)):
-                if is_placeable_separated(org, a_w, a_h, active, occupied,
-                                          a_name, cell_to_type, adj_mode,
-                                          ['CENTER']):
-                    d = distance_between_modules(org, a_w, a_h,
-                                                 center_origin, cx, cy)
-                    valid_placements.append((d, org))
-        if valid_placements:
-            valid_placements.sort(key=lambda v: (-v[0], v[1]))
-            top_n = min(5, len(valid_placements))
-            selected = rng.choice(valid_placements[:top_n])
-            commit(selected[1], a_w, a_h, a_name)` },
+    { id: "a", kind: "proc", v7: true, title: "Place A", text: "The second largest takes the second centre: the deepest place the CENTER has left, at least its own width away.",
+      code: `def place_a(valid_origins, a_w, a_h, center_origin, cx, cy,
+            dist_field, unit, rng):
+    # valid_origins: where A fits and does not touch the CENTER
+    far = [o for o in valid_origins
+           if gap_between(o, a_w, a_h, center_origin, cx, cy) >= a_w]
+    pool = far or [o for o in valid_origins
+                   if gap_between(o, a_w, a_h, center_origin, cx, cy) >= 1]
+    if not pool:
+        return None
+    scored = [(floor_depth(o, a_w, a_h, dist_field), o) for o in pool]
+    top = max(s for s, _ in scored)
+    best = sorted(o for s, o in scored if s >= top - unit / 2.0)
+    return rng.choice(best)
+
+def floor_depth(org, w, h, dist_field):
+    # the shallowest cell under a module: how deep the whole module lies
+    return min(dist_field.get(c, 0)
+               for c in cells_covered(org[0], org[1], w, h))` },
     { id: "size", kind: "proc", title: "Take the next size down", text: "B and its halves, C and its halves, D last.",
       code: `    # ----- B to D: greedy, until nothing fits -----
     for mtype, w, h in other_modules:
         fam = family_of(mtype)
         dead = set()` },
     { id: "order", kind: "proc", title: "Order the empty cells", text: "Random, but weighted by distance: B looks deep inside first, D at the edge, C in between.", live: "bias",
-      cap: "Search weight of each family against n, the distance from the curve.",
+      v7: true, cap: "Search weight of each family against n, the distance from the curve.",
       code: `        while True:
             empty_cells = [c for c in active
                            if c not in occupied and c not in dead]
             …
             ordered = biased_cell_order(empty_cells, fam, gp,
-                                        dist_field, max_dist, rng)
+                                        dist_field, unit, rng)
 
-def biased_cell_order(cells, fam, gp, dist_field, max_dist, rng):
+def biased_cell_order(cells, fam, gp, dist_field, unit, rng):
     …
     def weight(c):
-        n = dist_field.get(c, 0) / max_dist
+        # 0 at the curve, 1 from six cells inwards
+        n = min(1.0, dist_field.get(c, 0) / (6 * unit))
         if fam == 'B':
             base = n
         elif fam == 'D':
@@ -180,7 +185,20 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     { id: "left", kind: "ask", title: "Is a smaller size left?",
       code: `            if not found:
                 break                      # no more of this size fit: on to the next in other_modules` },
-    { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box: the flat fill becomes a relief.",
+    { id: "rest", kind: "proc", v7: true, title: "Fill what adjacency left empty", text: "A cell stays empty only where every size was forbidden to touch its neighbour. Those are filled last with that rule switched off, so the fill has no holes.",
+      code: `def fill_leftover(active, occupied, other_modules, commit):
+    # adjacency is not asked here: only "inside the curve, and free"
+    for mtype, w, h in other_modules:          # largest first
+        for c in sorted(active):
+            if c in occupied:
+                continue
+            for org in sorted(candidate_origins(c, w, h)):
+                covered = cells_covered(org[0], org[1], w, h)
+                if all(cc in active and cc not in occupied
+                       for cc in covered):
+                    commit(org, w, h, mtype)
+                    break` },
+    { id: "depth", kind: "proc", phase: "04 · Depth", title: "Give each family its depth", text: "The larger the module, the deeper its box, the same distance to the front and to the back.",
       code: `def solidify(result, depths_map, unit):
     boxes = []
     depth_assigned = []
@@ -194,33 +212,107 @@ def is_placeable(origin, w, h, active, occupied, module_type,
                             rg.Interval(-d / 2.0, d / 2.0)))
         depth_assigned.append(d)
     return boxes, depth_assigned` },
-    { id: "frame", kind: "proc", phase: "05 · Frame", title: "Turn each box into timber", text: "A square frame on the front and the back face, four posts through the corners: 12 members in one section.", live: "member",
-      cap: "Two neighbours: B (3 × 3 cells, depth 300) and C (2 × 2 cells, depth 200). Eight frame members and four posts each.",
-      code: `def build_module_structure(rect, depth, pipe_unit):
-    ext = 1.0 * pipe_unit           # sides run out to the module's edge
-    protrude = 1.0 * pipe_unit      # how far a post stands proud of the frame
-    half_frame = depth / 2.0        # height of the frame's centre line
-    half_post = half_frame + pipe_unit / 2.0 + protrude   # half a post's length
+    { id: "small", kind: "proc", v7: true, title: "Let a closed-in small module follow its neighbour", text: "A single cell with a module on every side takes the depth of the neighbour it shares most edge with. One with a side open to the curve stays shallow.",
+      code: `    # a small module that is closed in on every side
+    # takes a larger neighbour's depth
+    for k, (org, w, h, mtype, rect) in enumerate(placements):
+        if area[k] > absorb:
+            continue
+        if sum(share[k].values()) < 2 * (w + h):
+            continue        # a side is open: as shallow as its family
+        best, length = None, 0
+        for b in sorted(share[k]):
+            if area[b] <= absorb:
+                continue
+            l = share[k][b]
+            # longest shared edge; of equals, the shallower
+            if l > length or (l == length and own[b] < own[best]):
+                best, length = b, l
+        if best is not None:
+            depth_of[k] = own[best]` },
+    { id: "group", kind: "proc", phase: "05 · Pieces", v7: true, title: "Join modules of one depth", text: "Modules that touch along an edge and have the same depth become one piece: one thing to cut and to carry.",
+      code: `    # touching modules of one depth are one piece
+    root = list(range(len(placements)))
+    def find(a):
+        while root[a] != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+    for k in range(len(placements)):
+        for b in share[k]:
+            if depth_of[k] == depth_of[b]:
+                root[find(k)] = find(b)
+    index, pieces = {}, []
+    for k in range(len(placements)):
+        r = find(k)
+        if r not in index:
+            index[r] = len(pieces)
+            pieces.append({'depth': depth_of[k], 'mods': []})
+        pieces[index[r]]['mods'].append(k)
+    return depth_of, pieces` },
+    { id: "frame", kind: "proc", v7: true, title: "Frame each piece in timber", text: "A frame on the front and the back. Every module edge is one member, a shared edge is cut once, and a post stands wherever members meet.", live: "member",
+      cap: "B (3 × 3 cells) and Bh (4 × 2) have the same depth, 300, and are one piece: the edge they share is one member, not two. C (2 × 2, depth 200) is shallower and keeps a frame of its own.",
+      code: `def piece_frame(placements, piece, unit, pipe_unit):
     …
-    # ----- front and back frame -----
-    for k in range(4):
+    def seg(p, q):          # the cells on the two sides of a unit of edge
+        lo, hi = owner.get(p), owner.get(q)
+        if lo is None and hi is None: return 0
+        if lo is None: return 1     # outline, inside on the high side
+        if hi is None: return -1    # outline, inside on the low side
+        return 2 if lo != hi else 0 # shared by two modules: one member
+    …
+    runs = []
+    for i in range(a, c1 + 1):      # members along Y, line by line
+        start, was = b, 0
+        for j in range(b, e + 1):
+            s = v_seg(i, j) if j < e else 0
+            if s != was:
+                if was:             # the outline is inset by one section
+                    runs.append((0, i * unit + (0 if was == 2 else was * inset),
+                                 start * unit + dy(i, start) - pipe_unit,
+                                 j * unit + dy(i, j) + pipe_unit))
+                start, was = j, s
+    …                               # the same along X
+    posts = [(i * unit + dx(i, j), j * unit + dy(i, j))
+             for i in range(a, c1 + 1) for j in range(b, e + 1)
+             if (v_seg(i, j - 1) or v_seg(i, j))
+             and (h_seg(i - 1, j) or h_seg(i, j))]
+    return runs, posts` },
+    { id: "draw", kind: "proc", phase: "06 · Drawing", v7: true, title: "Lay the pieces flat, by depth", text: "Each frame is flat already. One row per depth, deepest first, every piece labelled and cut twice; posts are counted by length.",
+      code: `def cut_drawing(placements, pieces, unit, pipe_unit,
+                origin_x=0.0, origin_y=-2000.0, gap=150.0):
+    …
+    order = sorted(range(len(pieces)),
+                   key=lambda n: (-pieces[n]['depth'], n))
+    for n in order:
+        pc = pieces[n]
+        runs, posts = piece_frame(placements, pc, unit, pipe_unit)
+        rects = []
+        for axis, at, start, end in runs:
+            if axis == 0: rects.append((at - half, start, at + half, end))
+            else:         rects.append((start, at - half, end, at + half))
         …
-        base_from = p0 - u * ext
-        base_to = p1 + u * ext
-        for s in (1.0, -1.0):
-            mv = n * (s * half_frame)
-            ln = rg.Line(base_from + mv, base_to + mv)
+        if pc['depth'] != row_depth:        # a new row for a new depth
             …
-    # ----- depth posts (standing proud of the frame) -----
-    for p in corners:
-        d_line = rg.Line(p - n * half_post, p + n * half_post)
-        …` },
-    { id: "out", kind: "term", title: "The set, as timber members", text: "Frames and posts, a branch per module, ready to be cut.",
+        union = rg.Curve.CreateBooleanUnion(crvs, 0.01)
+        curves.extend(union if union else crvs)
+        labels.append(("D%d-%02d  x2" % (int(pc['depth']), count),
+                       rg.Point3d(x, y + gap / 3.0, 0)))
+        …
+
+def cut_list(placements, pieces, unit, pipe_unit):
+    …
+        row['pieces'] += 1
+        row['frames_to_cut'] += 2           # front and back
+        row['posts'] += len(posts)          # length = depth + 3 sections` },
+    { id: "out", kind: "term", title: "The set, ready to cut", text: "Frames to cut by piece, posts by length, and the model they came from.",
       code: `Outputs:
     boxes        : DataTree[Box]    massing, a branch per family
     depth_boxes  : DataTree[Box]    a branch per depth, shallow to deep
-    frame_pipes  : DataTree[Box]    front and back frame members, a branch per module
-    depth_pipes  : DataTree[Box]    depth posts, a branch per module
+    frame_pipes  : DataTree[Box]    front and back frame members, a branch per piece
+    depth_pipes  : DataTree[Box]    depth posts, a branch per piece
+    cut_curves   : DataTree[Curve]  the flat frames, a branch per depth
+    cut_list     : per depth: pieces, frames to cut, posts and their length
     …` },
   ];
   /* from, to, label, route.  route: "" straight down · "back1" / "back2" up the left side (inner / outer lane) ·
@@ -228,7 +320,7 @@ def is_placeable(origin, w, h, active, occupied, module_type,
   const WIRES = [
     ["in", "family"], ["family", "grid"], ["grid", "inside"], ["inside", "dist", "yes"], ["dist", "center"], ["center", "a"], ["a", "size"],
     ["size", "order"], ["order", "fits"], ["fits", "commit", "yes"], ["commit", "order", "", "back1"], ["fits", "left", "no", "by"],
-    ["left", "size", "yes", "back2"], ["left", "depth", "no"], ["depth", "frame"], ["frame", "out"],
+    ["left", "size", "yes", "back2"], ["left", "rest", "no"], ["rest", "depth"], ["depth", "small"], ["small", "group"], ["group", "frame"], ["frame", "draw"], ["draw", "out"],
   ];
 
   /* 004 and 006 of the old export are the broadcast frames and the shoot photographs stacked in pairs: the same
@@ -249,7 +341,7 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     const svg = box.firstChild, flowBox = box.querySelector(".fc-flow"), side = box.querySelector(".fc-side");
     const node = id => box.querySelector(`[data-n="${id}"]`), panel = id => box.querySelector(`#fc-${id}`);
     const narrow = matchMedia("(max-width: 900px)");
-    let on = FLOW[0].id;
+    let on = "order";
     const draw = () => {
       const o = box.getBoundingClientRect(); if (!o.width) return;
       const R = {};
@@ -296,7 +388,6 @@ def is_placeable(origin, w, h, active, occupied, module_type,
     box.addEventListener("click", e => { const n = e.target.closest(".fc-node"); if (n) choose(n.dataset.n); });
     new ResizeObserver(place).observe(flowBox);            // also when the details open
     FLOW.forEach(s => s.live && new ResizeObserver(() => s.id === on && place()).observe(panel(s.id)));   // a live figure gets its height late
-    box.closest("details").addEventListener("toggle", place);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     choose(on);
   })();
