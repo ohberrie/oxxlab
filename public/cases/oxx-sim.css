@@ -40,7 +40,7 @@
 .ox-eng .panel p { margin: 0; color: var(--mut); font-size: 12px; line-height: 18px; flex-basis: 100%; }
 .ox-eng .ctl { display: grid; grid-template-columns: auto auto; gap: 1px 10px; align-items: baseline; min-width: 140px; flex: 1 1 140px; max-width: 260px; font-size: 12px; line-height: 18px; }
 .ox-eng .ctl label { color: var(--mut); }
-.ox-eng .ctl output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.ox-eng .ctl output { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
 .ox-eng .ctl input { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--ink); }
 .ox-eng .ctl.auto output { color: var(--mut); }
 .ox-eng .ctl .lab { display: flex; gap: 6px; align-items: baseline; }
@@ -77,6 +77,7 @@
 .ox-eng .rhead { position: sticky; top: 0; background: var(--bg); padding: 14px 0 10px; z-index: 2; border-bottom: 1px solid var(--ink); }
 .ox-eng .rhead h4 { font: 600 14px/20px var(--f); margin: 0; }
 .ox-eng .rhead p { margin: 1px 0 10px; color: var(--mut); font-size: 12px; line-height: 18px; }
+.ox-eng .more { display: none; }
 .ox-eng .seg { display: flex; }
 .ox-eng .seg button { flex: 1; font-size: 12px; padding: 5px 6px; }
 .ox-eng .seg button + button { border-left: 0; }
@@ -100,11 +101,24 @@
 @media (max-width: 900px) {
   .ox-eng { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
   .ox-eng .left { border-right: 0; }
-  .ox-eng .stage { flex: none; height: 46vh; min-height: 280px; }
+  .ox-eng .stage { flex: none; height: 320px; }
   .ox-eng .sentence { font-size: 18px; line-height: 29px; }
   .ox-eng .common .ctl { flex-basis: 40%; min-width: 0; }
-  .ox-eng .hint, .ox-eng .random { display: none; }
+  .ox-eng .random { display: none; }
   .ox-eng .right { overflow: visible; border-top: 1px solid var(--line); }
   .ox-eng .rhead { position: static; }
+  /* phones: the cards are folded away until asked for; every rule change is already under its phrase */
+  .ox-eng .more { display: block; width: 100%; padding: 9px 10px; font-size: 13px; font-weight: 600; }
+  .ox-eng:not(.open) .seg, .ox-eng:not(.open) #oe-field, .ox-eng:not(.open) details { display: none; }
+  .ox-eng:not(.open) .rhead { border-bottom: 0; padding-bottom: 14px; } .ox-eng:not(.open) .right { padding-bottom: 0; }
+  .ox-eng.open .more { margin-bottom: 10px; }
+  .ox-eng .rhead p { font-size: 13px; }
+  .ox-eng .grid b { font-size: 12.5px; } .ox-eng .grid i { font-size: 11.5px; }
+  .ox-eng .rules button, .ox-eng .opt button { font-size: 13px; padding: 7px 10px; }
+  .ox-eng .ctl { font-size: 13px; grid-template-columns: minmax(0, 1fr) auto; } .ox-eng .common .ctl { flex-basis: 100%; } .ox-eng .ctl .pin { font-size: 11.5px; line-height: 18px; padding: 0 7px; }
+  .ox-eng .views button { font-size: 13px; padding: 6px 10px; }
+  .ox-eng .walk button, .ox-eng .trail button { font-size: 13px; }
+  .ox-eng .stages { font-size: 13.5px; gap: 6px 16px; }
   .ox-eng .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (pointer: coarse) { .ox-eng canvas { touch-action: pan-y; } }   /* a finger moving up or down scrolls the page; sideways turns the form */
