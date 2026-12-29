@@ -1,6 +1,6 @@
 /* OXX — the engine window (oxx.html, 05). Always light, like every window on the site. */
 .ox-eng { --ink: #0a0a0a; --mut: #6f6f6f; --line: #dcdcd8; --bg: #fff; --soft: #f3f2ee; --bar: #262626; --accent: #e5484d;
-  display: grid; grid-template-columns: minmax(0, 1fr) 372px; height: 840px; color: var(--ink); font: 400 13px/1.45 var(--f); border-radius: 0 0 9px 9px; overflow: hidden; text-align: left; }
+  display: grid; grid-template-columns: minmax(0, 1fr) 372px;  color: var(--ink); font: 400 13px/1.45 var(--f); border-radius: 0 0 9px 9px; overflow: hidden; text-align: left; }
 .ox-eng *, .ox-eng *::before { box-sizing: border-box; }
 .ox-eng button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); padding: 5px 10px; cursor: pointer; border-radius: 0; margin: 0; }
 .ox-eng button:hover:not(:disabled) { border-color: var(--ink); }
@@ -33,7 +33,7 @@
 .ox-eng .chip.mod { background: none; border-color: var(--ink); }
 .ox-eng .chip.add { background: none; border-style: dashed; border-color: var(--mut); }
 .ox-eng .chip.add span { color: var(--mut); }
-.ox-eng .panel { margin-top: 10px; padding: 10px 12px 12px; border: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; }
+.ox-eng .panel { margin: 0 16px 12px; padding: 10px 12px 12px; border: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-end; }
 .ox-eng .panel[hidden], .ox-eng [hidden] { display: none; }
 .ox-eng .panel h4 { margin: 0; font: 600 11px/16px var(--f); letter-spacing: .06em; text-transform: uppercase; flex-basis: 100%; display: flex; justify-content: space-between; align-items: center; }
 .ox-eng .panel h4 button { border: 0; padding: 0 2px; font-size: 16px; line-height: 1; color: var(--mut); }
@@ -51,7 +51,7 @@
 .ox-eng .opt div { display: flex; }
 .ox-eng .opt button { font-size: 11.5px; padding: 3px 8px; }
 .ox-eng .opt button + button { border-left: 0; }
-.ox-eng .stage { position: relative; flex: 1; min-height: 0; background: var(--soft); }
+.ox-eng .stage { position: relative; flex: none; height: 440px; background: var(--soft); }
 .ox-eng canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .ox-eng canvas:active { cursor: grabbing; }
 .ox-eng .views { position: absolute; left: 12px; top: 12px; display: flex; gap: 4px; flex-wrap: wrap; }
@@ -73,7 +73,7 @@
 .ox-eng .trail button::before { content: counter(s) " "; font-variant-numeric: tabular-nums; opacity: .6; }
 .ox-eng .trail button[aria-current] { color: var(--ink); font-weight: 600; cursor: default; }
 .ox-eng .trail button:hover:not([aria-current]) { color: var(--ink); text-decoration: underline; }
-.ox-eng .right { overflow-y: auto; min-height: 0; padding: 0 14px 40px; position: relative; }
+.ox-eng .right { overflow-y: auto; height: 0; min-height: 100%; padding: 0 14px 40px; position: relative; }
 .ox-eng .rhead { position: sticky; top: 0; background: var(--bg); padding: 14px 0 10px; z-index: 2; border-bottom: 1px solid var(--ink); }
 .ox-eng .rhead h4 { font: 600 14px/20px var(--f); margin: 0; }
 .ox-eng .rhead p { margin: 1px 0 10px; color: var(--mut); font-size: 12px; line-height: 18px; }
@@ -99,13 +99,13 @@
 .ox-eng pre { white-space: pre-wrap; font: 11px/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 8px 0 0; }
 .ox-eng.failed::after { content: "The engine could not start in this browser."; grid-column: 1 / -1; align-self: center; text-align: center; color: var(--mut); }
 @media (max-width: 900px) {
-  .ox-eng { grid-template-columns: minmax(0, 1fr); height: auto; overflow: visible; }
+  .ox-eng { grid-template-columns: minmax(0, 1fr); overflow: visible; }
   .ox-eng .left { border-right: 0; }
   .ox-eng .stage { flex: none; height: 320px; }
   .ox-eng .sentence { font-size: 18px; line-height: 29px; }
   .ox-eng .common .ctl { flex-basis: 40%; min-width: 0; }
   .ox-eng .random { display: none; }
-  .ox-eng .right { overflow: visible; border-top: 1px solid var(--line); }
+  .ox-eng .right { height: auto; min-height: 0; overflow: visible; border-top: 1px solid var(--line); }
   .ox-eng .rhead { position: static; }
   /* phones: the cards are folded away until asked for; every rule change is already under its phrase */
   .ox-eng .more { display: block; width: 100%; padding: 9px 10px; font-size: 13px; font-weight: 600; }
@@ -122,3 +122,30 @@
   .ox-eng .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (pointer: coarse) { .ox-eng canvas { touch-action: pan-y; } }   /* a finger moving up or down scrolls the page; sideways turns the form */
+/* the chain of blocks and the palette (2026-12-29): the composer's nodes, now reading the engine's state */
+.ox-eng .blocks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 13px; padding: 16px 20px 14px; border-top: 1px solid var(--line); }
+.ox-eng .bk { position: relative; min-width: 70px; background: var(--bg); border: 1px solid var(--ink); border-radius: 6px; padding: 6px 10px 8px; cursor: pointer; user-select: none; }
+.ox-eng .bk + .bk::before { content: ""; position: absolute; right: 100%; top: 50%; width: 13px; border-top: 1.2px solid var(--ink); }
+.ox-eng .bk small { display: block; font: 600 9.5px/13px var(--f); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.ox-eng .bk b { display: block; font: 800 14px/19px var(--ft, var(--f)); white-space: nowrap; }
+.ox-eng .bk.o { background: var(--ink); color: var(--bg); padding-right: 26px; } .ox-eng .bk.o small { color: inherit; opacity: .6; }
+.ox-eng .bk.end { border-style: dashed; cursor: default; }
+.ox-eng .bk[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.ox-eng .bk:hover:not(.end) { border-color: var(--accent); }
+.ox-eng .bk select { all: unset; display: block; margin-top: 3px; padding: 0 14px 1px 0; font: 600 11.5px/15px var(--f); cursor: pointer; border-bottom: 1px solid currentColor;
+  background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 6px center / 4px 4px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) right 2px center / 4px 4px no-repeat; }
+.ox-eng .bk select option { color: #0a0a0a; background: #fff; }
+.ox-eng .bk .x { position: absolute; right: 4px; top: 3px; border: 0; padding: 0 4px; font-size: 14px; line-height: 16px; color: inherit; opacity: .7; }
+.ox-eng .bk .x:hover { opacity: 1; }
+.ox-eng .pal { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 12px 20px 12px; border-top: 1px solid var(--line); }
+.ox-eng .pal .grp > b { font: 600 9.5px/13px var(--f); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.ox-eng .pal .grp > div { display: flex; gap: 2px; margin-top: 5px; }
+.ox-eng .pal button { box-sizing: border-box; min-width: 50px; padding: 5px 4px 4px; text-align: center; border: 1px solid transparent; border-radius: 4px; font: 600 10px/13px var(--f); }
+.ox-eng .pal button svg { width: 26px; margin: 0 auto 3px; }
+.ox-eng .pal button[aria-disabled="true"] { opacity: .3; cursor: default; border-color: transparent; }
+.ox-eng .pal button[aria-pressed="true"] { background: rgba(10, 10, 10, .07); color: var(--ink); border-color: var(--ink); }
+@media (max-width: 900px) {
+  .ox-eng .blocks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 14px 16px; } .ox-eng .bk { flex: none; }
+  .ox-eng .bk small { font-size: 10.5px; } .ox-eng .bk b { font-size: 15px; } .ox-eng .bk select { font-size: 13px; line-height: 18px; }
+  .ox-eng .pal { padding: 12px 16px; gap: 12px 20px; } .ox-eng .pal .grp > b { font-size: 11px; } .ox-eng .pal button { font-size: 11.5px; min-width: 56px; padding: 7px 4px 6px; }
+}
