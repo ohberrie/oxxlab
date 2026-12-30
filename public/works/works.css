@@ -275,3 +275,5 @@ body.v-lead .q-grid{grid-template-columns:repeat(4,1fr);gap:44px 16px}
 /* phones: the top right is About alone for now (Berrie, 2026-12-30) */
 @media (max-width:820px){.w-bar .mode{display:none !important}}
 .w-back svg path{stroke-width:2.5}
+/* the bar no longer scales with the window: same place and size as the home and About at every width (Berrie, 2026-12-30) */
+@media (min-width:821px){.w-fit{transform:none !important;width:100% !important;height:62px !important}}

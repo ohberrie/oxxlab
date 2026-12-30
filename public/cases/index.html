@@ -185,6 +185,20 @@
   .roll a { text-decoration: none; }
   .roll-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: baseline; gap: 22px; padding: 22px 0 16px; background: var(--paper); font-size: 13px; }
   .roll-top .word { position: static; margin-right: auto; }
+  .roll-top .r-navs { display: contents; }
+  /* One top bar, the same on every page and at every window size (Berrie, 2026-12-30): it is NOT part of the scaled board.
+     Wordmark 28 / 22, 15px; menu 28 from the right, 24 down, 13px.  The same numbers are in about.html and works/works.css. */
+  .fixbar { display: none; }
+  @media (min-width: 821px) {
+    .fixbar { display: block; position: fixed; left: 0; right: 0; top: 0; height: 0; z-index: 20; }
+    html[data-view="images"] .fixbar { display: none; }
+    .fixbar .word, .fixbar .nav { position: absolute; }
+    .fixbar .word, .roll-top .word { line-height: 20px; }
+    .fixbar .nav, .roll-top .r-navs { line-height: 17px; }
+    .roll-top { display: block; height: 62px; padding: 0; }
+    .roll-top .word { position: absolute; left: 0; top: 22px; margin: 0; }
+    .roll-top .r-navs { position: absolute; right: 0; top: 24px; display: flex; align-items: center; gap: 22px; font-size: 13px; }
+  }
   .roll-top a:hover { text-decoration: underline; text-underline-offset: 4px; }
   /* the measure of the page (Berrie, 12-28, after esdevlin.com): one picture in the middle, about 38% of the window wide,
      white on both sides, the title under its left edge, then a long gap before the next work */
@@ -341,7 +355,7 @@
 
 <div class="roll" id="roll">
   <header class="roll-top"><a class="word" href="./">Ohfromzero.</a>
-    <a class="r-nav" href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></header>
+    <nav class="r-navs"><a class="r-nav" href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav></header>
   <section class="roll-bar"><div class="label">Explore by research group</div>
     <div class="readers" id="roll-readers"></div>
     <div class="call" id="roll-call"></div><p class="say" id="roll-say"></p></section>
@@ -635,6 +649,8 @@
   }
 
   /* ---------- fit the 1440 × 900 board to the window ---------- */
+  // the top bar leaves the scaled board, so its size never follows the window (see .fixbar)
+  (function () { const fb = document.createElement("div"); fb.className = "fixbar"; const w = board.querySelector(":scope > .word"), n = document.getElementById("nav"); if (w && n) { fb.append(w, n); document.body.insertBefore(fb, document.body.firstChild); } })();
   function fit() { const s = Math.min(innerWidth / 1440, innerHeight / 900); board.style.transform = `translate(${((innerWidth - 1440 * s) / 2).toFixed(1)}px, ${((innerHeight - 900 * s) / 2).toFixed(1)}px) scale(${s.toFixed(4)})`;
     const r = document.documentElement.style; r.setProperty("--cell", (12 * s).toFixed(3) + "px"); r.setProperty("--gx", ((innerWidth - 1440 * s) / 2).toFixed(1) + "px"); r.setProperty("--gy", ((innerHeight - 900 * s) / 2).toFixed(1) + "px"); }
   addEventListener("resize", fit); fit();
