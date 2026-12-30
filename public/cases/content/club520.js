@@ -21,6 +21,28 @@
     ],
     hero: a("signage", 2400, 1905),
 
+    /* Works page only (works/work.html); the research page does not read these two.
+       works = the slideshow, in the order Berrie set on 2026-12-30: the sign, the lockups, the mark in use, the card, the mark and its construction, then
+       TYPE 520 (measured, redrawn, four elements, the simulator going through letters, the set).
+       t520_* are captures of ../type520/?still=1.  Other figures of this page (studies, clear space, colours, cover) are left out there.
+       worksMeta = tags and place for the info column. */
+    works: [
+      a("signage", 2400, 1905, "Sign, sample shot from the guidelines."),
+      a("lockups", 1763, 1492, "01 horizontal · 02 vertical · 03 square."),
+      a("court_wide", 1600, 2133, "Barrier nets between the courts."),
+      a("court_close", 721, 960, "The mark on a net sleeve."),
+      a("cards", 2034, 1468, "Business card, 85 × 55 mm, front and back."),
+      a("squared", 932, 321, "The mark: every end cut square."),
+      a("grid", 2016, 867, "The construction grid."),
+      a("concept", 1887, 796, "The path of the ball, and the squares, each divided at the golden ratio."),
+      a("t520_measure", 2400, 1211, "TYPE 520: the logo measured. A division, a bar, a slit and a dot."),
+      a("t520_reconstruct", 2400, 1212, "The numerals drawn again from those numbers alone, under the outline of the logo file."),
+      a("t520_elements", 2400, 1152, "Four elements: quarter, bar, dot, slit."),
+      a("t520_simulating", 1280, 1449, "The simulator, letter after letter."),
+      a("t520_set", 2400, 1565, "The complete set, 62 characters."),
+    ],
+    worksMeta: { Tags: "Brand identity · Computational typography · Commercial", Location: "Seoul, South Korea" },
+
     sections: [
       { title: "", blocks: [
         { t: "lead", text: "A mark for Club 520, a pickleball community: three numerals, and the path of one ball through them." },

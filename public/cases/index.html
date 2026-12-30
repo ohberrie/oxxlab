@@ -212,6 +212,7 @@
   .roll a { text-decoration: none; }
   .roll-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: baseline; gap: 22px; padding: 22px 0 16px; background: var(--paper); font-size: 13px; }
   .roll-top .word { position: static; margin-right: auto; }
+  .t2 { display: block; font-weight: 400; color: #777; }
   .roll-top .r-navs { display: contents; }
   /* One top bar, the same on every page and at every window size (Berrie, 2026-12-30): it is NOT part of the scaled board.
      Wordmark 28 / 22, 15px; menu 28 from the right, 24 down, 13px.  The same numbers are in about.html and works/works.css. */
@@ -463,7 +464,7 @@
       <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
-      <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
+      <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : two(p.title)}</span>
       ${p.wip ? `<span class="wip" aria-hidden="true"></span>` : ""}
       ${p.caption || !link(p) ? `<span class="cap">${link(p) ? p.caption : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>` : ""}`);
     if (link(p)) w.href = link(p);
@@ -538,7 +539,7 @@
     $("#m-index").innerHTML = order.map((id, i) => { const p = P[id], to = link(p);
       return `<li><${to ? `a href="${to}"` : "div"} class="m-row">${g ? `<span class="m-n">${String(i + 1).padStart(2, "0")}</span>` : ""}
         <svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg>
-        <span class="m-t">${p.title}${p.wip ? `<span class="wip">WIP</span>` : ""}${to ? "" : `<small>Coming soon</small>`}</span>
+        <span class="m-t">${two(p.title)}${p.wip ? `<span class="wip">WIP</span>` : ""}${to ? "" : `<small>Coming soon</small>`}</span>
         <span class="m-y">${p.year}</span></${to ? "a" : "div"}></li>`; }).join("");
   }
 
@@ -579,7 +580,7 @@
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
   function roll(g, order) {
     $("#roll-list").innerHTML = order.map((id, i) => { const p = P[id], to = link(p), b = BIG[id], tag = to ? `a href="${to}"` : "div", end = to ? "a" : "div";
-      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${p.title}</b><i>${p.year}</i></span>`, cap = `<span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`;
+      const line = `<span class="r-line"><b>${g ? String(i + 1).padStart(2, "0") + " · " : ""}${two(p.title)}</b><i>${p.year}</i></span>`, cap = `<span class="r-cap">${to ? p.caption || "" : "Coming soon" + (p.caption ? " · " + p.caption : "")}</span>`;
       const lab = `<span class="r-lab"><span class="r-mark"><svg viewBox="0 0 56 56" aria-hidden="true">${MARKS.svg(id, calm || !LIVE.includes(id))}</svg></span>${line}</span>`;
       return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-box"><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${lab}</span>${cap}</${end}></li>`
                : `<li class="none"><${tag}>${lab}${cap}</${end}></li>`; }).join("");
@@ -605,7 +606,7 @@
     $("#roll-say").textContent = g ? g.note : "";
     // Images, all works: first the works shown to the three research groups, in the order Berrie set by hand (2026-12-30);
     // then everything else, newest first as on the map.  The map and the lists keep the order of time.
-    const FIRST = ["club520", "shaper", "mama", "denoise", "workingstones", "saeng", "stage"].filter(id => order.includes(id));
+    const FIRST = ["shaper", "club520", "mama", "denoise", "workingstones", "saeng", "stage"].filter(id => order.includes(id));
     const pics = g ? order : [...FIRST, ...order.filter(id => !FIRST.includes(id))];
     list(g, order); roll(g, pics);
 
@@ -681,6 +682,8 @@
   /* ---------- fit the 1440 × 900 board to the window ---------- */
   // the top bar leaves the scaled board, so its size never follows the window (see .fixbar)
   (function () { const fb = document.createElement("div"); fb.className = "fixbar"; const w = board.querySelector(":scope > .word"), n = document.getElementById("nav"); if (w && n) { fb.append(w, n); document.body.insertBefore(fb, document.body.firstChild); } })();
+  /* "Artist — Song": the song goes on a second, lighter line, no dash */
+  function two(t) { const i = t.indexOf(" — "); return i < 0 ? t : t.slice(0, i) + `<span class="t2">${t.slice(i + 3)}</span>`; }
   function fit() { const s = Math.min(innerWidth / 1440, innerHeight / 900); board.style.transform = `translate(${((innerWidth - 1440 * s) / 2).toFixed(1)}px, ${((innerHeight - 900 * s) / 2).toFixed(1)}px) scale(${s.toFixed(4)})`;
     const r = document.documentElement.style; r.setProperty("--cell", (12 * s).toFixed(3) + "px"); r.setProperty("--gx", ((innerWidth - 1440 * s) / 2).toFixed(1) + "px"); r.setProperty("--gy", ((innerHeight - 900 * s) / 2).toFixed(1) + "px"); }
   addEventListener("resize", fit); fit();

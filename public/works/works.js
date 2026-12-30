@@ -157,6 +157,7 @@ function drawWork() {
 
 /* the photographs of a work: the opening picture, then the gallery; where a page has no gallery, its loose pictures */
 function photosOf(page) {
+  if (page.works) return page.works;   // a page may list its own slideshow for Works (content/club520.js)
   const blocks = page.sections ? page.sections.flatMap(sec => [{ t: "sec", title: sec.title }, ...(sec.blocks || [])]) : (page.blocks || []);
   const flat = !page.sections, hasGallery = blocks.some(b => b.t === "gallery" && b.items.length > 1);
   const shots = page.hero && page.hero.src ? [page.hero] : [];
@@ -170,7 +171,7 @@ function photosOf(page) {
 }
 
 function build(p, page) {
-  const meta = Object.fromEntries(page.meta || []);
+  const meta = Object.assign(Object.fromEntries(page.meta || []), page.worksMeta);   // worksMeta: tags and place a page gives to Works only
   const blocks = page.sections ? page.sections.flatMap(sec => [{ t: "sec", title: sec.title }, ...(sec.blocks || [])]) : (page.blocks || []);
   const flat = !page.sections;
 
@@ -279,7 +280,7 @@ const CAP = {
   mama: ["MAMA 2025 Hong Kong", ["Computational", "Commercial set design", "Production design"], "2025 " + KR],
   shaper: ["SHAPER : Algorithmic Intuition", ["AI_computational", "Architecture", "Experimental"], "2024 " + KR],
   denoise: ["DENOISE - AIAA", ["AI_computational", "Sculptural Installation"], "2025 " + KR],
-  club520: ["TYPE 520", [], "2025"],
+  club520: ["TYPE 520", ["Brand identity", "Computational typography", "Commercial"], "2025.06 " + KR],
   e917: ["Blackhole - IVE", ST(917), "2026.03 " + KR], e929: ["Snake - TAEYONG", ST(929), "2026.05 " + KR],
   e944: ["E.944 Main Stage", ["MCountdown E.944 Main stage", "K-pop stage set design", "Sculptural Installation"], "2026.09 " + KR],
   e912: ["Freak Alarm - ALD1", ST(912), "2026 " + KR], soda: ["Soda - TWS", ST(944), "2026.09 " + KR],
