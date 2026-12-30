@@ -556,7 +556,7 @@
     $("#roll-say").textContent = g ? g.note : "";
     // Images, all works: first the works Berrie puts weight on, in the order they were made (so SHAPER opens and OXX Lab, still going, closes them);
     // then everything else, newest first as on the map (Berrie, 2026-12-30).  FIRST is a starting set, hers to change.  The map and the lists keep the order of time.
-    const FIRST = ["shaper", "club520", "denoise", "mama", "idol", "stage"].filter(id => order.includes(id));
+    const FIRST = ["shaper", "club520", "denoise", "mama", "stage"].filter(id => order.includes(id));
     const pics = g ? order : [...FIRST, ...order.filter(id => !FIRST.includes(id))];
     list(g, order); roll(g, pics);
 
