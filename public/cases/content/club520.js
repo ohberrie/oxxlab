@@ -21,6 +21,33 @@
     ],
     hero: a("signage", 2400, 1905),
 
+    /* Works page only (works/work.html): the slideshow in the order the work was made. The main shot, the studies, the mark and its
+       system, the mark in use, then TYPE 520: the alphabet read back out of the mark. t520_* are captures of ../type520/?still=1. */
+    works: [
+      a("signage", 2400, 1905, "Sign, sample shot from the guidelines."),
+      a("studies_1", 1589, 760, "Study: stacked numerals with the ball’s trajectory."),
+      a("studies_2", 1558, 760, "Study: three discs."),
+      a("candidates", 734, 163, "Two candidates from the proposal: plain geometry, and three paddles."),
+      a("rounded", 947, 324, "The chosen one, first with rounded ends."),
+      a("squared", 932, 321, "Final: every end cut square."),
+      a("concept", 1887, 796, "The path of the ball, and the squares, each divided at the golden ratio."),
+      a("grid", 2016, 867, "The same lines as a construction grid."),
+      a("lockups", 1763, 1492, "01 horizontal · 02 vertical · 03 square."),
+      a("margin", 1485, 672, "Clear space."),
+      a("colours", 1539, 386, "Any colour; only contrast is regulated."),
+      a("cards", 2034, 1468, "Business card, 85 × 55 mm, front and back."),
+      a("cover", 2400, 1352, "Cover of the brand identity guidelines."),
+      a("court_wide", 1600, 2133, "Barrier nets between the courts."),
+      a("court_close", 721, 960, "The mark on a net sleeve."),
+      a("t520_measure", 2400, 1211, "TYPE 520: the logo measured. A division, a bar, a slit and a dot."),
+      a("t520_reconstruct", 2400, 1212, "The numerals drawn again from those numbers alone, under the outline of the logo file."),
+      a("t520_elements", 2400, 1152, "Four elements: quarter, bar, dot, slit."),
+      a("t520_simulator", 2400, 2350, "The rules of one letter, and every build they allow."),
+      a("t520_set", 2400, 1565, "The complete set, 62 characters."),
+      a("t520_alphabet", 2400, 1133, "The mark and its alphabet."),
+      a("t520_slogan", 2016, 742, "The club’s slogan set in TYPE 520."),
+    ],
+
     sections: [
       { title: "", blocks: [
         { t: "lead", text: "A mark for Club 520, a pickleball community: three numerals, and the path of one ball through them." },

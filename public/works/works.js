@@ -157,6 +157,7 @@ function drawWork() {
 
 /* the photographs of a work: the opening picture, then the gallery; where a page has no gallery, its loose pictures */
 function photosOf(page) {
+  if (page.works) return page.works;   // a page may list its own slideshow for Works (content/club520.js)
   const blocks = page.sections ? page.sections.flatMap(sec => [{ t: "sec", title: sec.title }, ...(sec.blocks || [])]) : (page.blocks || []);
   const flat = !page.sections, hasGallery = blocks.some(b => b.t === "gallery" && b.items.length > 1);
   const shots = page.hero && page.hero.src ? [page.hero] : [];
