@@ -48,6 +48,7 @@ const KIND = { mama2026: "production", idol: "production", mama: "production", m
   hub: "academic", youtube: "academic", postcovid: "academic", flow: "academic" };
 const KINDS = ["stage", "production", "commercial", "research", "workshop", "academic"];
 const kind = p => KIND[p.id] || "stage";
+let lanesReady = null;
 function drawKinds(el, view) {
   document.body.classList.add("mono", "v-" + view);
   const num = Object.fromEntries(WORKS.map((p, i) => [p.id, String(i + 1).padStart(2, "0")]));
@@ -57,7 +58,9 @@ function drawKinds(el, view) {
   let html = "";
   if (view === "groups") {
     const groups = []; WORKS.forEach(p => { const k = p.year + "|" + kind(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, year: p.year, kind: kind(p), items: [] }); g.items.push(p); });
-    html = `<main class="ga" id="ga">${groups.map((g, i) => `<section class="g${i % 2 ? " low" : ""}${g.items.length > 4 ? " long" : ""}"><div class="x-lab"><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`).join("")}</main>`;
+    // a long group is cut into rows of four, which then stand over one another; only the first carries the label
+    const rows = groups.flatMap(g => { const out = []; for (let i = 0; i < g.items.length; i += 4) out.push({ ...g, items: g.items.slice(i, i + 4), first: !i }); return out; });
+    html = `<main class="ga" id="ga"><div class="ga-in" id="gain">${rows.map(g => `<section class="g"><div class="x-lab"${g.first ? "" : ' style="visibility:hidden"'}><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`).join("")}</div></main>`;
   } else if (view === "matrix") {
     html = `<main class="gb"><span class="yh"></span>${years.map(y => `<span class="yh">${y}<i>(${WORKS.filter(p => p.year === y).length})</i></span>`).join("")}
       ${KINDS.map(k => `<span class="ch">${k}<i>(${WORKS.filter(p => kind(p) === k).length})</i></span>` + years.map(y => { const c = WORKS.filter(p => p.year === y && kind(p) === k); return `<div class="cell${c.length ? "" : " none"}">${c.map(p => th(p)).join("")}</div>`; }).join("")).join("")}</main>`;
@@ -66,7 +69,39 @@ function drawKinds(el, view) {
   }
   el.outerHTML = html + foot;
   const ga = document.getElementById("ga");
-  if (ga) ga.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { ga.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  if (ga) {
+    ga.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { ga.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+    /* Placing: three lanes, taken in an uneven turn, each row a little off its lane.  A row starts before the one ahead of it has ended (they are on different lanes,
+       so they overlap along the screen), and never runs into the row before it on its own lane.  Time still reads left to right, roughly. */
+    const inn = document.getElementById("gain"), gs = [...inn.children];
+    const LANE = [0, 2, 1, 2, 0, 1, 0, 2, 1], OFF = [0, -14, 10, 6, -8, 14, -4, 8, -12];
+    const place = () => {
+      const H = ga.clientHeight, lanes = [.09, .375, .66].map(k => k * H), end = [0, 0, 0];
+      let x = innerWidth * .123, max = 0;
+      gs.forEach((g, i) => {
+        const lane = LANE[i % LANE.length], w = g.offsetWidth;
+        const left = Math.max(x, end[lane] + 70);
+        g.style.left = left + "px"; g.style.top = lanes[lane] + OFF[i % OFF.length] + "px"; g.dataset.lane = lane;
+        end[lane] = left + w; x = left + Math.max(230, w * .46); max = Math.max(max, left + w);
+      });
+      inn.style.width = max + innerWidth * .3 + "px";
+    };
+    lanesReady = Promise.all([...inn.querySelectorAll("img")].map(i => { i.loading = "eager"; return i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }); })).then(place);
+    addEventListener("resize", place);
+    /* Pointing at a work: it grows, and its other photographs follow one another in it (stills from its gallery, not film). */
+    const cache = {};
+    const photos = id => cache[id] || (cache[id] = fetch(CASES + "content/" + id + ".js").then(r => r.text()).then(t => { const w = {}; new Function("window", t)(w); return photosOf(w.PAGE || {}).slice(0, 7).map(s => CASES + (s.thumb || s.src)); }).catch(() => []));
+    inn.querySelectorAll(".x-th").forEach(a => {
+      const id = new URL(a.href).searchParams.get("id"); let timer, over;
+      a.addEventListener("mouseenter", async () => {
+        const list = await photos(id); if (!a.matches(":hover") || list.length < 2) return;
+        if (!over) { over = new Image(); over.className = "ov"; a.appendChild(over); }
+        let n = 0; const step = () => { n = (n + 1) % list.length; const im = new Image(); im.onload = () => { over.src = im.src; over.classList.add("on"); }; im.src = list[n]; };
+        step(); timer = setInterval(step, 850);
+      });
+      a.addEventListener("mouseleave", () => { clearInterval(timer); if (over) over.classList.remove("on"); });
+    });
+  }
   const read = document.getElementById("read"), rest = read.textContent;
   document.querySelectorAll(".x-th").forEach(a => { a.addEventListener("mouseenter", () => read.textContent = a.dataset.t); a.addEventListener("mouseleave", () => read.textContent = rest); });
 }
@@ -96,21 +131,26 @@ function drawWork() {
   document.head.appendChild(s);
 }
 
-function build(p, page) {
-  const meta = Object.fromEntries(page.meta || []);
+/* the photographs of a work: the opening picture, then the gallery; where a page has no gallery, its loose pictures */
+function photosOf(page) {
   const blocks = page.sections ? page.sections.flatMap(sec => [{ t: "sec", title: sec.title }, ...(sec.blocks || [])]) : (page.blocks || []);
-  const flat = !page.sections;
-
-  /* the photographs: the opening picture, then the gallery; where a page has no gallery, its loose pictures */
-  const hasGallery = blocks.some(b => b.t === "gallery" && b.items.length > 1);
-  let shots = page.hero && page.hero.src ? [page.hero] : [];
+  const flat = !page.sections, hasGallery = blocks.some(b => b.t === "gallery" && b.items.length > 1);
+  const shots = page.hero && page.hero.src ? [page.hero] : [];
   blocks.forEach(b => {
     if (b.t === "gallery") shots.push(...b.items);
     else if (b.t === "fig" && (flat || !hasGallery)) shots.push(b);
     else if (b.t === "plates" && !hasGallery) shots.push(...b.items);
   });
   const seen = {};
-  shots = shots.filter(x => x && x.src && !seen[x.src] && (seen[x.src] = 1));
+  return shots.filter(x => x && x.src && !seen[x.src] && (seen[x.src] = 1));
+}
+
+function build(p, page) {
+  const meta = Object.fromEntries(page.meta || []);
+  const blocks = page.sections ? page.sections.flatMap(sec => [{ t: "sec", title: sec.title }, ...(sec.blocks || [])]) : (page.blocks || []);
+  const flat = !page.sections;
+
+  const shots = photosOf(page);
 
   /* the words: everything written on a photo page; for a study (kind "system") only its opening, the rest is on its own page */
   const study = page.kind === "system" || !!p.href;

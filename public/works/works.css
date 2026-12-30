@@ -77,16 +77,22 @@ body.mono .w-bar nav a:not(.on){color:#8a8a8a}
 .x-foot{display:flex;justify-content:space-between;padding:0 22px 18px;text-transform:uppercase}
 .x-foot span:last-child{color:#8a8a8a}
 
-/* A groups: each year-and-kind is a small row of pictures under its label.  One screen high; the groups stand in two lanes, upper and lower in turn,
-   and the whole thing moves sideways as the wheel turns (Berrie, 2026-12-30: "가로 스크롤") */
+/* A groups: each year-and-kind is a small row of pictures under its label.  One screen high; the rows stand on three lanes and overlap along the screen,
+   and the whole thing moves sideways as the wheel turns (Berrie, 2026-12-30).  works.js sets each row's left and top. */
 body.v-groups{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
-.ga{flex:1;min-height:0;display:flex;align-items:stretch;gap:0;padding:0 30vw 0 12.3vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.ga{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .ga::-webkit-scrollbar{display:none}
-.ga .g{flex:none;align-self:flex-start;margin:15vh 7vw 0 0}
-.ga .g.low{align-self:flex-end;margin:0 7vw 13vh -9vw}
-.ga .g .row{display:flex;gap:15px;height:min(172px,21vh);margin-top:10px}
-.ga .g.long{display:flex;gap:16px}
-.ga .g.long .row{margin-top:0}
+.ga-in{position:relative;height:100%}
+.ga .g{position:absolute;white-space:nowrap}
+.ga .g .row{display:flex;gap:12px;height:min(160px,19vh);margin-top:9px}
+.ga .x-th{transition:transform .28s cubic-bezier(.2,.7,.2,1);transform-origin:center top}
+.ga .g[data-lane="2"] .x-th{transform-origin:center bottom}
+.ga .g[data-lane="1"] .x-th{transform-origin:center center}
+.ga .x-th:hover{transform:scale(2.05);z-index:5}
+.ga .g:hover{z-index:5}
+.ga .x-th .ov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.ga .x-th .ov.on{opacity:1}
+.ga .x-th .n{font-size:5.4px;padding-top:3px}
 
 /* B matrix: one screen; years across, kinds down, every work a small picture in its cell */
 body.v-matrix{height:100vh;overflow:hidden;display:flex;flex-direction:column}
