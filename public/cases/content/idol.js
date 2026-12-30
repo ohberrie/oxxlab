@@ -22,8 +22,9 @@
       ["With", "Knownowbetter studio & CJ ENM"],
       ["Year", "2026 (Sep – Nov)"],
     ],
-    // Berrie, 2026-12-25: her own crop and colour from the Figma frame (logo in view, brighter, cooler), exported 1440 × 760.
-    hero: a("03-logo-wall-top-hero", 1440, 760),
+    // Berrie, 2026-12-30: she replaced the top picture in the Figma frame with a still of the programme (the cast at the round table, her crop and colour); exported from that node, 1440 × 760.
+    // The same picture is the thumbnail everywhere (assets/thumbs/idol-s2.webp) and the picture in the home's Images view.  Before: 03-logo-wall-top-hero.jpg (her crop of 12-25).
+    hero: a("00-broadcast-table-hero", 1440, 760),
 
     sections: [
       { title: "", blocks: [

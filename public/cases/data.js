@@ -72,7 +72,7 @@ const PROJECTS = [
     meta: "Work in progress" },
 
   { id: "idol", title: "Idol’s Table", year: 2026, x: 1220, y: 1030,
-    thumb: "idol-s.webp", slug: "idol",
+    thumb: "idol-s2.webp", slug: "idol",
     caption: "a round table at the centre of a studio set, built as modules",
     meta: "Mnet Plus — set design" },
 
