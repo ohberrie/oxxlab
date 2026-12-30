@@ -315,14 +315,16 @@ function drawOld(el) {
   el.className = "o"; el.innerHTML = cols.map(c => `<ul>${c.map(card).join("")}</ul>`).join("");
   if (!matchMedia("(hover:hover)").matches) return;
   const cache = {}, photos = id => cache[id] || (cache[id] = fetch(CASES + "content/" + id + ".js").then(r => r.text()).then(t => { const w = {}; new Function("window", t)(w); return photosOf(w.PAGE || {}).slice(0, 7).map(s => CASES + (s.thumb || s.src)); }).catch(() => []));
-  el.querySelectorAll("a[data-id]").forEach(a => { const ph = a.querySelector(".ph"), id = a.dataset.id; let timer = 0, ov = null;
+  el.querySelectorAll("a[data-id]").forEach(a => { const ph = a.querySelector(".ph"), id = a.dataset.id; let timer = 0, wait = 0, ov = null; const HOLD = 650;
     a.addEventListener("mouseenter", async () => {
       if (!ov) { ov = document.createElement("img"); ov.className = "ov"; ov.alt = ""; ph.appendChild(ov); }
-      if (MOVE[id]) { ov.src = CASES + MOVE[id]; ov.onload = () => a.matches(":hover") && ov.classList.add("on"); if (ov.complete) ov.classList.add("on"); return; }
-      const ps = await photos(id); if (!a.matches(":hover") || ps.length < 2) return;
+      // the thumbnail stays a moment (HOLD) before anything else shows; what follows is fetched meanwhile
+      const hold = new Promise(r => { wait = setTimeout(r, HOLD); });
+      if (MOVE[id]) { const im = new Image(); im.src = CASES + MOVE[id]; await hold; if (!a.matches(":hover")) return; ov.src = im.src; ov.onload = () => a.matches(":hover") && ov.classList.add("on"); if (ov.complete) ov.classList.add("on"); return; }
+      const [ps] = await Promise.all([photos(id), hold]); if (!a.matches(":hover") || ps.length < 2) return;
       let i = 0; const step = () => { i = (i + 1) % ps.length; const im = new Image(); im.onload = () => { if (a.matches(":hover")) { ov.src = ps[i]; ov.classList.add("on"); } }; im.src = ps[i]; };
       step(); timer = setInterval(step, 900);
     });
-    a.addEventListener("mouseleave", () => { clearInterval(timer); if (ov) ov.classList.remove("on"); });
+    a.addEventListener("mouseleave", () => { clearInterval(timer); clearTimeout(wait); if (ov) ov.classList.remove("on"); });
   });
 }
