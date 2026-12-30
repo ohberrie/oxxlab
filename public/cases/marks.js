@@ -9,7 +9,8 @@
      angles  0°, 30°, 45°, 60°, 90° and the turns of 8 and 24; curves are arcs of circles
      weight  ink covers about 30 to 60 % of the field; no more than 16 parts
    Exceptions, each for its work's own logic: SAENG's rings are strokes; E.917's wedges follow one point, not the angles; E.932's arm is 3.5;
-   E.944's blades close to a point and the mark is light (about 18 %): it is drawn low and long, as the stage was.
+   E.944's blades close to a point, and the mark is drawn low and long, as the stage was: so that it does not
+   look small beside the others it is set at 4/3, 64 wide, and runs past the field on both sides.
    A mark that moves (LIVE) is a work made by a rule; it moves the way the rule runs. All motion is SMIL inside the
    mark, so one svg.pauseAnimations() holds a mark still, and svg(id, true) leaves the motion out altogether.
    Every loop starts on the finished drawing, so a mark held at time 0 is complete.
@@ -154,7 +155,11 @@ window.MARKS = (() => {
   /* Broadgate Circle — terraces in a ring around an arena, open on one side */
   const broadgate = () => solid([0, 2, 3, 4, 5, 6, 7].map(k => arc(28, 28, 24, 13, 45 * k, 45 * k + 45, 1)).join("") + disc(28, 28, 9));
   /* Coquimbo : Ironbelt — city blocks either side of the old rail belt; the belt is open ground with the one line of rail in it */
-  const coquimbo = () => solid([[0, 12], [14, 8], [24, 14], [40, 8]].map(([y, h]) => rect(4, 4 + y, 14, h)).join("") + [[0, 8], [10, 14], [26, 10], [38, 10]].map(([y, h]) => rect(38, 4 + y, 14, h)).join("") + rect(26, 4, 4, 48));
+  /* Coquimbo: the blocks stand back to a wider belt (columns 10); one band leaves the left side high, crosses the rail
+     on a long S and lands low on the right; the rail stops 2 short of it above and below (Berrie's pick E1, 2026-12-30) */
+  const coquimbo = () => solid([[0, 12], [14, 8], [24, 14], [40, 8]].map(([y, h]) => rect(4, 4 + y, 10, h)).join("") + [[0, 8], [10, 14], [26, 10], [38, 10]].map(([y, h]) => rect(42, 4 + y, 10, h)).join("")
+    + "M14 10A16 16 0 0 1 30 26L30 30A12 12 0 0 0 42 42L42 46A16 16 0 0 1 26 30L26 26A12 12 0 0 0 14 14Z"
+    + "M26 4H30V17.75A18 18 0 0 0 26 12.58Z" + "M30 52H26V38.25A18 18 0 0 0 30 43.42Z");
   /* The Wave — plywood ribs, their tops cut to one wave: two arcs of one circle (r 13), a crest and a trough */
   const wave = () => { const R = 13, top = x => (x < 28 ? 33 - Math.sqrt(R * R - (x - 16) ** 2) : 23 + Math.sqrt(R * R - (x - 40) ** 2));
     return solid(Array.from({ length: 8 }, (_, i) => 5 + i * 6).map(x => `M${x} 52L${x} ${f(top(x))}A${R} ${R} 0 0 ${x < 28 ? 1 : 0} ${x + 4} ${f(top(x + 4))}L${x + 4} 52Z`).join("")); };
@@ -201,12 +206,12 @@ window.MARKS = (() => {
   /* E.944 Main Stage — a stage imagined as tearing, tearing long (Berrie, 12-30): a low leaning body between two arcs of radius 90,
      a blade come away above to the left and one below to the right. One slant of 60° cuts every end; each blade starts 4 tall on the
      body's own slant, 2 off its edge, and closes to a point. Turned half a turn it is the same. */
-  const e944 = () => { const R = 90, g = 2, t = 4, tip = 25, K = 1 / T3, cy = 23 - R, yb = (r, x) => cy + Math.sqrt(r * r - (x - 28) ** 2), P = q => f(q[0]) + " " + f(q[1]), turn = q => [56 - q[0], 56 - q[1]];
+  const e944 = () => { const R = 90, g = 2, t = 4, tip = 25, K = 1 / T3, cy = 23 - R, yb = (r, x) => cy + Math.sqrt(r * r - (x - 28) ** 2), S = 4 / 3, P = q => f(28 + (q[0] - 28) * S) + " " + f(28 + (q[1] - 28) * S), A = r => f(r * S), turn = q => [56 - q[0], 56 - q[1]];
     const on = (r, q) => { let x = q[0]; for (let i = 0; i < 30; i++) x = q[0] + (yb(r, x) - q[1]) * K; return [x, yb(r, x)]; };   // where the slant through q meets the arc of radius r
     let xt = 9, tl, a, d; for (let i = 0; i < 40; i++) { tl = [xt, yb(R, xt)]; a = on(R - g, tl); d = [a[0] - t * K, a[1] - t]; xt += 4 - d[0]; }   // the blade's sharp corner stands on the field's edge
-    let x = 15, y; for (let i = 0; i < 30; i++) { y = 56 - cy - Math.sqrt(R * R - (x - 28) ** 2); x = tl[0] + (y - tl[1]) * K; } const bl = [x, y], b = [tip, yb(R - g, tip)], Rt = f(R * .75);
-    const blade = T => `M${P(T(a))}A${R - g} ${R - g} 0 0 0 ${P(T(b))}A${Rt} ${Rt} 0 0 1 ${P(T(d))}Z`;
-    return solid(`M${P(tl)}A${R} ${R} 0 0 0 ${P(turn(bl))}L${P(turn(tl))}A${R} ${R} 0 0 0 ${P(bl)}Z` + blade(q => q) + blade(turn)); };
+    let x = 15, y; for (let i = 0; i < 30; i++) { y = 56 - cy - Math.sqrt(R * R - (x - 28) ** 2); x = tl[0] + (y - tl[1]) * K; } const bl = [x, y], b = [tip, yb(R - g, tip)], Rt = A(R * .75);
+    const blade = T => `M${P(T(a))}A${A(R - g)} ${A(R - g)} 0 0 0 ${P(T(b))}A${Rt} ${Rt} 0 0 1 ${P(T(d))}Z`;
+    return solid(`M${P(tl)}A${A(R)} ${A(R)} 0 0 0 ${P(turn(bl))}L${P(turn(tl))}A${A(R)} ${A(R)} 0 0 0 ${P(bl)}Z` + blade(q => q) + blade(turn)); };
   /* E.949 Collapsed Club — a square of truss; its top beam, a truss of two chords, come down at one end at 30°; the posts stop 2 short of it */
   const e949 = () => { const k = Math.tan(rad(30)), c = 1 / Math.cos(rad(30)), top = x => 11 + k * (x - 4) + 7 * c;
     return solid(lean([4, 11 - 3 * c], 30) + lean([4, 11 + 3 * c], 30) + poly([[8, top(8)], [12, top(12)], [12, 52], [8, 52]]) + poly([[44, top(44)], [48, top(48)], [48, 52], [44, 52]]) + rect(8, 48, 40, 4)); };
@@ -223,7 +228,7 @@ window.MARKS = (() => {
     saeng: "the ritual’s water, answering a touch", aa: "straight timber laid into a ring, hung from a tree", workingstones: "coursed blocks, one bay left open",
     idol: "a round table in four modules; one comes out", hwanseung: "twelve X-rooms around one sculpture room", mama2026: "a laboratory shelf, its boards stopping at a strand of DNA", mamazb1: "tins stacked on the set’s table",
     flow: "one ceiling coming down into its piers", postcovid: "two seats, a screen between them", youtube: "the loop of the algorithm, one person inside it", hub: "one round room, four others docking onto it",
-    herbology: "arches set one inside the next", artbasel: "where hands touch a fair’s furniture, as dots", broadgate: "terraces in a ring around an arena", coquimbo: "city blocks either side of the old rail belt",
+    herbology: "arches set one inside the next", artbasel: "where hands touch a fair’s furniture, as dots", broadgate: "terraces in a ring around an arena", coquimbo: "city blocks either side of the old rail belt, and one band crossing it",
     wave: "plywood ribs, their tops cut to one wave", iland2: "spheres that merge as they grow", jungdong: "a gate folded from two triangular planes",
     e904: "frames set leaning across one another", e909: "rods hung from the roof, their ends drawing a point", ald1: "planes hung at different heights, a house under them", e912: "one room in fragments, the tape let go across it",
     e917: "planes closing on one point: one solid, one in wedges", e920: "square lights hung as a ceiling", e923: "a ball court, its lines cut out", e926: "a dial and its two hands", e929: "a spine bending twice, vertebra by vertebra",
