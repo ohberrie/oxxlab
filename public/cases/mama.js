@@ -54,8 +54,11 @@
   /* ----- the flowchart: the steps in a column, the wires drawn over them ----- */
   (() => {
     const box = $("#mmFc"); if (!box) return;
+    /* three columns, read left to right: what goes in and the grid · the fill · depth, pieces and the drawing.
+       On a narrow screen the columns stand under each other and the chart is one column again (12-30). */
+    const COLS = [["in", "dist"], ["center", "rest"], ["depth", "out"]];
     box.innerHTML = `<svg class="fc-wires" aria-hidden="true"></svg>
-      <div class="fc-flow">${FLOW.map(s => `<div class="fc-node ${s.kind}" data-n="${s.id}">${s.phase ? `<small>${esc(s.phase)}</small>` : ""}<b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ""}</div>`).join("")}</div>`;
+      <div class="fc-flow">${COLS.map(c => `<div class="fc-col">${FLOW.slice(FLOW.findIndex(s => s.id === c[0]), FLOW.findIndex(s => s.id === c[1]) + 1).map(s => `<div class="fc-node ${s.kind}" data-n="${s.id}">${s.phase ? `<small>${esc(s.phase)}</small>` : ""}<b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ""}</div>`).join("")}</div>`).join("")}</div>`;
     const svg = box.firstChild, flowBox = box.querySelector(".fc-flow");
     const node = id => box.querySelector(`[data-n="${id}"]`);
     const draw = () => {
@@ -73,6 +76,11 @@
       });
       WIRES.forEach(([a, b, label, route]) => {
         const p = R[a], q = R[b];
+        if (!route && Math.abs(p.x - q.x) > 2) {         // on to the next column: out to the right, up, and in from above
+          const x = p.r + 54, y = q.t - 26;
+          g += line([[p.r, p.y], [x, p.y], [x, y], [q.x, y], [q.x, q.t]]) + head(q.x, q.t, "d");
+          return;
+        }
         if (!route) { g += line([[p.x, p.b], [q.x, q.t]]) + head(q.x, q.t, "d") + (label ? text(p.x + 9, p.b + 15, label) : ""); return; }
         if (route === "by") {
           const x = p.r + 24, y = q.t - 16;
