@@ -11,10 +11,13 @@
 </head>
 <!-- Works: the plain portfolio. Photographs first; the research map is at ../cases/ (and stays the home of ohfromzero.com). -->
 <body>
-<header class="w-bar">
-  <a class="home" href="./"><b>Berrie Oh</b></a>
-  <nav><a href="../cases/about.html">About</a><span class="mode" data-at="work"><a href="./">Work</a><a href="../cases/">Research</a></span></nav>
-</header>
+<header class="w-bar"><div class="w-fit" id="wfit">
+  <a class="word" href="./">Ohfromzero.</a>
+  <nav class="nav"><a href="../cases/about.html">About</a><span class="mode" data-at="work"><a href="./">Work</a><a href="../cases/">Research</a></span></nav>
+</div></header>
+<script>/* the bar is the research home's own (cases/index.html .board): the same 1440 by 900 frame, fitted to the window the same way, so the switch changes nothing but what is shown */
+(function () { var f = document.getElementById("wfit"); function fit() { if (innerWidth <= 820) { f.style.transform = ""; return; } var s = Math.min(innerWidth / 1440, innerHeight / 900);
+  f.style.transform = "translate(" + ((innerWidth - 1440 * s) / 2).toFixed(1) + "px, " + ((innerHeight - 900 * s) / 2).toFixed(1) + "px) scale(" + s.toFixed(4) + ")"; } addEventListener("resize", fit); fit(); })();</script>
 <div class="w-grid" id="grid"></div>
 <script src="../cases/data.js"></script>
 <script src="../cases/archive.data.js"></script>

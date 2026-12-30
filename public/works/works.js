@@ -61,12 +61,14 @@ function drawKinds(el, view) {
     // a long group is cut into rows of four, which then stand over one another; only the first carries the label
     const rows = groups.flatMap(g => { const out = []; for (let i = 0; i < g.items.length; i += 4) out.push({ ...g, items: g.items.slice(i, i + 4), first: !i }); return out; });
     /* Lines about Berrie, set in the emptier stretches.  Every one is taken word for word from the About page (cases/about.html); placeholders until she writes her own. */
-    const NOTES = ["Designer exploring systems and forms.", "Making reveals principles. Principles open new possibilities for making.", "I design objects, installations, and performance spaces.", "My practice moves between creating forms and understanding the principles behind them.", "I am interested not only in what can be made, but in discovering new ways to make it.", "Designer & researcher · Seoul, South Korea"];
+    // The first stands under her name and says what she works on, from objects to performance spaces; it leads to About (Berrie, 2026-12-30).
+    const NOTES = ["I design objects, installations, and performance spaces.", "Making reveals principles. Principles open new possibilities for making.", "I am a designer and independent researcher working across computational design, spatial environments, and physical making.", "My practice moves between creating forms and understanding the principles behind them.", "I am interested not only in what can be made, but in discovering new ways to make it.", "Designer & researcher · Seoul, South Korea"];
     const SIZE = [1, 1.24, .82, 1, 1.24, .82, 1.1, .82, 1.24, 1, .82, 1.1];
     const every = Math.max(2, Math.round(rows.length / NOTES.length));
     const parts = []; let ni = 0;
     rows.forEach((g, i) => {
-      if (i % every === 1 && ni < NOTES.length) parts.push(`<a class="g note" href="${CASES}about.html"><small>(${"abcdef"[ni]})</small><p>${esc(NOTES[ni++])}</p></a>`);
+      if (i % every === 1 && ni < NOTES.length) { parts.push(ni ? `<a class="g note" href="${CASES}about.html"><small>(${"abcdef"[ni]})</small><p>${esc(NOTES[ni])}</p></a>`
+        : `<a class="g note who" href="${CASES}about.html"><small>(a)</small><b>Berrie Oh</b><p>${esc(NOTES[0])}</p><i>About →</i></a>`); ni++; }
       parts.push(`<section class="g" style="--k:${SIZE[i % SIZE.length]}"><div class="x-lab"${g.first ? "" : ' style="visibility:hidden"'}><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`);
     });
     html = `<main class="ga" id="ga"><div class="ga-in" id="gain">${parts.join("")}</div></main>`;
