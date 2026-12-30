@@ -270,3 +270,5 @@ body.v-lead .q-grid{grid-template-columns:repeat(4,1fr);gap:44px 16px}
 .o b{font-weight:400;font-size:14.5px;color:#111;margin:14px 13px 4px}
 .o a>span:not(.ph){font-size:12px;line-height:1.6;color:#9a9a9a}
 .o .tg i{font-style:normal;margin-right:14px;white-space:nowrap}
+/* phones: caption lines share one left edge, and the tags wrap instead of running off the screen */
+@media (max-width:700px){.o b{margin:12px 20px 3px;font-size:14px}.o a>span:not(.ph){margin:0 20px;font-size:11.5px}.o a>span.tg:not(.ph){display:flex;flex-wrap:wrap;gap:0 12px}.o .tg i{margin-right:0}}
