@@ -133,7 +133,7 @@
              : `<div class="sp-hero soon">${p.wip ? "WORK IN PROGRESS" : "IMAGES TO COME"}</div>`}
       <div class="in">
         <header class="sp-title">
-          <div>${eyebrow ? `<p class="sp-eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${esc(page.title || p.title)}</h1>${page.subtitle ? `<p class="sp-sub">${esc(page.subtitle)}</p>` : ""}</div>
+          <div>${eyebrow ? `<p class="sp-eyebrow">${esc(eyebrow)}</p>` : ""}<h1>${(t => { const i = t.indexOf(" — "); return i < 0 ? esc(t) : esc(t.slice(0, i)) + `<span class="t2">${esc(t.slice(i + 3))}</span>`; })(page.title || p.title)}</h1>${page.subtitle ? `<p class="sp-sub">${esc(page.subtitle)}</p>` : ""}</div>
           ${caption ? `<p class="sp-lead">${esc(caption)}</p>` : ""}
         </header>
         <div class="sp-facts">${meta.map(([k, v]) => `<div><small>${esc(k)}</small>${esc(v)}</div>`).join("")}</div>
