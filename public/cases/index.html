@@ -554,9 +554,9 @@
     $("#roll-call").innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
                                   : `all<i>(</i> works <i>)</i> <i>→</i> ${WORKS.length} works<i>, newest first</i>`;
     $("#roll-say").textContent = g ? g.note : "";
-    // Images, all works: first the works Berrie puts weight on, in the order they were made (so SHAPER opens and OXX Lab, still going, closes them);
-    // then everything else, newest first as on the map (Berrie, 2026-12-30).  FIRST is a starting set, hers to change.  The map and the lists keep the order of time.
-    const FIRST = ["workingstones", "shaper", "club520", "denoise", "mama", "stage"].filter(id => order.includes(id));
+    // Images, all works: first the works the three research groups are shown (every work in RUNS), in the order they were made, so OXX Lab, still going, closes them;
+    // then everything else, newest first as on the map (Berrie, 2026-12-30).  The map and the lists keep the order of time.
+    const told = new Set(Object.values(RUNS).flat()), FIRST = order.filter(id => told.has(id)).reverse();
     const pics = g ? order : [...FIRST, ...order.filter(id => !FIRST.includes(id))];
     list(g, order); roll(g, pics);
 
