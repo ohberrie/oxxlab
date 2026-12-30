@@ -169,6 +169,21 @@
   .board.pre svg.lines, .board.pre .endcap { opacity: .22; }
   .board[data-for="all"] .w.hot .title { left: -34px; width: 180px; font-size: 12px; }
 
+  /* PROPOSAL (2026-12-30, preview switch ?sel=tone|size|name, may be combined with "+"): the selected works stand out on the all-works map */
+  .board.dense[data-for="all"][data-sel~="tone"]:not(.peek):not(.pre) .w:not(.pick) .mark { opacity: .32; }
+  .board.dense[data-for="all"][data-sel~="tone"]:not(.peek):not(.pre) .w:not(.pick) .node { background: var(--line-light); }
+  .board.dense[data-for="all"][data-sel~="size"] .w.pick .mark { transform: scale(1); }
+  .board.dense[data-for="all"][data-sel~="size"] .w.pick.nl .mark { transform: translateX(-16px) scale(1); } .board.dense[data-for="all"][data-sel~="size"] .w.pick.nr .mark { transform: translateX(16px) scale(1); }
+  .board.dense[data-for="all"][data-sel~="size"] .w.pick.low .mark { transform: translateY(78px) scale(1); }
+  .board.dense[data-for="all"][data-sel~="size"] .w.pick .node { transform: none; }
+  .board.dense[data-for="all"][data-sel~="soft"]:not(.peek):not(.pre) .w:not(.pick) .mark { opacity: .5; }
+  .board.dense[data-for="all"][data-sel~="mid"] .w.pick .mark { transform: scale(.857); }
+  .board.dense[data-for="all"][data-sel~="mid"] .w.pick.nl .mark { transform: translateX(-12px) scale(.857); } .board.dense[data-for="all"][data-sel~="mid"] .w.pick.nr .mark { transform: translateX(12px) scale(.857); }
+  .board.dense[data-for="all"][data-sel~="mid"] .w.pick.low .mark { transform: translateY(70px) scale(.857); }
+  .board.dense[data-for="all"][data-sel~="mid"] .w.pick .node { transform: none; }
+  .board.dense[data-for="all"][data-sel~="size"] .w.pick > .wip { transform: translate(9px, -16px); } .board.dense[data-for="all"][data-sel~="mid"] .w.pick > .wip { transform: translate(5px, -10px); }
+  .board.dense[data-for="all"][data-sel~="name"] .w.pick .title { opacity: 1; }
+
   /* ---------- view: Marks / Images (2026-12-27/28). Images is not the map in another dress (Berrie, 12-28): it is a page to scroll,
      one finished work after another in the middle of the window, newest first, each with its name under it. ---------- */
   /* the switch between the two views floats at the foot of the window, in the middle, in both views (Berrie, 12-28, after esdevlin.com) */
@@ -443,6 +458,8 @@
     w.addEventListener("mouseleave", () => hover(null));
     board.appendChild(w); W[p.id] = w;
   });
+  const PICKS = ["club520", "shaper", "mama", "denoise", "workingstones", "saeng", "stage"];
+  PICKS.forEach(id => W[id] && W[id].classList.add("pick")); if (Q.get("sel")) board.dataset.sel = Q.get("sel").replace(/[+ ]/g, " ");
   /* a moving mark does not move all the time: it plays for a while at its own speed, holds where it is, plays again —
      each mark on its own clock, the lengths drawn at random.  A mark that is not in the run rests on its finished drawing. */
   const clocks = new Map(), rnd = (a, b) => a + Math.random() * (b - a);
