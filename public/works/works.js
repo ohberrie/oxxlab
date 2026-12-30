@@ -29,8 +29,6 @@ function drawWork() {
   const id = new URLSearchParams(location.search).get("id"), p = WORKS.find(w => w.id === id);
   if (!p) { location.replace("./"); return; }
   document.title = p.title + " — Berrie Oh";
-  const m = new URLSearchParams(location.search).get("m");          // preview only: the other phone arrangements
-  if (m === "b" || m === "c") document.body.classList.add("m-" + m);
   const s = document.createElement("script");
   s.src = CASES + "content/" + id + ".js";
   s.onload = s.onerror = () => build(p, window.PAGE || {});

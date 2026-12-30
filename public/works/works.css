@@ -64,7 +64,7 @@ body.open .w-sheet{transform:none}
 .w-facts dt{color:#8a8a8a}.w-facts dd{margin:0}
 .w-more{display:inline-block;margin-top:36px;font-size:14px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px}
 
-/* phones: one screen, the photographs in the middle of it.  ?m=b / ?m=c try the other two arrangements (preview only). */
+/* phones: one screen, the photographs in the middle of it.  Name and facts above, tags and Details below (Berrie, 2026-12-30). */
 @media(max-width:900px){
   .w-page{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:0 0 22px}
   .w-info{display:contents}
@@ -83,14 +83,4 @@ body.open .w-sheet{transform:none}
   .w-sheet{width:100vw;padding:56px 22px 72px}
   .w-sheet h2{font-size:22px}.w-sheet h3{font-size:18px;margin-top:34px}.w-sheet p{font-size:15px;line-height:1.75}.w-sheet p.lead{font-size:16px}
 
-  /* B: everything under the photographs, centred */
-  body.m-b .w-stage{order:1;padding-top:64px}
-  body.m-b .w-info h1{order:2;margin-top:22px}
-  body.m-b .w-info .type,body.m-b .w-info .where{order:2}
-  /* C: the name in the top line beside the way back; facts on the left under the photographs */
-  body.m-c .w-info h1{margin:17px 0 0;padding:0 44px;font-size:16px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body.m-c .w-info .type,body.m-c .w-info .where,body.m-c .w-tags{order:3;text-align:left;padding:0 20px;justify-content:flex-start}
-  body.m-c .w-info .type{margin-top:14px}
-  body.m-c .w-tags{margin-top:8px}
-  body.m-c .w-stage{padding-top:20px}
 }
