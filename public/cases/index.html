@@ -240,7 +240,7 @@
   @media (max-width: 820px) {
     html[data-view="images"] .roll { padding: 0 20px 28px; }
     .roll-top { gap: 16px; padding: 18px 0 14px; }
-    .roll-bar { padding: 22px 0 0; } .roll-bar .readers { flex-wrap: wrap; height: auto; gap: 14px 16px; } .roll-bar .reader.all { width: auto; padding-right: 0; } .roll-bar .reader.all.on::after { right: 0; }
+    .roll-bar { padding: 22px 0 0; } .roll-bar .readers { flex-wrap: nowrap; height: auto; gap: 0; justify-content: space-between; } .roll-bar .reader svg { height: min(26px, 6.9vw); } .roll-bar .reader.all { font-size: 13px; white-space: nowrap; }  /* phones: All works and the three group logos on one line (Berrie, 2026-12-30) */ .roll-bar .reader.all { width: auto; padding-right: 0; } .roll-bar .reader.all.on::after { right: 0; }
     .roll-bar .call { white-space: normal; line-height: 1.5; margin-top: 22px; } .roll-bar .say { width: auto; font-size: 17px; }
     .roll-list { width: 100%; padding-top: 7vh; } .roll-list li { margin-bottom: 9vh; }
     .roll-list { left: 0; } .roll-list .r-cap { opacity: 1; transform: none; } .roll-list li:hover .r-pic { transform: none; }
