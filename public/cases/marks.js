@@ -8,7 +8,8 @@
      2       the gap between two parts          4   a bar, a wall, a ring          r 4   a dot
      angles  0°, 30°, 45°, 60°, 90° and the turns of 8 and 24; curves are arcs of circles
      weight  ink covers about 30 to 60 % of the field; no more than 16 parts
-   Exceptions, each for its work's own logic: SAENG's rings are strokes; E.917's wedges follow one point, not the angles; E.932's arm is 3.5.
+   Exceptions, each for its work's own logic: SAENG's rings are strokes; E.917's wedges follow one point, not the angles; E.932's arm is 3.5;
+   E.944's blades close to a point and the mark is light (about 18 %): it is drawn low and long, as the stage was.
    A mark that moves (LIVE) is a work made by a rule; it moves the way the rule runs. All motion is SMIL inside the
    mark, so one svg.pauseAnimations() holds a mark still, and svg(id, true) leaves the motion out altogether.
    Every loop starts on the finished drawing, so a mark held at time 0 is complete.
@@ -197,9 +198,15 @@ window.MARKS = (() => {
       solid(poly([Q(tip, -5, 3), Q(tip, 5, 5), Q(tip, 5, -5), Q(tip, -5, -3)])); };
   /* E.938 Rectangular Room — a room in plan: four walls, a door, one block inside */
   const e938 = () => solid(rect(4, 8, 48, 40) + rect(8, 12, 40, 32) + rect(30, 44, 12, 4) + rect(12, 16, 14, 10), CUT);
-  /* E.944 Main Stage — two wings of light strips opening from the centre */
-  const e944 = () => { const x = y => 4 + (y - 8) / 2; let d = rect(26, 8, 4, 40);
-    for (let k = 0; k < 4; k++) { const a = 8 + 10 * k, b = a + 8; d += poly([[x(a), a], [24, a], [24, b], [x(b), b]]) + poly([[56 - x(a), a], [32, a], [32, b], [56 - x(b), b]]); } return solid(d); };
+  /* E.944 Main Stage — a stage imagined as tearing, tearing long (Berrie, 12-30): a low leaning body between two arcs of radius 90,
+     a blade come away above to the left and one below to the right. One slant of 60° cuts every end; each blade starts 4 tall on the
+     body's own slant, 2 off its edge, and closes to a point. Turned half a turn it is the same. */
+  const e944 = () => { const R = 90, g = 2, t = 4, tip = 25, K = 1 / T3, cy = 23 - R, yb = (r, x) => cy + Math.sqrt(r * r - (x - 28) ** 2), P = q => f(q[0]) + " " + f(q[1]), turn = q => [56 - q[0], 56 - q[1]];
+    const on = (r, q) => { let x = q[0]; for (let i = 0; i < 30; i++) x = q[0] + (yb(r, x) - q[1]) * K; return [x, yb(r, x)]; };   // where the slant through q meets the arc of radius r
+    let xt = 9, tl, a, d; for (let i = 0; i < 40; i++) { tl = [xt, yb(R, xt)]; a = on(R - g, tl); d = [a[0] - t * K, a[1] - t]; xt += 4 - d[0]; }   // the blade's sharp corner stands on the field's edge
+    let x = 15, y; for (let i = 0; i < 30; i++) { y = 56 - cy - Math.sqrt(R * R - (x - 28) ** 2); x = tl[0] + (y - tl[1]) * K; } const bl = [x, y], b = [tip, yb(R - g, tip)], Rt = f(R * .75);
+    const blade = T => `M${P(T(a))}A${R - g} ${R - g} 0 0 0 ${P(T(b))}A${Rt} ${Rt} 0 0 1 ${P(T(d))}Z`;
+    return solid(`M${P(tl)}A${R} ${R} 0 0 0 ${P(turn(bl))}L${P(turn(tl))}A${R} ${R} 0 0 0 ${P(bl)}Z` + blade(q => q) + blade(turn)); };
   /* E.949 Collapsed Club — a square of truss; its top beam, a truss of two chords, come down at one end at 30°; the posts stop 2 short of it */
   const e949 = () => { const k = Math.tan(rad(30)), c = 1 / Math.cos(rad(30)), top = x => 11 + k * (x - 4) + 7 * c;
     return solid(lean([4, 11 - 3 * c], 30) + lean([4, 11 + 3 * c], 30) + poly([[8, top(8)], [12, top(12)], [12, 52], [8, 52]]) + poly([[44, top(44)], [48, top(48)], [48, 52], [44, 52]]) + rect(8, 48, 40, 4)); };
@@ -220,7 +227,7 @@ window.MARKS = (() => {
     wave: "plywood ribs, their tops cut to one wave", iland2: "spheres that merge as they grow", jungdong: "a gate folded from two triangular planes",
     e904: "frames set leaning across one another", e909: "rods hung from the roof, their ends drawing a point", ald1: "planes hung at different heights, a house under them", e912: "one room in fragments, the tape let go across it",
     e917: "planes closing on one point: one solid, one in wedges", e920: "square lights hung as a ceiling", e923: "a ball court, its lines cut out", e926: "a dial and its two hands", e929: "a spine bending twice, vertebra by vertebra",
-    e932: "a triangle, and the arm that swings out of it", e938: "a room in plan: walls, a door, one block", e944: "two wings of light strips opening from the centre", e949: "a square of truss, its top beam come down at one end", soda: "bubbles rising through a glass",
+    e932: "a triangle, and the arm that swings out of it", e938: "a room in plan: walls, a door, one block", e944: "a long low body, a blade torn away above and one below", e949: "a square of truss, its top beam come down at one end", soda: "bubbles rising through a glass",
   };
   // the solid parts carry their paint as attributes too, so a copy of the markup without the page's CSS (the Figma capture) keeps them unoutlined
   return { LIVE, DRAWS, svg: (id, still) => (DRAW[id] ? DRAW[id](still).replace(/class="s"/g, 'class="s" fill="currentColor" stroke="none"') : "") };
