@@ -273,6 +273,48 @@ function drawPanel() {
   host.hidden = false;
 }
 
+// ---------------------------------------------------------------- the chain of blocks, and the palette under it
+const PATH_KIND = st => st.path.type === 'straight_arc' ? (f_(st.path.curvature) < 1e-3 ? 'straight' : 'arc') : st.path.type;
+const PATH_WORD = { straight: 'Row', arc: 'Arc', wave: 'Wave', zigzag: 'Zigzag', spiral: 'Spiral' }, AXES_WORD = { single: 'One', multi: 'Crossed', radial: 'Around' };
+function drawChain(open) {
+  const host = $('#chain'), st = state(), [, n] = resolveSpacing(st); host.textContent = '';
+  const node = (cls, small, big, part) => { const b = el('div', 'bk ' + cls); b.append(el('small', '', small), el('b', '', big));
+    if (part) { b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', openPart === part); b.addEventListener('click', e => { if (!e.target.closest('select, .x')) open(part); });
+      b.addEventListener('keydown', e => { if (e.target === b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(part); } }); }
+    host.append(b); return b; };
+  node('p', 'Primitive', PRIM_NAME[st.primitive.type], 'Element');
+  node('r', 'Repetition', '×' + n + (st.distribution.spacing !== 'uniform' ? ' · ' + SPACE[st.distribution.spacing] : ''), 'Count and spacing');
+  node('r', 'Path', f_(st.path.length) < ONE_CENTRE ? 'One centre' : PATH_WORD[PATH_KIND(st)], 'Path');
+  node('r', 'Axes', st.axis.type === 'single' ? 'One' : int(st.axis.count) + (st.axis.type === 'multi' ? ' crossed' : ' around'), 'Axes');
+  node('r', 'Facing', { parallel: 'Same way', path_aligned: 'Along path', facing_target: 'One point', radial_to_target: 'About a point' }[st.orientation.mode], 'Facing');
+  for (const f of families(st)) { const part = cap(f), b = node('o', 'Operation', part, part), rules = field.out.filter(c => c.category === 'Rule variation' && partOf(c) === part);
+    const cur = f === 'omission' ? (GAPRULE[omissionRuleName(st)] || omissionRuleName(st)) : st.modifiers[f].function, sel = el('select'); sel.setAttribute('aria-label', 'Rule of ' + part);
+    sel.append(new Option(cap(cur), '', true, true)); rules.forEach((c, i) => sel.append(new Option(cap(plain(c.label).split('→ ')[1] || c.label), String(i))));
+    sel.addEventListener('change', () => { const c = rules[+sel.value]; if (c) go(c); }); b.append(sel);
+    const rm = field.out.find(c => c.category === 'Reduction' && partOf(c) === part);
+    if (rm) { const x = el('button', 'x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + f); x.addEventListener('click', () => go(rm)); b.append(x); } }
+  node('end', 'Result', 'Form');
+}
+const AXES_SET = { single: { type: 'single' }, multi: { type: 'multi', count: 2, angle: 90 }, radial: { type: 'radial', count: 4 } };
+function palMove(k, v) {      // -> a neighbour when the grammar has one, otherwise the state written directly (path and axes only)
+  const st = state(), find = re => field.out.find(c => re.test(c.label));
+  if (k === 'p') return st.primitive.type === v ? 'on' : find(new RegExp(`^primitive \\w+ -> ${v}$`));
+  if (k === 'o') return find(new RegExp(`^- ${v}$`)) || find(new RegExp(`^\\+ ${v}\\b`));
+  if (k === 'path') { if (PATH_KIND(st) === v) return 'on'; const c = find(new RegExp(`^path \\w+ -> ${v}$`)); if (c) return c;
+    const n = clone(st); if (v === 'straight' || v === 'arc') { n.path.type = 'straight_arc'; n.path.curvature = v === 'arc' ? 0.5 : 0; } else n.path.type = v;
+    return { state: applySpacing(n), label: `path ${PATH_KIND(st)} -> ${v}`, category: 'Reconfiguration' }; }
+  if (st.axis.type === v) return 'on';
+  const n = clone(st); Object.assign(n.axis, AXES_SET[v]); return { state: n, label: `Axes: ${AXES_WORD[st.axis.type].toLowerCase()} → ${AXES_WORD[v].toLowerCase()}`, category: 'Reconfiguration', said: true };
+}
+function drawPal() {
+  const st = state();
+  root.querySelectorAll('#oe-pal button').forEach(b => { const { k, v } = b.dataset, m = palMove(k, v);
+    b.setAttribute('aria-pressed', k === 'o' ? families(st).includes(v) : m === 'on'); b.setAttribute('aria-disabled', !m); });
+}
+$('#pal').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const m = palMove(b.dataset.k, b.dataset.v); if (!m || m === 'on') return;
+  if (b.dataset.k === 'o' && m.category === 'Composition') openPart = cap(b.dataset.v);
+  history.push({ state: m.state, label: m.said ? m.label : plain(m.label), kind: m.category }); render(true); });
+
 // ---------------------------------------------------------------- the walk
 let history = [{ state: defaultState(), label: 'Start', kind: '' }], field = null, grouping = 'part';
 const state = () => history[history.length - 1].state;
@@ -288,6 +330,7 @@ function render(refit) {
     b.title = part + ': change its rule or tune its values'; b.setAttribute('aria-expanded', openPart === part); b.addEventListener('click', () => open(part)); sen.append(glue, b); }
   if (!field.notes.some(n => n.startsWith('modifier '))) { const b = el('button', 'ph add', '+ an operation'); b.type = 'button'; b.setAttribute('aria-expanded', openPart === 'Add an operation'); b.addEventListener('click', () => open('Add an operation')); sen.append(', ', b); }
   else sen.append('.');
+  drawChain(open); drawPal();
   live = []; drawPanel(); drawCommon();
   if (refocus) { root.querySelector(`[data-ctl="${refocus}"]`)?.focus(); refocus = null; }
   // the neighbours (Refinement is done by hand, so only rule changes are listed)
