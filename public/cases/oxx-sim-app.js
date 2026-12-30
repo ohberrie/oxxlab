@@ -326,10 +326,8 @@ function render(refit) {
   // the sentence
   const sen = $('#sentence'); sen.textContent = '';
   const open = part => { openPart = openPart === part ? null : part; render(false); if (openPart) { jump(part); if (part === 'Count and spacing') { const c = $('#common'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } } };
-  for (const [part, text, glue] of phrases(state())) { const b = el('button', 'ph', text); b.type = 'button';
-    b.title = part + ': change its rule or tune its values'; b.setAttribute('aria-expanded', openPart === part); b.addEventListener('click', () => open(part)); sen.append(glue, b); }
-  if (!field.notes.some(n => n.startsWith('modifier '))) { const b = el('button', 'ph add', '+ an operation'); b.type = 'button'; b.setAttribute('aria-expanded', openPart === 'Add an operation'); b.addEventListener('click', () => open('Add an operation')); sen.append(', ', b); }
-  else sen.append('.');
+  for (const [part, text, glue] of phrases(state())) { const w = el('span', 'ph' + (openPart === part ? ' on' : ''), text); sen.append(glue, w); }     // read only: the chain and the palette do the changing
+  sen.append('.');
   drawChain(open); drawPal();
   live = []; drawPanel(); drawCommon();
   if (refocus) { root.querySelector(`[data-ctl="${refocus}"]`)?.focus(); refocus = null; }
