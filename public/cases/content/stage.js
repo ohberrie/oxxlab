@@ -43,7 +43,7 @@ window.PAGE = {
   },
   {
    "t": "sec",
-   "title": "izna — Metronome"
+   "title": "IZNA — Metronome"
   },
   {
    "t": "fig",

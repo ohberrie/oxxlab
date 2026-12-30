@@ -268,11 +268,61 @@ function drawSimple(el, view) {
    ALL(H)OURS (after KickFlip), MAMA 2026 Osaka and Idol's Table (where the old "MAMA 2026 ALD1 VCR set" stood; that work has no page now). */
 const OLD = ["e949", "e932", "e938", "e926", "mama", "shaper", "denoise", "club520", "e917", "e929", "e944", "e912", "soda", "e923", "e920", "e904", "e909", "ald1",
   "saeng", "mamazb1", "workingstones", "mama2026", "idol", "aa", "wave", "jungdong", "iland2", "herbology", "artbasel", "broadgate", "youtube", "coquimbo", "postcovid", "hub", "flow"];
+/* Captions as on the old site (Berrie, 2026-12-30: "follow this format"): name, grey #tags, grey date and place.
+   CAP[id] = [name, tags, date and place].  Read off her recording of the old list; names follow today's site where they differ
+   (official artist spelling, MAMA 2025, episode numbers 926 / 929), years follow the work pages.  Works the old site did not have
+   (TYPE 520, Idol's Table, MAMA 2026 Osaka) have no tags: none were ever written. */
+const ST = n => [`MCountdown E.${n} stage`, "K-pop stage set design", "Sculptural Installation"], KR = "Seoul, South Korea";
+const CAP = {
+  e949: ["Collapsed Club - MEOVV", ST(949), "2026.10 " + KR], e932: ["Triangular Metronome - IZNA", ST(932), "2026.06 " + KR],
+  e938: ["Rectangular Room - YEONJUN", ST(938), "2026.07 " + KR], e926: ["Circular Clock - PARK JIHOON", ST(926), "2026.05 " + KR],
+  mama: ["MAMA 2025 Hong Kong", ["Computational", "Commercial set design", "Production design"], "2025 " + KR],
+  shaper: ["SHAPER : Algorithmic Intuition", ["AI_computational", "Architecture", "Experimental"], "2024 " + KR],
+  denoise: ["DENOISE - AIAA", ["AI_computational", "Sculptural Installation"], "2025 " + KR],
+  club520: ["TYPE 520", [], "2025"],
+  e917: ["Blackhole - IVE", ST(917), "2026.03 " + KR], e929: ["Snake - TAEYONG", ST(929), "2026.05 " + KR],
+  e944: ["E.944 Main Stage", ["MCountdown E.944 Main stage", "K-pop stage set design", "Sculptural Installation"], "2026.09 " + KR],
+  e912: ["Freak Alarm - ALD1", ST(912), "2026 " + KR], soda: ["Soda - TWS", ST(944), "2026.09 " + KR],
+  e923: ["Lovely Court - KickFlip", ST(923), "2026.04 " + KR], e920: ["DEAD MAN WALKING - ALL(H)OURS", ST(920), "2026 " + KR],
+  e904: ["N THE FRONT - MONSTA X", ST(904), "2025 " + KR], e909: ["WE GO UP - BABYMONSTER", ST(909), "2025 " + KR],
+  ald1: ["M2 ALD1 Showcase Stage", ["K-pop stage set design", "Sculptural Installation"], "2025 " + KR],
+  saeng: ["SAENG", ["AI", "Physical_Computing", "Experimental", "Interactive Product Design"], "2024 " + KR],
+  mamazb1: ["MAMA 2025 ZEROBASEONE VCR Set", ["Production design", "Film set design"], "2025 " + KR],
+  workingstones: ["Working Stones", ["Stone masonry", "Workshop", "Academic-Built"], "2023 Dorset, United Kingdom"],
+  mama2026: ["MAMA 2026 Osaka", [], "2026"], idol: ["Idol’s Table", [], "2026"],
+  aa: ["THE CIRCLE : Maeda Hooke Park", ["Wood crafts", "Workshop", "Academic-Built"], "2023 Hooke, United Kingdom"],
+  wave: ["The Wave", ["AI", "Fiction", "Experimental"], "2024 " + KR],
+  jungdong: ["Jungdong High School Entrance", ["Sculptural Architecture", "Symbolic", "Professional-Built"], "2025 " + KR],
+  iland2: ["I-LAND2 Set Design", ["Broadcast Showroom", "Interior", "Professional-Built"], "2024 " + KR],
+  herbology: ["Elemental Herbology", ["Commercial Interior", "Showroom"], "2022 " + KR],
+  artbasel: ["ART BASEL : Materiality of Art Fairs", ["Urban study", "Research", "Workshop"], "2023 Basel, Switzerland"],
+  broadgate: ["Broadgate Circle : London", ["Urban study", "Study Mockup"], "2023 London, United Kingdom"],
+  youtube: ["YOUTUBE : Find Yourself", ["Exhibition", "Showroom", "Interior"], "2022 " + KR],
+  coquimbo: ["Coquimbo, Ironbelt", ["Architecture", "Urban study", "Cultural Space"], "2023 London, United Kingdom"],
+  postcovid: ["Post-COVID Lifestyle Showroom", ["Interior", "Showroom"], "2021 " + KR],
+  hub: ["The HUB", ["VR", "Interior", "UX/UI"], "2022 " + KR], flow: ["Flow", ["Community space", "Public realm", "Interior"], "2022 " + KR]
+};
+/* What a work shows while the pointer is on it: the moving picture that opens its page, where it has one; otherwise its gallery, one photo after another. */
+const MOVE = { shaper: "assets/shaper/shaper_site.webp", denoise: "assets/denoise/v3_hero.gif", club520: "assets/club520/sequence.webp" };
+const OWN = { club520: "club520-black.webp" };   // Works only: TYPE 520 as the white logo on black
 function drawOld(el) {
   document.body.classList.add("simple", "v-old");
   const list = [...OLD.map(id => WORKS.find(p => p.id === id)).filter(Boolean), ...WORKS.filter(p => !OLD.includes(p.id))];
-  const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}"><span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span><b>${esc(p.title)}</b><span>${esc(p.caption || "")}</span><span>${p.year}</span></a></li>`;
+  const card = p => { const c = CAP[p.id] || [p.title, [], String(p.year)], th = OWN[p.id] || p.thumb;
+    return `<li id="${p.id}"><a href="work.html?id=${p.id}" data-id="${p.id}"><span class="ph">${th ? `<img src="${CASES}assets/thumbs/${esc(th)}" alt="" loading="lazy">` : ""}</span><b>${esc(c[0])}</b>${c[1].length ? `<span class="tg">${c[1].map(t => `<i>#${esc(t)}</i>`).join("")}</span>` : ""}<span>${esc(c[2])}</span></a></li>`; };
   const narrow = matchMedia("(max-width:700px)").matches;
   const cols = narrow ? [list] : [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
   el.className = "o"; el.innerHTML = cols.map(c => `<ul>${c.map(card).join("")}</ul>`).join("");
+  if (!matchMedia("(hover:hover)").matches) return;
+  const cache = {}, photos = id => cache[id] || (cache[id] = fetch(CASES + "content/" + id + ".js").then(r => r.text()).then(t => { const w = {}; new Function("window", t)(w); return photosOf(w.PAGE || {}).slice(0, 7).map(s => CASES + (s.thumb || s.src)); }).catch(() => []));
+  el.querySelectorAll("a[data-id]").forEach(a => { const ph = a.querySelector(".ph"), id = a.dataset.id; let timer = 0, ov = null;
+    a.addEventListener("mouseenter", async () => {
+      if (!ov) { ov = document.createElement("img"); ov.className = "ov"; ov.alt = ""; ph.appendChild(ov); }
+      if (MOVE[id]) { ov.src = CASES + MOVE[id]; ov.onload = () => a.matches(":hover") && ov.classList.add("on"); if (ov.complete) ov.classList.add("on"); return; }
+      const ps = await photos(id); if (!a.matches(":hover") || ps.length < 2) return;
+      let i = 0; const step = () => { i = (i + 1) % ps.length; const im = new Image(); im.onload = () => { if (a.matches(":hover")) { ov.src = ps[i]; ov.classList.add("on"); } }; im.src = ps[i]; };
+      step(); timer = setInterval(step, 900);
+    });
+    a.addEventListener("mouseleave", () => { clearInterval(timer); if (ov) ov.classList.remove("on"); });
+  });
 }
