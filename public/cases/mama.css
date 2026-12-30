@@ -157,19 +157,20 @@
 .mama .mm-lab p { margin: 0; max-width: none; font: 800 20px/26px var(--ft); color: var(--ink); }
 .mama .mm-side-cap { margin-left: 264px; }
 /* the rule as a flowchart: steps and wires, the code of the chosen step on the right */
-.mm-fc { position: relative; display: grid; grid-template-columns: 340px; justify-content: center; font-family: var(--f); }
+.mm-fc { position: relative; font-family: var(--f); }
 .fc-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .fc-wires .w { fill: none; stroke: var(--ink); stroke-width: 1; }
 .fc-wires .h { fill: var(--ink); }
 .fc-wires .ask { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
 .fc-wires text { font: 11.5px var(--f); fill: var(--soft); }
-.fc-flow { display: grid; justify-items: center; row-gap: 30px; }
+.fc-flow { display: grid; grid-template-columns: repeat(3, 228px); justify-content: center; column-gap: 150px; align-items: start; padding-top: 30px; }
+.fc-col { display: grid; justify-items: center; row-gap: 30px; }
 .fc-node { position: relative; display: block; box-sizing: border-box; width: 228px; padding: 11px 16px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13px/19px var(--f); text-align: left; }
 .fc-node small { display: block; font: 600 12px/16px var(--ft); letter-spacing: .02em; color: var(--soft); margin-bottom: 5px; }
 .fc-node b { display: block; font-size: 15px; line-height: 20px; font-weight: 700; }
 .fc-node span { display: block; color: var(--soft); margin-top: 3px; }
 .fc-node.term { border-radius: 30px; padding-left: 24px; padding-right: 24px; }
-.fc-node.ask { border: 0; background: none; height: 96px; padding: 0 52px; text-align: center; display: grid; align-content: center; }
+.fc-node.ask { border: 0; background: none; height: 96px; padding: 0 52px; text-align: center; display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 900px) {
   .mama .sp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -179,7 +180,7 @@
   .mm-pair, .mm-chain, .mm-chain.three, .mm-study, .mm-shots.two, .mm-side { grid-template-columns: 1fr; }
   .mm-side .mm-lab { margin-bottom: 20px; }
   .mama .mm-side-cap { margin-left: 0; }
-  .mm-fc { grid-template-columns: minmax(0, 1fr); }
+  .fc-flow { grid-template-columns: 228px; row-gap: 30px; padding-top: 0; }
   .mm-x-head { display: none; }
   .mm-x-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 6px; row-gap: 14px; }
   .mm-x-name { grid-column: 1 / -1; }
