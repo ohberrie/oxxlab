@@ -78,7 +78,7 @@ const ARCHIVE = [
   { id: "e929", title: "TAEYONG — WYLD", year: 2026, lane: "comp", slug: "mcd929", stage: true,
     thumb: "09_Snake_-_NCT_Taeyong-s.webp",
     caption: "M Countdown stage, E.929 · Snake", meta: "CJ ENM / Mnet — stage design" },
-  { id: "e932", title: "izna — Metronome", year: 2026, lane: "comp", slug: "mcd932", stage: true,
+  { id: "e932", title: "IZNA — Metronome", year: 2026, lane: "comp", slug: "mcd932", stage: true,
     thumb: "02_Triangular_Metronome_-_IZNA-s.webp",
     caption: "M Countdown stage, E.932 · Triangular Metronome", meta: "CJ ENM / Mnet — stage design" },
   { id: "e938", title: "YEONJUN — Ice Cream", year: 2026, lane: "comp", slug: "75", stage: true,

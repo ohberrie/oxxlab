@@ -6,19 +6,30 @@
 <title>Works — Berrie Oh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="works.css">
 </head>
 <!-- Works: the plain portfolio. Photographs first; the research map is at ../cases/ (and stays the home of ohfromzero.com). -->
 <body>
-<header class="w-bar">
-  <b>Berrie Oh</b>
-  <nav><a class="on" href="./">Works</a><a href="../cases/about.html">About</a><a href="../cases/">Research</a></nav>
-</header>
-<ul class="w-grid" id="grid"></ul>
+<header class="w-bar"><div class="w-fit" id="wfit">
+  <a class="word" href="./">Ohfromzero.</a>
+  <nav class="nav"><a href="../cases/about.html">About</a><span class="mode" data-at="work"><a href="./">Work</a><a href="../cases/">Research</a></span></nav>
+</div></header>
+<script>/* the bar is the research home's own (cases/index.html .board): the same 1440 by 900 frame, fitted to the window the same way, so the switch changes nothing but what is shown */
+(function () { var f = document.getElementById("wfit"); function fit() { if (innerWidth <= 820) { f.style.transform = ""; return; } var s = Math.min(innerWidth / 1440, innerHeight / 900);
+  f.style.transform = "translate(" + ((innerWidth - 1440 * s) / 2).toFixed(1) + "px, " + ((innerHeight - 900 * s) / 2).toFixed(1) + "px) scale(" + s.toFixed(4) + ")"; } addEventListener("resize", fit); fit(); })();</script>
+<div class="w-grid" id="grid"></div>
 <script src="../cases/data.js"></script>
 <script src="../cases/archive.data.js"></script>
 <script src="works.js"></script>
 <script>drawIndex(document.getElementById("grid"));</script>
+<script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
+document.querySelectorAll(".mode").forEach(function (m) {
+  try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+    if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
+  addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
+});</script>
 </body>
 </html>

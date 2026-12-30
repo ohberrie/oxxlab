@@ -60,7 +60,7 @@ const PROJECTS = [
       { title: "KickFlip — Eye-Poppin’", year: 2026, thumb: "13_Lovely_Court-_KickFlip-s.webp" },
       { title: "PARK JIHOON — Bodyelse", year: 2026, thumb: "04_Circular_Clock_-_Park_Ji_hoon-s.webp" },
       { title: "TAEYONG — WYLD", year: 2026, thumb: "09_Snake_-_NCT_Taeyong-s.webp" },
-      { title: "izna — Metronome", year: 2026, thumb: "02_Triangular_Metronome_-_IZNA-s.webp" },
+      { title: "IZNA — Metronome", year: 2026, thumb: "02_Triangular_Metronome_-_IZNA-s.webp" },
       { title: "YEONJUN — Ice Cream", year: 2026, thumb: "03_Rectangular_room_-Yeonjoon-s.webp" },
       { title: "Main Stage", year: 2026, thumb: "10_E_944_Main_stage-s.webp" },
       { title: "MEOVV — GO HARD", year: 2026, thumb: "01_Collapsed_Club_-_MEOVV-s.webp" },
@@ -72,7 +72,7 @@ const PROJECTS = [
     meta: "Work in progress" },
 
   { id: "idol", title: "Idol’s Table", year: 2026, x: 1220, y: 1030,
-    thumb: "idol-s.webp", slug: "idol",
+    thumb: "idol-s2.webp", slug: "idol",
     caption: "a round table at the centre of a studio set, built as modules",
     meta: "Mnet Plus — set design" },
 

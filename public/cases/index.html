@@ -9,7 +9,7 @@
   The list of all work: the page behind "Cases" on oxxlab.com since 2026-12-12 (tools/publish_cases.py writes it as
   cases/index.html and the map, index.html here, as cases/map.html).  It was _layouts/run.html, the landing proposal.
   This is the home of the site: every project page comes back here, and "Berrie Oh" and the four words top right
-  lead to the About page (about.html), which also holds the Statement, the CV and Contact.  Nothing here leads to the map.
+  lead to the About page (about.html), which also holds the Statement, the CV and Contact; beside About stands the switch to Works (../works/).  Nothing here leads to the map.
   Positions follow Berrie's Figma frame "12 List — all work, 37 marks" (380:268): no text above the line for all work.
   One layout, four orderings: the reader is the input, and the works are re-threaded on one line in the order
   curated for that reader.  No reader = every work, newest first, so the latest work stands next to the name (Berrie,
@@ -40,6 +40,13 @@
   .nav { right: 28px; top: 24px; display: flex; gap: 22px; font-size: 13px; }
   .nav a { text-decoration: none; }
   .nav a:hover, .word:hover { text-decoration: underline; text-underline-offset: 4px; }
+  /* the switch to the other face of the site: this map is the research side, ../works/ the photographs (Berrie, 2026-12-30). The same two items, in the same place and type, stand on About and on Works. */
+  .nav, .roll-top { align-items: center; }
+  .mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:3px;background:color-mix(in srgb, var(--ink) 9%, transparent);font-size:12px;line-height:1;white-space:nowrap}
+  .mode::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:2px;background:var(--ink);transition:transform .24s cubic-bezier(.3,.7,.2,1)}
+  .mode[data-at="research"]::before{transform:translateX(100%)}
+  .mode a{position:relative;display:block !important;padding:6px 13px 7px !important;margin:0 !important;text-align:center;color:var(--ink);text-decoration:none !important;transition:color .24s}
+  .mode[data-at="work"] a:first-child,.mode[data-at="research"] a:last-child{color:var(--paper)}
   .copy { left: 0; right: 0; bottom: 22px; text-align: center; font-size: 10px; color: var(--soft); }
   /* a direct way to the four main works, under the map (2026-12-17) */
   .picks { left: 96px; bottom: 52px; display: flex; align-items: baseline; gap: 22px; font-size: 12px; font-weight: 700; }
@@ -297,6 +304,7 @@
     .m-foot small { font-size: 10px; color: var(--soft); }
     /* things to press: about 40 px tall, without moving anything (2026-12-24) */
     .m-top .m-word, .m-top nav a, .m-foot nav a { display: inline-block; padding: 13px 9px; margin: -13px -9px; }
+    .m-top nav, .m-foot nav { align-items: center; }
     .m-intro a { padding: 13px 16px 13px 0; margin: 1px 0 -13px; }
     .m-filter button { padding: 12px 13px; }
     /* White / Black: at the end of the page, not floating over the list */
@@ -310,7 +318,7 @@
 <main class="fit">
   <div class="board boot" id="board" data-for="all">
     <a class="word" href="./">Ohfromzero.</a>
-    <nav class="nav" id="nav"><a href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+    <nav class="nav" id="nav"><a href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav>
 
     <div class="label in-label">Explore by research group</div>
     <div class="readers" id="readers"></div>
@@ -331,7 +339,7 @@
 
 <div class="roll" id="roll">
   <header class="roll-top"><a class="word" href="./">Ohfromzero.</a>
-    <a class="r-nav" href="about.html">About</a><a class="r-nav" href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></header>
+    <a class="r-nav" href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></header>
   <section class="roll-bar"><div class="label">Explore by research group</div>
     <div class="readers" id="roll-readers"></div>
     <div class="call" id="roll-call"></div><p class="say" id="roll-say"></p></section>
@@ -340,12 +348,12 @@
 </div>
 
 <div class="m" id="m">
-  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
+  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav></header>
   <section class="m-intro"><h1>Berrie Oh</h1><p id="m-one"></p><a href="about.html">About</a></section>
   <section><h2 class="label">Selected works</h2><div class="m-picks" id="m-picks"></div></section>
   <section><h2 class="label">Explore by research group</h2><div class="m-filter" id="m-filter"></div><p class="m-note" id="m-note"></p>
     <ol class="m-index" id="m-index"></ol></section>
-  <footer class="m-foot"><nav><a href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav><small>© 2026 Berrie Oh</small></footer>
+  <footer class="m-foot"><nav><a href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav><small>© 2026 Berrie Oh</small></footer>
 </div>
 
 <script src="data.js"></script>
@@ -519,7 +527,7 @@
 
   /* ---------- view: Marks / Images. Images is a page to scroll: every work once, as its finished result, full width (see the style sheet).
      ?view=images starts there; the tab remembers the choice. The pictures are each page's own opening picture (TYPE 520: its opening sequence, 520 to ABC to abc; SHAPER and OXX Lab: their animations). ---------- */
-  const BIG = { aa: ["site/assets/img/maedahooke/001_79df787e8c912.webp", 1280, 854], ald1: ["site/assets/img/ald1showcase/000_f022732e7a30a.webp", 1920, 1083], artbasel: ["site/assets/img/artbasel/001_8005f63007b42.webp", 1200, 1600], broadgate: ["site/assets/img/55/001_deff94ff4935a.webp", 487, 540], club520: ["assets/club520/sequence.webp", 1056, 594], coquimbo: ["site/assets/img/coquimbo/001_4f1849bac2bb9.webp", 1280, 1114], denoise: ["site/assets/img/aiaa_denoise/001_55c77b533d008.webp", 1280, 861], e904: ["site/assets/img/MCountdown904/043_97f43eba8660d.webp", 1920, 1440], e909: ["site/assets/img/mcd909/003_9c34cbcd22961.webp", 1920, 1303], e912: ["site/assets/img/mcd912/000_5afb8566460df.webp", 1920, 1221], e917: ["site/assets/img/mcd917/000_4eb97da5f9b4c.webp", 1919, 1080], e920: ["site/assets/img/mcd920/026_10dec28f486b1.webp", 1920, 1440], e923: ["site/assets/img/70/000_a78aff68b2a6d.webp", 1920, 1440], e926: ["site/assets/img/71/000_409b4343cb4d6.webp", 1920, 1440], e929: ["site/assets/img/mcd929/000_b67786d844b8f.webp", 1920, 1080], e932: ["site/assets/img/mcd932/000_a876751d8a9d9.webp", 1920, 1080], e938: ["site/assets/img/75/004_d63e87cf1ed53.webp", 1920, 1080], e944: ["site/assets/img/thumbs/10_E_944_Main_stage.webp", 1920, 1080], e949: ["site/assets/img/74/000_ad357a64796b2.webp", 1920, 1080], flow: ["site/assets/img/thumbs/32_Flow.webp", 1920, 1080], herbology: ["site/assets/img/elemental_herbology/001_90f071ce592d3.webp", 1280, 853], hub: ["site/assets/img/54/001_5266c040559c9.webp", 1280, 720], idol: ["assets/idol/03-logo-wall-top-hero.jpg", 1440, 760], iland2: ["site/assets/img/43/001_6c29282b314a8.webp", 1280, 720], jungdong: ["site/assets/img/jungdongentrance/001_1d5208a917cd7.webp", 1280, 723], mama: ["assets/mama/onset.webp", 2037, 1149], mama2026: ["assets/mama2026/01-front.jpg", 1108, 708], mamazb1: ["site/assets/img/mamazb1/019_fffbecb34db7b.webp", 1920, 1440], postcovid: ["site/assets/img/postcovid-showroom/001_342c7ac991321.webp", 1280, 720], saeng: ["site/assets/img/saeng/001_926e2a93c74ae.webp", 1280, 1005], shaper: ["assets/shaper/shaper_forms.webp", 1280, 720], soda: ["site/assets/img/thumbs/12_Soda_-TWS.webp", 1920, 1080], stage: ["assets/oxx/walk.webp", 1200, 680], wave: ["site/assets/img/53/001_a0d18d5832474.webp", 1280, 1707], workingstones: ["assets/workingstones/hero.jpg", 1536, 2048], youtube: ["site/assets/img/42/001_9bd78d19f0442.webp", 1184, 1448] };
+  const BIG = { aa: ["site/assets/img/maedahooke/001_79df787e8c912.webp", 1280, 854], ald1: ["site/assets/img/ald1showcase/000_f022732e7a30a.webp", 1920, 1083], artbasel: ["site/assets/img/artbasel/001_8005f63007b42.webp", 1200, 1600], broadgate: ["site/assets/img/55/001_deff94ff4935a.webp", 487, 540], club520: ["assets/club520/sequence.webp", 1056, 594], coquimbo: ["site/assets/img/coquimbo/001_4f1849bac2bb9.webp", 1280, 1114], denoise: ["site/assets/img/aiaa_denoise/001_55c77b533d008.webp", 1280, 861], e904: ["site/assets/img/MCountdown904/043_97f43eba8660d.webp", 1920, 1440], e909: ["site/assets/img/mcd909/003_9c34cbcd22961.webp", 1920, 1303], e912: ["site/assets/img/mcd912/000_5afb8566460df.webp", 1920, 1221], e917: ["site/assets/img/mcd917/000_4eb97da5f9b4c.webp", 1919, 1080], e920: ["site/assets/img/mcd920/026_10dec28f486b1.webp", 1920, 1440], e923: ["site/assets/img/70/000_a78aff68b2a6d.webp", 1920, 1440], e926: ["site/assets/img/71/000_409b4343cb4d6.webp", 1920, 1440], e929: ["site/assets/img/mcd929/000_b67786d844b8f.webp", 1920, 1080], e932: ["site/assets/img/mcd932/000_a876751d8a9d9.webp", 1920, 1080], e938: ["site/assets/img/75/004_d63e87cf1ed53.webp", 1920, 1080], e944: ["site/assets/img/thumbs/10_E_944_Main_stage.webp", 1920, 1080], e949: ["site/assets/img/74/000_ad357a64796b2.webp", 1920, 1080], flow: ["site/assets/img/thumbs/32_Flow.webp", 1920, 1080], herbology: ["site/assets/img/elemental_herbology/001_90f071ce592d3.webp", 1280, 853], hub: ["site/assets/img/54/001_5266c040559c9.webp", 1280, 720], idol: ["assets/idol/00-broadcast-table-hero.jpg", 1440, 760], iland2: ["site/assets/img/43/001_6c29282b314a8.webp", 1280, 720], jungdong: ["site/assets/img/jungdongentrance/001_1d5208a917cd7.webp", 1280, 723], mama: ["assets/mama/onset.webp", 2037, 1149], mama2026: ["assets/mama2026/01-front.jpg", 1108, 708], mamazb1: ["site/assets/img/mamazb1/019_fffbecb34db7b.webp", 1920, 1440], postcovid: ["site/assets/img/postcovid-showroom/001_342c7ac991321.webp", 1280, 720], saeng: ["site/assets/img/saeng/001_926e2a93c74ae.webp", 1280, 1005], shaper: ["assets/shaper/shaper_forms.webp", 1280, 720], soda: ["site/assets/img/thumbs/12_Soda_-TWS.webp", 1920, 1080], stage: ["assets/oxx/walk.webp", 1200, 680], wave: ["site/assets/img/53/001_a0d18d5832474.webp", 1280, 1707], workingstones: ["assets/workingstones/hero.jpg", 1536, 2048], youtube: ["site/assets/img/42/001_9bd78d19f0442.webp", 1184, 1448] };
   let VIEW = "marks";
   try { VIEW = Q.get("view") || (STILL ? "" : sessionStorage.getItem("ofz.view")) || "marks"; } catch (e) { /* storage closed */ }
   if (VIEW !== "images" || Q.has("sheet")) VIEW = "marks";
@@ -549,7 +557,11 @@
     $("#roll-call").innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
                                   : `all<i>(</i> works <i>)</i> <i>→</i> ${WORKS.length} works<i>, newest first</i>`;
     $("#roll-say").textContent = g ? g.note : "";
-    list(g, order); roll(g, order);
+    // Images, all works: first the works shown to the three research groups, in the order Berrie set by hand (2026-12-30);
+    // then everything else, newest first as on the map.  The map and the lists keep the order of time.
+    const FIRST = ["club520", "shaper", "mama", "denoise", "workingstones", "saeng", "stage"].filter(id => order.includes(id));
+    const pics = g ? order : [...FIRST, ...order.filter(id => !FIRST.includes(id))];
+    list(g, order); roll(g, pics);
 
     const pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
     order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + SLOT[i] * YEARSTEP, laneY(id)]; });
@@ -632,5 +644,13 @@
   if (Q.get("hover") === "root") $("#root").classList.add("hot"); else if (Q.get("hover")) hover(Q.get("hover"));
 })();
 </script>
+<script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
+document.querySelectorAll(".mode").forEach(function (m) {
+  try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+    if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
+  addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
+});</script>
 </body>
 </html>
