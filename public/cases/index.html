@@ -42,8 +42,11 @@
   .nav a:hover, .word:hover { text-decoration: underline; text-underline-offset: 4px; }
   /* the switch to the other face of the site: this map is the research side, ../works/ the photographs (Berrie, 2026-12-30). The same two items, in the same place and type, stand on About and on Works. */
   .nav, .roll-top { align-items: center; }
-  a.mode { display: inline-block; padding: 6px 12px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); font-size: 13px; line-height: 1; text-decoration: none !important; transition: background .15s, color .15s; }
-  a.mode:hover { background: var(--ink); color: var(--paper); }
+  .mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:3px;background:color-mix(in srgb, var(--ink) 9%, transparent);font-size:12px;line-height:1;white-space:nowrap}
+  .mode::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:2px;background:var(--ink);transition:transform .24s cubic-bezier(.3,.7,.2,1)}
+  .mode[data-at="research"]::before{transform:translateX(100%)}
+  .mode a{position:relative;display:block !important;padding:6px 13px 7px !important;margin:0 !important;text-align:center;color:var(--ink);text-decoration:none !important;transition:color .24s}
+  .mode[data-at="work"] a:first-child,.mode[data-at="research"] a:last-child{color:var(--paper)}
   .copy { left: 0; right: 0; bottom: 22px; text-align: center; font-size: 10px; color: var(--soft); }
   /* a direct way to the four main works, under the map (2026-12-17) */
   .picks { left: 96px; bottom: 52px; display: flex; align-items: baseline; gap: 22px; font-size: 12px; font-weight: 700; }
@@ -301,7 +304,7 @@
     .m-foot small { font-size: 10px; color: var(--soft); }
     /* things to press: about 40 px tall, without moving anything (2026-12-24) */
     .m-top .m-word, .m-top nav a, .m-foot nav a { display: inline-block; padding: 13px 9px; margin: -13px -9px; }
-    .m-top nav, .m-foot nav { align-items: center; } .m-top nav a.mode, .m-foot nav a.mode { padding: 7px 12px 8px; margin: 0; }
+    .m-top nav, .m-foot nav { align-items: center; }
     .m-intro a { padding: 13px 16px 13px 0; margin: 1px 0 -13px; }
     .m-filter button { padding: 12px 13px; }
     /* White / Black: at the end of the page, not floating over the list */
@@ -315,7 +318,7 @@
 <main class="fit">
   <div class="board boot" id="board" data-for="all">
     <a class="word" href="./">Ohfromzero.</a>
-    <nav class="nav" id="nav"><a href="about.html">About</a><a class="mode" href="../works/">Work mode</a></nav>
+    <nav class="nav" id="nav"><a href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav>
 
     <div class="label in-label">Explore by research group</div>
     <div class="readers" id="readers"></div>
@@ -336,7 +339,7 @@
 
 <div class="roll" id="roll">
   <header class="roll-top"><a class="word" href="./">Ohfromzero.</a>
-    <a class="r-nav" href="about.html">About</a><a class="mode" href="../works/">Work mode</a></header>
+    <a class="r-nav" href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></header>
   <section class="roll-bar"><div class="label">Explore by research group</div>
     <div class="readers" id="roll-readers"></div>
     <div class="call" id="roll-call"></div><p class="say" id="roll-say"></p></section>
@@ -345,12 +348,12 @@
 </div>
 
 <div class="m" id="m">
-  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><a class="mode" href="../works/">Work mode</a></nav></header>
+  <header class="m-top"><a class="m-word" href="./">Ohfromzero.</a><nav><a href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav></header>
   <section class="m-intro"><h1>Berrie Oh</h1><p id="m-one"></p><a href="about.html">About</a></section>
   <section><h2 class="label">Selected works</h2><div class="m-picks" id="m-picks"></div></section>
   <section><h2 class="label">Explore by research group</h2><div class="m-filter" id="m-filter"></div><p class="m-note" id="m-note"></p>
     <ol class="m-index" id="m-index"></ol></section>
-  <footer class="m-foot"><nav><a href="about.html">About</a><a class="mode" href="../works/">Work mode</a></nav><small>© 2026 Berrie Oh</small></footer>
+  <footer class="m-foot"><nav><a href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav><small>© 2026 Berrie Oh</small></footer>
 </div>
 
 <script src="data.js"></script>
@@ -641,5 +644,13 @@
   if (Q.get("hover") === "root") $("#root").classList.add("hot"); else if (Q.get("hover")) hover(Q.get("hover"));
 })();
 </script>
+<script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
+document.querySelectorAll(".mode").forEach(function (m) {
+  try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+    if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
+  addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
+});</script>
 </body>
 </html>

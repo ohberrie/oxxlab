@@ -13,12 +13,20 @@
 <body>
 <header class="w-bar">
   <a class="home" href="./"><b>Berrie Oh</b></a>
-  <nav><a href="../cases/about.html">About</a><a class="mode" href="../cases/">Research mode</a></nav>
+  <nav><a href="../cases/about.html">About</a><span class="mode" data-at="work"><a href="./">Work</a><a href="../cases/">Research</a></span></nav>
 </header>
 <div class="w-grid" id="grid"></div>
 <script src="../cases/data.js"></script>
 <script src="../cases/archive.data.js"></script>
 <script src="works.js"></script>
 <script>drawIndex(document.getElementById("grid"));</script>
+<script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
+document.querySelectorAll(".mode").forEach(function (m) {
+  try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+    if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
+    e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
+  addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
+});</script>
 </body>
 </html>
