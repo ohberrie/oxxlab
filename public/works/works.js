@@ -39,8 +39,41 @@ function drawStrip(el) {
   }
 }
 
+/* proposals 12-30, ?view=groups | matrix | wall: the index by year and kind (Berrie's sketch: "2026 production", "2025 commercial", "2026 stage").
+   KIND is decided here for Works only, and is a DRAFT: which work is which kind is for Berrie to set. */
+const KIND = { mama2026: "production", idol: "production", mama: "production", mamazb1: "production", iland2: "production",
+  denoise: "commercial", club520: "commercial", jungdong: "commercial", herbology: "commercial",
+  shaper: "research", saeng: "research",
+  workingstones: "workshop", aa: "workshop", coquimbo: "workshop", broadgate: "workshop", artbasel: "workshop", wave: "workshop",
+  hub: "academic", youtube: "academic", postcovid: "academic", flow: "academic" };
+const KINDS = ["stage", "production", "commercial", "research", "workshop", "academic"];
+const kind = p => KIND[p.id] || "stage";
+function drawKinds(el, view) {
+  document.body.classList.add("mono", "v-" + view);
+  const num = Object.fromEntries(WORKS.map((p, i) => [p.id, String(i + 1).padStart(2, "0")]));
+  const th = (p, cap) => `<a class="x-th" href="work.html?id=${p.id}" data-t="(${num[p.id]}) ${esc(p.title)}, ${p.year} ${kind(p)}"><img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy"><span class="n">${cap ? esc(cap(p)) : "(" + num[p.id] + ") " + esc(p.title)}</span></a>`;
+  const years = [...new Set(WORKS.map(p => p.year))];
+  const foot = `<footer class="x-foot"><span id="read">Works (${WORKS.length})</span><span>${years[years.length - 1]} – ${years[0]}</span></footer>`;
+  let html = "";
+  if (view === "groups") {
+    const groups = []; WORKS.forEach(p => { const k = p.year + "|" + kind(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, year: p.year, kind: kind(p), items: [] }); g.items.push(p); });
+    let o = 0;
+    html = `<main class="ga">${groups.map(g => { const long = g.items.length > 4; return `<section class="g ${long ? "long" : "o" + (o++ % 4)}"><div class="x-lab"><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`; }).join("")}</main>`;
+  } else if (view === "matrix") {
+    html = `<main class="gb"><span class="yh"></span>${years.map(y => `<span class="yh">${y}<i>(${WORKS.filter(p => p.year === y).length})</i></span>`).join("")}
+      ${KINDS.map(k => `<span class="ch">${k}<i>(${WORKS.filter(p => kind(p) === k).length})</i></span>` + years.map(y => { const c = WORKS.filter(p => p.year === y && kind(p) === k); return `<div class="cell${c.length ? "" : " none"}">${c.map(p => th(p)).join("")}</div>`; }).join("")).join("")}</main>`;
+  } else {
+    html = `<main class="gc">${years.map((y, i) => { const c = WORKS.filter(p => p.year === y); return (i ? '<span class="brk"></span>' : "") + `<div class="yr"><b>${y}</b><span>(${c.length}) works</span></div>` + c.map(p => th(p, q => kind(q))).join(""); }).join("")}</main>`;
+  }
+  el.outerHTML = html + foot;
+  const read = document.getElementById("read"), rest = read.textContent;
+  document.querySelectorAll(".x-th").forEach(a => { a.addEventListener("mouseenter", () => read.textContent = a.dataset.t); a.addEventListener("mouseleave", () => read.textContent = rest); });
+}
+
 function drawIndex(el) {
-  if (new URLSearchParams(location.search).get("view") === "strip") return drawStrip(el);
+  const view = new URLSearchParams(location.search).get("view"), narrow0 = matchMedia("(max-width:700px)").matches;
+  if (!narrow0 && ["groups", "matrix", "wall"].includes(view)) return drawKinds(el, view);
+  if (!narrow0 && view === "strip") return drawStrip(el);
   const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
     <span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span>
     <span class="t"><b>${esc(p.title)}</b><span>${p.year}</span></span>
