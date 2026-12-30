@@ -277,3 +277,6 @@ body.v-lead .q-grid{grid-template-columns:repeat(4,1fr);gap:44px 16px}
 .w-back svg path{stroke-width:2.5}
 /* the bar no longer scales with the window: same place and size as the home and About at every width (Berrie, 2026-12-30) */
 @media (min-width:821px){.w-fit{transform:none !important;width:100% !important;height:62px !important}}
+
+/* "Artist — Song": the song goes on a second, lighter line instead of after a dash */
+.w-info h1 span{display:block;font-weight:300;color:#777}

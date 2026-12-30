@@ -197,7 +197,7 @@ function build(p, page) {
   document.getElementById("work").innerHTML = `
     <aside class="w-info">
       <a class="w-back" href="./#${p.id}" aria-label="All works">${chev("M22 2 4 22l18 20")}</a>
-      <h1>${esc(page.title || p.title)}</h1>
+      <h1>${(t => { const i = t.indexOf(" — "); return i < 0 ? esc(t) : esc(t.slice(0, i)) + " <span>" + esc(t.slice(i + 3)) + "</span>"; })(page.title || p.title)}</h1>
       ${meta.Type ? `<div class="type">${esc(meta.Type)}</div>` : ""}
       <div class="where">${esc(year)}${meta.Location ? " " + esc(meta.Location) : ""}</div>
       ${tags.length ? `<ul class="w-tags">${tags.map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}
