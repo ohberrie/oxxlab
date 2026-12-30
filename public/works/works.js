@@ -133,6 +133,7 @@ function drawIndex(el) {
   if (!narrow0 && ["groups", "matrix", "wall", "core"].includes(view)) return drawKinds(el, view);
   if (view === "plain" || view === "lead") return drawSimple(el, view);
   if (!narrow0 && view === "strip") return drawStrip(el);
+  if (view !== "step") return drawOld(el);
   const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
     <span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span>
     <span class="t"><b>${esc(p.title)}</b><span>${p.year}</span></span>
@@ -259,4 +260,19 @@ function drawSimple(el, view) {
   const c = WORKS.find(p => p.id === CORE);
   const lead = view === "lead" && c ? `<a class="q-lead" href="work.html?id=${c.id}"><span class="ph"><img src="${CASES}assets/shaper/fg_hero.webp" alt="${esc(c.title)}"></span><span class="qt"><b>${esc(c.title)}</b><span>${c.year}</span><em>${esc(c.caption || "")}</em></span></a>` : "";
   el.className = "q"; el.innerHTML = lead + `<ul class="q-grid">${list.filter(p => !lead || p.id !== CORE).map(card).join("")}</ul>`;
+}
+
+/* The index as Berrie's old site had it (her screen recording, 2026-12-30: "this order and this feel, simply"):
+   two columns filled in turn, every picture in its own proportion, under it the name and two small grey lines.
+   OLD is the order read off the recording, left then right, row by row.  Not on the old site, placed by me: TYPE 520 (after DENOISE),
+   ALL(H)OURS (after KickFlip), MAMA 2026 Osaka and Idol's Table (where the old "MAMA 2026 ALD1 VCR set" stood; that work has no page now). */
+const OLD = ["e949", "e932", "e938", "e926", "mama", "shaper", "denoise", "club520", "e917", "e929", "e944", "e912", "soda", "e923", "e920", "e904", "e909", "ald1",
+  "saeng", "mamazb1", "workingstones", "mama2026", "idol", "aa", "wave", "jungdong", "iland2", "herbology", "artbasel", "broadgate", "youtube", "coquimbo", "postcovid", "hub", "flow"];
+function drawOld(el) {
+  document.body.classList.add("simple", "v-old");
+  const list = [...OLD.map(id => WORKS.find(p => p.id === id)).filter(Boolean), ...WORKS.filter(p => !OLD.includes(p.id))];
+  const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}"><span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span><b>${esc(p.title)}</b><span>${esc(p.caption || "")}</span><span>${p.year}</span></a></li>`;
+  const narrow = matchMedia("(max-width:700px)").matches;
+  const cols = narrow ? [list] : [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)];
+  el.className = "o"; el.innerHTML = cols.map(c => `<ul>${c.map(card).join("")}</ul>`).join("");
 }
