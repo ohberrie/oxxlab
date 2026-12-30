@@ -182,6 +182,18 @@
   .board.dense[data-for="all"][data-sel~="mid"] .w.pick.low .mark { transform: translateY(70px) scale(.857); }
   .board.dense[data-for="all"][data-sel~="mid"] .w.pick .node { transform: none; }
   .board.dense[data-for="all"][data-sel~="size"] .w.pick > .wip { transform: translate(9px, -16px); } .board.dense[data-for="all"][data-sel~="mid"] .w.pick > .wip { transform: translate(5px, -10px); }
+  /* PROPOSAL (2026-12-30, preview switch ?core=size|label|band|soft, combined with "+"): the Systems lane reads as the core */
+  .board.dense[data-for="all"][data-core~="size"] .w[data-lane="sys"] .mark { transform: scale(1); }
+  .board.dense[data-for="all"][data-core~="size"] .w[data-lane="sys"].nl .mark { transform: translateX(-16px) scale(1); } .board.dense[data-for="all"][data-core~="size"] .w[data-lane="sys"].nr .mark { transform: translateX(16px) scale(1); }
+  .board.dense[data-for="all"][data-core~="size"] .w[data-lane="sys"] .node { transform: none; }
+  .board.dense[data-for="all"][data-core~="size"] .w[data-lane="sys"] > .wip { transform: translate(9px, -16px); }
+  .board.dense[data-for="all"][data-core~="soft"]:not(.peek):not(.pre) .w:not([data-lane="sys"]) .mark { opacity: .5; }
+  .board[data-core~="label"] .lane[data-lane="sys"] { background: var(--ink); color: var(--paper); padding: 0 6px; } .board[data-core~="label"] .lane[data-lane="sys"] small { color: var(--paper); opacity: .7; }
+  .board[data-core~="big"] .lane[data-lane="sys"] { font-size: 15px; top: 364px !important; }
+  .board[data-core~="under"] .lane[data-lane="sys"] { box-shadow: inset 0 -2px 0 var(--ink); line-height: 22px; top: 362px !important; }
+  .board[data-core~="dim"] .lane:not([data-lane="sys"]) { font-weight: 400; color: var(--soft); }
+  .coreband { display: none; left: 232px; top: 296px; width: 1160px; height: 77px; background: var(--ink); opacity: .055; pointer-events: none; }
+  .board[data-core~="band"] .coreband { display: block; }
   .board.dense[data-for="all"][data-sel~="name"] .w.pick .title { opacity: 1; }
 
   /* ---------- view: Marks / Images (2026-12-27/28). Images is not the map in another dress (Berrie, 12-28): it is a page to scroll,
@@ -435,7 +447,8 @@
 
   /* ---------- build ---------- */
   const laneY = id => LANES.find(l => l.id === LANE[id]).y;
-  LANES.forEach(l => { const e = el("div", "lane", `${l.label}<small>${String(WORKS.filter(p => LANE[p.id] === l.id).length).padStart(2, "0")}</small>`); e.style.top = (l.y - 9) + "px"; board.appendChild(e); });
+  LANES.forEach(l => { const e = el("div", "lane", `${l.label}<small>${String(WORKS.filter(p => LANE[p.id] === l.id).length).padStart(2, "0")}</small>`); e.style.top = (l.y - 9) + "px"; e.dataset.lane = l.id; board.appendChild(e); });
+  board.appendChild(el("div", "coreband")); if (Q.get("core")) board.dataset.core = Q.get("core").replace(/[+ ]/g, " ");
   svg.innerHTML = `<path class="guide" d="M110 513H232M232 373V653"/>` + LANES.map(l => `<path class="guide" d="M232 ${l.y}H1392"/>`).join("") +
     `<path class="rule" d="M1150 253V711"/><path class="path" id="path"/>`;
   const pathEl = $("#path"), endcap = $("#endcap");
@@ -456,7 +469,7 @@
     if (link(p)) w.href = link(p);
     w.addEventListener("mouseenter", () => hover(p.id));
     w.addEventListener("mouseleave", () => hover(null));
-    board.appendChild(w); W[p.id] = w;
+    w.dataset.lane = LANE[p.id]; board.appendChild(w); W[p.id] = w;
   });
   const PICKS = ["club520", "shaper", "mama", "denoise", "workingstones", "saeng", "stage"];
   PICKS.forEach(id => W[id] && W[id].classList.add("pick")); if (Q.get("sel")) board.dataset.sel = Q.get("sel").replace(/[+ ]/g, " ");
