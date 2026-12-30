@@ -49,7 +49,10 @@ const KIND = { mama2026: "production", idol: "production", mama: "production", m
 const KINDS = ["stage", "production", "commercial", "research", "workshop", "academic"];
 const kind = p => KIND[p.id] || "stage";
 let lanesReady = null;
-function drawKinds(el, view) {
+/* The works Berrie puts first (her order for the research home's Images view, 2026-12-30), used by the plain and lead views; CORE is the one her practice turns on. */
+const CORE = "shaper", FRONT = ["club520", "shaper", "mama", "denoise", "workingstones", "saeng"];
+function drawKinds(el, view0) {
+  const core = view0 === "core", view = core ? "groups" : view0;
   document.body.classList.add("mono", "v-" + view);
   const num = Object.fromEntries(WORKS.map((p, i) => [p.id, String(i + 1).padStart(2, "0")]));
   const th = (p, cap) => `<a class="x-th" href="work.html?id=${p.id}" data-t="(${num[p.id]}) ${esc(p.title)}, ${p.year} ${kind(p)}"><img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy"><span class="n">${cap ? esc(cap(p)) : "(" + num[p.id] + ") " + esc(p.title)}</span></a>`;
@@ -57,7 +60,7 @@ function drawKinds(el, view) {
   const foot = `<footer class="x-foot"><span id="read">Works (${WORKS.length})</span><span>${years[years.length - 1]} – ${years[0]}</span></footer>`;
   let html = "";
   if (view === "groups") {
-    const groups = []; WORKS.forEach(p => { const k = p.year + "|" + kind(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, year: p.year, kind: kind(p), items: [] }); g.items.push(p); });
+    const groups = []; WORKS.filter(p => !core || p.id !== CORE).forEach(p => { const k = p.year + "|" + kind(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, year: p.year, kind: kind(p), items: [] }); g.items.push(p); });
     // a long group is cut into rows of four, which then stand over one another; only the first carries the label
     const rows = groups.flatMap((g, gi) => { const out = []; for (let i = 0; i < g.items.length; i += 4) out.push({ ...g, gi, items: g.items.slice(i, i + 4), first: !i }); return out; });
     /* Lines about Berrie, set in the emptier stretches.  Every one is taken word for word from the About page (cases/about.html); placeholders until she writes her own. */
@@ -72,6 +75,9 @@ function drawKinds(el, view) {
         : `<a class="g note who" href="${CASES}about.html"><small>(a)</small><b>Berrie Oh</b><p>${esc(NOTES[0])}</p><i>About →</i></a>`); ni++; }
       parts.push(`<section class="g" style="--k:${SIZE[g.gi % SIZE.length]}"><div class="x-lab"${g.first ? "" : ' style="visibility:hidden"'}><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`);
     });
+    // proposal "core": the thesis stands alone and large before everything else; the rest follows as before
+    if (core) { const p = WORKS.find(x => x.id === CORE);
+      parts.unshift(`<a class="g core" href="work.html?id=${p.id}"><span class="cp"><img src="${CASES}assets/shaper/fg_hero.webp" alt="${esc(p.title)}"></span><span class="ct"><small>${p.year} thesis</small><b>${esc(p.title)}</b><p>${esc(p.caption || "")}</p><span class="cs"><img src="${CASES}assets/shaper/shaper_forms.webp" alt=""></span><i>Open →</i></span></a>`); }
     html = `<main class="ga" id="ga"><div class="ga-in" id="gain">${parts.join("")}</div></main>`;
   } else if (view === "matrix") {
     html = `<main class="gb"><span class="yh"></span>${years.map(y => `<span class="yh">${y}<i>(${WORKS.filter(p => p.year === y).length})</i></span>`).join("")}
@@ -91,6 +97,7 @@ function drawKinds(el, view) {
       const H = ga.clientHeight, mid = [.21, .5, .79].map(k => k * H), end = [0, 0, 0];
       let x = innerWidth * .123, max = 0, n = 0, last = -1;
       gs.forEach(g => {
+        if (g.classList.contains("core")) { g.style.left = x + "px"; g.style.top = Math.round(H * .08) + "px"; g.style.height = Math.round(H * .78) + "px"; x += g.offsetWidth + 150; end[0] = end[1] = end[2] = x - 70; max = x; return; }
         const note = g.classList.contains("note"), w = g.offsetWidth, h = g.offsetHeight;
         // a row takes its lane in an uneven turn; a line of text goes to whichever lane has been empty longest
         const lane = note ? [0, 1, 2].filter(l => l !== last).sort((p, q) => end[p] - end[q])[0] : LANE[n++ % LANE.length];
@@ -123,7 +130,8 @@ function drawKinds(el, view) {
 
 function drawIndex(el) {
   const view = new URLSearchParams(location.search).get("view"), narrow0 = matchMedia("(max-width:700px)").matches;
-  if (!narrow0 && ["groups", "matrix", "wall"].includes(view)) return drawKinds(el, view);
+  if (!narrow0 && ["groups", "matrix", "wall", "core"].includes(view)) return drawKinds(el, view);
+  if (view === "plain" || view === "lead") return drawSimple(el, view);
   if (!narrow0 && view === "strip") return drawStrip(el);
   const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
     <span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span>
@@ -239,4 +247,16 @@ function build(p, page) {
   let x0 = null;
   shot.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
   shot.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(n + (dx < 0 ? 1 : -1)); x0 = null; });
+}
+
+/* Two quiet proposals (Berrie, 2026-12-30: "maybe simply, like my old site").
+   plain: one even grid, a picture, the name and the year, nothing else.  lead: the same grid, but the thesis opens the page alone and large.
+   Order in both: the works she puts first, then the rest as in ORDER. */
+function drawSimple(el, view) {
+  document.body.classList.add("simple", "v-" + view);
+  const list = [...FRONT.map(id => WORKS.find(p => p.id === id)).filter(Boolean), ...WORKS.filter(p => !FRONT.includes(p.id))];
+  const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}"><span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span><span class="t"><b>${esc(p.title)}</b><span>${p.year}</span></span></a></li>`;
+  const c = WORKS.find(p => p.id === CORE);
+  const lead = view === "lead" && c ? `<a class="q-lead" href="work.html?id=${c.id}"><span class="ph"><img src="${CASES}assets/shaper/fg_hero.webp" alt="${esc(c.title)}"></span><span class="qt"><b>${esc(c.title)}</b><span>${c.year}</span><em>${esc(c.caption || "")}</em></span></a>` : "";
+  el.className = "q"; el.innerHTML = lead + `<ul class="q-grid">${list.filter(p => !lead || p.id !== CORE).map(card).join("")}</ul>`;
 }
