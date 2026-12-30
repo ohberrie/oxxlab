@@ -57,8 +57,7 @@ function drawKinds(el, view) {
   let html = "";
   if (view === "groups") {
     const groups = []; WORKS.forEach(p => { const k = p.year + "|" + kind(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, year: p.year, kind: kind(p), items: [] }); g.items.push(p); });
-    let o = 0;
-    html = `<main class="ga">${groups.map(g => { const long = g.items.length > 4; return `<section class="g ${long ? "long" : "o" + (o++ % 4)}"><div class="x-lab"><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`; }).join("")}</main>`;
+    html = `<main class="ga" id="ga">${groups.map((g, i) => `<section class="g${i % 2 ? " low" : ""}${g.items.length > 4 ? " long" : ""}"><div class="x-lab"><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`).join("")}</main>`;
   } else if (view === "matrix") {
     html = `<main class="gb"><span class="yh"></span>${years.map(y => `<span class="yh">${y}<i>(${WORKS.filter(p => p.year === y).length})</i></span>`).join("")}
       ${KINDS.map(k => `<span class="ch">${k}<i>(${WORKS.filter(p => kind(p) === k).length})</i></span>` + years.map(y => { const c = WORKS.filter(p => p.year === y && kind(p) === k); return `<div class="cell${c.length ? "" : " none"}">${c.map(p => th(p)).join("")}</div>`; }).join("")).join("")}</main>`;
@@ -66,6 +65,8 @@ function drawKinds(el, view) {
     html = `<main class="gc">${years.map((y, i) => { const c = WORKS.filter(p => p.year === y); return (i ? '<span class="brk"></span>' : "") + `<div class="yr"><b>${y}</b><span>(${c.length}) works</span></div>` + c.map(p => th(p, q => kind(q))).join(""); }).join("")}</main>`;
   }
   el.outerHTML = html + foot;
+  const ga = document.getElementById("ga");
+  if (ga) ga.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { ga.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   const read = document.getElementById("read"), rest = read.textContent;
   document.querySelectorAll(".x-th").forEach(a => { a.addEventListener("mouseenter", () => read.textContent = a.dataset.t); a.addEventListener("mouseleave", () => read.textContent = rest); });
 }
