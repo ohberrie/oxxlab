@@ -240,6 +240,41 @@
     .views, html:not([data-view="images"]) .views { bottom: 18px; }
   }
 
+  /* ---------- Images on the board (preview 12-30, Berrie: back to the 12-27 board): the same board, name, line and years; the works of each year
+     piled above and below the line as photographs. Wide windows only; a phone keeps the page of pictures. ---------- */
+  .tdiv { opacity: 0; transition: opacity .4s ease; }
+  .lane, .guide { transition: opacity .4s ease; }
+  .board[data-view="images"] .tdiv { opacity: 1; }
+  .board[data-view="images"] .lane, .board[data-view="images"] .guide:not(.tdiv), .board[data-view="images"] .rule, .board[data-view="images"] .rest-label { opacity: 0; }
+  .board[data-view="images"] .year { opacity: 1; }
+  .board[data-view="images"] .w { width: var(--tw); height: var(--th); }
+  .board[data-view="images"] .w .node, .board[data-view="images"] .w > .wip { display: none; }
+  .board[data-view="images"] .w .shot { left: 0; right: auto; top: 0; bottom: auto; width: var(--tw); height: var(--th); opacity: 1; box-shadow: none; pointer-events: auto;
+    transition: width .45s var(--ease), height .45s var(--ease), opacity .5s ease .25s, box-shadow .3s ease; }
+  .board[data-view="images"] .w.ta .shot { top: auto; bottom: 0; }
+  .board[data-view="images"] .w.flip .shot { left: auto; right: 0; }
+  .board[data-view="images"] .w .shot:not(.has):not(.fig) { background: none; box-shadow: inset 0 0 0 1px var(--line-light); }   /* a work without a photograph yet: an empty frame and its mark */
+  .board[data-view="images"] .w.hot .shot { width: calc(var(--tw) * 2.3); height: calc(var(--th) * 2.3); box-shadow: var(--shadow-hot); }
+  .board[data-view="images"] .w.hot .shot:not(.has):not(.fig) { box-shadow: inset 0 0 0 1px var(--line-light); background: var(--paper); }
+  .board[data-view="images"] .w .mark { display: none; }      /* the photographs stand alone here (Berrie, 12-27) */
+  .shot i { display: none; }
+  .board[data-view="images"] .w .shot i { display: block; position: absolute; left: 7px; right: 7px; bottom: 6px; font: 500 9px/1.25 var(--m); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+  .board[data-view="images"] .w .step { left: auto; right: 0; top: 0; z-index: 1; }
+  .board[data-view="images"] .w.ta .step { top: auto; bottom: 0; }
+  .board[data-view="images"] .w.flip .step { right: auto; left: 0; }
+  .board[data-view="images"] .w.hot .step { opacity: 1; }
+  .board[data-view="images"] .w .title, .board[data-view="images"] .w .cap { left: 0 !important; width: auto !important; max-width: 300px; text-align: left; white-space: nowrap; background: var(--paper); padding: 3px 7px 3px 0; opacity: 0; pointer-events: none; }
+  .board[data-view="images"] .w .title { top: calc(var(--th) * 2.3 + 6px); font-size: 12px !important; }
+  .board[data-view="images"] .w .cap { top: calc(var(--th) * 2.3 + 26px); white-space: normal; width: 250px !important; padding-top: 0; }
+  .board[data-view="images"] .w.ta .title { top: calc(var(--th) + 6px); }
+  .board[data-view="images"] .w.ta .cap { top: calc(var(--th) + 26px); }
+  .board[data-view="images"] .w.flip .title, .board[data-view="images"] .w.flip .cap { left: auto !important; right: 0; text-align: right; padding: 3px 0 3px 7px; }
+  .board[data-view="images"] .w.flip .cap { padding-top: 0; }
+  .board[data-view="images"] .w.hot .title, .board[data-view="images"] .w.hot .cap { opacity: 1; }
+  .board[data-view="images"] .w.rest { opacity: .16; }
+  .board[data-view="images"] .w.rest.hot { opacity: 1; }
+  .board[data-view="images"] .w.rest .step { opacity: 0; }
+
   /* ?sheet: the marks, large */
   .board.marks .readers, .board.marks .in-label, .board.marks svg.lines, .board.marks .endcap, .board.marks .root,
   .board.marks .rest-label, .board.marks .lane, .board.marks .year, .board.marks .w, .board.marks .picks { display: none; }
@@ -398,7 +433,7 @@
   const laneY = id => LANES.find(l => l.id === LANE[id]).y;
   LANES.forEach(l => { const e = el("div", "lane", `${l.label}<small>${String(WORKS.filter(p => LANE[p.id] === l.id).length).padStart(2, "0")}</small>`); e.style.top = (l.y - 9) + "px"; board.appendChild(e); });
   svg.innerHTML = `<path class="guide" d="M110 513H232M232 373V653"/>` + LANES.map(l => `<path class="guide" d="M232 ${l.y}H1392"/>`).join("") +
-    `<path class="rule" d="M1150 253V711"/><path class="path" id="path"/>`;
+    `<path class="rule" d="M1150 253V711"/><path class="guide tdiv" id="tdiv"/><path class="path" id="path"/>`;
   const pathEl = $("#path"), endcap = $("#endcap");
 
   const years = {};
@@ -408,7 +443,7 @@
   const link = p => p.href || (p.slug || p.big ? `project.html?id=${p.id}` : "");     // "" = a work without a page of its own yet: it says "Coming soon"
   WORKS.forEach(p => {
     const w = el("a", "w" + (LIVE.includes(p.id) ? " live" : ""), `
-      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : ""}</span>
+      <span class="shot${p.thumb ? " has" : ""}${p.id === "stage" ? " fig" : ""}">${p.id === "stage" ? `<img src="assets/oxx/walk.webp" alt="" loading="lazy">` : p.thumb ? `<img src="${T + p.thumb}" alt="" loading="lazy">` : `<i>${p.title}</i>`}</span>
       <span class="mark"><svg viewBox="0 0 56 56" aria-hidden="true">${G[p.id] || ""}</svg></span>
       <span class="node"></span><span class="step"></span>
       <span class="title">${p.wip ? `<span class="t">${p.title}<span class="wip">WIP</span></span>` : p.title}</span>
@@ -530,14 +565,55 @@
       return b ? `<li class="${b[2] > b[1] ? "tall" : b[1] < 900 ? "small" : ""}"><${tag}><span class="r-box"><span class="r-pic"><img src="${b[0]}" width="${b[1]}" height="${b[2]}" alt="${p.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"></span>${lab}</span>${cap}</${end}></li>`
                : `<li class="none"><${tag}>${lab}${cap}</${end}></li>`; }).join("");
   }
-  const setView = v => { VIEW = v; document.documentElement.dataset.view = v; document.querySelectorAll("[data-views] .vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
+  const TX0 = 258, TX1 = 1378, TGAP = 6, TPAD = 13, TLINE = 513, TOFF = 9;
+  function tiles() {
+    const ys = [...new Set(WORKS.map(p => p.year))], per = ys.map(y => WORKS.filter(p => p.year === y)), cols = per.map(g => Math.ceil(g.length / 5));
+    const n = cols.reduce((a, b) => a + b, 0), tw = Math.floor((TX1 - TX0 - (n - ys.length) * TGAP - (ys.length - 1) * 2 * TPAD) / n);
+    // a photograph keeps its own proportion, between a wide screen and a near square
+    const ratio = p => { const i = W[p.id].querySelector(".shot img"); return Math.max(.56, Math.min(.9, i && i.naturalWidth ? i.naturalHeight / i.naturalWidth : .62)); };
+    const at = {}, yearX = {}, div = []; let x = TX0;
+    per.forEach((g, k) => {
+      // time runs along the line: the newest works of the year fill the column next to the name, the oldest the last one.
+      // Inside a column: Systems above, Objects below, Spaces on both sides; the newest of each side lies next to the line.
+      const size = Math.ceil(g.length / cols[k]);
+      for (let c = 0; c < cols[k]; c++) {
+        const col = g.slice(c * size, (c + 1) * size), of = l => col.filter(p => LANE[p.id] === l), sys = of("sys"), sp = of("space"), obj = of("obj");
+        const up = Math.max(0, Math.min(sp.length, Math.ceil(col.length / 2) - sys.length));
+        [[[...sp.slice(0, up), ...sys], true], [[...sp.slice(up), ...obj], false]].forEach(([list, above]) => { let h = 0;
+          list.forEach(p => { const th = Math.round(tw * ratio(p));
+            at[p.id] = { x: x + c * (tw + TGAP), y: above ? TLINE - TOFF - h - th : TLINE + TOFF + h, w: tw, h: th, above }; h += th + TGAP; }); });
+      }
+      yearX[ys[k]] = x; x += cols[k] * (tw + TGAP) - TGAP + TPAD; if (k < ys.length - 1) div.push(x); x += TPAD;
+    });
+    return { at, yearX, div };
+  }
+  function images(g, order) {
+    const { at, yearX, div } = tiles();
+    WORKS.forEach(p => { const w = W[p.id], t = at[p.id], on = order.includes(p.id);
+      ["up", "nl", "nr", "high", "low"].forEach(c => w.classList.remove(c));
+      w.classList.toggle("rest", !on); w.classList.toggle("ta", t.above); w.classList.toggle("tb", !t.above); w.classList.toggle("flip", t.x > 1080);
+      w.style.setProperty("--tw", t.w + "px"); w.style.setProperty("--th", t.h + "px");
+      w.style.transform = `translate(${t.x}px, ${t.y}px)`;
+      w.querySelector(".step").textContent = g && on ? String(order.indexOf(p.id) + 1).padStart(2, "0") : "";
+      if (LIVE.includes(p.id)) breathe(w.querySelector(".mark svg"), on); });
+    Object.entries(years).forEach(([y, e]) => { e.style.transform = `translate(${yearX[y]}px, 0)`; });
+    $("#tdiv").setAttribute("d", div.map(x => `M${x} 253V773`).join(""));
+    return `M110 513H1392`;
+  }
+  const OWN = { club520: "assets/club520/signage.webp" };      // TYPE 520 as the sign it was first drawn for (Berrie, 12-27)
+  const PHONE = matchMedia("(max-width: 820px)");
+  const setView = v => { VIEW = v; document.documentElement.dataset.view = v === "images" && PHONE.matches ? "images" : "marks"; board.dataset.view = v;
+    Object.entries(OWN).forEach(([id, src]) => { const i = W[id].querySelector(".shot img"); i.dataset.map = i.dataset.map || i.getAttribute("src"); const to = v === "images" ? src : i.dataset.map; if (i.getAttribute("src") !== to) i.src = to; }); document.querySelectorAll("[data-views] .vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
   document.querySelectorAll("[data-views]").forEach(e => e.addEventListener("click", ev => { const b = ev.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
     try { sessionStorage.setItem("ofz.view", VIEW); } catch (e) { /* storage closed */ }
     if (!STILL) { const u = new URL(location.href); if (VIEW === "images") u.searchParams.set("view", "images"); else u.searchParams.delete("view"); history.replaceState(history.state, "", u); }
-    scrollTo(0, 0); fit(); }));
+    scrollTo(0, 0); fit(); run(board.dataset.for); }));
   $("#roll").addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
+  PHONE.addEventListener("change", () => setView(VIEW));
+  let again = 0;
+  Object.values(W).forEach(w => { const i = w.querySelector(".shot img"); if (i) { i.loading = "eager"; if (!i.complete) i.addEventListener("load", () => { clearTimeout(again); again = setTimeout(() => { if (VIEW === "images") run(board.dataset.for, true); }, 60); }); } });
   let first = true;
-  function run(who) {
+  function run(who, quiet) {
     const g = GROUPS.find(x => x.id === who), order = g ? RUNS[who] : WORKS.map(p => p.id);
     board.dataset.for = g ? who : "all";
     // the address and this tab remember who is reading, so "← Back" on a project page (back.js) returns to the same run
@@ -551,10 +627,11 @@
     $("#roll-say").textContent = g ? g.note : "";
     list(g, order); roll(g, order);
 
-    const pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
+    const IMG = VIEW === "images", pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
     order.forEach((id, i) => { pos[id] = [g ? X0 + i * STEP : ALL0 + SLOT[i] * YEARSTEP, laneY(id)]; });
-    WORKS.forEach(p => {
+    if (!IMG) WORKS.forEach(p => {
       const w = W[p.id], on = p.id in pos;
+      w.classList.remove("ta", "tb", "flip");
       // not in the run: small, in rows of seven at the end of its lane
       if (!on) { const k = restN[LANE[p.id]] = (restN[LANE[p.id]] || 0) + 1; pos[p.id] = [REST0 + ((k - 1) % RESTCOLS) * RESTSTEP, laneY(p.id)]; lift[p.id] = Math.floor((k - 1) / RESTCOLS) * RESTROW; }
       w.classList.toggle("rest", !on);
@@ -576,17 +653,18 @@
       w.style.transform = `translate(${pos[p.id][0] - 56}px, ${pos[p.id][1] - 90 - (lift[p.id] || 0)}px)`;
       w.querySelector(".step").textContent = on ? String(order.indexOf(p.id) + 1).padStart(2, "0") : "";
     });
-    Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + SLOT[i] * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
+    if (!IMG) Object.entries(years).forEach(([y, e]) => { const i = WORKS.findIndex(p => p.year === +y); e.style.transform = `translate(${ALL0 + SLOT[i] * YEARSTEP - (DENSE ? 14 : 28)}px, 0)`; });
 
     // the line: origin → trunk → every step in order; it changes lane half-way between two steps
     let d = `M110 513H232V${pos[order[0]][1]}H${pos[order[0]][0]}`;
     // (crowded, it changes lane at a work instead — going down at the one it leaves, going up at the one it reaches — so it never crosses a mark)
     for (let i = 1; i < order.length; i++) { const [x0, y0] = pos[order[i - 1]], [x1, y1] = pos[order[i]]; d += y0 === y1 ? (!g && DENSE && y0 === LANES[0].y ? `V${LANES[1].y}H${x1}V${y1}` : `H${x1}`)   // two Systems works in a row: back down to Spaces and up again, so the Spaces line never breaks (Berrie, 12-25)
       : !g && DENSE ? (THRU[order[i]] ? `H${x1 - YEARSTEP}V${y1}H${x1}` : THRU[order[i - 1]] ? `H${x0 + YEARSTEP}V${y1}H${x1}` : y1 > y0 ? `V${y1}H${x1}` : `H${x1}V${y1}`) : `H${(x0 + x1) / 2}V${y1}H${x1}`; }
+    if (IMG) d = images(g, order);
     pathEl.setAttribute("d", d);
-    const len = pathEl.getTotalLength() || 0, last = pos[order[order.length - 1]];
+    const len = pathEl.getTotalLength() || 0, last = IMG ? [1392, 513] : pos[order[order.length - 1]];
     endcap.style.transform = `translate(${last[0]}px, ${last[1]}px)`;
-    if (!STILL) {
+    if (!STILL && !quiet) {
       pathEl.style.transition = "none"; pathEl.style.strokeDasharray = len; pathEl.style.strokeDashoffset = len;
       pathEl.getBoundingClientRect();
       pathEl.style.transition = `stroke-dashoffset ${first ? 1.6 : 1.1}s cubic-bezier(.65,0,.15,1) ${first ? .2 : .35}s`; pathEl.style.strokeDashoffset = 0;
@@ -595,10 +673,11 @@
     const call = $("#call"), say = $("#say");
     const text = () => {
       call.innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
+                         : IMG ? "Hover an image to preview the work, click to open it. <i>One line, newest first: the works of each year above and below it.</i>"
                          : "Hover a mark to preview the work, click to open it. <i>A mark that moves is a work made by a rule.</i>";
       say.textContent = g ? g.note : "";
     };
-    if (first || STILL) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }
+    if (first || STILL || quiet) text(); else { [call, say].forEach(e => e.classList.add("out")); setTimeout(() => { text(); [call, say].forEach(e => e.classList.remove("out")); }, 250); }
     first = false;
   }
 
