@@ -39,15 +39,11 @@ window.MARKS = (() => {
   const shaper = still => SCORES[0].map((_, i) => { const bar = s => rect(28 - s[i] / 2, 4 + i * 10, s[i], 8);
     return solid(bar(SCORES[0]), "", still ? "" : `<animate attributeName="d" dur="${f(SCORES.length * .9)}s" repeatCount="indefinite" ${loop(SCORES.length, .5)} values="${held(SCORES.map(bar))}"/>`); }).join("");
 
-  /* AIAA : DENOISE — cube frames of three sizes aggregate; the noise clears and leaves them */
-  const FR = [[0, 0, 6], [6, 2, 4], [10, 4, 2], [6, 6, 6], [2, 6, 4], [0, 6, 2]];   // x, y, size — in 4-unit cells; a wall is one cell thick
-  const rnd = (i, j, k) => { let h = Math.imul(i + 1, 374761393) ^ Math.imul(j + 1, 668265263) ^ Math.imul(k + 1, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  const denoise = still => { const D = `dur="9s" repeatCount="indefinite" calcMode="discrete"`; let s = "";
-    s += FR.map(([x, y, n], k) => solid(rect(4 + x * 4, 4 + y * 4, n * 4, n * 4) + (n > 2 ? rect(8 + x * 4, 8 + y * 4, n * 4 - 8, n * 4 - 8) : ""), CUT, still ? "" :
-      `<animate attributeName="opacity" ${D} keyTimes="0;.3;${(.36 + k * .05).toFixed(2)}" values="1;0;1"/>`)).join("");
-    if (!still) for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) if (rnd(i, j, 0) < .4)   // the noise: there for a moment, then gone, cell by cell
-      s += `<rect class="s" shape-rendering="crispEdges" x="${4 + i * 4}" y="${4 + j * 4}" width="4" height="4" opacity="0"><animate attributeName="opacity" ${D} keyTimes="0;.3;${(.34 + Math.floor(rnd(i, j, 1) * 6) * .05).toFixed(2)}" values="0;1;0"/></rect>`;
-    return s; };
+  /* AIAA : DENOISE — cube frames of three sizes, a gap of 2 between them; they are taken away and set back one by one
+     (no noise cells since 2026-12-30, Berrie: only the modules fill in, with a gap between the squares) */
+  const FR = [[0, 0, 6], [6, 2, 4], [10, 4, 2], [6, 6, 6], [2, 6, 4], [0, 6, 2]];   // x, y, size — in 4-unit cells; each frame stands 1 inside its cells, a wall is 4, the smallest is solid
+  const denoise = still => FR.map(([x, y, n], k) => solid(rect(5 + x * 4, 5 + y * 4, n * 4 - 2, n * 4 - 2) + (n > 2 ? rect(9 + x * 4, 9 + y * 4, n * 4 - 10, n * 4 - 10) : ""), CUT, still ? "" :
+    `<animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.3;${(.36 + k * .05).toFixed(2)}" values="1;0;1"/>`)).join("");
 
   /* MAMA Opening VCR — one family of square modules packed into a shape, the largest first */
   const MODS = [[1, 1, 4], [5, 2, 3], [1, 5, 2], [3, 5, 2], [5, 5, 2], [3, 0, 1], [4, 0, 1], [5, 1, 1], [6, 1, 1], [0, 2, 1], [0, 3, 1], [7, 5, 1], [3, 7, 1], [4, 7, 1]];   // column, row, size — in 6-unit cells
@@ -223,7 +219,7 @@ window.MARKS = (() => {
     flow, postcovid, youtube, hub, herbology, artbasel, broadgate, coquimbo, wave, iland2, jungdong,
     e904, e909, ald1, e912, e917, e920, e923, e926, e929, e932, e938, e944, e949, soda };
   const DRAWS = {
-    shaper: "five criteria, scored, give a shape", denoise: "cube frames of three sizes, left as the noise clears", mama: "one family of modules packed into a shape, largest first",
+    shaper: "five criteria, scored, give a shape", denoise: "cube frames of three sizes, set down one by one", mama: "one family of modules packed into a shape, largest first",
     stage: "one figure, repeated; then varied: plane, point, line", club520: "four pieces to a letter, then a dot and a slit taken out",
     saeng: "the ritual’s water, answering a touch", aa: "straight timber laid into a ring, hung from a tree", workingstones: "coursed blocks, one bay left open",
     idol: "a round table in four modules; one comes out", hwanseung: "twelve X-rooms around one sculpture room", mama2026: "a laboratory shelf, its boards stopping at a strand of DNA", mamazb1: "tins stacked on the set’s table",
