@@ -554,8 +554,10 @@
     $("#roll-call").innerHTML = g ? `run<i>(</i> reader: ${g.name.toLowerCase()} <i>)</i> <i>→</i> ${String(order.length).padStart(2, "0")} of ${WORKS.length} works<i>, in this order</i>`
                                   : `all<i>(</i> works <i>)</i> <i>→</i> ${WORKS.length} works<i>, newest first</i>`;
     $("#roll-say").textContent = g ? g.note : "";
-    // Images, all works: OXX Lab does not open the page; it stands under SHAPER (Berrie, 2026-12-30). The map and the lists keep the order of time.
-    const pics = g || !order.includes("shaper") ? order : (o => (o.splice(o.indexOf("shaper") + 1, 0, "stage"), o))(order.filter(id => id !== "stage"));
+    // Images, all works: first the works Berrie puts weight on, in the order they were made (so SHAPER opens and OXX Lab, still going, closes them);
+    // then everything else, newest first as on the map (Berrie, 2026-12-30).  FIRST is a starting set, hers to change.  The map and the lists keep the order of time.
+    const FIRST = ["shaper", "club520", "denoise", "mama", "idol", "stage"].filter(id => order.includes(id));
+    const pics = g ? order : [...FIRST, ...order.filter(id => !FIRST.includes(id))];
     list(g, order); roll(g, pics);
 
     const pos = {}, restN = {}, lift = {}, high = g ? {} : ALL.high, nudge = g ? {} : ALL.nudge;
