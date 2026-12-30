@@ -23,7 +23,7 @@
 
     /* Works page only (works/work.html); the research page does not read these two.
        works = the slideshow, in the order Berrie set on 2026-12-30: the sign, the lockups, the mark in use, the card, the mark and its construction, then
-       TYPE 520 (measured, redrawn, four elements, the set, the simulator going through letters).
+       TYPE 520 (measured, redrawn, four elements, the simulator going through letters, the set).
        t520_* are captures of ../type520/?still=1.  Other figures of this page (studies, clear space, colours, cover) are left out there.
        worksMeta = tags and place for the info column. */
     works: [
@@ -38,8 +38,8 @@
       a("t520_measure", 2400, 1211, "TYPE 520: the logo measured. A division, a bar, a slit and a dot."),
       a("t520_reconstruct", 2400, 1212, "The numerals drawn again from those numbers alone, under the outline of the logo file."),
       a("t520_elements", 2400, 1152, "Four elements: quarter, bar, dot, slit."),
-      a("t520_set", 2400, 1565, "The complete set, 62 characters."),
       a("t520_simulating", 1280, 1449, "The simulator, letter after letter."),
+      a("t520_set", 2400, 1565, "The complete set, 62 characters."),
     ],
     worksMeta: { Tags: "Brand identity · Computational typography · Commercial", Location: "Seoul, South Korea" },
 
