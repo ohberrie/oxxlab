@@ -1,0 +1,126 @@
+/* Works — the plain portfolio at /works/.
+   Nothing about a work is written here: titles, years and captions come from ../cases/data.js and ../cases/archive.data.js,
+   pictures and text from ../cases/content/<id>.js.  Edit a work there and both doors change.
+   What IS decided here, for this door only: which works show and in what order (ORDER), and which do not (SKIP). */
+const CASES = "../cases/";
+/* newest first; the same order as the home of /cases/ on 2026-12-30.  A work that is not named here follows, by year. */
+const ORDER = ["mama2026", "idol", "soda", "e949", "e944", "e938", "e932", "e929", "e926", "e923", "e920", "e917", "e912",
+               "mama", "mamazb1", "ald1", "e909", "e904", "denoise", "club520", "shaper", "jungdong", "saeng", "wave",
+               "iland2", "workingstones", "aa", "coquimbo", "broadgate", "artbasel", "herbology", "hub", "youtube", "postcovid", "flow"];
+/* not a picture work: the umbrella entry for the weekly stages (each stage is here itself), OXX Lab, and EXchange (no photograph yet) */
+const SKIP = { stage: 1, lab: 1, hwanseung: 1 };
+
+const ALL = [...PROJECTS, ...(typeof ARCHIVE === "undefined" ? [] : ARCHIVE)].filter(p => !SKIP[p.id]);
+const rank = id => (ORDER.indexOf(id) + 1) || 999;
+const WORKS = ALL.map((p, i) => [p, i]).sort((a, b) => rank(a[0].id) - rank(b[0].id) || b[0].year - a[0].year || a[1] - b[1]).map(a => a[0]);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const research = p => CASES + (p.href || "project.html?id=" + p.id);
+
+/* ---------- index ---------- */
+function drawIndex(el) {
+  el.innerHTML = WORKS.map(p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
+    <span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span>
+    <span class="t"><b style="font-weight:500">${esc(p.title)}</b><span>${p.year}</span></span>
+    <span class="c">${esc(p.caption || "")}</span></a></li>`).join("");
+}
+
+/* ---------- one work ---------- */
+function drawWork() {
+  const id = new URLSearchParams(location.search).get("id"), p = WORKS.find(w => w.id === id);
+  if (!p) { location.replace("./"); return; }
+  document.title = p.title + " — Berrie Oh";
+  const s = document.createElement("script");
+  s.src = CASES + "content/" + id + ".js";
+  s.onload = s.onerror = () => build(p, window.PAGE || {});
+  document.head.appendChild(s);
+}
+
+function build(p, page) {
+  const meta = Object.fromEntries(page.meta || []);
+  const blocks = page.sections ? page.sections.flatMap(sec => [{ t: "sec", title: sec.title }, ...(sec.blocks || [])]) : (page.blocks || []);
+  const flat = !page.sections;
+
+  /* the photographs: the opening picture, then the gallery; where a page has no gallery, its loose pictures */
+  const hasGallery = blocks.some(b => b.t === "gallery" && b.items.length > 1);
+  let shots = page.hero && page.hero.src ? [page.hero] : [];
+  blocks.forEach(b => {
+    if (b.t === "gallery") shots.push(...b.items);
+    else if (b.t === "fig" && (flat || !hasGallery)) shots.push(b);
+    else if (b.t === "plates" && !hasGallery) shots.push(...b.items);
+  });
+  const seen = {};
+  shots = shots.filter(x => x && x.src && !seen[x.src] && (seen[x.src] = 1));
+
+  /* the words: everything written on a photo page; for a study (kind "system") only its opening, the rest is on its own page */
+  const study = page.kind === "system" || !!p.href;
+  const said = [];
+  let stop = false;
+  blocks.forEach(b => {
+    if (stop) return;
+    if (b.t === "sec") { if (study && said.some(x => x.t !== "h")) stop = true; else if (b.title && !/^(overview|gallery)$/i.test(b.title)) said.push({ t: "h", text: b.title }); }
+    else if (["p", "lead", "quote"].includes(b.t)) said.push(b);
+  });
+  const text = said.filter((b, i) => b.t !== "h" || (said[i + 1] && said[i + 1].t !== "h"));
+  const words = b => b.html != null ? b.html : esc(b.text);
+
+  const year = String(meta.Year || p.year).replace(/\s*\(.*\)/, "");
+  const tags = (meta.Tags || "").split(" · ").filter(Boolean);
+  const facts = (page.meta || []).filter(([k]) => k !== "Tags");
+  const chev = d => `<svg viewBox="0 0 26 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${d}"/></svg>`;
+  const arrow = flip => `<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.2"${flip ? ' style="transform:scaleX(-1)"' : ""}><circle cx="23" cy="23" r="22"/><path d="M13 23h20M26 16l7 7-7 7"/></svg>`;
+
+  document.getElementById("work").innerHTML = `
+    <aside class="w-info">
+      <a class="w-back" href="./#${p.id}" aria-label="All works">${chev("M22 2 4 22l18 20")}</a>
+      <h1>${esc(page.title || p.title)}</h1>
+      ${meta.Type ? `<div class="type">${esc(meta.Type)}</div>` : ""}
+      <div class="where">${esc(year)}${meta.Location ? " " + esc(meta.Location) : ""}</div>
+      ${tags.length ? `<ul class="w-tags">${tags.map(t => `<li>#${esc(t)}</li>`).join("")}</ul>` : ""}
+      <button class="w-details" id="open"><i></i>Details</button>
+    </aside>
+    <section class="w-stage">
+      <div class="w-shot" id="shot"></div>
+      ${shots.length > 1 ? `<button class="w-arrow prev" id="prev" aria-label="Previous">${arrow(1)}</button><button class="w-arrow next" id="next" aria-label="Next">${arrow(0)}</button>` : ""}
+      <div class="w-dots" id="dots">${shots.length > 1 ? shots.map((_, i) => `<button aria-label="Photo ${i + 1}"></button>`).join("") : ""}</div>
+    </section>
+    <div class="w-veil" id="veil"></div>
+    <article class="w-sheet" id="sheet" aria-hidden="true">
+      <button class="w-close" id="close" aria-label="Close">X</button>
+      <h2>${esc(page.subtitle || page.title || p.title)}</h2>
+      ${page.caption || p.caption ? `<p class="lead">${esc(page.caption || p.caption)}</p>` : ""}
+      ${text.map(b => b.t === "h" ? `<h3>${esc(b.text)}</h3>` : `<p${b.t === "lead" ? ' class="lead"' : ""}>${words(b)}</p>`).join("")}
+      <dl class="w-facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <a class="w-more" href="${research(p)}">${study ? "Read the full study" : "See it on the research map"} ↗</a>
+    </article>`;
+
+  /* slideshow: two stacked <img>, cross-faded; the next photo is fetched ahead */
+  const shot = document.getElementById("shot"), dots = [...document.querySelectorAll("#dots button")];
+  const a = new Image(), b = new Image(); shot.append(a, b);
+  let n = 0, top = a;
+  const src = i => CASES + shots[i].src;
+  function show(i) {
+    if (!shots.length) return;
+    n = (i + shots.length) % shots.length;
+    const next = top === a ? b : a;
+    next.onload = () => { top.classList.remove("on"); next.classList.add("on"); top = next; };
+    next.src = src(n); next.alt = shots[n].cap || "";
+    dots.forEach((d, k) => d.classList.toggle("on", k === n));
+    if (shots.length > 1) new Image().src = src((n + 1) % shots.length);
+  }
+  a.src = shots.length ? src(0) : ""; a.classList.add("on"); if (dots[0]) dots[0].classList.add("on");
+  if (shots.length > 1) new Image().src = src(1);
+  const on = (id, f) => { const el = document.getElementById(id); if (el) el.addEventListener("click", f); };
+  on("prev", () => show(n - 1)); on("next", () => show(n + 1));
+  dots.forEach((d, k) => d.addEventListener("click", () => show(k)));
+  const open = v => { document.body.classList.toggle("open", v); document.getElementById("sheet").setAttribute("aria-hidden", String(!v)); };
+  on("open", () => open(true)); on("close", () => open(false)); on("veil", () => open(false));
+  addEventListener("keydown", e => {
+    if (e.key === "Escape") open(false);
+    else if (document.body.classList.contains("open")) return;
+    else if (e.key === "ArrowRight") show(n + 1);
+    else if (e.key === "ArrowLeft") show(n - 1);
+  });
+  let x0 = null;
+  shot.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  shot.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(n + (dx < 0 ? 1 : -1)); x0 = null; });
+}
