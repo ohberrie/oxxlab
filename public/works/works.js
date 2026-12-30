@@ -60,7 +60,16 @@ function drawKinds(el, view) {
     const groups = []; WORKS.forEach(p => { const k = p.year + "|" + kind(p); let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, year: p.year, kind: kind(p), items: [] }); g.items.push(p); });
     // a long group is cut into rows of four, which then stand over one another; only the first carries the label
     const rows = groups.flatMap(g => { const out = []; for (let i = 0; i < g.items.length; i += 4) out.push({ ...g, items: g.items.slice(i, i + 4), first: !i }); return out; });
-    html = `<main class="ga" id="ga"><div class="ga-in" id="gain">${rows.map(g => `<section class="g"><div class="x-lab"${g.first ? "" : ' style="visibility:hidden"'}><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`).join("")}</div></main>`;
+    /* Lines about Berrie, set in the emptier stretches.  Every one is taken word for word from the About page (cases/about.html); placeholders until she writes her own. */
+    const NOTES = ["Designer exploring systems and forms.", "Making reveals principles. Principles open new possibilities for making.", "I design objects, installations, and performance spaces.", "My practice moves between creating forms and understanding the principles behind them.", "I am interested not only in what can be made, but in discovering new ways to make it.", "Designer & researcher · Seoul, South Korea"];
+    const SIZE = [1, 1.24, .82, 1, 1.24, .82, 1.1, .82, 1.24, 1, .82, 1.1];
+    const every = Math.max(2, Math.round(rows.length / NOTES.length));
+    const parts = []; let ni = 0;
+    rows.forEach((g, i) => {
+      if (i % every === 1 && ni < NOTES.length) parts.push(`<a class="g note" href="${CASES}about.html"><small>(${"abcdef"[ni]})</small><p>${esc(NOTES[ni++])}</p></a>`);
+      parts.push(`<section class="g" style="--k:${SIZE[i % SIZE.length]}"><div class="x-lab"${g.first ? "" : ' style="visibility:hidden"'}><small>${g.year}</small><b>${g.kind}</b></div><div class="row">${g.items.map(p => th(p)).join("")}</div></section>`);
+    });
+    html = `<main class="ga" id="ga"><div class="ga-in" id="gain">${parts.join("")}</div></main>`;
   } else if (view === "matrix") {
     html = `<main class="gb"><span class="yh"></span>${years.map(y => `<span class="yh">${y}<i>(${WORKS.filter(p => p.year === y).length})</i></span>`).join("")}
       ${KINDS.map(k => `<span class="ch">${k}<i>(${WORKS.filter(p => kind(p) === k).length})</i></span>` + years.map(y => { const c = WORKS.filter(p => p.year === y && kind(p) === k); return `<div class="cell${c.length ? "" : " none"}">${c.map(p => th(p)).join("")}</div>`; }).join("")).join("")}</main>`;
@@ -74,15 +83,18 @@ function drawKinds(el, view) {
     /* Placing: three lanes, taken in an uneven turn, each row a little off its lane.  A row starts before the one ahead of it has ended (they are on different lanes,
        so they overlap along the screen), and never runs into the row before it on its own lane.  Time still reads left to right, roughly. */
     const inn = document.getElementById("gain"), gs = [...inn.children];
-    const LANE = [0, 2, 1, 2, 0, 1, 0, 2, 1], OFF = [0, -14, 10, 6, -8, 14, -4, 8, -12];
+    const LANE = [0, 2, 1, 2, 0, 1, 0, 2, 1];
     const place = () => {
-      const H = ga.clientHeight, lanes = [.09, .375, .66].map(k => k * H), end = [0, 0, 0];
-      let x = innerWidth * .123, max = 0;
-      gs.forEach((g, i) => {
-        const lane = LANE[i % LANE.length], w = g.offsetWidth;
-        const left = Math.max(x, end[lane] + 70);
-        g.style.left = left + "px"; g.style.top = lanes[lane] + OFF[i % OFF.length] + "px"; g.dataset.lane = lane;
-        end[lane] = left + w; x = left + Math.max(230, w * .46); max = Math.max(max, left + w);
+      const H = ga.clientHeight, mid = [.21, .5, .79].map(k => k * H), end = [0, 0, 0];
+      let x = innerWidth * .123, max = 0, n = 0, last = -1;
+      gs.forEach(g => {
+        const note = g.classList.contains("note"), w = g.offsetWidth, h = g.offsetHeight;
+        // a row takes its lane in an uneven turn; a line of text goes to whichever lane has been empty longest
+        const lane = note ? [0, 1, 2].filter(l => l !== last).sort((p, q) => end[p] - end[q])[0] : LANE[n++ % LANE.length];
+        const left = note ? Math.max(end[lane] + 90, x - 420) : Math.max(x, end[lane] + 70);
+        g.style.left = left + "px"; g.style.top = Math.max(8, Math.min(H - h - 8, mid[lane] - h / 2 + (note ? 0 : ((n * 37) % 29) - 14))) + "px"; g.dataset.lane = lane;
+        end[lane] = left + w; max = Math.max(max, left + w); last = lane;
+        if (!note) x = left + Math.max(230, w * .46);
       });
       inn.style.width = max + innerWidth * .3 + "px";
     };

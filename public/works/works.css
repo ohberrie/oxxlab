@@ -84,7 +84,11 @@ body.v-groups{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direc
 .ga::-webkit-scrollbar{display:none}
 .ga-in{position:relative;height:100%}
 .ga .g{position:absolute;white-space:nowrap}
-.ga .g .row{display:flex;gap:12px;height:min(160px,19vh);margin-top:9px}
+.ga .g .row{display:flex;gap:10px;height:calc(min(160px,19vh)*var(--k,1));margin-top:9px}
+.ga .note{width:290px;white-space:normal;color:#111;text-decoration:none}
+.ga .note small{display:block;font-size:11px;color:#8a8a8a;margin-bottom:6px}
+.ga .note p{margin:0;font-size:17px;line-height:1.32;letter-spacing:-.01em}
+.ga .note:hover p{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .ga .x-th{transition:transform .28s cubic-bezier(.2,.7,.2,1);transform-origin:center top}
 .ga .g[data-lane="2"] .x-th{transform-origin:center bottom}
 .ga .g[data-lane="1"] .x-th{transform-origin:center center}
