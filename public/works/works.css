@@ -185,3 +185,14 @@ body.open .w-sheet{transform:none}
   .w-sheet h2{font-size:22px}.w-sheet h3{font-size:18px;margin-top:34px}.w-sheet p{font-size:15px;line-height:1.75}.w-sheet p.lead{font-size:16px}
 
 }
+
+/* The top right is the same on both faces of the site (Berrie, 2026-12-30): About, then a lightly filled switch to the other mode.
+   Type, size and place follow the research home (cases/index.html .nav): Hanken Grotesk 13px, 28px from the right, 24px from the top. */
+.w-bar,body.mono .w-bar,body.strip .w-bar{padding:22px 28px 0;align-items:center}
+.w-bar .home{color:inherit;text-decoration:none}
+.w-bar nav,body.mono .w-bar nav,body.strip .w-bar nav{gap:22px;align-items:center;color:#0a0a0a;font:400 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.w-bar nav a,body.mono .w-bar nav a:not(.on),body.strip .w-bar nav a:not(.on){color:#0a0a0a;text-decoration:none}
+.w-bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.w-bar a.mode{display:inline-block;padding:6px 12px 7px;border-radius:999px;background:rgba(10,10,10,.08);transition:background .15s,color .15s}
+.w-bar nav a.mode:hover{background:#0a0a0a;color:#fff;text-decoration:none}
+@media (max-width:700px){.w-bar,body.mono .w-bar,body.strip .w-bar{padding:18px 20px 0}.w-bar a.mode{padding:7px 12px 8px}}

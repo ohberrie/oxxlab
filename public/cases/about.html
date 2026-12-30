@@ -30,7 +30,10 @@
   /* the bar: the same two corners as the list */
   .ab-bar { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 28px 0; font-size: 13px; }
   .ab-bar .home { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
-  .ab-bar nav { display: flex; gap: 22px; }
+  .ab-bar nav { display: flex; gap: 22px; align-items: center; }
+  .ab-bar a.mode { display: inline-block; padding: 6px 12px 7px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 8%, transparent); line-height: 1; text-decoration: none; transition: background .15s, color .15s; }
+  .ab-bar a.mode:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+  .ab-dl a[download] { text-decoration: underline; text-underline-offset: 4px; }      /* the CV is reached here only (Berrie, 2026-12-30), so it shows as a link at rest */
   .ab-bar nav .on { text-decoration: underline; text-underline-offset: 4px; }
 
   /* 01 — who */
@@ -78,6 +81,7 @@
     .ab-end { padding-bottom: 40px; }
     /* things to press: about 40 px tall, without moving anything (2026-12-24) */
     .ab-bar .home, .ab-bar nav a { display: inline-block; padding: 13px 7px; margin: -13px -7px; }
+    .ab-bar nav a.mode { padding: 7px 12px 8px; margin: 0; }
     .ab-end a { display: inline-block; padding: 13px 14px 13px 0; margin: -13px -14px -13px 0; }
     /* White / Black: at the end of the page, not floating over the text */
     body > .theme { position: static; margin: 0 20px 28px; }
@@ -88,7 +92,7 @@
 <main class="ab">
   <header class="ab-bar">
     <a class="home" href="./">Ohfromzero.</a>
-    <nav><a class="on" href="about.html">About</a><a href="assets/Berrie_Oh_CV.pdf" target="_blank" rel="noopener">CV</a></nav>
+    <nav><a class="on" href="about.html">About</a><a class="mode" href="../works/">Work mode</a></nav>
   </header>
 
   <!-- 01 — identity: the name small, the sentence large -->
