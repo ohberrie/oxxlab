@@ -169,6 +169,16 @@
   .board.pre svg.lines, .board.pre .endcap { opacity: .22; }
   .board[data-for="all"] .w.hot .title { left: -34px; width: 180px; font-size: 12px; }
 
+  /* PROPOSAL (2026-12-30, preview switch ?nav=a): "All works" IS the view switch — Marks / Images stand in its place, the pill at the foot goes */
+  .reader.pair { display: flex; gap: 16px; width: 148px; padding-bottom: 9px; }
+  .reader.pair::after { display: none; }
+  .reader.pair .vw2 { position: relative; font-size: 13.5px; line-height: 1; font-weight: 700; color: var(--soft); padding-bottom: 9px; margin-bottom: -9px; }
+  .reader.pair .vw2::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--ink); transition: right .4s var(--ease); }
+  html:not([data-view="images"]) .reader.pair.on .vw2[data-view="marks"], html[data-view="images"] .reader.pair.on .vw2[data-view="images"] { color: var(--ink); }
+  html:not([data-view="images"]) .reader.pair.on .vw2[data-view="marks"]::after, html[data-view="images"] .reader.pair.on .vw2[data-view="images"]::after { right: 0; }
+  html[data-nav="a"] .views { display: none; }
+  .in-label2 { left: 262px; top: 84px; }
+  @media (max-width: 820px) { html[data-nav="a"] .views { display: flex; } }
   /* PROPOSAL (2026-12-30, preview switch ?sel=tone|size|name, may be combined with "+"): the selected works stand out on the all-works map */
   .board.dense[data-for="all"][data-sel~="tone"]:not(.peek):not(.pre) .w:not(.pick) .mark { opacity: .32; }
   .board.dense[data-for="all"][data-sel~="tone"]:not(.peek):not(.pre) .w:not(.pick) .node { background: var(--line-light); }
@@ -502,6 +512,11 @@
   GROUPS.forEach(g => { const b = el("button", "reader", `<span>${g.name}</span>`); b.dataset.for = g.id; b.setAttribute("aria-label", g.name); readers2.appendChild(b);
     fetch(g.logo).then(r => r.text()).then(t => { b.innerHTML = t.slice(t.indexOf("<svg")); }); });
   readers2.addEventListener("click", e => { const b = e.target.closest(".reader"); if (b) { run(b.dataset.for); scrollTo(0, 0); } });
+  // PROPOSAL ?nav=a: the two views take the place of "All works" in both bars
+  const NAV = Q.get("nav"); if (NAV) document.documentElement.dataset.nav = NAV;
+  if (NAV === "a") { [readers, readers2].forEach(r => { const a = r.querySelector(".reader.all"), p = el("span", "reader all pair on", `<button class="vw2" data-view="marks">Marks</button><button class="vw2" data-view="images">Images</button>`); p.dataset.for = "all"; a.replaceWith(p); });
+    document.querySelectorAll(".in-label, .roll-bar > .label").forEach(l => { l.textContent = "All works"; });
+    board.appendChild(el("div", "label in-label2", "By research group")); }
   /* pointing at a group shows, before the click, which works its run will take: the step between all work and that run */
   let callWas = null, sayWas = null;      // … and the group's own line and sentence, the same ones the click shows (Berrie, 12-25)
   function preview(who) {
@@ -586,10 +601,12 @@
                : `<li class="none"><${tag}>${lab}${cap}</${end}></li>`; }).join("");
   }
   const setView = v => { VIEW = v; document.documentElement.dataset.view = v; document.querySelectorAll("[data-views] .vw").forEach(b => b.classList.toggle("on", b.dataset.view === v)); };
-  document.querySelectorAll("[data-views]").forEach(e => e.addEventListener("click", ev => { const b = ev.target.closest(".vw"); if (!b || b.dataset.view === VIEW) return; setView(b.dataset.view);
+  const go = v => { if (v === VIEW) return; setView(v);
     try { sessionStorage.setItem("ofz.view", VIEW); } catch (e) { /* storage closed */ }
     if (!STILL) { const u = new URL(location.href); if (VIEW === "images") u.searchParams.set("view", "images"); else u.searchParams.delete("view"); history.replaceState(history.state, "", u); }
-    scrollTo(0, 0); fit(); }));
+    scrollTo(0, 0); fit(); };
+  document.querySelectorAll("[data-views]").forEach(e => e.addEventListener("click", ev => { const b = ev.target.closest(".vw"); if (b) go(b.dataset.view); }));
+  if (NAV === "a") [readers, readers2].forEach(r => r.addEventListener("click", ev => { const b = ev.target.closest(".vw2"); if (b) go(b.dataset.view); }));
   $("#roll").addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); show(a.hash.slice(1)); } });
   let first = true;
   function run(who) {
