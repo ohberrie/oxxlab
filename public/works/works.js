@@ -17,7 +17,30 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&am
 const research = p => CASES + (p.href || "project.html?id=" + p.id);
 
 /* ---------- index ---------- */
+/* proposal, ?view=strip: the whole list as one line of small pictures.  Pointing at one (on a phone: the one nearest the middle) makes it large. */
+function drawStrip(el) {
+  document.body.classList.add("strip");
+  const n = i => String(i + 1).padStart(2, "0");
+  el.outerHTML = `<ul class="s-strip" id="strip">${WORKS.map((p, i) => `<li id="${p.id}"><a href="work.html?id=${p.id}">
+    <span class="lab"><i>(${n(i)})</i>${esc(p.title)}<span>${esc(p.caption || "")}, ${p.year}</span></span>
+    <img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="${esc(p.title)}"></a></li>`).join("")}</ul>
+    <footer class="s-foot"><span>Works (${WORKS.length})</span><span>${Math.min(...WORKS.map(p => p.year))} – ${Math.max(...WORKS.map(p => p.year))}</span></footer>`;
+  const strip = document.getElementById("strip"), items = [...strip.children];
+  const pick = li => items.forEach(x => x.classList.toggle("on", x === li));
+  const touch = matchMedia("(hover:none)").matches;
+  if (touch) {
+    const mid = () => { const c = innerWidth / 2; let best = null, d = 1e9; items.forEach(li => { const r = li.getBoundingClientRect(), k = Math.abs(r.left + r.width / 2 - c); if (k < d) { d = k; best = li; } }); pick(best); };
+    let t; strip.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(mid, 90); }, { passive: true });
+    pick(items[0]);
+  } else {
+    items.forEach(li => li.addEventListener("mouseenter", () => pick(li)));
+    strip.addEventListener("mouseleave", () => pick(null));
+    strip.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { strip.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  }
+}
+
 function drawIndex(el) {
+  if (new URLSearchParams(location.search).get("view") === "strip") return drawStrip(el);
   const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
     <span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span>
     <span class="t"><b>${esc(p.title)}</b><span>${p.year}</span></span>

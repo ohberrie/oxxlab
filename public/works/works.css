@@ -34,6 +34,31 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .w-col .c{opacity:1}
 }
 
+/* ---------- index, as one strip (proposal, ?view=strip): small pictures in a line across an empty page; the one pointed at grows, with its number and name over it ---------- */
+body.strip{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.02em;text-transform:uppercase}
+body.strip .w-bar{padding:18px 22px 0;font-size:11px}
+body.strip .w-bar b{font-weight:500;font-size:11px;letter-spacing:.02em}
+body.strip .w-bar nav{gap:22px;color:#111}
+body.strip .w-bar nav a:not(.on){color:#8a8a8a}
+.s-strip{flex:1;min-height:0;display:flex;align-items:center;gap:10px;margin:0;padding:0 46vw 0 8vw;list-style:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.s-strip::-webkit-scrollbar{display:none}
+.s-strip li{flex:none;position:relative}
+.s-strip a{display:block}
+.s-strip img{display:block;height:12.5vh;width:auto;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.s-strip li.on img{height:44vh}
+.s-strip .lab{position:absolute;left:0;bottom:100%;width:max(100%,230px);padding-bottom:14px;line-height:1.45;opacity:0;transition:opacity .2s;pointer-events:none}
+.s-strip .lab i{display:block;font-style:normal;margin-bottom:12px}
+.s-strip .lab span{display:block;color:#8a8a8a}
+.s-strip li.on .lab{opacity:1;transition-delay:.2s}
+.s-foot{display:flex;justify-content:space-between;padding:0 22px 18px}
+.s-foot span:last-child{color:#8a8a8a}
+@media(max-width:700px){
+  .s-strip{gap:8px;padding:0 50vw 0 6vw}
+  .s-strip img{height:12vh}
+  .s-strip li.on img{height:auto;width:78vw;max-height:46vh;object-fit:cover}
+}
+
 /* ---------- one work ---------- */
 body.work{overflow:hidden}
 .w-page{display:grid;grid-template-columns:minmax(250px,21vw) 1fr;height:100vh;height:100dvh}
