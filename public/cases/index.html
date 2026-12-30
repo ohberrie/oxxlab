@@ -576,7 +576,7 @@
     $("#roll-say").textContent = g ? g.note : "";
     // Images, all works: first the works shown to the three research groups, in the order Berrie set by hand (2026-12-30);
     // then everything else, newest first as on the map.  The map and the lists keep the order of time.
-    const FIRST = ["club520", "shaper", "mama", "denoise", "workingstones", "saeng", "stage"].filter(id => order.includes(id));
+    const FIRST = ["shaper", "club520", "mama", "denoise", "workingstones", "saeng", "stage"].filter(id => order.includes(id));
     const pics = g ? order : [...FIRST, ...order.filter(id => !FIRST.includes(id))];
     list(g, order); roll(g, pics);
 
