@@ -18,10 +18,14 @@ const research = p => CASES + (p.href || "project.html?id=" + p.id);
 
 /* ---------- index ---------- */
 function drawIndex(el) {
-  el.innerHTML = WORKS.map(p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
+  const card = p => `<li id="${p.id}"><a href="work.html?id=${p.id}">
     <span class="ph">${p.thumb ? `<img src="${CASES}assets/thumbs/${esc(p.thumb)}" alt="" loading="lazy">` : ""}</span>
-    <span class="t"><b style="font-weight:500">${esc(p.title)}</b><span>${p.year}</span></span>
-    <span class="c">${esc(p.caption || "")}</span></a></li>`).join("");
+    <span class="t"><b>${esc(p.title)}</b><span>${p.year}</span></span>
+    <span class="c">${esc(p.caption || "")}</span></a></li>`;
+  // two columns, filled in turn: newest top left, the next top right (lower), and so on.  On phones the columns are one list, so there the order is kept by flattening.
+  const narrow = matchMedia("(max-width:700px)").matches;
+  const cols = narrow ? [WORKS] : [WORKS.filter((_, i) => i % 2 === 0), WORKS.filter((_, i) => i % 2 === 1)];
+  el.innerHTML = cols.map(c => `<ul class="w-col">${c.map(card).join("")}</ul>`).join("");
 }
 
 /* ---------- one work ---------- */

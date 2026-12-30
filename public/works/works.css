@@ -11,16 +11,28 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .w-bar b{font-weight:600;font-size:17px;letter-spacing:-.01em}
 .w-bar nav{display:flex;gap:28px;color:#8a8a8a}
 .w-bar nav a.on,.w-bar nav a:hover{color:#111}
-.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 28px;padding:72px 48px 120px;margin:0;list-style:none}
-.w-grid a{display:block}
-.w-grid .ph{display:block;aspect-ratio:4/3;background:#ececec;overflow:hidden}
-.w-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
-.w-grid a:hover img{opacity:.82}
-.w-grid .t{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px;line-height:1.35}
-.w-grid .t span{color:#8a8a8a;flex:none}
-.w-grid .c{display:block;margin-top:2px;font-size:13px;color:#8a8a8a;line-height:1.45}
-@media(max-width:1000px){.w-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.w-bar{padding:22px 20px 0}.w-grid{grid-template-columns:1fr;gap:40px;padding:40px 20px 80px}}
+/* two columns, the right one starting lower, so no two works stand side by side as a pair (Berrie's sketch, 2026-12-30).
+   Each work as in the Images view of /cases/: its picture with a hairline (cut to one shape, 5:4, or the step between the columns would drift), the name in bold under its left edge, the year after it. */
+.w-grid{display:flex;gap:2.4vw;align-items:flex-start;max-width:1180px;margin:0 auto;padding:84px 48px 160px}
+.w-col{flex:1;min-width:0;margin:0;padding:0;list-style:none}
+.w-col + .w-col{padding-top:min(22vw,280px)}
+.w-col li{margin-bottom:min(17vw,230px)}
+.w-col a{display:block}
+.w-col .ph{display:block;aspect-ratio:5/4;background:#ececec;outline:1px solid rgba(17,17,17,.16);outline-offset:-1px;overflow:hidden}
+.w-col img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.w-col a:hover img{transform:scale(1.035)}
+.w-col .t{display:flex;align-items:baseline;gap:12px;margin-top:14px;font-size:15px;line-height:1.35}
+.w-col .t b{font-weight:600}
+.w-col .t span{color:#8a8a8a;flex:none}
+.w-col .c{display:block;margin-top:3px;font-size:13px;color:#8a8a8a;line-height:1.45;opacity:0;transition:opacity .25s}
+.w-col a:hover .c{opacity:1}
+@media(max-width:700px){
+  .w-bar{padding:22px 20px 0}
+  .w-grid{display:block;padding:40px 20px 80px}
+  .w-col + .w-col{padding-top:0}
+  .w-col li{margin-bottom:9vh}
+  .w-col .c{opacity:1}
+}
 
 /* ---------- one work ---------- */
 body.work{overflow:hidden}
