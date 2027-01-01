@@ -110,14 +110,15 @@
 .mama .lat-group small:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .mama .lat-group small { margin-bottom: 6px; }
 .mm-more { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.mm-more[open] { padding-bottom: 72px; }
-.mm-more summary { display: grid; grid-template-columns: 250px minmax(0, 700px); align-items: baseline; padding: 20px 0; cursor: pointer; list-style: none; }
+.mm-more[open], .mm-shown { padding-bottom: 72px; }
+.mm-more summary, .mm-sum { display: grid; grid-template-columns: 250px minmax(0, 700px); align-items: baseline; padding: 20px 0; cursor: pointer; list-style: none; }
+.mm-sum { cursor: default; }
 .mm-more summary::-webkit-details-marker { display: none; }
-.mm-more summary b { font: 800 20px/26px var(--ft); }
+.mm-more summary b, .mm-sum b { font: 800 20px/26px var(--ft); }
 .mm-more summary b::after { content: "  +"; white-space: pre; }
 .mm-more[open] summary b::after { content: "  −"; }
 .mm-more summary i { display: none; }
-.mm-more summary span { font-size: 14px; line-height: 22px; color: var(--soft); }
+.mm-more summary span, .mm-sum span { font-size: 14px; line-height: 22px; color: var(--soft); }
 .mm-more summary:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 /* 05 — geometry, fabrication, assembly */
@@ -192,7 +193,7 @@
   .mm-sum { font-size: 20px; line-height: 28px; }
   .mm-row { flex-direction: column; }
   .mm-row figure { flex: none !important; width: 100%; }
-  .mm-more summary { grid-template-columns: 1fr; row-gap: 6px; }
+  .mm-more summary, .mm-sum { grid-template-columns: 1fr; row-gap: 6px; }
   .mama .flow { grid-template-columns: 1fr; gap: 22px 0; }
   .mama .fl-col + .fl-col::before { display: none; }
   .mama [data-live="lattice:play"] .lat-stage { aspect-ratio: 4 / 3; }
