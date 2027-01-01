@@ -18,7 +18,7 @@
 <script src="theme.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="about.css">
 <style>
@@ -31,11 +31,12 @@
   .ab-bar { display: flex; justify-content: space-between; align-items: baseline; padding: 24px 28px 0; font-size: 13px; }
   .ab-bar .home { font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
   .ab-bar nav { display: flex; gap: 22px; align-items: center; }
-  .mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:3px;background:color-mix(in srgb, var(--ink) 9%, transparent);font-size:12px;line-height:1;white-space:nowrap}
-  .mode::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:2px;background:var(--ink);transition:transform .24s cubic-bezier(.3,.7,.2,1)}
-  .mode[data-at="research"]::before{transform:translateX(100%)}
-  .mode a{position:relative;display:block !important;padding:6px 13px 7px !important;margin:0 !important;text-align:center;color:var(--ink);text-decoration:none !important;transition:color .24s}
-  .mode[data-at="work"] a:first-child,.mode[data-at="research"] a:last-child{color:var(--paper)}
+  .mode{display:inline-flex;align-items:center;gap:8px;font:500 10px/17px "IBM Plex Mono", Consolas, ui-monospace, monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+  .mode::before{content:"";order:1;width:22px;height:11px;box-sizing:border-box;border:1px solid var(--ink);border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 2px center / 7px 5px;transition:background-position .28s cubic-bezier(.3,.7,.2,1)}
+  .mode[data-at="research"]::before{background-position:calc(100% - 2px) center}
+  .mode a{display:block !important;padding:0 !important;margin:0 !important;color:var(--soft);text-decoration:none !important;transition:color .24s}
+  .mode a:first-child{order:0} .mode a:last-child{order:2}
+  .mode a:hover,.mode[data-at="work"] a:first-child,.mode[data-at="research"] a:last-child{color:var(--ink)}
   .ab-dl a[download] { text-decoration: underline; text-underline-offset: 4px; }      /* the CV is reached here only (Berrie, 2026-12-30), so it shows as a link at rest */
   .ab-bar nav .on { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -79,6 +80,7 @@
     .ab-bar { display: block; position: relative; height: 62px; padding: 0; }
     .ab-bar .home { position: absolute; left: 28px; top: 22px; font-weight: 800; font-size: 15px; letter-spacing: -.02em; line-height: 20px; }
     .ab-bar nav { position: absolute; right: 28px; top: 24px; gap: 22px; font-size: 13px; line-height: 17px; }
+    .ab-bar nav > a.on { display: none; }   /* the switch alone in the top right (Berrie, 2027-01-01) */
   }
   @media (max-width: 820px) {
     .mode { display: none !important; }   /* phones: About alone in the top right for now (Berrie, 2026-12-30) */
@@ -203,11 +205,10 @@ if (location.hash.length > 1) { const t = document.getElementById(location.hash.
 <script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
 document.querySelectorAll(".mode").forEach(function (m) {
   try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
-  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) a = m.dataset.at === "work" ? m.lastElementChild : m.firstElementChild;   /* the small switch itself is pressed: go to the other side */ var to = a === m.firstElementChild ? "work" : "research";
     if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
   addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
 });</script>
-<script src="toggle-preview.js"></script><!-- preview only: ?tg=a..e, see the file -->
 </body>
 </html>

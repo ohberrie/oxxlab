@@ -40,13 +40,16 @@
   .nav { right: 28px; top: 24px; display: flex; gap: 22px; font-size: 13px; }
   .nav a { text-decoration: none; }
   .nav a:hover, .word:hover { text-decoration: underline; text-underline-offset: 4px; }
-  /* the switch to the other face of the site: this map is the research side, ../works/ the photographs (Berrie, 2026-12-30). The same two items, in the same place and type, stand on About and on Works. */
+  /* the switch to the other face of the site: this map is the research side, ../works/ the photographs (Berrie, 2026-12-30). The switch stands alone in the top right, in the small label type, on About and on Works too; About is reached through the name Berrie Oh, on the map and in Images (Berrie, 2027-01-01). */
+  @media (min-width: 821px) { #nav > a[href="about.html"], .roll-top .r-nav { display: none; } .roll-bar .rb > .root { display: block; } }
+  .roll-bar .root { display: none; }
   .nav, .roll-top { align-items: center; }
-  .mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:3px;background:color-mix(in srgb, var(--ink) 9%, transparent);font-size:12px;line-height:1;white-space:nowrap}
-  .mode::before{content:"";position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:2px;background:var(--ink);transition:transform .24s cubic-bezier(.3,.7,.2,1)}
-  .mode[data-at="research"]::before{transform:translateX(100%)}
-  .mode a{position:relative;display:block !important;padding:6px 13px 7px !important;margin:0 !important;text-align:center;color:var(--ink);text-decoration:none !important;transition:color .24s}
-  .mode[data-at="work"] a:first-child,.mode[data-at="research"] a:last-child{color:var(--paper)}
+  .mode{display:inline-flex;align-items:center;gap:8px;font:500 10px/17px "IBM Plex Mono", Consolas, ui-monospace, monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+  .mode::before{content:"";order:1;width:22px;height:11px;box-sizing:border-box;border:1px solid var(--ink);border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) no-repeat 2px center / 7px 5px;transition:background-position .28s cubic-bezier(.3,.7,.2,1)}
+  .mode[data-at="research"]::before{background-position:calc(100% - 2px) center}
+  .mode a{display:block !important;padding:0 !important;margin:0 !important;color:var(--soft);text-decoration:none !important;transition:color .24s}
+  .mode a:first-child{order:0} .mode a:last-child{order:2}
+  .mode a:hover,.mode[data-at="work"] a:first-child,.mode[data-at="research"] a:last-child{color:var(--ink)}
   .copy { left: 0; right: 0; bottom: 22px; text-align: center; font-size: 10px; color: var(--soft); }
   /* a direct way to the four main works, under the map (2026-12-17) */
   .picks { left: 96px; bottom: 52px; display: flex; align-items: baseline; gap: 22px; font-size: 12px; font-weight: 700; }
@@ -384,7 +387,8 @@
     <nav class="r-navs"><a class="r-nav" href="about.html">About</a><span class="mode" data-at="research"><a href="../works/">Work</a><a href="./">Research</a></span></nav></header>
   <section class="roll-bar"><div class="rb"><div class="label lab-d">View</div><div class="label lab-m">Explore by research group</div><div class="label in-label2">By research group</div>
     <div class="readers" id="roll-readers"></div>
-    <div class="call" id="roll-call"></div><p class="say" id="roll-say"></p></div></section>
+    <div class="call" id="roll-call"></div><p class="say" id="roll-say"></p>
+    <div class="root" id="root2"><span class="r-name">Berrie Oh</span><span class="r-dot"></span><span class="r-say" id="one2"></span></div></div></section>
   <ol class="roll-list" id="roll-list"></ol>
   <footer class="roll-foot">© 2026 Berrie Oh</footer>
 </div>
@@ -521,9 +525,10 @@
   const moved = () => { const h = location.hash.slice(1); if (h in OLD) location.replace("about.html" + OLD[h]); };
   moved(); addEventListener("hashchange", moved);
   $("#root").addEventListener("click", () => { location.href = "about.html"; });
+  $("#root2").addEventListener("click", () => { location.href = "about.html"; });   // the same name at the same place in the Images view
   // the one sentence under the name — a DRAFT, shortened from ABOUT.summary in data.js; Berrie's to rewrite
   const ONE = "I explore how computational rules shape the objects and spaces we experience.";   // DRAFT from outside feedback (2026-12-17); Berrie's to rewrite
-  $("#one").textContent = ONE;
+  $("#one").textContent = ONE; $("#one2").textContent = ONE;
 
   /* ---------- phones: the list (see .m in the style sheet) ---------- */
   const calm = STILL || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -700,11 +705,10 @@
 <script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
 document.querySelectorAll(".mode").forEach(function (m) {
   try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
-  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) a = m.dataset.at === "work" ? m.lastElementChild : m.firstElementChild;   /* the small switch itself is pressed: go to the other side */ var to = a === m.firstElementChild ? "work" : "research";
     if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
   addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
 });</script>
-<script src="toggle-preview.js"></script><!-- preview only: ?tg=a..e, see the file -->
 </body>
 </html>

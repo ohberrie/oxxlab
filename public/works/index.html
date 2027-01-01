@@ -6,7 +6,7 @@
 <title>Works — Berrie Oh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="works.css">
 </head>
 <!-- Works: the plain portfolio. Photographs first; the research map is at ../cases/ (and stays the home of ohfromzero.com). -->
@@ -26,11 +26,10 @@
 <script>/* the Work / Research switch: the block slides across before the other side opens (Berrie, 2026-12-30) */
 document.querySelectorAll(".mode").forEach(function (m) {
   try { if (m.dataset.at === "auto") m.dataset.at = sessionStorage.getItem("ofz.mode") === "work" ? "work" : "research"; else sessionStorage.setItem("ofz.mode", m.dataset.at); } catch (e) { if (m.dataset.at === "auto") m.dataset.at = "research"; }
-  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) return; var to = a === m.firstElementChild ? "work" : "research";
+  m.addEventListener("click", function (e) { var a = e.target.closest("a"); if (!a) a = m.dataset.at === "work" ? m.lastElementChild : m.firstElementChild;   /* the small switch itself is pressed: go to the other side */ var to = a === m.firstElementChild ? "work" : "research";
     if (to === m.dataset.at && !m.hasAttribute("data-free")) { e.preventDefault(); return; } if (to === m.dataset.at || e.metaKey || e.ctrlKey) return;
     e.preventDefault(); m.dataset.at = to; setTimeout(function () { location.href = a.href; }, 240); });
   addEventListener("pageshow", function (ev) { if (ev.persisted) location.reload(); });
 });</script>
-<script src="../cases/toggle-preview.js"></script><!-- preview only: ?tg=a..e, see the file -->
 </body>
 </html>
