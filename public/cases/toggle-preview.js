@@ -3,8 +3,11 @@
 (function () {
   var tg = null;
   try { tg = new URLSearchParams(location.search).get("tg"); if (tg) sessionStorage.setItem("ofz.tg", tg); else tg = sessionStorage.getItem("ofz.tg"); } catch (e) {}
-  if (!tg || !/^[a-e]$/.test(tg)) { try { sessionStorage.removeItem("ofz.tg"); } catch (e) {} return; }
-  document.documentElement.setAttribute("data-tg", tg);
+  if (!tg || !/^([a-e]|c[1-4])$/.test(tg)) { try { sessionStorage.removeItem("ofz.tg"); } catch (e) {} return; }
+  document.documentElement.setAttribute("data-tg", tg.charAt(0));
+  /* c1..c4: the switch of c, set apart from About in four ways (2027-01-01, second round) */
+  if (tg.length > 1) { document.documentElement.setAttribute("data-tgl", tg.charAt(1));
+    if (tg === "c2") { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap"; document.head.appendChild(l); } }
   var K = "html[data-tg] nav .mode.mode.mode", I = "var(--ink, #0a0a0a)", S = "var(--soft, #8c8c8c)";
   var css =
     /* shared by a, b, d: words only, the moving part is placed from the chosen word's own box (--x, --w) */
@@ -33,6 +36,17 @@
     'html[data-tg="e"] nav .mode.mode.mode a{padding:6px 12px 7px !important}' +
     'html[data-tg="e"] nav .mode.mode.mode::before{top:-1px;bottom:-1px;left:-1px;width:calc(50% + 1px);border:1px solid ' + I + ';border-radius:2px;background:none;box-sizing:border-box}' +
     'html[data-tg="e"] nav .mode.mode.mode[data-at="research"]::before{transform:translateX(calc(100% - 1px))}';
+  var L = 'html[data-tgl="N"] nav .mode.mode.mode';
+  css +=
+    /* c1: a hairline stands between About and the switch */
+    L.replace("N", "1") + "{margin-left:-4px;padding-left:18px;border-left:1px solid color-mix(in srgb, " + I + " 30%, transparent)}" +
+    /* c2: the switch speaks in the small capital labels of the page (View, By research group); About stays a word */
+    L.replace("N", "2") + '{font:500 10px/17px "IBM Plex Mono", Consolas, ui-monospace, monospace;letter-spacing:.08em;text-transform:uppercase;gap:8px}' +
+    L.replace("N", "2") + "::before{width:22px;height:11px;background-size:7px 5px}" +
+    /* c3: the switch leaves the menu and stands by the wordmark; About is alone on the right */
+    "@media (min-width:821px){" + L.replace("N", "3") + "{position:fixed;left:140px;top:24px;z-index:40}" +
+    /* c4: the switch stands in the middle of the bar */
+    L.replace("N", "4") + "{position:fixed;left:50%;top:24px;margin-left:-64px;z-index:40}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   function place(m) {
     var at = m.dataset.at, a = at === "work" ? m.firstElementChild : m.lastElementChild;
